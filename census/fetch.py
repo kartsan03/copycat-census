@@ -13,9 +13,14 @@ import urllib.request
 from datetime import timedelta
 from pathlib import Path
 
-from .classify import classify_candidates, listed_mints, load_official, select_anchors
+from .anchors import registry_anchors
+from .classify import classify_candidates, listed_mints, load_official
 from .common import iso, parse_time, utcnow, write_json
-from .metrics import anchor_metrics, repeat_creators, trade_metrics
+from .metrics import (anchor_metrics, high_volume_launchers, repeat_creators, trade_metrics,
+                      trade_observations)
+from .solana import PUMP, bonding_curve, curve_creator
+from .store import Store
+from .trend import read_trends, trend_metrics
 
 CG_BASE = 'https://pro-api.coingecko.com/api/v3'
 RPC_DEFAULT = 'https://api.mainnet-beta.solana.com'
@@ -30,7 +35,7 @@ class DailyCapReached(FetchError):
 
 
 class Client:
-    def __init__(self, cache='data/cache', daily_cap=4000, *, opener=None,
+    def __init__(self, cache='data/cache', daily_cap=6000, *, opener=None,
                  now=utcnow, sleep=time.sleep, monotonic=time.monotonic, retries=3):
         self.cache = Path(cache)
         self.cache.mkdir(parents=True, exist_ok=True)
@@ -169,15 +174,19 @@ def fetch_trades(client, mint, start, end, max_pages=20):
         rows.extend(response['data'])
         cursor = (response.get('meta') or {}).get('next_cursor')
         if not cursor:
-            return {'data': rows, 'complete': True, 'reason': None}
+            return {'data': rows, 'complete': True, 'reason': None if rows else 'no_trades_seen'}
         if cursor in seen:
             return {'data': rows, 'complete': False, 'reason': 'repeated_cursor'}
         seen.add(cursor)
     return {'data': rows, 'complete': False, 'reason': 'trade_page_cap'}
 
 
-def fetch_creator(client, mint, max_pages=5, page_size=1000):
-    """Fee payer of the oldest available successful transaction: a creator proxy."""
+def _fetch_fee_payer(client, mint, max_pages, page_size):
+    result = {'fee_payer': None, 'creation_signature': None}
+
+    def unknown(status):
+        return {**result, 'status': status}
+
     before, oldest = None, None
     for _ in range(max_pages):
         options = {'limit': page_size, 'commitment': 'finalized'}
@@ -186,9 +195,9 @@ def fetch_creator(client, mint, max_pages=5, page_size=1000):
         try:
             rows = client.rpc('getSignaturesForAddress', [mint, options])
         except FetchError:
-            return {'wallet': 'unknown', 'status': 'rpc_unavailable'}
+            return unknown('rpc_unavailable')
         if not isinstance(rows, list):
-            return {'wallet': 'unknown', 'status': 'rpc_unavailable'}
+            return unknown('rpc_unavailable')
         for row in rows:
             if row.get('signature') and row.get('err') is None:
                 oldest = row['signature']
@@ -196,27 +205,174 @@ def fetch_creator(client, mint, max_pages=5, page_size=1000):
             break
         next_before = rows[-1].get('signature')
         if not next_before or next_before == before:
-            return {'wallet': 'unknown', 'status': 'signature_page_cap'}
+            return unknown('signature_page_cap')
         before = next_before
     else:
-        return {'wallet': 'unknown', 'status': 'signature_page_cap'}
+        return unknown('signature_page_cap')
     if not oldest:
-        return {'wallet': 'unknown', 'status': 'no_signatures'}
+        return unknown('no_signatures')
+    result['creation_signature'] = oldest
     try:
         transaction = client.rpc('getTransaction', [oldest, {
             'encoding': 'jsonParsed', 'maxSupportedTransactionVersion': 1, 'commitment': 'finalized',
         }])
         if transaction.get('meta', {}).get('err'):
-            return {'wallet': 'unknown', 'status': 'transaction_failed'}
+            return unknown('transaction_failed')
         keys = transaction.get('transaction', {}).get('message', {}).get('accountKeys', [])
         wallet = keys[0].get('pubkey') if keys and isinstance(keys[0], dict) else keys[0] if keys else None
-        return {'wallet': wallet or 'unknown', 'status': 'oldest_available_fee_payer' if wallet else 'transaction_unavailable'}
+        return {**result, 'fee_payer': wallet,
+                'status': 'oldest_available_fee_payer' if wallet else 'transaction_unavailable'}
     except (FetchError, AttributeError, TypeError):
-        return {'wallet': 'unknown', 'status': 'transaction_unavailable'}
+        return unknown('transaction_unavailable')
 
 
-def build_snapshot(client, *, anchors=10, search_pages=10, trade_pages=20, rpc_pages=5,
-                   official_path='labels/known_official.csv', pairs_path='labels/pairs.csv'):
+def fetch_creator(client, mint, max_pages=5, page_size=1000, curve=None):
+    """Prefer the pump curve's creator; preserve the oldest available fee payer."""
+    curve_wallet, curve_status = None, 'not_applicable'
+    launchpad = 'bonk suffix' if mint.endswith('bonk') else 'other'
+    if mint.endswith('pump') and curve:
+        curve_wallet, curve_status, launchpad = curve['wallet'], curve['status'], curve['launchpad']
+    elif mint.endswith('pump'):
+        try:
+            address, _ = bonding_curve(mint)
+            account = client.rpc('getAccountInfo', [address, {'encoding': 'base64'}])['value']
+            found = isinstance(account, dict) and account.get('owner') == PUMP
+            curve_status = 'found' if found else 'absent'
+            curve_wallet = curve_creator(account)
+            launchpad = 'pump.fun' if found else 'pump suffix, no curve'
+        except (FetchError, ValueError, KeyError, TypeError):
+            curve_status, launchpad = 'unavailable', 'unknown'
+    payer = _fetch_fee_payer(client, mint, max_pages, page_size)
+    wallet = curve_wallet or payer['fee_payer'] or 'unknown'
+    transient = payer['status'] in ('rpc_unavailable', 'transaction_unavailable', 'transaction_failed')
+    return {**payer, 'wallet': wallet,
+            'status': 'bonding_curve' if curve_wallet else payer['status'],
+            'creator_method': 'bonding_curve' if curve_wallet else 'fee_payer' if payer['fee_payer'] else 'unknown',
+            'launched_via': payer['fee_payer'] if curve_wallet and payer['fee_payer'] != curve_wallet else None,
+            'curve_status': curve_status, 'launchpad': launchpad,
+            'curve_creator': curve_wallet,
+            # A capped or empty signature walk gives the same answer tomorrow: keep it instead of re-walking daily.
+            'final': (curve_status != 'unavailable' and not transient
+                      and (wallet != 'unknown' or payer['status'] in ('signature_page_cap', 'no_signatures')))}
+
+
+def wallet_rate(client, wallet, store, as_of):
+    name = 'wallets/' + wallet + '.json'
+    cached = store.read(name)
+    recorded = parse_time(cached.get('as_of'))
+    if (recorded and timedelta(0) <= as_of - recorded <= timedelta(days=7)
+            and isinstance(cached.get('tx_per_day'), (int, float))
+            and isinstance(cached.get('high_volume'), bool)):
+        return cached
+    result = {'as_of': iso(as_of), 'tx_per_day': None, 'high_volume': None}
+    try:
+        rows = client.rpc('getSignaturesForAddress', [wallet, {'limit': 1000, 'commitment': 'finalized'}])
+        if not isinstance(rows, list):
+            return result
+        times = [row['blockTime'] for row in rows if isinstance(row.get('blockTime'), (int, float))]
+        if not times:
+            return result
+        span = (max(times) - min(times)) / 86400
+        rate = len(rows) / max(span, 1 / 24)
+        result.update(n=len(rows), span_days=span, tx_per_day=rate, high_volume=rate >= 500)
+        store.write(name, result)
+    except FetchError:
+        pass
+    return result
+
+
+def enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, *, refresh=True):
+    name = 'mints/' + row['mint'] + '.json'
+    saved = store.read(name)
+    info = saved.get('token_info')
+    if not isinstance(info, dict) or info.get('status') != 'available' or 'coin_id' not in info:
+        info = {'coin_id': None, 'status': 'unavailable'}
+        try:
+            response = (client.cg('/onchain/networks/solana/tokens/' + urllib.parse.quote(row['mint'], safe=''))
+                        if refresh else {})
+            attr = response.get('data', {}).get('attributes', {})
+            if attr.get('address') == row['mint']:
+                info = {'coin_id': attr.get('coingecko_coin_id'), 'status': 'available'}
+                saved['token_info'] = info
+                store.write(name, saved)
+        except DailyCapReached:
+            raise
+        except FetchError:
+            pass
+    row['token_info'] = info
+    if info['status'] == 'available' and info['coin_id'] in anchor['coin_ids']:
+        row.update(classification='official', official_reason='anchor CoinGecko identity')
+        row.pop('tier', None)
+        return
+    creator = saved.get('creator')
+    fields = {'wallet', 'status', 'creation_signature', 'fee_payer', 'creator_method', 'launched_via', 'launchpad'}
+    if (not isinstance(creator, dict) or not creator.get('final') or not fields.issubset(creator)
+            or (creator.get('status') == 'signature_page_cap' and creator.get('rpc_pages', 0) < rpc_pages)):
+        curve = saved.get('curve')
+        if not isinstance(curve, dict) or not {'wallet', 'status', 'launchpad'}.issubset(curve):
+            curve = None
+        if refresh:
+            creator = fetch_creator(client, row['mint'], max_pages=rpc_pages, curve=curve)
+        else:
+            wallet = curve['wallet'] if curve else None
+            launchpad = (curve['launchpad'] if curve else 'unknown' if row['mint'].endswith('pump')
+                         else 'bonk suffix' if row['mint'].endswith('bonk') else 'other')
+            creator = {'wallet': wallet or 'unknown', 'status': 'bonding_curve' if wallet else 'not_fetched',
+                       'creation_signature': None, 'fee_payer': None, 'launched_via': None,
+                       'creator_method': 'bonding_curve' if wallet else 'unknown', 'launchpad': launchpad,
+                       'curve_status': 'not_fetched', 'final': False}
+        if creator['final']:
+            saved['creator'] = {**creator, 'rpc_pages': rpc_pages}
+        if creator['curve_status'] in ('found', 'absent'):
+            saved['curve'] = {'wallet': creator['curve_creator'], 'status': creator['curve_status'],
+                              'launchpad': creator['launchpad']}
+        if creator['launchpad'] != 'unknown':
+            saved['launchpad'] = creator['launchpad']
+        if refresh:
+            store.write(name, saved)
+    row.update({key: creator[key] for key in ('creation_signature', 'fee_payer', 'creator_method', 'launched_via')})
+    row.update(creator_status=creator['status'], launchpad=creator['launchpad'])
+    row['metrics'] = trade_metrics([], row['launch_time'], creator['wallet'], now=as_of,
+                                   complete=False, reason='not_fetched')
+    launch = parse_time(row['launch_time'])
+    final = saved.get('trades')
+    metric = None
+    # The launch service of a curve creator is not a buyer of its own launch either.
+    exclude = {creator['launched_via']} if creator.get('launched_via') else set()
+    # A page-capped window is kept too; it is fetched again only when a run allows more pages.
+    reusable = (isinstance(final, dict) and final.get('launch_time') == row['launch_time']
+                and isinstance(final.get('observations'), dict)
+                and not (final.get('reason') == 'trade_page_cap' and final.get('pages', 0) < trade_pages))
+    if reusable:
+        try:
+            metric = trade_metrics([], row['launch_time'], creator['wallet'], now=as_of,
+                                   complete=final.get('complete', True), reason=final.get('reason'),
+                                   observations=final['observations'], exclude=exclude)
+        except (KeyError, TypeError, ValueError, ArithmeticError, AttributeError):
+            pass
+    if metric is None and refresh:
+        result = (fetch_trades(client, row['mint'], launch, min(launch + timedelta(hours=48), as_of), trade_pages)
+                  if launch else {'data': [], 'complete': False, 'reason': 'missing_launch'})
+        observations = trade_observations(result['data'], row['launch_time'], as_of, row['mint'])
+        metric = trade_metrics([], row['launch_time'], creator['wallet'], now=as_of,
+                               complete=result['complete'], reason=result['reason'], observations=observations,
+                               exclude=exclude)
+        if (launch and launch + timedelta(hours=48) < as_of
+                and metric['coverage'] in ('complete', 'no_trades_seen', 'trade_page_cap')):
+            saved['trades'] = {'launch_time': row['launch_time'], 'observations': observations,
+                               'complete': result['complete'], 'reason': result['reason'], 'pages': trade_pages}
+    if metric is not None:
+        row['metrics'] = metric
+    if metric is not None and 'trades' in saved:
+        saved['metrics'] = metric
+    if refresh:
+        store.write(name, saved)
+
+
+def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_pages=5,
+                   official_path='labels/known_official.csv', pairs_path='labels/pairs.csv',
+                   fixed_path='labels/fixed_anchors.csv', store_path='data/store',
+                   trending_path='data/trending'):
     from .labels import evaluate, read_pairs
 
     as_of = client.now()
@@ -224,15 +380,24 @@ def build_snapshot(client, *, anchors=10, search_pages=10, trade_pages=20, rpc_p
                 'demo': False, 'status': 'complete', 'warnings': [], 'anchors': [],
                 'coverage': {'requested_anchors': anchors, 'search_page_limit': search_pages,
                              'trade_page_limit': trade_pages, 'signature_page_limit': rpc_pages}}
-    enriched = {}
+    store = Store(store_path)
     try:
         # Listing availability is required before calling any unlisted token a copy.
         coins = client.cg('/coins/list', include_platform='true')
         if not isinstance(coins, list):
             raise FetchError('CoinGecko listing unavailable; classification stopped.')
-        trending = client.cg('/search/trending', show_max='coins')
-        pools = client.cg('/onchain/networks/solana/trending_pools', include='base_token')
-        selected = select_anchors(trending, pools, coins, anchors)
+        trending, pools = {}, {}
+        try:
+            trending = client.cg('/search/trending', show_max='coins')
+        except FetchError:
+            snapshot['status'] = 'partial'
+            snapshot['warnings'].append('Trending searches unavailable; fixed and registry names remain included.')
+        try:
+            pools = client.cg('/onchain/networks/solana/trending_pools', include='base_token')
+        except FetchError:
+            snapshot['status'] = 'partial'
+            snapshot['warnings'].append('Trending pools unavailable; fixed and registry names remain included.')
+        selected = registry_anchors(store, trending, pools, coins, snapshot['date'], anchors, fixed_path)
         official = listed_mints(coins)
         exceptions = load_official(official_path)
         # Keep all selected anchors in a partial snapshot, including unsearched ones.
@@ -261,50 +426,36 @@ def build_snapshot(client, *, anchors=10, search_pages=10, trade_pages=20, rpc_p
                 if not response['data']:
                     anchor['search_status'] = 'exhausted'
                     break
-            for row in anchor['candidates']:
-                if row['classification'] != 'copy':
-                    continue
-                if row['mint'] in enriched:
-                    # A token cannot be an exact symbol match for two distinct normalized names.
-                    row.update(enriched[row['mint']])
-                    continue
-                launch = parse_time(row['launch_time'])
-                info_status = 'unavailable'
-                try:
-                    info = client.cg('/onchain/networks/solana/tokens/' + urllib.parse.quote(row['mint'], safe=''))
-                    attr = info.get('data', {}).get('attributes', {})
-                    info_status = 'available' if attr.get('address') == row['mint'] else 'unavailable'
-                    row['token_info'] = {'coin_id': attr.get('coingecko_coin_id'), 'status': info_status}
-                    if info_status == 'available' and attr.get('coingecko_coin_id') in anchor['coin_ids']:
-                        row.update(classification='official', official_reason='anchor CoinGecko identity')
-                        continue
-                except DailyCapReached:
-                    raise
-                except FetchError:
-                    row['token_info'] = {'coin_id': None, 'status': info_status}
-                creator = fetch_creator(client, row['mint'], max_pages=rpc_pages)
-                row['creator_status'] = creator['status']
-                # Preserve resolved creator evidence even if the quota ends during trades.
-                row['metrics'] = trade_metrics([], row['launch_time'], creator['wallet'], now=as_of,
-                                               complete=False, reason='not_fetched')
-                if launch:
-                    result = fetch_trades(client, row['mint'], launch, min(launch + timedelta(hours=48), as_of), trade_pages)
-                else:
-                    result = {'data': [], 'complete': False, 'reason': 'missing_launch'}
-                row['metrics'] = trade_metrics(result['data'], row['launch_time'], creator['wallet'], now=as_of,
-                                               complete=result['complete'], reason=result['reason'], mint=row['mint'])
-                enriched[row['mint']] = {key: row[key] for key in ('metrics', 'creator_status', 'token_info')}
+        # Discover all names before spending the remaining budget on enrichment.
+        pending = [(row, anchor) for anchor in selected for row in anchor['candidates']
+                   if row['classification'] == 'copy']
+        pending.sort(key=lambda pair: pair[0].get('launch_time') or '', reverse=True)
+        enriched = {}
+        for row, anchor in pending:
+            if row['mint'] in enriched:
+                prior = enriched[row['mint']]
+                row.update({key: value for key, value in prior.items()
+                            if key in ('metrics', 'creator_status', 'token_info', 'creation_signature',
+                                       'fee_payer', 'creator_method', 'launched_via', 'launchpad')})
+                continue
+            enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages)
+            enriched[row['mint']] = row
     except DailyCapReached:
         snapshot['status'] = 'partial'
         snapshot['warnings'].append('Daily CoinGecko call cap reached. Unfinished observations are unknown.')
     except FetchError:
         snapshot['status'] = 'partial'
         snapshot['warnings'].append('A required data source was unavailable. Check API access and retry.')
+    trends = read_trends(trending_path, as_of)
     for anchor in snapshot['anchors']:
         for row in anchor['candidates']:
             if row['classification'] == 'copy' and 'metrics' not in row:
-                row['metrics'] = trade_metrics([], row['launch_time'], now=as_of, complete=False, reason='not_fetched')
+                enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, refresh=False)
+            if row['classification'] == 'copy':
+                row.setdefault('launchpad', 'bonk suffix' if row['mint'].endswith('bonk') else
+                               'unknown' if row['mint'].endswith('pump') else 'other')
         anchor['summary'] = anchor_metrics(anchor['candidates'], as_of)
+        anchor['trend'] = trend_metrics(anchor, as_of, trends)
     if any(anchor['search_status'] != 'exhausted' for anchor in snapshot['anchors']):
         snapshot['warnings'].append('Pool search is bounded; counts are observed minima, not an exhaustive token census.')
     unavailable = {'not_fetched', 'missing_launch', 'trades_unavailable', 'trade_page_cap',
@@ -313,7 +464,17 @@ def build_snapshot(client, *, anchors=10, search_pages=10, trade_pages=20, rpc_p
            for anchor in snapshot['anchors'] for row in anchor['candidates']):
         snapshot['status'] = 'partial'
         snapshot['warnings'].append('Some copy trade windows are unavailable or incomplete; their USD is excluded.')
-    snapshot['repeat_creators'] = repeat_creators(snapshot['anchors'])
+    snapshot['not_refreshed'] = [anchor['symbol'] for anchor in snapshot['anchors']
+                                 if anchor['search_status'] in ('not_started', 'daily_cap', 'search_unavailable')]
+    if snapshot['not_refreshed']:
+        snapshot['status'] = 'partial'
+    wallets = {wallet for anchor in snapshot['anchors'] for row in anchor['candidates']
+               if row['classification'] == 'copy'
+               for wallet in (row.get('metrics', {}).get('creator'), row.get('launched_via'))
+               if wallet and wallet != 'unknown'}
+    rates = {wallet: wallet_rate(client, wallet, store, as_of) for wallet in sorted(wallets)}
+    snapshot['repeat_creators'] = repeat_creators(snapshot['anchors'], rates)
+    snapshot['high_volume_launchers'] = high_volume_launchers(snapshot['anchors'], rates)
     snapshot['validation'] = evaluate(snapshot['anchors'], read_pairs(pairs_path))
     snapshot['calls_this_run'] = dict(client.calls)
     return client.clean(snapshot)
@@ -322,14 +483,16 @@ def build_snapshot(client, *, anchors=10, search_pages=10, trade_pages=20, rpc_p
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', required=True, type=Path)
-    parser.add_argument('--anchors', type=int, default=10)
+    parser.add_argument('--anchors', type=int, default=20, help='New names per day, up to 10 from each source.')
     parser.add_argument('--cache', type=Path, default=Path('data/cache'))
-    parser.add_argument('--daily-cap', type=int, default=4000)
+    parser.add_argument('--daily-cap', type=int, default=6000)
     parser.add_argument('--search-pages', type=int, default=10, choices=range(1, 11))
     parser.add_argument('--trade-pages', type=int, default=20)
     parser.add_argument('--rpc-pages', type=int, default=5)
     parser.add_argument('--official', type=Path, default=Path('labels/known_official.csv'))
     parser.add_argument('--pairs', type=Path, default=Path('labels/pairs.csv'))
+    parser.add_argument('--fixed', type=Path, default=Path('labels/fixed_anchors.csv'))
+    parser.add_argument('--store', type=Path, default=Path('data/store'))
     parser.add_argument('--demo', action='store_true', help='Synthetic offline example; never a live finding.')
     args = parser.parse_args(argv)
     if min(args.anchors, args.trade_pages, args.rpc_pages) < 1 or args.daily_cap < 0:
@@ -341,7 +504,8 @@ def main(argv=None):
         client = Client(args.cache, args.daily_cap)
         snapshot = build_snapshot(client, anchors=args.anchors, search_pages=args.search_pages,
                                   trade_pages=args.trade_pages, rpc_pages=args.rpc_pages,
-                                  official_path=args.official, pairs_path=args.pairs)
+                                  official_path=args.official, pairs_path=args.pairs,
+                                  fixed_path=args.fixed, store_path=args.store)
     write_json(args.out / 'snapshot.json', snapshot)
     print('Snapshot written; status=' + snapshot['status'] + ('; SYNTHETIC DEMO' if snapshot['demo'] else ''))
     return 0

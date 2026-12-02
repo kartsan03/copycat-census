@@ -66,6 +66,10 @@ class FetchTests(unittest.TestCase):
         return Client(self.path / 'cache', opener=opener, now=self.clock.now,
                       sleep=self.clock.sleep, monotonic=self.clock.monotonic, **kwargs)
 
+    def snapshot(self, client, **kwargs):
+        return build_snapshot(client, fixed_path=self.path / 'fixed.csv',
+                              store_path=self.path / 'store', trending_path=self.path / 'trending', **kwargs)
+
     def test_key_is_read_at_request_time(self):
         opener = Opener([{}, {}])
         client = self.client(opener)
@@ -89,6 +93,9 @@ class FetchTests(unittest.TestCase):
         self.clock.date += timedelta(days=1)
         client.cg('/coins/list', include_platform='true')
         self.assertEqual(len(opener.requests), 2)
+
+    def test_default_daily_cap(self):
+        self.assertEqual(self.client(Opener([])).daily_cap, 6000)
 
     def test_daily_cap_persists_and_cache_does_not_spend_cap(self):
         opener = Opener([{}, {}])
@@ -169,6 +176,12 @@ class FetchTests(unittest.TestCase):
         result = fetch_trades(self.client(opener), 'Mint', NOW - timedelta(days=60), NOW - timedelta(days=58))
         self.assertTrue(result['complete'])
 
+    def test_empty_first_trade_page_is_no_trades_seen(self):
+        opener = Opener([{'data': [], 'meta': {'next_cursor': None}}])
+        result = fetch_trades(self.client(opener), 'Mint', NOW - timedelta(days=3), NOW - timedelta(days=1))
+        self.assertEqual(result['reason'], 'no_trades_seen')
+        self.assertEqual(len(opener.requests), 1)
+
     def test_trade_page_cap_and_repeated_cursor(self):
         opener = Opener([{'data': [trade(1)], 'meta': {'next_cursor': 'same'}}])
         result = fetch_trades(self.client(opener), 'Mint', NOW - timedelta(days=1), NOW, max_pages=1)
@@ -190,6 +203,9 @@ class FetchTests(unittest.TestCase):
                          {'result': {'meta': {'err': None}, 'transaction': {'message': {'accountKeys': [{'pubkey': 'Creator'}]}}}}])
         creator = fetch_creator(self.client(opener), 'Mint', max_pages=3, page_size=2)
         self.assertEqual(creator['wallet'], 'Creator')
+        self.assertEqual(creator['creation_signature'], 'Oldest')
+        self.assertEqual(creator['fee_payer'], 'Creator')
+        self.assertEqual(creator['creator_method'], 'fee_payer')
         second = json.loads(opener.requests[1].data)
         self.assertEqual(second['params'][1]['before'], 'Middle')
         transaction = json.loads(opener.requests[-1].data)
@@ -199,7 +215,9 @@ class FetchTests(unittest.TestCase):
     def test_creator_cap_is_unknown_without_transaction_request(self):
         opener = Opener([{'result': [{'signature': 'Recent', 'err': None}]}])
         creator = fetch_creator(self.client(opener), 'Mint', max_pages=1, page_size=1)
-        self.assertEqual(creator, {'wallet': 'unknown', 'status': 'signature_page_cap'})
+        self.assertEqual(creator['wallet'], 'unknown')
+        self.assertEqual(creator['status'], 'signature_page_cap')
+        self.assertIsNone(creator['creation_signature'])
         self.assertEqual(len(opener.requests), 1)
 
     def test_creator_unsupported_version_retries_and_becomes_unknown(self):
@@ -231,13 +249,13 @@ class FetchTests(unittest.TestCase):
 
     def test_required_listing_failure_never_labels_everything_copy(self):
         opener = Opener([urllib.error.HTTPError('https://invalid/', 403, 'no list', {}, io.BytesIO())])
-        snapshot = build_snapshot(self.client(opener))
+        snapshot = self.snapshot(self.client(opener))
         self.assertEqual(snapshot['status'], 'partial')
         self.assertEqual(snapshot['anchors'], [])
 
     def test_pipeline_cap_stops_cleanly_with_discovered_candidates(self):
         opener = Opener([[], trending('MUSE'), pools(), pools(('Copy', 'MUSE', 'Pool', LAUNCH, None))])
-        snapshot = build_snapshot(self.client(opener, daily_cap=4), anchors=1)
+        snapshot = self.snapshot(self.client(opener, daily_cap=4), anchors=1)
         self.assertEqual(snapshot['status'], 'partial')
         self.assertEqual(snapshot['anchors'][0]['summary']['copies'], 1)
         self.assertIsNone(snapshot['anchors'][0]['candidates'][0]['metrics']['stuck_buyer_usd'])
@@ -246,8 +264,9 @@ class FetchTests(unittest.TestCase):
         opener = Opener([[], trending('MUSE'), pools(), pools(('Copy', 'MUSE', 'Pool', LAUNCH, None)),
                          pools(), {'data': {'attributes': {'address': 'Copy'}}},
                          {'result': [{'signature': 'Old', 'err': None}]},
-                         {'result': {'meta': {'err': None}, 'transaction': {'message': {'accountKeys': ['Creator']}}}}])
-        snapshot = build_snapshot(self.client(opener, daily_cap=6), anchors=1)
+                         {'result': {'meta': {'err': None}, 'transaction': {'message': {'accountKeys': ['Creator']}}}},
+                         {'result': [{'blockTime': int(NOW.timestamp())}]}])
+        snapshot = self.snapshot(self.client(opener, daily_cap=6), anchors=1)
         row = snapshot['anchors'][0]['candidates'][0]
         self.assertEqual(snapshot['status'], 'partial')
         self.assertEqual(row['metrics']['creator'], 'Creator')
@@ -256,7 +275,7 @@ class FetchTests(unittest.TestCase):
     def test_token_info_anchor_identity_removes_false_copy(self):
         opener = Opener([[], trending('MUSE'), pools(), pools(('OwnMint', 'MUSE', 'Pool', LAUNCH, None)), pools(),
                          {'data': {'attributes': {'address': 'OwnMint', 'coingecko_coin_id': 'muse'}}}])
-        snapshot = build_snapshot(self.client(opener), anchors=1)
+        snapshot = self.snapshot(self.client(opener), anchors=1)
         self.assertEqual(snapshot['anchors'][0]['summary']['copies'], 0)
         self.assertEqual(snapshot['anchors'][0]['candidates'][0]['classification'], 'official')
         self.assertEqual(snapshot['calls_this_run']['rpc'], 0)
@@ -286,7 +305,7 @@ class FetchTests(unittest.TestCase):
                 return {'data': [trade(i, f'Buyer{i}') for i in range(5)], 'meta': {'next_cursor': None}, 'raw_marker': 'omit me'}
             return {'data': {'attributes': {'address': path.rsplit('/', 1)[-1], 'coingecko_coin_id': None,
                                             'raw_field': 'must not enter snapshots'}}}
-        snapshot = build_snapshot(self.client(Opener(route)), anchors=2)
+        snapshot = self.snapshot(self.client(Opener(route)), anchors=2)
         self.assertEqual(snapshot['status'], 'complete')
         self.assertEqual([anchor['summary']['copies'] for anchor in snapshot['anchors']], [1, 1])
         self.assertEqual(snapshot['repeat_creators'][0]['names'], 2)

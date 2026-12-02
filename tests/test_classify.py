@@ -77,3 +77,33 @@ class ClassificationTests(unittest.TestCase):
             self.assertEqual(load_official(path), set())
             path.write_text('anchor,mint,note\n$MUSE,BridgeMint,verified elsewhere\n*,GlobalMint,\n')
             self.assertEqual(load_official(path), {('muse', 'BridgeMint'), ('*', 'GlobalMint')})
+
+    def test_name_tiers_table(self):
+        for symbol, anchor_name, name, tier in [
+                ('NEAR', 'NEAR Protocol', 'NEAR Protocol', 'lookalike'),
+                ('NEAR', 'NEAR Protocol', 'near protocol', 'lookalike'),
+                ('NEAR', 'NEAR Protocol', 'NEAR-Protocol Token', 'lookalike'),
+                ('WLFI', 'World Liberty Financial', 'WLFI', 'lookalike'),
+                ('WLFI', 'World Liberty Financial', 'WLFI Coin', 'lookalike'),
+                ('WLFI', 'World Liberty Financial', 'World Liberty Financial Official', 'lookalike'),
+                ('WLFI', 'World Liberty Financial', 'WURLD LIBERTY', 'ticker_share'),
+                ('WLFI', 'World Liberty Financial', 'WLFI FILES', 'ticker_share'),
+                ('WLFI', 'World Liberty Financial', 'WLFI Token Coin', 'ticker_share'),
+                ('TOKEN', 'Token', 'Token', 'lookalike')]:
+            with self.subTest(name=name):
+                response = pools(('Mint', symbol, 'Pool', LAUNCH, None))
+                response['included'][0]['attributes']['name'] = name
+                row = classify_candidates({'symbol': symbol, 'name': anchor_name}, [response], set())[0]
+                self.assertEqual(row['tier'], tier)
+
+    def test_selection_alternates_and_caps_each_source(self):
+        searches = trending('SOL', 'USDC', 'OLD', *(f'S{i}' for i in range(15)))
+        response = pools(*(('Mint' + str(i), 'P' + str(i), 'Pool' + str(i), LAUNCH, None) for i in range(15)))
+        rows = select_anchors(searches, response, [], 30, existing={'old'})
+        self.assertEqual([row['symbol'] for row in rows], [value for i in range(10) for value in (f'S{i}', f'P{i}')])
+        self.assertEqual(select_anchors(searches, response, [], 1, existing={'old'})[0]['symbol'], 'S0')
+
+    def test_selection_alternates_sources(self):
+        response = pools(('Mint0', 'P0', 'Pool0', LAUNCH, None), ('Mint1', 'P1', 'Pool1', LAUNCH, None))
+        rows = select_anchors(trending('S0', 'S1'), response, [], 4)
+        self.assertEqual([row['symbol'] for row in rows], ['S0', 'P0', 'S1', 'P1'])

@@ -1,0 +1,59 @@
+"""Small Solana address helpers and pump.fun creator-field decoding."""
+
+import base64
+import binascii
+import hashlib
+
+B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'
+PUMP = '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P'
+P = 2 ** 255 - 19
+D = -121665 * pow(121666, P - 2, P) % P
+
+
+def b58decode(value):
+    number = 0
+    for char in value:
+        number = number * 58 + B58.index(char)
+    raw = number.to_bytes((number.bit_length() + 7) // 8, 'big')
+    return b'\0' * (len(value) - len(value.lstrip('1'))) + raw
+
+
+def b58encode(raw):
+    number, result = int.from_bytes(raw, 'big'), ''
+    while number:
+        number, remainder = divmod(number, 58)
+        result = B58[remainder] + result
+    return '1' * (len(raw) - len(raw.lstrip(b'\0'))) + result
+
+
+def on_curve(raw):
+    if len(raw) != 32:
+        return False
+    y = int.from_bytes(raw, 'little') & ((1 << 255) - 1)
+    if y >= P:
+        return False
+    x2 = (y * y - 1) * pow((D * y * y + 1) % P, P - 2, P) % P
+    return x2 == 0 or pow(x2, (P - 1) // 2, P) == 1
+
+
+def bonding_curve(mint):
+    raw = b58decode(mint)
+    if len(raw) != 32:
+        raise ValueError('Mint must decode to 32 bytes.')
+    for bump in range(255, -1, -1):
+        digest = hashlib.sha256(b'bonding-curve' + raw + bytes([bump]) +
+                                b58decode(PUMP) + b'ProgramDerivedAddress').digest()
+        if not on_curve(digest):
+            return b58encode(digest), bump
+    raise ValueError('No off-curve address found.')
+
+
+def curve_creator(account):
+    if not isinstance(account, dict) or account.get('owner') != PUMP:
+        return None
+    try:
+        data, encoding = account['data']
+        raw = base64.b64decode(data, validate=True) if encoding == 'base64' else b''
+    except (KeyError, ValueError, TypeError, binascii.Error):
+        return None
+    return b58encode(raw[49:81]) if len(raw) >= 81 and any(raw[49:81]) else None

@@ -1,0 +1,94 @@
+{
+ "differs_206": {
+  "mint": "8pn9NPks7bwGzMC3SCDGj94wfLu2ysmVA7NTj4SUpump",
+  "oldest_tx_fee_payer": "9wykCwAPaAsQTqd6gWviJRViM5LnWQYQMkfSLFkhK4RE",
+  "curve_pda": "GaR5MvSPHxA9972nV4EmCRFVdEpzhzRWutfYh4vgudMn",
+  "bump": 252,
+  "getAccountInfo_result_value": {
+   "data": [
+    "F7f4N2DYrGAAENhH488DAAOsI/wGAAAAAHjF+1HRAgADAAAAAAAAAACAxqR+jQMAAN5EvtDloLELnHqmztX5lvOxE05PfH8xhX+CFDd3hgV6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAACsI/wGAAAAAAAAAAAAAAAAAAAAAAAAAGtFYhwAAAAAhPMFUsRsZ4Jn0e3hiwqtX61mtXRGbTRaQoS4FtOxIBk=",
+    "base64"
+   ],
+   "executable": false,
+   "lamports": 1696723,
+   "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+   "rentEpoch": 18446744073709551615,
+   "space": 206
+  }
+ },
+ "match_166": {
+  "mint": "BQyriWk1HkngYZxY3ybW1gMMTru45Lb5pSkSJ3R9pump",
+  "oldest_tx_fee_payer": "9tjYbMnhs912PrXH3QxpCsi37QyGitE9mdgpzPoQMjWf",
+  "curve_pda": "DrfDuF8TsnSN4csS7TV3p9QUg9p2cKgQPEVoaq2rDwJd",
+  "bump": 255,
+  "getAccountInfo_result_value": {
+   "data": [
+    "F7f4N2DYrGDGCtw9ftADADLvGm8AAAAAxnLJ8ezRAgABAAAAAAAAAACAxqR+jQMAAIQeONyJm0o05DlLBe4+tgBvc8cGTH192gajaa3eZB3wAQDG+nrzvtutOj1l82qryXQxsbvkwtL24OR8pgIDRS9dYQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC50v8AAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "base64"
+   ],
+   "executable": false,
+   "lamports": 1493520,
+   "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+   "rentEpoch": 18446744073709551615,
+   "space": 166
+  }
+ },
+ "match_206": {
+  "mint": "HksUpopuvb9tQNKiCNAse16uWsdu9r63BntqVZbLpump",
+  "oldest_tx_fee_payer": "37ZwduLysMhLcrniTfZuwV5ko2oss1Jh9cYTsHY2ZjeK",
+  "curve_pda": "F4CUromKrDJzq7ncorFDaWSUt6nNhrueyQaD2CZnebX3",
+  "bump": 255,
+  "getAccountInfo_result_value": {
+   "data": [
+    "F7f4N2DYrGAAENhH488DAAGsI/wGAAAAAHjF+1HRAgABAAAAAAAAAACAxqR+jQMAAB9mGznD08DmaG8YuDSP8M49RAH0yStHnI6DYvt/Cj3MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACsI/wGAAAAAAAAAAAAAAAAAAAAAAAAAMswThwAAAAAH2YbOcPTwOZobxi4NI/wzj1EAfTJK0ecjoNi+38KPcw=",
+    "base64"
+   ],
+   "executable": false,
+   "lamports": 1696721,
+   "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+   "rentEpoch": 18446744073709551615,
+   "space": 206
+  }
+ },
+ "differs_166": {
+  "mint": "BxGVa6rM6JMn66ELt6YuUZ6vZ8ZTFrcjySoRbo6Xpump",
+  "oldest_tx_fee_payer": "4RDNo5BBAjQhmd1FcSPnzuA6UtUM4PLWuhirRczhLJCa",
+  "curve_pda": "EwXz3pC4iaVw3s6vvJsH188Hcsd8HGsUYro66RubAD71",
+  "bump": 255,
+  "getAccountInfo_result_value": {
+   "data": [
+    "F7f4N2DYrGBlxftIs88DABP6XJaIAAAAZS3p/CHRAgD8srcGAAAAAACAxqR+jQMAAKHI0P5K+SGjyGvOFTE47USibCQbj7MFGMPSOmXetlSyAAANCqY69Pu9gL69nFbNUWa3WlXgJit0fBYx/vURCvnu8wAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "base64"
+   ],
+   "executable": false,
+   "lamports": 1493520,
+   "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+   "rentEpoch": 18446744073709551615,
+   "space": 166
+  }
+ },
+ "no_curve": {
+  "mint": "57nX9qz2KVhqE1osub4GJWcEsUTVXqybwUHAvxFdpump",
+  "oldest_tx_fee_payer": "3UeERhpKGe7Kd3gtKdPrPDxjDR9zE52SsABgiyoaygNK",
+  "curve_pda": "2Us6GHh222zyFvmU6fhTFhGEqsU7QKCxd2Ug6vwRjprj",
+  "bump": 255,
+  "getAccountInfo_result_value": null
+ },
+ "zero_166": {
+  "mint": "YBQch5EJ5btEiQB89DkxEKyr8YnuMdBVdpHRoUdpump",
+  "oldest_tx_fee_payer": "6m4raSmHSCddaiqagaeMc63o27fqCX5LRRdakh1Q3WTJ",
+  "curve_pda": "7XJoeYToRGwLdP4wyw9dhGRDX7q2KCA195ShEd1VYAwv",
+  "bump": 252,
+  "getAccountInfo_result_value": {
+   "data": [
+    "F7f4N2DYrGDmscBZ4M8DAHYKKfwGAAAA5hmuDU/RAgB2XgUAAAAAAACAxqR+jQMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "base64"
+   ],
+   "executable": false,
+   "lamports": 1845382,
+   "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+   "rentEpoch": 18446744073709551615,
+   "space": 166
+  }
+ }
+}

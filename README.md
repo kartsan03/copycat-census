@@ -50,7 +50,7 @@ After loading credentials:
 
 ```sh
 DAY=$(date -u +%F)
-python3 -m census.fetch --out "data/snapshots/$DAY" --anchors 10
+python3 -m census.fetch --out "data/snapshots/$DAY" --anchors 20 --fixed labels/fixed_anchors.csv --store data/store --daily-cap 6000
 python3 -m census.labels --snapshot "data/snapshots/$DAY"
 python3 -m census.render --snapshot "data/snapshots/$DAY" --out site
 python3 -m http.server 8000 --directory site

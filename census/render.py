@@ -104,11 +104,11 @@ def ranking(snapshot, order):
                      f'{summary["measured_copies"]}/{summary["copies"]} complete', esc(anchor['search_status'])])
     if repeat:
         top = repeat[0]
-        lead = (f'{creator_link(top["creator"])} is the oldest-transaction fee payer for '
+        lead = (f'{creator_link(top["creator"])} is the resolved creator for '
                 f'<strong>{top["copies"]} observed copies across {top["names"]} names</strong>. '
                 '<a href="creators.html">Inspect the overlap.</a>')
     else:
-        lead = 'No repeat creator observed in the available fee-payer data. Unknown creators remain unresolved.'
+        lead = 'No repeat creator observed in the available creator data. Unknown creators remain unresolved.'
     return '<h1>One name.<br>How many tokens?</h1><p class="dek">I count same-symbol Solana tokens outside CoinGecko’s main list, then trace the wallets behind them.</p>' + (
         '<p class="lead">' + lead + '</p><h2>The names in circulation</h2>'
         '<nav class="rank-nav" aria-label="Rank names"><a href="index.html">By copies</a>'
@@ -128,8 +128,8 @@ def name_page(anchor, snapshot):
         metric = candidate.get('metrics', {})
         wallet = metric.get('creator', 'unknown')
         known = metric.get('window_complete') or metric.get('buys', 0) + metric.get('sells', 0) > 0
-        flag = metric.get('honeypot_flag')
-        flag_text = '<span class="flag">Buy-only signal</span>' if flag else 'No signal' if flag is False else 'unknown'
+        flag = metric.get('no_sells_seen_48h')
+        flag_text = '<span class="flag">no sells seen in the first 48 h</span>' if flag else 'No signal' if flag is False else 'unknown'
         pool = external('https://www.geckoterminal.com/solana/pools/' + quote(candidate['pool'], safe=''), 'Pool')
         rows.append([explorer('token', candidate['mint'], candidate['mint'][:10] + '…') + '<br>' + pool,
                      esc(candidate.get('launch_time') or 'unknown'), str(metric.get('buyers', 0)) if known else 'unknown',
@@ -145,8 +145,8 @@ def name_page(anchor, snapshot):
             f'{summary["copies_7d"]} launched in the last 7 days. {esc(usd(summary["stuck_buyer_usd"]))} stuck USD '
             f'across {summary["measured_copies"]} complete first-48-hour windows.</p>'
             f'<p class="muted">Search: {esc(anchor["search_status"])} / {anchor["search_pages"]} pages. '
-            'Launch means earliest pool observed, not verified mint creation. Buyers and buy-only flags exclude the known fee payer.</p>' +
-            table(['Copy / links', 'Observed launch UTC', 'Buyers', 'Stuck USD', 'Honeypot flag¹', 'Creator proxy', 'Coverage'], rows,
+            'Launch means earliest pool observed, not verified mint creation. Buyers and buy-only flags exclude the resolved creator.</p>' +
+            table(['Copy / links', 'Observed launch UTC', 'Buyers', 'Stuck USD', 'No sells seen in the first 48 h¹', 'Creator', 'Coverage'], rows,
                   'Each mint appears once, even when several pools are returned.') +
             '<p class="small">¹ At least 5 buys and zero sells by non-creator wallets in a complete 48-hour window. '
             'A buy-only observation does not prove that selling is impossible. Unknown creator or incomplete window: unknown flag.</p>' +
@@ -164,10 +164,10 @@ def creators_page(snapshot):
         links = ', '.join(f'<a href="names/{normalize(name)}.html">${esc(name)}</a>' for name in row['anchors'])
         mint_links = '<br>'.join(explorer('token', mint, mint[:10] + '…') for mint in row['mints'])
         rows.append([explorer('account', row['creator']), str(row['names']), str(row['copies']), links, mint_links])
-    return ('<h1>The wallets behind several names</h1><p class="dek">The lead finding is overlap: one fee payer behind '
+    return ('<h1>The wallets behind several names</h1><p class="dek">The lead finding is overlap: one creator behind '
             'same-symbol copies of multiple trending names.</p>' +
-            table(['Creator proxy', 'Distinct names', 'Distinct mints', 'Names', 'Copies'], rows,
-                  'Only known fee payers attached to copies of at least two distinct names.') +
+            table(['Creator', 'Distinct names', 'Distinct mints', 'Names', 'Copies'], rows,
+                  'Only resolved creators attached to copies of at least two distinct names.') +
             '<p class="muted">A fee payer can be a launch service, shared infrastructure or sponsor. This is a relationship to inspect, '
             'not proof of common ownership or intent. Capped, unavailable or unsupported transaction history is unknown.</p>')
 
@@ -195,25 +195,25 @@ def method_page(snapshot):
             'An unlisted trending pool alone does not certify its token. Token-info CoinGecko IDs are retained for review.</li></ol>'
             '<h2>Time, buyers and stuck USD</h2><p>Launch is the earliest pool creation time found for a mint in this bounded search. '
             'It can follow the true mint creation. I fetch token trades from this proxy through 48 hours later, clamping the end to the snapshot time, '
-            'then follow cursor pages. I deduplicate trade IDs and use token addresses to determine buy/sell direction, falling back to kind when absent.</p>'
-            '<p>Wallets are trade <code>tx_from_address</code> values. I exclude the known creator proxy, count buy/sell trades, and identify '
+            'then follow cursor pages. I exclude anomalous rows, deduplicate trade IDs and use token addresses to determine buy/sell direction, falling back to kind when absent.</p>'
+            '<p>Wallets are trade <code>tx_from_address</code> values. I exclude the resolved creator, count buy/sell trades, and identify '
             'wallets that bought and never sold within the window. Any sell removes that wallet from the stuck set, even a partial sell. '
             'Stuck USD sums those wallets’ reported buy volumes; unknown buy volumes are omitted and make the amount a lower bound.</p>'
             '<p>This is a lower-bound loss <em>proxy</em> within the observed window, not a guaranteed lower bound on economic losses. '
             'Holdings can retain value, move by transfer, sell later or trade outside API coverage. I report exposure rather than proven loss. '
             'The no-sell wallet count is an upper bound on “victims”: creator-run wallets and bots can look like independent buyers. '
-            'Creator exclusion only removes the known fee payer, not linked wallets. Raw buyer in/out churn is not a loss metric.</p>'
+            'Creator exclusion only removes the resolved creator, not linked wallets. Raw buyer in/out churn is not a loss metric.</p>'
             '<p>Only mature, fully paginated windows with valid trade timestamps, wallets and directions contribute to headline USD totals. '
-            'For young tokens, page caps, errors or missing launch dates, totals are unavailable; provisional row counts may be shown. '
-            'Missing USD counts are shown below. An unavailable creator cannot be excluded. No-sell status and the honeypot flag require '
-            'complete trade observations; a honeypot flag additionally requires a known creator, at least 5 non-creator buys and zero sells. '
+            'For empty first pages, young tokens, page caps, errors or missing launch dates, totals are unavailable; provisional row counts may be shown. '
+            'Missing USD counts are shown below. An unavailable creator cannot be excluded. No-sell status and the no-sells flag require '
+            'complete trade observations; a no-sells flag additionally requires a known creator, at least 5 non-creator buys and zero sells. '
             'It is an observation, not a test of sellability.</p>'
             '<h2>Creator evidence</h2><p>I page <code>getSignaturesForAddress</code> to the oldest available successful transaction, '
-            'then call <code>getTransaction</code> with <code>maxSupportedTransactionVersion: 1</code>. Its first account, the fee payer, is a creator proxy. '
-            'Reaching the signature-page cap means unknown; RPC errors, null results and unsupported versions are retried and then unknown. '
+            'then call <code>getTransaction</code> with <code>maxSupportedTransactionVersion: 1</code>. Its first account is the fee payer. For pump.fun mints, the bonding-curve creator takes precedence. '
+            'The creation signature is unknown at the signature-page cap; RPC errors, null results and unsupported versions are retried and then unknown. '
             'A short history page can still reflect a provider’s archival limit. It does not prove the transaction initialized the mint.</p>'
-            '<p>Repeat creators are known fee payers behind copy mints of two or more distinct anchor symbols. Counts deduplicate mints '
-            'and names. A shared service can pay fees for unrelated launches.</p>'
+            '<p>Repeat creators are resolved creators behind copy mints of two or more distinct anchor symbols. Counts deduplicate mints '
+            'and names. Wallets with at least 500 transactions/day are reported separately as high-volume launchers, likely services.</p>'
             '<h2>Hand-label audit</h2>' + table(['Measure', 'Result'], rows, 'Blank labels and unsure labels are not scored.') +
             '<p>Precision = TP / (TP + FP); recall = TP / (TP + FN). I treat copy as positive, official and namesake as negative. '
             'A hand-labelled copy classified near is a false negative. Pairs absent from the retrieved candidate set are counted separately. '
@@ -229,7 +229,7 @@ def method_page(snapshot):
             'counts mean all dates retrieved by the search. Cards use the same seven-day cohort for copies and USD; recent incomplete windows '
             'are omitted from USD and coverage is printed. Dollar ranks use all observed copies with complete windows.</p>'
             '<p>CoinGecko requests are paced at up to 4/s and RPC at up to 2/s within one fetch process; run one daily job. '
-            '429/5xx and transport errors use bounded retries. The default 4,000-call CoinGecko daily ledger counts all attempts across runs '
+            '429/5xx and transport errors use bounded retries. The default 6,000-call CoinGecko daily ledger counts all attempts across runs '
             'sharing the cache. Responses are cached by URL/body hash for the UTC day; the coins list is fetched once per day on a successful run. '
             'Snapshots contain only derived fields; cache responses stay private and gitignored. API historical availability and transaction '
             'archives depend on the plan and provider. Trades may miss venues, wallets may be routers, and reported USD can be anomalous.</p>' +

@@ -29,6 +29,16 @@ class Links(HTMLParser):
 
 
 class RenderTests(unittest.TestCase):
+    def test_no_sells_field_and_text(self):
+        snapshot = demo_snapshot()
+        self.assertTrue(snapshot['anchors'][0]['candidates'][0]['metrics']['no_sells_seen_48h'])
+        Path('/tmp/ptA').mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir='/tmp/ptA') as directory:
+            render(snapshot, directory)
+            text = (Path(directory) / 'names/muse.html').read_text()
+            self.assertIn('no sells seen in the first 48 h', text)
+            self.assertNotIn('honeypot', text.lower())
+
     def test_render_smoke_all_links_and_attribution(self):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory) / 'site'
@@ -102,7 +112,7 @@ class RenderTests(unittest.TestCase):
         snapshot = demo_snapshot()
         snapshot['status'] = 'partial'
         anchor = snapshot['anchors'][0]
-        anchor['candidates'][0]['metrics'].update(coverage='not_fetched', stuck_buyer_usd=None, honeypot_flag=None, creator='unknown')
+        anchor['candidates'][0]['metrics'].update(coverage='not_fetched', stuck_buyer_usd=None, no_sells_seen_48h=None, creator='unknown')
         anchor['summary']['stuck_buyer_usd'] = None
         with tempfile.TemporaryDirectory() as directory:
             render(snapshot, directory)

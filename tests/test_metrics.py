@@ -2,7 +2,7 @@ import unittest
 from datetime import timedelta
 
 from census.common import iso
-from census.metrics import anchor_metrics, repeat_creators, trade_metrics
+from census.metrics import anchor_metrics, high_volume_launchers, repeat_creators, trade_metrics
 from fixtures import LAUNCH, NOW, trade
 
 
@@ -17,19 +17,19 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(result['stuck_buyer_usd'], 12.01)
         self.assertTrue(result['creator_excluded'])
 
-    def test_honeypot_threshold_and_creator_excluded(self):
+    def test_no_sells_threshold_and_creator_excluded(self):
         rows = [trade(i, f'Buyer{i}') for i in range(5)]
-        self.assertTrue(trade_metrics(rows, LAUNCH, 'Creator', now=NOW)['honeypot_flag'])
-        self.assertFalse(trade_metrics(rows[:4], LAUNCH, 'Creator', now=NOW)['honeypot_flag'])
-        self.assertFalse(trade_metrics(rows + [trade(9, 'Seller', 'sell')], LAUNCH, 'Creator', now=NOW)['honeypot_flag'])
-        self.assertFalse(trade_metrics([trade(i, 'Creator') for i in range(6)], LAUNCH, 'Creator', now=NOW)['honeypot_flag'])
-        self.assertIsNone(trade_metrics(rows, LAUNCH, now=NOW)['honeypot_flag'])
+        self.assertTrue(trade_metrics(rows, LAUNCH, 'Creator', now=NOW)['no_sells_seen_48h'])
+        self.assertFalse(trade_metrics(rows[:4], LAUNCH, 'Creator', now=NOW)['no_sells_seen_48h'])
+        self.assertFalse(trade_metrics(rows + [trade(9, 'Seller', 'sell')], LAUNCH, 'Creator', now=NOW)['no_sells_seen_48h'])
+        self.assertFalse(trade_metrics([trade(i, 'Creator') for i in range(6)], LAUNCH, 'Creator', now=NOW)['no_sells_seen_48h'])
+        self.assertIsNone(trade_metrics(rows, LAUNCH, now=NOW)['no_sells_seen_48h'])
 
-    def test_incomplete_windows_are_not_zero_or_honeypot(self):
+    def test_incomplete_windows_are_not_zero_or_no_sells(self):
         result = trade_metrics([trade(i) for i in range(5)], LAUNCH, 'Creator', now=NOW,
                                complete=False, reason='trade_page_cap')
         self.assertIsNone(result['stuck_buyer_usd'])
-        self.assertIsNone(result['honeypot_flag'])
+        self.assertIsNone(result['no_sells_seen_48h'])
         self.assertEqual(result['observed_stuck_usd'], 50)
         self.assertEqual(result['coverage'], 'trade_page_cap')
 
@@ -63,10 +63,17 @@ class MetricsTests(unittest.TestCase):
         self.assertIsNone(result['stuck_buyer_usd'])
         self.assertEqual(result['invalid_trades'], 2)
 
-    def test_empty_fully_observed_window_is_zero(self):
+    def test_creator_exclusion_preserves_invalid_direction_handling(self):
+        rows = [trade(1), trade(2, 'Creator', 'unavailable')]
+        known = trade_metrics(rows, LAUNCH, 'Creator', now=NOW)
+        self.assertEqual((known['coverage'], known['invalid_trades'], known['wallets']), ('complete', 0, 1))
+        self.assertEqual(trade_metrics(rows, LAUNCH, now=NOW)['coverage'], 'invalid_trades')
+
+    def test_empty_fully_observed_window_is_unknown(self):
         result = trade_metrics([], LAUNCH, 'Creator', now=NOW)
-        self.assertEqual(result['stuck_buyer_usd'], 0)
-        self.assertFalse(result['honeypot_flag'])
+        self.assertIsNone(result['stuck_buyer_usd'])
+        self.assertEqual(result['coverage'], 'no_trades_seen')
+        self.assertIsNone(result['no_sells_seen_48h'])
 
     def test_anchor_counts_days_recent_and_coverage(self):
         rows = [{'mint': str(i), 'classification': label, 'match': 'exact' if label != 'near' else 'near',
@@ -88,4 +95,49 @@ class MetricsTests(unittest.TestCase):
                    {'symbol': 'LUMA', 'candidates': [candidate('E', 'Shared'), candidate('A', 'Shared'),
                                                    candidate('F', 'Solo', 'official'), candidate('G', 'unknown')]}]
         self.assertEqual(repeat_creators(anchors), [{'creator': 'Shared', 'anchors': ['LUMA', 'MUSE'],
-                                                   'mints': ['A', 'E'], 'names': 2, 'copies': 2}])
+                                                   'mints': ['A', 'E'], 'names': 2, 'copies': 2, 'rate': None,
+                                                   'creation_signatures': {'A': None, 'E': None}}])
+
+    def test_anomalous_rows_excluded_from_usd_counts_and_deduplicated(self):
+        rows = [trade(1, 'Buyer'), trade(2, 'Buyer', 'sell', is_anomalous=True),
+                trade(3, 'Other', usd='9000', is_anomalous=True),
+                trade(4, 'Creator', is_anomalous=True)]
+        result = trade_metrics(rows + rows[1:2], LAUNCH, 'Creator', now=NOW)
+        self.assertEqual(result['anomalous_trades'], 3)
+        self.assertEqual((result['buys'], result['sells'], result['buyers'], result['wallets']), (1, 0, 1, 1))
+        self.assertEqual(result['stuck_buyer_usd'], 10)
+
+    def test_tier_totals_empty_coverage_launchpads_and_no_sells(self):
+        rows = [{'mint': str(i), 'classification': 'copy', 'match': 'exact', 'tier': tier,
+                 'launch_time': LAUNCH, 'launchpad': launchpad, 'metrics': metric}
+                for i, (tier, launchpad, metric) in enumerate([
+                    ('lookalike', 'pump.fun', trade_metrics([trade(i) for i in range(5)], LAUNCH, 'Creator', now=NOW)),
+                    ('ticker_share', 'pump suffix, no curve', trade_metrics([], LAUNCH, 'Creator', now=NOW)),
+                    ('ticker_share', 'bonk suffix', trade_metrics([trade(1)], LAUNCH, 'Creator', now=NOW))])]
+        result = anchor_metrics(rows, NOW)
+        self.assertEqual((result['copies'], result['measured_copies'], result['no_trades_seen']), (3, 2, 1))
+        self.assertEqual(result['stuck_buyer_usd'], 60)
+        self.assertEqual(result['no_sells_seen_48h'], 1)
+        self.assertEqual(result['launchpads'], {'pump.fun': 1, 'pump suffix, no curve': 1, 'bonk suffix': 1})
+        for tier, copies, measured, usd, empty, flag in [('lookalike', 1, 1, 50, 0, 1), ('ticker_share', 2, 1, 10, 1, 0)]:
+            summary = result['tiers'][tier]
+            self.assertEqual((summary['copies'], summary['copies_7d'], summary['measured_copies'],
+                              summary['stuck_buyer_usd'], summary['no_trades_seen'], summary['no_sells_seen_48h']),
+                             (copies, copies, measured, usd, empty, flag))
+            self.assertEqual(summary['copies_by_day'], {'2026-11-29': copies})
+
+    def test_resolved_creators_and_high_volume_launchers_separated(self):
+        anchors = [{'symbol': name, 'candidates': [
+            {'mint': name + str(i), 'classification': 'copy', 'metrics': {'creator': creator},
+             'creation_signature': name + str(i) + 'Sig', 'launched_via': via}
+            for i, (creator, via) in enumerate([('Creator', 'Service'), ('Service', None)])]}
+                   for name in ('MUSE', 'LUMA')]
+        rates = {'Creator': {'high_volume': False, 'tx_per_day': 9},
+                 'Service': {'high_volume': True, 'tx_per_day': 629}}
+        repeat = repeat_creators(anchors, rates)
+        self.assertEqual([row['creator'] for row in repeat], ['Creator'])
+        self.assertEqual(repeat[0]['creation_signatures'], {'MUSE0': 'MUSE0Sig', 'LUMA0': 'LUMA0Sig'})
+        launchers = high_volume_launchers(anchors, rates)
+        self.assertEqual(len(launchers), 1)
+        self.assertEqual((launchers[0]['wallet'], launchers[0]['names'], launchers[0]['copies']), ('Service', 2, 4))
+        self.assertEqual(launchers[0]['rate']['tx_per_day'], 629)

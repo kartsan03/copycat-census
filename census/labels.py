@@ -33,11 +33,19 @@ def read_pairs(path):
         return rows
 
 
-def evaluate(anchors, labels):
+def evaluate(anchors, labels, tier=None):
+    if tier not in (None, 'lookalike', 'ticker_share'):
+        raise ValueError('Tier must be lookalike or ticker_share.')
     predicted = {(normalize(anchor['symbol']), row['mint']): row['classification'] == 'copy'
-                 for anchor in anchors for row in anchor.get('candidates', [])}
+                 for anchor in anchors for row in anchor.get('candidates', [])
+                 if tier is None or row.get('tier') == tier}
+    outside_tier = {(normalize(anchor['symbol']), row['mint'])
+                    for anchor in anchors for row in anchor.get('candidates', [])
+                    if tier is not None and row.get('tier') != tier}
     tp = fp = fn = tn = unsure = unobserved = labelled = 0
     for row in labels:
+        if (normalize(row['anchor']), row['mint']) in outside_tier:
+            continue
         if not row['label']:
             continue
         if row['label'] == 'unsure':
@@ -87,6 +95,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--snapshot', type=Path, required=True)
     parser.add_argument('--out', type=Path, default=Path('labels/pairs.csv'))
+    parser.add_argument('--tier', choices=('lookalike', 'ticker_share'))
     args = parser.parse_args(argv)
     snapshot = json.loads((args.snapshot / 'snapshot.json').read_text(encoding='utf-8'))
     rows = export_pairs(snapshot, args.out)
@@ -96,7 +105,7 @@ def main(argv=None):
         for row in anchor['candidates']:
             print('\t'.join([anchor['symbol'], row['mint'], row['classification'],
                              labels[(normalize(anchor['symbol']), row['mint'])] or '(pending)']))
-    print(json.dumps(evaluate(snapshot['anchors'], rows), indent=2))
+    print(json.dumps(evaluate(snapshot['anchors'], rows, tier=args.tier), indent=2))
     return 0
 
 

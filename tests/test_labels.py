@@ -24,6 +24,22 @@ class LabelTests(unittest.TestCase):
         self.assertIsNone(result['precision'])
         self.assertIsNone(result['recall'])
 
+    def test_evaluate_optional_tier_filter(self):
+        anchors = [{'symbol': 'MUSE', 'candidates': [
+            {'mint': 'A', 'classification': 'copy', 'tier': 'lookalike'},
+            {'mint': 'B', 'classification': 'copy', 'tier': 'ticker_share'},
+            {'mint': 'C', 'classification': 'near', 'tier': 'lookalike'}]}]
+        labels = [{'anchor': 'MUSE', 'mint': mint, 'label': label}
+                  for mint, label in [('A', 'copy'), ('B', 'namesake'), ('C', 'copy')]]
+        all_rows = evaluate(anchors, labels)
+        self.assertEqual(all_rows['precision'], .5)
+        lookalike = evaluate(anchors, labels, tier='lookalike')
+        self.assertEqual((lookalike['tp'], lookalike['fp'], lookalike['fn'], lookalike['labelled']), (1, 0, 1, 2))
+        self.assertEqual(lookalike['recall'], .5)
+        self.assertEqual(evaluate(anchors, labels, tier='ticker_share')['fp'], 1)
+        with self.assertRaises(ValueError):
+            evaluate(anchors, labels, tier='invalid')
+
     def test_export_preserves_hand_labels_and_notes(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'pairs.csv'

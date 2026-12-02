@@ -21,29 +21,29 @@ def money(amount):
     return float(amount.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
 
 
-def trade_metrics(trades, launch_time, creator='unknown', *, now=None, complete=True, reason=None, mint=None):
-    now = now or utcnow()
+def trade_observations(trades, launch_time, now, mint=None):
+    """Keep wallet aggregates privately so a recovered creator needs no trade refetch."""
     launch = parse_time(launch_time)
     end = min(launch + timedelta(hours=48), now) if launch else None
-    mature = bool(launch and launch + timedelta(hours=48) <= now)
-    buy_usd = defaultdict(Decimal)
-    buyers, sellers, wallets, seen = set(), set(), set(), set()
-    buys = sells = missing_usd = invalid_rows = 0
+    wallets, seen = {}, set()
+    invalid_rows = anomalous = 0
     for trade in trades:
         attr = trade.get('attributes', trade)
         timestamp = parse_time(attr.get('block_timestamp'))
+        key = trade.get('id') or hashlib.sha256(json.dumps(attr, sort_keys=True).encode()).hexdigest()
+        if key in seen:
+            continue
+        seen.add(key)
+        if attr.get('is_anomalous'):
+            if launch and (not timestamp or launch <= timestamp < end):
+                anomalous += 1
+            continue
         if not timestamp or not attr.get('tx_from_address'):
             invalid_rows += 1
             continue
         if not launch or not (launch <= timestamp < end):
             continue
-        key = trade.get('id') or hashlib.sha256(json.dumps(attr, sort_keys=True).encode()).hexdigest()
-        if key in seen:
-            continue
-        seen.add(key)
         wallet = attr['tx_from_address']
-        if creator != 'unknown' and wallet == creator:
-            continue
         kind = attr.get('kind')
         if mint and (attr.get('from_token_address') or attr.get('to_token_address')):
             if attr.get('to_token_address') == mint and attr.get('from_token_address') != mint:
@@ -52,40 +52,59 @@ def trade_metrics(trades, launch_time, creator='unknown', *, now=None, complete=
                 kind = 'sell'
             else:
                 continue
+        counts = wallets.setdefault(wallet, {'buys': 0, 'sells': 0, 'buy_usd': '0',
+                                             'missing_usd': 0, 'invalid_trades': 0})
         if kind not in ('buy', 'sell'):
-            invalid_rows += 1
+            counts['invalid_trades'] += 1
             continue
-        wallets.add(wallet)
         if kind == 'buy':
-            buys += 1
-            buyers.add(wallet)
+            counts['buys'] += 1
             amount = dollars(attr.get('volume_in_usd'))
             if amount is None:
-                missing_usd += 1
+                counts['missing_usd'] += 1
             else:
-                buy_usd[wallet] += amount
+                counts['buy_usd'] = str(Decimal(counts['buy_usd']) + amount)
         else:
-            sells += 1
-            sellers.add(wallet)
-    stuck = buyers - sellers
-    observed = money(sum((buy_usd[wallet] for wallet in stuck), Decimal(0)))
+            counts['sells'] += 1
+    return {'wallets': wallets, 'invalid_trades': invalid_rows,
+            'anomalous_trades': anomalous, 'rows_seen': len(trades)}
+
+
+def trade_metrics(trades, launch_time, creator='unknown', *, now=None, complete=True, reason=None,
+                  mint=None, observations=None, exclude=()):
+    now = now or utcnow()
+    launch = parse_time(launch_time)
+    end = min(launch + timedelta(hours=48), now) if launch else None
+    mature = bool(launch and launch + timedelta(hours=48) <= now)
+    data = observations if observations is not None else trade_observations(trades, launch_time, now, mint)
+    eligible = [counts for wallet, counts in data['wallets'].items()
+                if (creator == 'unknown' or wallet != creator) and wallet not in exclude]
+    wallets = [counts for counts in eligible if counts['buys'] or counts['sells']]
+    stuck = [counts for counts in wallets if counts['buys'] and not counts['sells']]
+    buys = sum(row['buys'] for row in wallets)
+    sells = sum(row['sells'] for row in wallets)
+    observed = money(sum((Decimal(row['buy_usd']) for row in stuck), Decimal(0)))
+    invalid_rows = data['invalid_trades'] + sum(row.get('invalid_trades', 0) for row in eligible)
     covered = bool(complete and mature and launch and not invalid_rows)
+    empty = covered and data['rows_seen'] == 0
     status = reason or ('missing_launch' if not launch else 'immature' if not mature
-                        else 'invalid_trades' if invalid_rows else 'complete' if complete else 'incomplete')
+                        else 'invalid_trades' if invalid_rows else 'no_trades_seen' if empty
+                        else 'complete' if complete else 'incomplete')
     return {
         'launch_time': iso(launch) if launch else None,
         'window_end': iso(end) if end else None, 'coverage': status,
-        'window_complete': covered, 'creator': creator,
-        'creator_excluded': creator != 'unknown',
-        'wallets': len(wallets), 'buyers': len(buyers), 'buys': buys, 'sells': sells,
+        'window_complete': covered and not empty, 'creator': creator,
+        'creator_excluded': creator != 'unknown', 'launched_via_excluded': bool(exclude),
+        'wallets': len(wallets), 'buyers': sum(bool(row['buys']) for row in wallets), 'buys': buys, 'sells': sells,
         'stuck_buyers': len(stuck), 'observed_stuck_usd': observed,
-        'stuck_buyer_usd': observed if covered else None,
-        'missing_buy_usd': missing_usd, 'invalid_trades': invalid_rows,
-        'honeypot_flag': (buys >= 5 and sells == 0) if covered and creator != 'unknown' else None,
+        'stuck_buyer_usd': observed if covered and not empty else None,
+        'missing_buy_usd': sum(row['missing_usd'] for row in wallets), 'invalid_trades': invalid_rows,
+        'anomalous_trades': data['anomalous_trades'],
+        'no_sells_seen_48h': (buys >= 5 and sells == 0) if covered and not empty and creator != 'unknown' else None,
     }
 
 
-def anchor_metrics(candidates, as_of):
+def anchor_metrics(candidates, as_of, *, tiers=True):
     copies = [row for row in candidates if row['classification'] == 'copy']
     cutoff = as_of - timedelta(days=7)
     days = Counter()
@@ -107,24 +126,52 @@ def anchor_metrics(candidates, as_of):
             if launch and cutoff <= launch <= as_of:
                 measured_recent += 1
                 recent_usd += Decimal(str(metric['stuck_buyer_usd']))
-    return {'copies': len(copies), 'copies_7d': recent, 'copies_by_day': dict(sorted(days.items())),
+    result = {'copies': len(copies), 'copies_7d': recent, 'copies_by_day': dict(sorted(days.items())),
             'stuck_buyer_usd': money(total_usd) if measured else None,
             'stuck_buyer_usd_7d': money(recent_usd) if measured_recent else None,
             'measured_copies_7d': measured_recent,
-            'measured_copies': measured, 'near_matches': sum(row['match'] == 'near' for row in candidates)}
+            'measured_copies': measured, 'near_matches': sum(row['match'] == 'near' for row in candidates),
+            'no_trades_seen': sum(row.get('metrics', {}).get('coverage') == 'no_trades_seen' for row in copies),
+            'no_sells_seen_48h': sum(row.get('metrics', {}).get('no_sells_seen_48h') is True for row in copies),
+            'launchpads': dict(sorted(Counter(row.get('launchpad', 'unknown') for row in copies).items()))}
+    if tiers:
+        result['tiers'] = {tier: anchor_metrics([row for row in copies if row.get('tier') == tier], as_of, tiers=False)
+                           for tier in ('lookalike', 'ticker_share')}
+    return result
 
 
-def repeat_creators(anchors):
+def repeat_creators(anchors, rates=None):
+    rates = rates or {}
     creators = defaultdict(lambda: {'anchors': set(), 'mints': set()})
     for anchor in anchors:
         for row in anchor.get('candidates', []):
             if row['classification'] != 'copy':
                 continue
             creator = row.get('metrics', {}).get('creator', 'unknown')
-            if creator and creator != 'unknown':
+            if creator and creator != 'unknown' and not rates.get(creator, {}).get('high_volume'):
                 creators[creator]['anchors'].add(anchor['symbol'])
                 creators[creator]['mints'].add(row['mint'])
     return sorted(({'creator': creator, 'anchors': sorted(data['anchors']), 'mints': sorted(data['mints']),
-                    'names': len(data['anchors']), 'copies': len(data['mints'])}
+                    'names': len(data['anchors']), 'copies': len(data['mints']),
+                    'rate': rates.get(creator),
+                    'creation_signatures': {row['mint']: row.get('creation_signature')
+                        for anchor in anchors for row in anchor.get('candidates', [])
+                        if row['mint'] in data['mints']}}
                    for creator, data in creators.items() if len(data['anchors']) >= 2),
                   key=lambda row: (-row['names'], -row['copies'], row['creator']))
+
+
+def high_volume_launchers(anchors, rates):
+    launchers = defaultdict(lambda: {'anchors': set(), 'mints': set()})
+    for anchor in anchors:
+        for row in anchor.get('candidates', []):
+            if row['classification'] != 'copy':
+                continue
+            for wallet in (row.get('metrics', {}).get('creator'), row.get('launched_via')):
+                if rates.get(wallet, {}).get('high_volume'):
+                    launchers[wallet]['anchors'].add(anchor['symbol'])
+                    launchers[wallet]['mints'].add(row['mint'])
+    return sorted(({'wallet': wallet, 'anchors': sorted(data['anchors']), 'mints': sorted(data['mints']),
+                    'names': len(data['anchors']), 'copies': len(data['mints']), 'rate': rates[wallet],
+                    'role': 'high-volume launcher, likely a service'} for wallet, data in launchers.items()),
+                  key=lambda row: (-row['names'], -row['copies'], row['wallet']))

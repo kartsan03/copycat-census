@@ -16,6 +16,19 @@ def normalize(symbol):
     return re.sub(r'[^a-z0-9]', '', str(symbol).lower())
 
 
+def normalize_name(name):
+    words = re.findall(r'[a-z0-9]+', str(name).lower())
+    if len(words) > 1 and words[-1] in ('token', 'coin', 'official'):
+        words.pop()
+    return ''.join(words)
+
+
+def copy_tier(anchor, name):
+    return ('lookalike' if normalize_name(name) in
+            (normalize_name(anchor.get('name', anchor['symbol'])), normalize(anchor['symbol']))
+            else 'ticker_share')
+
+
 def listed_mints(coins):
     return {row.get('platforms', {}).get('solana') for row in coins
             if row.get('platforms', {}).get('solana')}
@@ -43,7 +56,7 @@ def pool_tokens(response):
         }
 
 
-def select_anchors(trending, pools, coins, limit=10):
+def select_anchors(trending, pools, coins, limit=20, existing=()):
     by_symbol = {}
     coin_addresses = {row['id']: row.get('platforms', {}).get('solana') for row in coins}
 
@@ -64,12 +77,34 @@ def select_anchors(trending, pools, coins, limit=10):
         if address and address not in anchor['official_mints']:
             anchor['official_mints'].append(address)
 
+    search_ids, pool_ids = [], []
     for row in trending.get('coins', []):
         item = row.get('item', {})
         add(item.get('symbol', ''), item.get('name', ''), item.get('id'), 'trending searches')
+        search_ids.append(normalize(item.get('symbol', '')))
     for token in pool_tokens(pools):
         add(token['symbol'], token['name'], token['coin_id'], 'trending pools', token['mint'])
-    return list(by_symbol.values())[:limit]
+        pool_ids.append(normalize(token['symbol']))
+    if limit is None:
+        return list(by_symbol.values())
+    selected, seen = [], set(existing)
+    queues = [iter(search_ids), iter(pool_ids)]
+    counts = [0, 0]
+    while len(selected) < limit:
+        added = False
+        for index, queue in enumerate(queues):
+            if counts[index] >= 10 or len(selected) >= limit:
+                continue
+            for key in queue:
+                if key in by_symbol and key not in seen:
+                    selected.append(by_symbol[key])
+                    seen.add(key)
+                    counts[index] += 1
+                    added = True
+                    break
+        if not added:
+            break
+    return selected
 
 
 def load_official(path):
@@ -100,6 +135,8 @@ def classify_candidates(anchor, responses, official_mints, exceptions=()):
             token.update(match=match, classification=classification,
                          official_reason='hand label' if override else 'CoinGecko listing' if listed
                          else 'anchor CoinGecko identity' if own_identity else None)
+            if classification == 'copy':
+                token['tier'] = copy_tier(anchor, token['name'])
             if mint in candidates:
                 prior = candidates[mint]
                 pools = sorted(set(prior['pools']) | {token['pool']})
