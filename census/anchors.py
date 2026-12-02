@@ -36,9 +36,9 @@ def registry_anchors(store, trending, pools, coins, date, limit, fixed_path):
     # Accumulate sources even when a name was selected on an earlier day.
     for anchor in select_anchors(trending, pools, coins, None):
         if anchor['id'] in registry:
-            for field in ('sources', 'coin_ids'):
-                values = registry[anchor['id']][field]
-                values.extend(value for value in anchor[field] if value not in values)
+            for field in ('sources', 'coin_ids', 'trending_mints'):
+                values = registry[anchor['id']].setdefault(field, [])
+                values.extend(value for value in anchor.get(field, []) if value not in values)
     addresses = {coin['id']: coin.get('platforms', {}).get('solana') for coin in coins}
     for anchor in registry.values():
         anchor['official_mints'] = sorted({addresses[coin] for coin in anchor['coin_ids'] if addresses.get(coin)})

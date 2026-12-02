@@ -96,6 +96,16 @@ class ClassificationTests(unittest.TestCase):
                 row = classify_candidates({'symbol': symbol, 'name': anchor_name}, [response], set())[0]
                 self.assertEqual(row['tier'], tier)
 
+    def test_unlisted_trending_token_is_the_reference_not_a_copy(self):
+        trending_pools = pools(('TrendMint', 'BUFF', 'TrendPool', LAUNCH, None))
+        anchor = select_anchors({'coins': []}, trending_pools, [], 5)[0]
+        self.assertEqual((anchor['trending_mints'], anchor['official_mints']), (['TrendMint'], []))
+        search = pools(('TrendMint', 'BUFF', 'TrendPool', LAUNCH, None), ('LaterMint', 'BUFF', 'Later', LAUNCH, None))
+        rows = {row['mint']: row for row in classify_candidates(anchor, [search], set())}
+        self.assertEqual((rows['TrendMint']['classification'], rows['TrendMint']['official_reason']),
+                         ('official', 'trending token (unlisted)'))
+        self.assertEqual(rows['LaterMint']['classification'], 'copy')
+
     def test_bridge_or_wrapped_names_are_not_copies(self):
         for name, classification in [('NEAR (Allbridge from Near)', 'official'), ('Wrapped NEAR', 'official'),
                                      ('NEAR (Wormhole)', 'official'), ('NEAR Protocol', 'copy'),

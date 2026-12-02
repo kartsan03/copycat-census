@@ -77,10 +77,13 @@ def select_anchors(trending, pools, coins, limit=20, existing=()):
             anchor['sources'].append(source)
         if coin_id and coin_id not in anchor['coin_ids']:
             anchor['coin_ids'].append(coin_id)
-        # An unlisted trending pool does not certify its base token as official.
+        # An unlisted trending pool does not certify its base token as official, but the token that trended
+        # is the name's reference: it is set aside, never counted as a copy of itself.
         address = coin_addresses.get(coin_id) or (own_mint if coin_id else None)
         if address and address not in anchor['official_mints']:
             anchor['official_mints'].append(address)
+        if own_mint and not coin_id and own_mint not in anchor.setdefault('trending_mints', []):
+            anchor['trending_mints'].append(own_mint)
 
     search_ids, pool_ids = [], []
     for row in trending.get('coins', []):
@@ -137,11 +140,14 @@ def classify_candidates(anchor, responses, official_mints, exceptions=()):
             listed = mint in official_mints
             own_identity = bool(token['coin_id'] and token['coin_id'] in anchor.get('coin_ids', []))
             bridge = bool(BRIDGE_NAME.search(token['name'] or ''))
-            classification = ('official' if listed or override or own_identity or (bridge and match == 'exact')
+            trended = mint in anchor.get('trending_mints', ())
+            classification = ('official' if listed or override or own_identity or trended
+                              or (bridge and match == 'exact')
                               else 'copy' if match == 'exact' else 'near')
             token.update(match=match, classification=classification,
                          official_reason='hand label' if override else 'CoinGecko listing' if listed
                          else 'anchor CoinGecko identity' if own_identity
+                         else 'trending token (unlisted)' if trended
                          else 'bridge or wrapped name' if classification == 'official' else None)
             if classification == 'copy':
                 token['tier'] = copy_tier(anchor, token['name'])
