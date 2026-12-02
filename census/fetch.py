@@ -350,6 +350,10 @@ def enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, *, re
                                    observations=final['observations'], exclude=exclude)
         except (KeyError, TypeError, ValueError, ArithmeticError, AttributeError):
             pass
+    if metric is None and refresh and launch and launch + timedelta(hours=48) > as_of:
+        # Only closed windows are measured; fetching an open one daily would buy the same pages again.
+        metric = trade_metrics([], row['launch_time'], creator['wallet'], now=as_of,
+                               complete=False, reason='window_open')
     if metric is None and refresh:
         result = (fetch_trades(client, row['mint'], launch, min(launch + timedelta(hours=48), as_of), trade_pages)
                   if launch else {'data': [], 'complete': False, 'reason': 'missing_launch'})

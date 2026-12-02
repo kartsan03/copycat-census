@@ -96,8 +96,10 @@ class StoreTests(unittest.TestCase):
         second_client = FixtureClient(NOW + timedelta(days=1))
         second = self.snapshot(second_client)
         requests = [(path, params) for service, path, params in second_client.requests if service == 'cg']
-        self.assertEqual([path for path, _ in requests if path.endswith('/trades/range')],
-                         ['/onchain/networks/solana/tokens/Open/trades/range'])
+        # The open window (launched 1 h before the first run) is not fetched until it has closed.
+        self.assertEqual([path for path, _ in requests if path.endswith('/trades/range')], [])
+        rows = {row['mint']: row for row in second['anchors'][0]['candidates']}
+        self.assertEqual(rows['Open']['metrics']['coverage'], 'window_open')
         self.assertFalse(any(path.endswith(('/Final', '/Empty', '/Open')) for path, _ in requests))
         self.assertEqual(second_client.calls['rpc'], 0)
         self.assertEqual(second['anchors'][0]['summary']['stuck_buyer_usd'], 10)
