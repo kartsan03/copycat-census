@@ -12,6 +12,11 @@ SKIP_SYMBOLS = frozenset('btc wbtc cbbtc eth weth sol wsol bnb xrp ada doge trx 
                          'susde fdusd tusd pyusd eurc'.split())
 
 
+# A bridged or wrapped version of the coin is the coin itself on Solana, not a copy. Name-based, so it is
+# reported as its own reason and checked against the labelled set.
+BRIDGE_NAME = re.compile(r'\b(?:allbridge|wormhole|portal|bridged|wrapped|omnibridge)\b', re.I)
+
+
 def normalize(symbol):
     return re.sub(r'[^a-z0-9]', '', str(symbol).lower())
 
@@ -131,10 +136,13 @@ def classify_candidates(anchor, responses, official_mints, exceptions=()):
             override = (anchor_id, mint) in exceptions or ('*', mint) in exceptions
             listed = mint in official_mints
             own_identity = bool(token['coin_id'] and token['coin_id'] in anchor.get('coin_ids', []))
-            classification = 'official' if listed or override or own_identity else 'copy' if match == 'exact' else 'near'
+            bridge = bool(BRIDGE_NAME.search(token['name'] or ''))
+            classification = ('official' if listed or override or own_identity or (bridge and match == 'exact')
+                              else 'copy' if match == 'exact' else 'near')
             token.update(match=match, classification=classification,
                          official_reason='hand label' if override else 'CoinGecko listing' if listed
-                         else 'anchor CoinGecko identity' if own_identity else None)
+                         else 'anchor CoinGecko identity' if own_identity
+                         else 'bridge or wrapped name' if classification == 'official' else None)
             if classification == 'copy':
                 token['tier'] = copy_tier(anchor, token['name'])
             if mint in candidates:

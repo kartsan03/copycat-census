@@ -96,6 +96,19 @@ class ClassificationTests(unittest.TestCase):
                 row = classify_candidates({'symbol': symbol, 'name': anchor_name}, [response], set())[0]
                 self.assertEqual(row['tier'], tier)
 
+    def test_bridge_or_wrapped_names_are_not_copies(self):
+        for name, classification in [('NEAR (Allbridge from Near)', 'official'), ('Wrapped NEAR', 'official'),
+                                     ('NEAR (Wormhole)', 'official'), ('NEAR Protocol', 'copy'),
+                                     ('Nearly wrappedish', 'copy')]:
+            with self.subTest(name=name):
+                response = pools(('Mint', 'NEAR', 'Pool', LAUNCH, None))
+                response['included'][0]['attributes']['name'] = name
+                row = classify_candidates({'symbol': 'NEAR', 'name': 'NEAR Protocol'}, [response], set())[0]
+                self.assertEqual(row['classification'], classification)
+                if classification == 'official':
+                    self.assertEqual(row['official_reason'], 'bridge or wrapped name')
+                    self.assertNotIn('tier', row)
+
     def test_selection_alternates_and_caps_each_source(self):
         searches = trending('SOL', 'USDC', 'OLD', *(f'S{i}' for i in range(15)))
         response = pools(*(('Mint' + str(i), 'P' + str(i), 'Pool' + str(i), LAUNCH, None) for i in range(15)))
