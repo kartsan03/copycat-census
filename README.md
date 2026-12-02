@@ -53,7 +53,8 @@ function). No packages are installed for either.
 | `/onchain/networks/solana/tokens/{mint}` | The token's CoinGecko coin id | A token that is the coin itself is set aside |
 | `/onchain/networks/solana/tokens/{mint}/trades/range` | Trades in the first 48 hours after launch | Buyers, sells, USD kept, the "no sells seen" flag |
 
-A ledger counts every request per UTC day, and the run stops at its cap (6,000). A copy's closed window and its
+A ledger counts every request per UTC day. The daily run stops at 5,900, so the hourly recorder (about 48 calls)
+always fits under 6,000 a day. A copy's closed window and its
 known creator are stored and never fetched again, so each day's calls go to new copies and newly closed windows.
 <!-- FILL: calls per day from data/cache/cg-calls-<date>.json for the last days. -->
 

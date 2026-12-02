@@ -489,7 +489,7 @@ def main(argv=None):
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--anchors', type=int, default=20, help='New names per day, up to 10 from each source.')
     parser.add_argument('--cache', type=Path, default=Path('data/cache'))
-    parser.add_argument('--daily-cap', type=int, default=6000)
+    parser.add_argument('--daily-cap', type=int, default=5900, help='Leaves room under 6,000 for the hourly trending recorder.')
     parser.add_argument('--search-pages', type=int, default=10, choices=range(1, 11))
     parser.add_argument('--trade-pages', type=int, default=20)
     parser.add_argument('--rpc-pages', type=int, default=5)
