@@ -19,6 +19,8 @@ jobs:
           node-version: '22'
       - name: Browser and function tests (node, no packages)
         run: node --test tests/*.js
+      - name: Published claims recompute from the committed tables
+        run: python3 -m census.recheck
       - name: Offline demo builds
         run: |
           python -m census.fetch --demo --out data/snapshots/demo
