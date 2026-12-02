@@ -3,6 +3,7 @@
 import argparse
 import fcntl
 import hashlib
+import http.client
 import json
 import os
 import time
@@ -128,7 +129,7 @@ class Client:
                 error.close()
                 if not retry:
                     raise FetchError('HTTP request failed; check API access and endpoint availability.') from None
-            except (urllib.error.URLError, OSError, ValueError, FetchError):
+            except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError, FetchError):
                 pass
             if attempt < self.retries:
                 self.sleep(delay)
