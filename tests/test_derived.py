@@ -104,6 +104,47 @@ class DerivedTests(TemporaryTests):
             self.assertIsNone(cells['no_sells_seen_48h'])
         self.assertEqual(derived.metric_cells({'coverage': 'trade_page_cap', 'buyers': 3})['buyers'], 3)
 
+    def test_empty_and_failed_windows_never_export_zero_buyer_counts(self):
+        for status in ('no_trades_seen', 'invalid_trades', 'repeated_cursor', 'incomplete', 'immature', 'trade_page_cap'):
+            with self.subTest(status=status):
+                cells = derived.metric_cells({'coverage': status, 'window_complete': False,
+                                              'buyers': 0, 'buys': 0, 'sells': 0, 'stuck_buyers': 0})
+                for field in ('buyers', 'buys', 'sells', 'stuck_buyers'):
+                    self.assertIsNone(cells[field])
+        creator_only = derived.metric_cells(trade_metrics([trade(1, 'Creator')], LAUNCH, 'Creator', now=NOW))
+        self.assertEqual((creator_only['buyers'], creator_only['buys'], creator_only['stuck_buyer_usd']), (0, 0, 0.0))
+
+    def test_single_anchor_low_volume_wallet_rates_survive_snapshot_to_claims(self):
+        from census.fetch import build_snapshot
+        from test_store import FixtureClient
+        from test_solana import VECTORS
+
+        vector = VECTORS['differs_206']
+        client = FixtureClient()
+        client.tokens = [(vector['mint'], 'MUSE', 'PoolA', LAUNCH, None),
+                         ('Second', 'MUSE', 'PoolB', LAUNCH, None)]
+        client.creators = {vector['mint']: 'LowVolService', 'Second': 'UnknownRateCreator'}
+        client.curves = {vector['curve_pda']: vector['getAccountInfo_result_value']}
+        base_rpc = client.rpc
+
+        def rpc(method, params):
+            if method == 'getSignaturesForAddress' and params[0] == 'UnknownRateCreator':
+                raise FetchError('Fixture RPC error')
+            return base_rpc(method, params)
+
+        client.rpc = rpc
+        snapshot = build_snapshot(client, anchors=1, fixed_path=self.path / 'missing.csv',
+                                  store_path=self.path / 'store', trending_path=self.path / 'trending')
+        rows = derived.copy_rows(snapshot)
+        by_mint = {row['mint']: row for row in rows}
+        self.assertFalse(by_mint[vector['mint']]['creator_high_volume'])
+        self.assertFalse(by_mint[vector['mint']]['launched_via_high_volume'])
+        self.assertIsNone(by_mint['Second']['creator_high_volume'])
+        h2 = derived.repeat_creators(rows)
+        self.assertEqual((h2['eligible_creators'], h2['rate_unknown_creators']), (2, 1))
+        h3 = derived.high_volume_launchers(rows)
+        self.assertEqual(h3['volume_unknown_copies'], 1)
+
     def test_anchor_export_includes_names_without_copies(self):
         snapshot = self.snapshot()
         snapshot['anchors'].append({'symbol': 'BETA', 'name': 'Beta', 'official_mints': ['Listed'],

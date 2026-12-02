@@ -355,6 +355,48 @@ class RenderTests(unittest.TestCase):
             self.assertIn('keyless same-origin function', method)
             self.assertNotIn('derive associated accounts', method)
 
+    def test_trades_unavailable_partial_buyers_stay_unknown_like_derived(self):
+        snapshot = demo_snapshot()
+        row = snapshot['anchors'][0]['candidates'][0]
+        row['metrics'].update(coverage='trades_unavailable', window_complete=False,
+                              buyers=5, buys=5, sells=0, stuck_buyer_usd=None, no_sells_seen_48h=None)
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory)
+            render(snapshot, out)
+            name_html = (out / 'names/muse.html').read_text()
+            creators_html = (out / 'creators.html').read_text()
+            self.assertNotIn('<td>5</td>', name_html)
+            self.assertNotIn('<td>5</td>', creators_html)
+
+    def test_unsearched_anchor_renders_unknown_not_zero_across_outputs(self):
+        from census.common import parse_time
+        from census.metrics import anchor_metrics
+
+        snapshot = demo_snapshot()
+        snapshot['anchors'][0]['summary']['tiers']['lookalike'].update(copies=1, copies_7d=1, measured_copies=1, measured_copies_7d=1)
+        unsearched_anchor = {'id': 'new', 'symbol': 'NEW', 'name': 'New Coin', 'coin_ids': [], 'official_mints': [],
+                             'sources': ['trending searches'], 'candidates': [], 'search_status': 'not_started',
+                             'search_pages': 0, 'summary': anchor_metrics([], parse_time(snapshot['as_of'])),
+                             'trend': {'t0': None, 'trend_status': 'not_trending'}}
+        snapshot['anchors'].append(unsearched_anchor)
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory)
+            render(snapshot, out)
+            home = (out / 'index.html').read_text()
+            self.assertIn('<div class="pri">1</div>', home)
+            new_row = re.search(r'<tr data-drawer="name-detail" data-anchor="NEW".*?</tr>', home).group(0)
+            self.assertNotIn('<td>0</td>', new_row)
+            self.assertNotIn('0 / 0', new_row)
+            name_html = (out / 'names/new.html').read_text()
+            self.assertIn('<div class="pri"><span class="muted">–</span></div>', name_html)
+            self.assertIn('– of – windows measured', name_html)
+            self.assertNotIn('<span class="sec">0</span>', name_html)
+            card = (out / 'cards/new.svg').read_text()
+            self.assertIn('– lookalikes', card)
+            self.assertIn('– of – windows measured', card)
+            badge_svg = (out / 'badges/new.svg').read_text()
+            self.assertIn('NEW · – lookalikes · – ticker shares', badge_svg)
+
 
 class MethodAuditTests(unittest.TestCase):
     def test_precision_per_tier_and_quiet_caption(self):

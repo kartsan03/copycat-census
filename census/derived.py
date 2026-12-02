@@ -22,7 +22,8 @@ ANCHOR_FIELDS = ['symbol', 'name', 'listed_on_coingecko', 'has_listed_solana_min
     tier + '_' + field for tier in TIERS
     for field in ('before_per_day', 'after_per_day', 'after_hours_observed')]
 UNOBSERVED = {'', 'not_fetched', 'missing_launch', 'trades_unavailable', 'window_open',
-              'window_not_started', 'unavailable'}
+              'window_not_started', 'unavailable', 'no_trades_seen', 'invalid_trades',
+              'repeated_cursor', 'incomplete'}
 
 
 def boolean(value):
@@ -39,10 +40,11 @@ def number(value):
 
 
 def metric_cells(metric):
-    """Keep partial counts as observations, but never export an unfetched zero."""
+    """Keep partial counts as observations, but never export an unfetched or empty-window zero."""
     coverage = metric.get('coverage') or ''
-    observed = coverage not in UNOBSERVED
     measured = coverage == 'complete' and metric.get('window_complete') is True
+    observed = measured or (coverage not in UNOBSERVED
+                            and any(metric.get(field) for field in ('buyers', 'buys', 'sells')))
     return {'coverage': coverage,
             **{field: metric.get(field) if observed else None
                for field in ('buyers', 'buys', 'sells', 'stuck_buyers')},
@@ -53,8 +55,11 @@ def metric_cells(metric):
 def copy_rows(snapshot):
     """One derived row per anchor/mint classified as a copy; no candidate payloads."""
     rates = {}
+    for wallet, entry in (snapshot.get('wallet_rates') or {}).items():
+        rates[wallet] = entry.get('high_volume') if isinstance(entry, dict) else entry
     for entry in snapshot.get('repeat_creators', []):
-        rates[entry['creator']] = (entry.get('rate') or {}).get('high_volume')
+        if rates.get(entry['creator']) is None:
+            rates[entry['creator']] = (entry.get('rate') or {}).get('high_volume')
     for entry in snapshot.get('high_volume_launchers', []):
         rates[entry['wallet']] = True
     rows, seen = [], set()

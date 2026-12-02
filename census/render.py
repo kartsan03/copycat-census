@@ -12,6 +12,7 @@ from urllib.parse import quote
 
 from .classify import SKIP_SYMBOLS, normalize
 from .common import parse_time
+from .derived import UNOBSERVED
 from .labels import evaluate, read_pairs
 
 STATIC = Path(__file__).with_name('static')
@@ -102,12 +103,28 @@ def all_copies(snapshot):
     return [(anchor, row) for anchor in snapshot.get('anchors', []) for row in copies(anchor)]
 
 
+UNSEARCHED = {'not_started', 'daily_cap', 'search_unavailable'}
+
+
+def unsearched(anchor):
+    return anchor.get('search_status') in UNSEARCHED and not anchor.get('search_pages')
+
+
+def buyers_known(observed):
+    return (bool(observed.get('window_complete'))
+            or (observed.get('coverage', '') not in UNOBSERVED
+                and observed.get('buys', 0) + observed.get('sells', 0) > 0))
+
+
 def tier_summary(anchor, tier='lookalike'):
-    return anchor.get('summary', {}).get('tiers', {}).get(tier, {})
+    return {} if unsearched(anchor) else anchor.get('summary', {}).get('tiers', {}).get(tier, {})
 
 
 def total(anchors, key, tier='lookalike'):
-    values = [tier_summary(anchor, tier).get(key) for anchor in anchors]
+    searched = [anchor for anchor in anchors if not unsearched(anchor)]
+    if anchors and not searched:
+        return None
+    values = [tier_summary(anchor, tier).get(key) for anchor in searched]
     return sum(values) if all(value is not None for value in values) else None
 
 
@@ -160,13 +177,14 @@ def metric(value, label, href):
 def kpi(anchors, snapshot, name=None, prefix=''):
     count = total(anchors, 'copies')
     measured = total(anchors, 'measured_copies')
+    unknown_scope = bool(anchors) and all(unsearched(anchor) for anchor in anchors)
     scope = f'lookalikes of {len(anchors)} names' if name is None else f'lookalikes of ${name}'
     repeats = [row for row in snapshot.get('repeat_creators', []) if name is None or name in row['anchors']]
     launchers = [row for row in snapshot.get('high_volume_launchers', []) if name is None or name in row['anchors']]
     return '<section class="kpi" aria-label="Observed counts"><div><div class="pri">' + quiet(esc(number(count))) + '</div><div class="scope">' + esc(scope) + '</div></div><div class="secondaries">' + (
         metric(number(total(anchors, 'copies', 'ticker_share')), 'ticker-share copies', '#copies' if name else '#names') +
-        metric(number(len(repeats)), 'repeat creators', prefix + 'creators.html') +
-        metric(number(len(launchers)) if 'high_volume_launchers' in snapshot else DASH, 'high-volume launchers', prefix + 'creators.html#launchers') +
+        metric(DASH if unknown_scope else number(len(repeats)), 'repeat creators', prefix + 'creators.html') +
+        metric(DASH if unknown_scope or 'high_volume_launchers' not in snapshot else number(len(launchers)), 'high-volume launchers', prefix + 'creators.html#launchers') +
         metric(usd(measured_usd(anchors)), f'USD kept · lookalikes · {number(measured)} of {number(count)} windows measured', prefix + 'method.html#windows')) + '</div></section>'
 
 
@@ -205,7 +223,7 @@ def drawer(ident, title, body):
 
 
 def ranking(snapshot):
-    anchors = sorted(snapshot.get('anchors', []), key=lambda a: (-(tier_summary(a).get('copies') or 0), slug(a)))
+    anchors = sorted(snapshot.get('anchors', []), key=lambda a: (unsearched(a), -(tier_summary(a).get('copies') or 0), slug(a)))
     rows = []
     for anchor in anchors:
         summary = anchor.get('summary', {})
@@ -218,7 +236,7 @@ def ranking(snapshot):
         windows = DASH if measured is None or count is None else f'{number(measured)} / {number(count)}'
         rows.append((f' data-drawer="name-detail" data-anchor="{esc(anchor["symbol"])}" tabindex="0" aria-label="Inspect ${esc(anchor["symbol"])}"', [
             f'<a href="names/{slug(anchor)}.html">${esc(anchor["symbol"])}</a>', number(count),
-            number(tier_summary(anchor, 'ticker_share').get('copies')), number(summary.get('copies_7d')),
+            number(tier_summary(anchor, 'ticker_share').get('copies')), number(None if unsearched(anchor) else summary.get('copies_7d')),
             rates, money_cell(look.get('stuck_buyer_usd')), windows,
             text(anchor.get('search_status', 'unknown').replace('_', ' '))]))
     search = '<section class="search"><label for="search">Search names or mints</label><input id="search" type="search" placeholder="Name or mint" autocomplete="off"><div id="search-results" class="result" aria-live="polite"></div><noscript>Search requires JavaScript. All names are listed below.</noscript></section>'
@@ -236,7 +254,7 @@ def name_page(anchor, snapshot):
     ordered = sorted(copies(anchor), key=lambda row: (row.get('launch_time') or '9999', row['mint']))
     for row in ordered:
         observed = row.get('metrics', {})
-        known = observed.get('window_complete') or observed.get('buys', 0) + observed.get('sells', 0) > 0
+        known = buyers_known(observed)
         flag = observed.get('no_sells_seen_48h')
         flag_text = '<span class="flag">no sells seen in the first 48 h</span>' if flag else 'none' if flag is False else DASH
         evidence = ' '.join(f'data-{key}="{esc(value or "")}"' for key, value in [
@@ -273,7 +291,7 @@ def creators_page(snapshot):
             if creator_of(row) != top['creator']:
                 continue
             m = row.get('metrics', {})
-            known = m.get('window_complete') or m.get('buys', 0) + m.get('sells', 0) > 0
+            known = buyers_known(m)
             dossier.append([f'<a href="names/{slug(anchor)}.html#mint-{quote(row["mint"], safe="")}">${esc(anchor["symbol"])}</a>',
                             explorer('token', row['mint'], short(row['mint'])), format_time(row.get('launch_time')),
                             explorer('tx', row.get('creation_signature'), 'Creation transaction'),

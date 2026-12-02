@@ -250,7 +250,7 @@ def fetch_creator(client, mint, max_pages=5, page_size=1000, curve=None):
             'creator_method': 'bonding_curve' if curve_wallet else 'fee_payer' if payer['fee_payer'] else 'unknown',
             'launched_via': payer['fee_payer'] if curve_wallet and payer['fee_payer'] != curve_wallet else None,
             'curve_status': curve_status, 'launchpad': launchpad,
-            'curve_creator': curve_wallet,
+            'curve_creator': curve_wallet, 'payer_status': payer['status'],
             # A capped or empty signature walk gives the same answer tomorrow: keep it instead of re-walking daily.
             'final': (curve_status != 'unavailable' and not transient
                       and (wallet != 'unknown' or payer['status'] in ('signature_page_cap', 'no_signatures')))}
@@ -307,7 +307,9 @@ def enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, *, re
     creator = saved.get('creator')
     fields = {'wallet', 'status', 'creation_signature', 'fee_payer', 'creator_method', 'launched_via', 'launchpad'}
     if (not isinstance(creator, dict) or not creator.get('final') or not fields.issubset(creator)
-            or (creator.get('status') == 'signature_page_cap' and creator.get('rpc_pages', 0) < rpc_pages)):
+            or ((creator.get('status') == 'signature_page_cap'
+                 or creator.get('payer_status') == 'signature_page_cap')
+                and creator.get('rpc_pages', 0) < rpc_pages)):
         curve = saved.get('curve')
         if not isinstance(curve, dict) or not {'wallet', 'status', 'launchpad'}.issubset(curve):
             curve = None
@@ -321,6 +323,10 @@ def enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, *, re
                        'creation_signature': None, 'fee_payer': None, 'launched_via': None,
                        'creator_method': 'bonding_curve' if wallet else 'unknown', 'launchpad': launchpad,
                        'curve_status': 'not_fetched', 'final': False}
+        launched = parse_time(row.get('launch_time'))
+        if creator['status'] == 'no_signatures' and (not launched or as_of - launched < timedelta(hours=1)):
+            # A mint minutes old can show no finalized signatures yet; only an older empty history is final.
+            creator = {**creator, 'final': False}
         if creator['final']:
             saved['creator'] = {**creator, 'rpc_pages': rpc_pages}
         if creator['curve_status'] in ('found', 'absent'):
@@ -342,6 +348,7 @@ def enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, *, re
     # A page-capped window is kept too; it is fetched again only when a run allows more pages.
     reusable = (isinstance(final, dict) and final.get('launch_time') == row['launch_time']
                 and isinstance(final.get('observations'), dict)
+                and (final.get('complete', True) is True or final.get('reason') == 'trade_page_cap')
                 and not (final.get('reason') == 'trade_page_cap' and final.get('pages', 0) < trade_pages))
     if reusable:
         try:
@@ -350,7 +357,7 @@ def enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, *, re
                                    observations=final['observations'], exclude=exclude)
         except (KeyError, TypeError, ValueError, ArithmeticError, AttributeError):
             pass
-    if metric is None and refresh and launch and launch + timedelta(hours=48) > as_of:
+    if metric is None and launch and launch + timedelta(hours=48) > as_of:
         # Only closed windows are measured; fetching an open one daily would buy the same pages again.
         metric = trade_metrics([], row['launch_time'], creator['wallet'], now=as_of,
                                complete=False, reason='window_open')
@@ -361,7 +368,7 @@ def enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, *, re
         metric = trade_metrics([], row['launch_time'], creator['wallet'], now=as_of,
                                complete=result['complete'], reason=result['reason'], observations=observations,
                                exclude=exclude)
-        if (launch and launch + timedelta(hours=48) < as_of
+        if (launch and launch + timedelta(hours=48) <= as_of
                 and metric['coverage'] in ('complete', 'no_trades_seen', 'trade_page_cap')):
             saved['trades'] = {'launch_time': row['launch_time'], 'observations': observations,
                                'complete': result['complete'], 'reason': result['reason'], 'pages': trade_pages}
@@ -477,6 +484,7 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
                for wallet in (row.get('metrics', {}).get('creator'), row.get('launched_via'))
                if wallet and wallet != 'unknown'}
     rates = {wallet: wallet_rate(client, wallet, store, as_of) for wallet in sorted(wallets)}
+    snapshot['wallet_rates'] = rates
     snapshot['repeat_creators'] = repeat_creators(snapshot['anchors'], rates)
     snapshot['high_volume_launchers'] = high_volume_launchers(snapshot['anchors'], rates)
     snapshot['validation'] = evaluate(snapshot['anchors'], read_pairs(pairs_path))

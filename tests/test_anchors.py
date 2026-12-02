@@ -102,3 +102,19 @@ class AnchorRegistryTests(unittest.TestCase):
         self.assertEqual(result['status'], 'partial')
         self.assertEqual([row['symbol'] for row in result['anchors']], ['FIX', 'OLD'])
         self.assertTrue(all(row['search_status'] == 'exhausted' for row in result['anchors']))
+
+    def test_trending_pool_with_coin_id_unlisted_on_solana_not_counted_as_copy(self):
+        from census.classify import classify_candidates
+
+        coins = [{'id': 'cash-cat', 'platforms': {}}]
+        trending_pools = pools(('CashcatMint', 'CASHCAT', 'MainPool', LAUNCH, 'cash-cat'))
+        selected = registry_anchors(self.store, trending(), trending_pools, coins, '2026-12-02', 5,
+                                    self.path / 'missing.csv')
+        anchor = next(row for row in selected if row['symbol'] == 'CASHCAT')
+        self.assertEqual(anchor['official_mints'], [])
+        self.assertIn('CashcatMint', anchor.get('trending_mints', []))
+        search = pools(('CashcatMint', 'CASHCAT', 'MainPool', LAUNCH, None),
+                       ('CopyMint', 'CASHCAT', 'CopyPool', LAUNCH, None))
+        rows = {row['mint']: row for row in classify_candidates(anchor, [search], set())}
+        self.assertEqual(rows['CashcatMint']['classification'], 'official')
+        self.assertEqual(rows['CopyMint']['classification'], 'copy')

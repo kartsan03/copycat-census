@@ -26,7 +26,7 @@ def trade_observations(trades, launch_time, now, mint=None):
     launch = parse_time(launch_time)
     end = min(launch + timedelta(hours=48), now) if launch else None
     wallets, seen = {}, set()
-    invalid_rows = anomalous = 0
+    invalid_rows = anomalous = rows_seen = 0
     for trade in trades:
         attr = trade.get('attributes', trade)
         timestamp = parse_time(attr.get('block_timestamp'))
@@ -38,10 +38,13 @@ def trade_observations(trades, launch_time, now, mint=None):
             if launch and (not timestamp or launch <= timestamp < end):
                 anomalous += 1
             continue
-        if not timestamp or not attr.get('tx_from_address'):
+        if not timestamp:
             invalid_rows += 1
             continue
         if not launch or not (launch <= timestamp < end):
+            continue
+        if not attr.get('tx_from_address'):
+            invalid_rows += 1
             continue
         wallet = attr['tx_from_address']
         kind = attr.get('kind')
@@ -57,6 +60,7 @@ def trade_observations(trades, launch_time, now, mint=None):
         if kind not in ('buy', 'sell'):
             counts['invalid_trades'] += 1
             continue
+        rows_seen += 1
         if kind == 'buy':
             counts['buys'] += 1
             amount = dollars(attr.get('volume_in_usd'))
@@ -67,7 +71,7 @@ def trade_observations(trades, launch_time, now, mint=None):
         else:
             counts['sells'] += 1
     return {'wallets': wallets, 'invalid_trades': invalid_rows,
-            'anomalous_trades': anomalous, 'rows_seen': len(trades)}
+            'anomalous_trades': anomalous, 'rows_seen': rows_seen}
 
 
 def trade_metrics(trades, launch_time, creator='unknown', *, now=None, complete=True, reason=None,
@@ -84,12 +88,15 @@ def trade_metrics(trades, launch_time, creator='unknown', *, now=None, complete=
     buys = sum(row['buys'] for row in wallets)
     sells = sum(row['sells'] for row in wallets)
     observed = money(sum((Decimal(row['buy_usd']) for row in stuck), Decimal(0)))
+    # Missing amounts make the sum a floor; with no amount at all for any buyer who kept tokens it is unknown, not $0.
+    no_amounts = bool(stuck) and not any(Decimal(row['buy_usd']) for row in stuck) and any(row['missing_usd'] for row in stuck)
     invalid_rows = data['invalid_trades'] + sum(row.get('invalid_trades', 0) for row in eligible)
-    covered = bool(complete and mature and launch and not invalid_rows)
-    empty = covered and data['rows_seen'] == 0
-    status = reason or ('missing_launch' if not launch else 'immature' if not mature
-                        else 'invalid_trades' if invalid_rows else 'no_trades_seen' if empty
-                        else 'complete' if complete else 'incomplete')
+    covered = bool(complete and reason in (None, 'no_trades_seen') and mature and launch and not invalid_rows)
+    empty = covered and (data['rows_seen'] == 0 or reason == 'no_trades_seen')
+    explicit = reason if reason and reason != 'no_trades_seen' else None
+    status = explicit or ('missing_launch' if not launch else 'immature' if not mature
+                          else 'invalid_trades' if invalid_rows else 'no_trades_seen' if empty
+                          else 'complete' if complete else 'incomplete')
     return {
         'launch_time': iso(launch) if launch else None,
         'window_end': iso(end) if end else None, 'coverage': status,
@@ -97,7 +104,7 @@ def trade_metrics(trades, launch_time, creator='unknown', *, now=None, complete=
         'creator_excluded': creator != 'unknown', 'launched_via_excluded': bool(exclude),
         'wallets': len(wallets), 'buyers': sum(bool(row['buys']) for row in wallets), 'buys': buys, 'sells': sells,
         'stuck_buyers': len(stuck), 'observed_stuck_usd': observed,
-        'stuck_buyer_usd': observed if covered and not empty else None,
+        'stuck_buyer_usd': observed if covered and not empty and not no_amounts else None,
         'missing_buy_usd': sum(row['missing_usd'] for row in wallets), 'invalid_trades': invalid_rows,
         'anomalous_trades': data['anomalous_trades'],
         'no_sells_seen_48h': (buys >= 5 and sells == 0) if covered and not empty and creator != 'unknown' else None,
@@ -156,7 +163,7 @@ def repeat_creators(anchors, rates=None):
                     'rate': rates.get(creator),
                     'creation_signatures': {row['mint']: row.get('creation_signature')
                         for anchor in anchors for row in anchor.get('candidates', [])
-                        if row['mint'] in data['mints']}}
+                        if row['classification'] == 'copy' and row['mint'] in data['mints']}}
                    for creator, data in creators.items() if len(data['anchors']) >= 2),
                   key=lambda row: (-row['names'], -row['copies'], row['creator']))
 

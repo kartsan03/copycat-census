@@ -294,3 +294,74 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(second['anchors'][0]['candidates'][0]['creator_method'], 'fee_payer')
         self.assertFalse(any(method == 'getAccountInfo' for service, method, _ in retry.requests if service == 'rpc'))
         self.assertFalse(any(path.endswith('/trades/range') for service, path, _ in retry.requests if service == 'cg'))
+
+    def test_exact_48h_boundary_saved_and_not_refetched_next_day(self):
+        boundary = iso(NOW - timedelta(hours=48))
+        client = FixtureClient()
+        client.tokens = [('Exact48h', 'MUSE', 'ExactPool', boundary, None)]
+        first = self.snapshot(client)
+        self.assertEqual(first['anchors'][0]['candidates'][0]['metrics']['coverage'], 'complete')
+        self.assertIn('trades', self.store.read('mints/Exact48h.json'))
+        second = FixtureClient(NOW + timedelta(days=1))
+        second.tokens = client.tokens
+        self.snapshot(second)
+        self.assertEqual([path for service, path, _ in second.requests
+                          if service == 'cg' and path.endswith('/trades/range')], [])
+
+    def test_empty_signature_history_final_only_for_mints_older_than_an_hour(self):
+        client = FixtureClient()
+        client.tokens = [('Young', 'MUSE', 'YoungPool', iso(NOW - timedelta(minutes=10)), None),
+                         ('Old', 'MUSE', 'OldPool', LAUNCH, None)]
+        rpc = client.rpc
+
+        def empty(method, params):
+            if method == 'getSignaturesForAddress' and params[0] in ('Young', 'Old'):
+                client.calls['rpc'] += 1
+                return []
+            return rpc(method, params)
+        client.rpc = empty
+        self.snapshot(client)
+        self.assertNotIn('creator', self.store.read('mints/Young.json'))
+        self.assertEqual(self.store.read('mints/Old.json')['creator']['status'], 'no_signatures')
+
+    def test_open_window_after_daily_cap_stays_window_open(self):
+        client = FixtureClient()
+        client.tokens = [('Young', 'MUSE', 'YoungPool', iso(NOW - timedelta(hours=1)), None)]
+        client.cap = 5
+        result = self.snapshot(client)
+        row = result['anchors'][0]['candidates'][0]
+        self.assertEqual(result['status'], 'partial')
+        self.assertEqual(row['metrics']['coverage'], 'window_open')
+
+    def test_curve_creator_capped_signature_walk_retried_when_rpc_pages_increase(self):
+        vector = VECTORS['differs_206']
+        client = FixtureClient()
+        client.tokens = [(vector['mint'], 'MUSE', 'Pool', LAUNCH, None)]
+        client.creators = {vector['mint']: vector['oldest_tx_fee_payer']}
+        client.curves = {vector['curve_pda']: vector['getAccountInfo_result_value']}
+        rpc = client.rpc
+
+        def capped(method, params):
+            if method == 'getSignaturesForAddress' and params[0] == vector['mint']:
+                client.calls['rpc'] += 1
+                return [{'signature': 'Recent', 'err': None}] * 1000
+            return rpc(method, params)
+
+        with patch.object(client, 'rpc', side_effect=capped):
+            first = self.snapshot(client, rpc_pages=1)
+        row = first['anchors'][0]['candidates'][0]
+        self.assertEqual(row['creator_method'], 'bonding_curve')
+        self.assertIsNone(row['launched_via'])
+        same = FixtureClient(NOW + timedelta(days=1))
+        same.tokens = client.tokens
+        self.snapshot(same, rpc_pages=1)
+        self.assertEqual(same.calls['rpc'], 0)
+        retry = FixtureClient(NOW + timedelta(days=1))
+        retry.tokens = client.tokens
+        retry.creators = client.creators
+        retry.curves = client.curves
+        second = self.snapshot(retry, rpc_pages=5)
+        recovered = second['anchors'][0]['candidates'][0]
+        self.assertEqual(recovered['launched_via'], vector['oldest_tx_fee_payer'])
+        self.assertIsNotNone(recovered['creation_signature'])
+        self.assertFalse(any(method == 'getAccountInfo' for service, method, _ in retry.requests if service == 'rpc'))

@@ -79,10 +79,10 @@ def select_anchors(trending, pools, coins, limit=20, existing=()):
             anchor['coin_ids'].append(coin_id)
         # An unlisted trending pool does not certify its base token as official, but the token that trended
         # is the name's reference: it is set aside, never counted as a copy of itself.
-        address = coin_addresses.get(coin_id) or (own_mint if coin_id else None)
+        address = coin_addresses.get(coin_id)
         if address and address not in anchor['official_mints']:
             anchor['official_mints'].append(address)
-        if own_mint and not coin_id and own_mint not in anchor.setdefault('trending_mints', []):
+        if own_mint and own_mint != address and own_mint not in anchor.setdefault('trending_mints', []):
             anchor['trending_mints'].append(own_mint)
 
     search_ids, pool_ids = [], []

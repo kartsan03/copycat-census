@@ -17,6 +17,24 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(result['stuck_buyer_usd'], 12.01)
         self.assertTrue(result['creator_excluded'])
 
+    def test_kept_usd_unknown_when_no_buyer_who_kept_tokens_has_an_amount(self):
+        rows = [trade(i, f'Buyer{i}', usd=None) for i in range(5)]
+        self.assertIsNone(trade_metrics(rows, LAUNCH, 'Creator', now=NOW)['stuck_buyer_usd'])
+        # One amount known among them: the sum is a floor, not unknown.
+        self.assertEqual(trade_metrics(rows + [trade(9, 'Known', usd='3')], LAUNCH, 'Creator', now=NOW)['stuck_buyer_usd'], 3)
+        # Everyone sold: a true zero.
+        sold = rows + [trade(10 + i, f'Buyer{i}', 'sell', usd=None) for i in range(5)]
+        self.assertEqual(trade_metrics(sold, LAUNCH, 'Creator', now=NOW)['stuck_buyer_usd'], 0)
+
+    def test_creation_signatures_come_from_copy_rows_only(self):
+        anchors = [{'symbol': 'ALFA', 'candidates': [
+                        {'mint': 'M1', 'classification': 'copy', 'creation_signature': 'Sig1', 'metrics': {'creator': 'W'}}]},
+                   {'symbol': 'BETA', 'candidates': [
+                        {'mint': 'M2', 'classification': 'copy', 'creation_signature': 'Sig2', 'metrics': {'creator': 'W'}}]},
+                   {'symbol': 'ALFAB', 'candidates': [{'mint': 'M1', 'classification': 'near', 'match': 'near'}]}]
+        result = repeat_creators(anchors)
+        self.assertEqual(result[0]['creation_signatures'], {'M1': 'Sig1', 'M2': 'Sig2'})
+
     def test_no_sells_threshold_and_creator_excluded(self):
         rows = [trade(i, f'Buyer{i}') for i in range(5)]
         self.assertTrue(trade_metrics(rows, LAUNCH, 'Creator', now=NOW)['no_sells_seen_48h'])
@@ -141,3 +159,25 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(len(launchers), 1)
         self.assertEqual((launchers[0]['wallet'], launchers[0]['names'], launchers[0]['copies']), ('Service', 2, 4))
         self.assertEqual(launchers[0]['rate']['tx_per_day'], 629)
+
+    def test_filtered_only_trades_are_no_trades_seen_and_out_of_window_blank_wallet_ignored(self):
+        boundary_end = '2026-12-01T12:00:00Z'
+        cases = [
+            ('at_end_boundary', [trade(1, 'Buyer', timestamp=boundary_end)], None),
+            ('unrelated_mint', [trade(2, 'Buyer', from_token_address='Other', to_token_address='Quote')], 'Target'),
+            ('anomalous_only', [trade(3, 'Buyer', is_anomalous=True)], None),
+        ]
+        for label, rows, mint in cases:
+            with self.subTest(label=label):
+                result = trade_metrics(rows, LAUNCH, 'Creator', now=NOW, mint=mint)
+                self.assertEqual(result['coverage'], 'no_trades_seen')
+                self.assertFalse(result['window_complete'])
+                self.assertIsNone(result['stuck_buyer_usd'])
+                self.assertIsNone(result['no_sells_seen_48h'])
+        valid = trade_metrics([trade(1, 'Buyer'), trade(2, '', timestamp=boundary_end)], LAUNCH, 'Creator', now=NOW)
+        self.assertEqual((valid['coverage'], valid['invalid_trades'], valid['stuck_buyer_usd']), ('complete', 0, 10))
+        young = iso(NOW - timedelta(hours=2))
+        self.assertEqual(trade_metrics([], young, 'Creator', now=NOW, complete=True, reason='no_trades_seen')['coverage'], 'immature')
+        capped = trade_metrics([trade(1, 'Buyer')], LAUNCH, 'Creator', now=NOW, reason='trade_page_cap')
+        self.assertEqual((capped['coverage'], capped['window_complete'], capped['stuck_buyer_usd'], capped['no_sells_seen_48h']),
+                         ('trade_page_cap', False, None, None))
