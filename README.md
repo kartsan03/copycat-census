@@ -1,143 +1,165 @@
 # Copycat Census
 
-I count lookalike Solana tokens for trending names and trace the repeat fee payers behind them, using CoinGecko discovery and on-chain trades.
+A daily count of lookalike Solana tokens of well-known coins, who launches them, and what their first buyers kept.
 
-I built this first working slice for the Long Tail hackathon’s Analytics track in December 2026. It is a Python pipeline that produces derived JSON, static HTML and shareable SVG cards. There is no server application or build step.
+<!-- BADGES: tests (CI) and "data as of" go here after publishing. -->
 
-## Findings — live run pending
+## What I found
 
-I will fill these slots from the first reviewed live snapshot:
+<!-- FILL after the snapshot review: three dated findings from CLAIMS.md, each with its basis in one clause, a link
+to its page on the live site and its claim id. 1 = H1 + H2 (other-chain coins copied, the wallets behind them);
+2 = H4 (trend bursts); 3 = H5 + H6 (buyers' USD with no sells seen, per tier, with coverage). -->
 
-- **Repeat creators:** [wallets spanning multiple names; pending]
-- **Copies observed:** [names, counts and search coverage; pending]
-- **Stuck-buyer exposure:** [USD, complete-window coverage and unknown creators; pending]
-- **Rule audit:** [labelled sample size, precision and recall; pending]
+1. **Other-chain coins, copied on Solana.** [H1, H2]
+2. **Copies pile up when a name trends.** [H4]
+3. **What first buyers kept.** [H5, H6]
 
-The offline demo is entirely invented and visibly labelled **SYNTHETIC DEMO** on every page and image. Its numbers are not findings. I do not label a token a scam or infer intent from a shared symbol.
+Every number above is recomputed by one command from the committed table (see "Check it yourself").
 
-## Setup
+## See it live
 
-I use Python 3.11 and its standard library only. There are no packages to install. The daily-call ledger uses POSIX file locking (Linux/macOS).
+<!-- FILL: live URL, then 2-4 screenshots: home, a name page, the creators dossier, the check page on a phone. -->
 
-A live run needs a CoinGecko Pro API key with access to the on-chain trade-range endpoints. The hackathon offers Analyst access; historical availability still needs a live check. Without a key, the offline demo exercises fetch → label → render.
+## Check it yourself
 
-[.env.example](.env.example) lists `COINGECKO_API_KEY` and `SOLANA_RPC_URL`. I copy it to a private file **outside the checkout**, fill it locally, and load it into the shell:
-
-```sh
-set -a
-. /absolute/path/to/private.env
-set +a
-```
-
-The program reads environment variables; it does not automatically load `.env`. I leave `SOLANA_RPC_URL` unset to use public Solana mainnet, or supply an archival RPC provider. Keys stay in request headers, never in URLs, logs or snapshots. The RPC URL can contain provider credentials and is never printed. Private caches, local snapshots and rendered `site/` output are gitignored.
-
-## Run the offline example
-
-From the repository root:
+No key and no network needed:
 
 ```sh
-python3 -m census.fetch --demo --out data/snapshots/demo
-python3 -m census.labels --snapshot data/snapshots/demo --out data/snapshots/demo/pairs.csv
-python3 -m census.render --snapshot data/snapshots/demo --pairs data/snapshots/demo/pairs.csv --out site
-python3 -m http.server 8000 --directory site
+python3 -m census.recheck
 ```
 
-I open `http://localhost:8000`. The demo makes zero network requests, uses a fixed synthetic date, and has two invented names with a shared fee payer. Explorer links in the demo use invented addresses. HTML uses system serif and sans fonts, with no external assets required.
+It reads `data/derived/copies.csv` (one derived row per copy), `data/derived/anchors.csv` and `labels/pairs.csv`,
+recomputes every headline with the functions named in [CLAIMS.md](CLAIMS.md), and prints `PASS <id> <value>` per
+claim, or `FAIL` with the expected and actual value (exit code 1). CI runs it on every push.
 
-## Run a daily census
-
-After loading credentials:
+With a CoinGecko key in the environment, it also re-pulls a seeded random sample of measured copies (trades of the
+48-hour window and, for pump.fun mints, the creator from the chain) and lists every difference:
 
 ```sh
-DAY=$(date -u +%F)
-python3 -m census.fetch --out "data/snapshots/$DAY" --anchors 20 --fixed labels/fixed_anchors.csv --store data/store --daily-cap 6000
-python3 -m census.labels --snapshot "data/snapshots/$DAY"
-python3 -m census.render --snapshot "data/snapshots/$DAY" --out site
-python3 -m http.server 8000 --directory site
+python3 -m census.recheck --live 5 --seed 0
 ```
 
-I run one fetch process at a time. Defaults: 10 anchors, up to 10 search pages/name, 20 trade pages/mint at 300 trades/page, 5 signature pages/mint at 1,000 signatures/page, and 4,000 CoinGecko request attempts/day. I can set `--search-pages`, `--trade-pages`, `--rpc-pages`, `--daily-cap` and `--cache` explicitly.
+Tests: `python3 -m unittest discover -s tests` (Python) and `node --test tests/*.js` (browser code and the wallet
+function). No packages are installed for either.
 
-CoinGecko is paced at ≤4 requests/s and RPC at ≤2 requests/s per process. Failed requests count toward the persistent daily CoinGecko cap, including retries. The cap applies to runs sharing `data/cache`; I keep that directory between runs. Successful responses are cached by URL/body hash for the UTC day, so the main coins list is reused that day. 429 and server errors back off. The cap stops acquisition cleanly and writes a partial snapshot rather than discarding already discovered pairs. Exit status zero means a snapshot was written; I check its `status`, warnings and per-row coverage before publishing. Failed or young trade windows never become headline dollar zeroes.
+## How the CoinGecko API is used
 
-The output is `<snapshot-dir>/snapshot.json`: anchors, deduplicated classified mints, pool links, derived metrics, coverage, repeat creators and audit results. No raw API responses are published. Raw responses live only in the private ignored cache. The renderer writes:
+| Endpoint | What I take from it | Where it shows |
+|---|---|---|
+| `/coins/list?include_platform=true` | Which coins CoinGecko lists, and their Solana addresses | Listed mints are never counted; "coins CoinGecko lists with no Solana address" |
+| `/search/trending` | Trending coins, recorded every hour | New names to follow; the start of a trend for the before/after rate |
+| `/onchain/networks/solana/trending_pools` | Trending Solana pools with their base tokens, recorded every hour | New names that trend only as a pool |
+| `/onchain/search/pools?query=<ticker>&network=solana` | Every pool whose token carries the ticker, up to 10 pages | The copies: mint, name and launch time (earliest pool found) |
+| `/onchain/networks/solana/tokens/{mint}` | The token's CoinGecko coin id | A token that is the coin itself is set aside |
+| `/onchain/networks/solana/tokens/{mint}/trades/range` | Trades in the first 48 hours after launch | Buyers, sells, USD kept, the "no sells seen" flag |
 
-- `index.html`, `rank-stuck.html`, `rank-creators.html`: name rankings, with creator overlap leading the story.
-- `names/<symbol>.html`: copy metrics, daily launches, official/near matches and explorer links.
-- `creators.html`: fee payers spanning multiple names, linked to the underlying mints.
-- `method.html`: selection rules, limits, coverage and the hand-label audit.
-- `cards/<symbol>.svg`: seven-day copy count and stuck USD from the same cohort, with coverage and attribution inside the image.
-
-## How Coingecko API is used
-
-I call `https://pro-api.coingecko.com/api/v3` server-side with the `x-cg-pro-api-key` header.
-
-| Endpoint | What it drives |
-| --- | --- |
-| `/search/trending?show_max=coins` | Initial anchor names and symbols from trending searches. |
-| `/onchain/networks/solana/trending_pools?include=base_token` | Additional Solana anchors from included base-token metadata; deduplicated by normalized symbol. |
-| `/coins/list?include_platform=true` | Daily set of CoinGecko-listed Solana mint addresses; official-token exclusion and anchor identities. |
-| `/onchain/search/pools?query=<symbol>&network=solana&include=base_token&page=1..10` | Same-symbol candidate mints, near matches, pool links and earliest observed pool creation times. |
-| `/onchain/networks/solana/tokens/{mint}/trades/range?from=<ISO>&to=<ISO>&per_page=300` | Trades in each copy’s first observed 48 hours; `meta.next_cursor` is sent as `cursor` until exhausted or capped. Windows are ≤30 days and `to` is clamped to the snapshot time. |
-| `/onchain/networks/solana/tokens/{mint}` | Token identity cross-check; an exact anchor CoinGecko identity is official, while other IDs remain available for review. |
-
-CoinGecko data determines the universe, official exclusions, launch cohorts and all trade-derived metrics. It is central to the result.
+A ledger counts every request per UTC day, and the run stops at its cap (6,000). A copy's closed window and its
+known creator are stored and never fetched again, so each day's calls go to new copies and newly closed windows.
+<!-- FILL: calls per day from data/cache/cg-calls-<date>.json for the last days. -->
 
 ## How Solana is used
 
-I use real Solana pool/mint addresses and token trades. I page `getSignaturesForAddress` on each candidate mint, then call `getTransaction` with `maxSupportedTransactionVersion: 0` for its oldest available successful transaction. The first transaction account is the fee payer, used as a **creator proxy**. Capped history, missing transactions and unsupported versions become **unknown**, with retries on RPC errors. A provider’s archival truncation can still obscure the actual first transaction.
+In the daily run, over public Solana RPC with no key:
 
-I connect known fee payers across distinct anchor names. A shared launch service or sponsor can pay for unrelated launches; overlap is evidence to inspect, not proof of common ownership. Name and creator pages link to GeckoTerminal pools, Solscan tokens and Solscan accounts. There are no signatures or payments to initiate in this slice.
+- **Creator.** For pump.fun mints, the creator stored in the token's bonding-curve account (bytes 49–81). For other
+  mints, the fee payer of the oldest transaction found for the mint (`getSignaturesForAddress`, then
+  `getTransaction`). When the fee payer differs from the curve creator, it is kept as "launched via".
+- **Launch services.** One page of each creator's signatures gives its transactions per day. Wallets at 500 or more a
+  day are listed apart as high-volume launchers (likely services) and never counted as repeat creators.
 
-## Method and hand labels
+In the browser (the check page):
 
-I normalize symbols to lowercase ASCII alphanumerics. A fixed, published list of majors and stablecoins is skipped. Trending searches come first, then additional Solana pool symbols; `--anchors` selects the first N unique normalized names. An unlisted trending pool does not make its own mint official.
+- **Verify a creator.** The page derives the bonding-curve address itself (SHA-256, ed25519 curve test, program
+  address), reads the account from a public RPC node and shows its creator next to mine, with the creation
+  transaction on Solscan.
+- **Copies in my wallet.** Paste an address, or connect Phantom or Solflare for the public key only (the page never
+  asks to sign anything). A small read-only function, `site/api/holdings.js`, asks Solana for the wallet's token
+  accounts under both token programs; it holds no key and makes no other call. The page intersects the mints with
+  the copy index. With your own RPC URL, the browser asks that node directly instead.
 
-A **copy** is an exact normalized symbol match whose mint is absent from the Solana CoinGecko list and does not have the anchor coin’s own identified Solana address. A symbol containing the anchor is a **near** match, retained separately and excluded from headline copy counts. Pool search can miss tokens, so these are observed minima. Several pools of one mint count once, using the earliest returned pool date as the launch proxy.
+## Method in short
 
-I edit [labels/known_official.csv](labels/known_official.csv) to exclude verified bridges or official tokens missing from the list. Its columns are `anchor,mint,note`; `*` applies to every name. Mint addresses are case-sensitive. The file starts empty: no unverified bridge assumption is baked in.
+- **Names.** Each day, up to 10 trending searches and 10 trending Solana pools, plus 14 fixed big names from other
+  chains ([labels/fixed_anchors.csv](labels/fixed_anchors.csv)). A name stays once selected. Majors and
+  stablecoins are skipped.
+- **Copy.** An unlisted Solana token with exactly the coin's ticker after normalising (lower case, ASCII letters and
+  digits only). Set aside: mints CoinGecko lists for the coin, the coin's own CoinGecko identity, overrides in
+  [labels/known_official.csv](labels/known_official.csv), bridged or wrapped versions by name, and the token that
+  itself trended under that name.
+- **Two tiers.** Lookalike: the token's name is the coin's name or ticker (a trailing "token", "coin" or "official"
+  is ignored). Ticker share: same ticker, another name. The headlines use lookalikes.
+- **Window.** The first 48 hours after launch, measured only once it has closed and every trade page was read.
+- **Labelled set.** 220 copy candidates labelled against a written rubric ([labels/RUBRIC.md](labels/RUBRIC.md)),
+  with the evidence for each label in [labels/pairs.csv](labels/pairs.csv) and the sampling in
+  [labels/SAMPLE.md](labels/SAMPLE.md). An independent second pass over 44 of them agreed on 42. Precision:
+  lookalike 88 of 90, ticker share 53 of 90. Recall: 141 of 141 labelled copies were found, within what the
+  ticker search returns (not a count of every copy on Solana). 8 candidates are the coin under another ticker: outside
+  the census and not scored.
 
-`python3 -m census.labels --snapshot <dir>` lists candidates and appends missing pairs to [labels/pairs.csv](labels/pairs.csv), preserving existing labels and notes. I fill the label with `copy`, `official`, `namesake` or `unsure`; blank is pending. These audit labels do not silently change the auto rule. Verified official overrides belong in `known_official.csv` and require refetching from cache to reclassify.
+## What is measured and what is assumed
 
-I render again after editing pairs; `--pairs <csv>` can select another audit file. The method page recalculates precision and recall without network access. Copy is positive; official/namesake are negative; unsure/blank are excluded. Recall is measured **only on labelled retrieved candidates**, including near matches labelled copy. Pairs absent from the snapshot are reported separately. It is not global discovery recall or a claimed held-out evaluation. With no labels, both scores are “not measured”. I plan to label about 200 pairs before reporting precision publicly.
+- **Launch time** is the earliest pool creation found. The mint can be older.
+- **Counts are floors.** Search returns at most 10 pages per name, and most big names hit that limit.
+- **Buyers** are wallets that bought in the first 48 hours, excluding the creator and the launch service.
+- **USD kept** sums the buys of buyers who sold nothing in that window. It is money put in and not taken out within
+  48 hours, not a loss and not a current balance. It is too high when a buyer sold on a venue the trade feed does
+  not cover, moved the tokens and sold from another wallet, or is the creator under another address. It is too low
+  when a buy has no USD amount. Windows that are open, partly paged or failed are unknown, never zero.
+- **"No sells seen in the first 48 h"** needs a closed, fully paged window, a known creator, at least five buys by
+  others and zero sells. It does not test whether selling is possible.
+- **Creators** from a fee payer are a proxy: a fee payer can be a launch tool or a sponsor. Shared wallets show
+  shared launches, not shared owners.
+- **Wallets** are shown with counts and roles only. Nothing here says why anyone launched a token.
+- **The wallet check** sees current non-zero balances only; sold or closed positions do not show.
 
-For each copy I count unique wallets, buy/sell trades and **stuck buyers**: wallets that bought and never sold during the first observed 48 hours, excluding the known fee payer. Any sell removes the wallet, even a partial sale. Token addresses determine direction where available; trade IDs remove duplicates. Stuck USD sums those wallets’ reported USD buys. Missing valid USD amounts are omitted and counted on the method page.
+## Run it
 
-I describe this as a lower-bound loss **proxy** for the observed no-sell wallets within the window, not a guaranteed economic loss bound. Holdings may retain value or move elsewhere; actual losses cannot be inferred. Creator-run wallets and bots make the wallet count an upper bound on “victims”, not a verified number of people. I do not sum raw buy/sell churn as loss.
+Python 3.11 standard library only; Node 18 or newer for the JavaScript tests.
 
-The **honeypot flag** means ≥5 non-creator buys and zero non-creator sells in a complete 48-hour window with a known creator. It is a buy-only signal, not proof that selling is impossible. Incomplete windows or unknown creators get an unknown flag. Headline USD sums only complete, mature windows; cards show how many recent copies contributed. Seven-day counts use earliest observed pool dates within seven days before the snapshot.
-
-## Limits and live checks
-
-- Trending selection and pool search are bounded and biased toward discoverable tokens; old, dead or unindexed pools may be missing. Same symbol can mean an unrelated namesake.
-- The earliest observed pool can be later than mint creation or an earlier pool. First-48-hour metrics therefore use a proxy window.
-- Trades can omit venues or transfers; wallet fields can identify routers. USD values may be anomalous. Creator-controlled buyers beyond the known fee payer remain included.
-- Cursor caps and the daily budget can leave windows incomplete. Young copies are provisional. A mature window with no returned trades is zero observed activity, not proof of no off-API activity.
-- Public RPC history and transaction-version support need a live check. Unsupported version 1 transactions remain unknown because this slice requests version 0.
-- Endpoint access, `cursor` pagination, historical depth and the API’s first-window coverage need coordinator verification with the real key. No network calls were made during implementation.
-- The CoinGecko brand logo slot is intentional; I need to insert an approved Brand Kit asset before submission. Attribution already appears on every page and inside every SVG.
-
-## Tests
+Copy [.env.example](.env.example) to a private file **outside the checkout**, fill in `COINGECKO_API_KEY`, and load
+it into the shell. The code reads the environment only, never a file, and keeps the key out of URLs, logs and
+outputs.
 
 ```sh
-cd /opt/de_lab/long_tail/repos/copycat-census
-python3 -m unittest discover -s tests -v
+set -a; . /path/outside/the/repo/private.env; set +a
+DAY=$(date -u +%F)
+python3 -m census.fetch --out "data/snapshots/$DAY"                    # names, copies, creators, closed windows
+python3 -m census.render --snapshot "data/snapshots/$DAY" --out site   # static site, cards, badges
+python3 -m census.derived --snapshot "data/snapshots/$DAY" --out data/derived
+python3 -m census.derived --claims CLAIMS.md
+python3 -m census.trending                                             # hourly, from cron
 ```
 
-The suite uses tiny synthetic CoinGecko-shaped fixtures and fake HTTP openers. It covers classification, official overrides, first-window metrics, creator exclusion, repeat creators, pagination, retries, pacing, persistent quotas, future-end clamping, key redaction, labels, HTML links/escaping, SVG validity and the offline command flow. Tests use `tempfile.TemporaryDirectory` and make no network calls.
+Preview with `python3 -m http.server 8000 --directory site`. A plain static server has no function, so there the
+wallet check asks for your own RPC URL; everything else works. On Vercel, `site/` deploys as is and
+`site/api/holdings.js` runs as the one function.
 
-## Screenshots and submission slots
+Offline demo with invented data, marked "Synthetic demo" on every page:
 
-I will add three screenshots from a reviewed live run:
+```sh
+python3 -m census.fetch --demo --out data/snapshots/demo
+python3 -m census.render --snapshot data/snapshots/demo --out /tmp/site_demo
+```
 
-1. Index: repeat creator finding and name rankings. **[pending]**
-2. Name page: copy table, trade coverage and share card. **[pending]**
-3. Creator page and method audit: overlap evidence and precision/recall. **[pending]**
+## Data terms and attribution
 
-Live demo: **[pending]** · Public repository: **[pending]** · Demo video (≤3 minutes): **[pending]**
+Raw API responses stay in gitignored folders (`data/cache`, `data/snapshots`, `data/trending`, `data/store`). The
+repository and the site carry derived per-copy rows, counts, sums and links only: no prices, no trade rows, no pool
+lists.
 
-[CoinGecko API / brand logo slot](https://www.coingecko.com/en/api)
+Every page, card and badge says "Data powered by CoinGecko" and "On-chain data powered by GeckoTerminal", each with
+its logo. Fonts: Space Grotesk and Space Mono (SIL Open Font License), shipped with the site.
 
-Data provided by CoinGecko
+## Repository
 
-On-chain data provided by GeckoTerminal
+```
+census/          pipeline: fetch, classify, metrics, trend, store, render, derived, recheck
+census/static/   browser code (check page, Solana helpers) and api/holdings.js
+labels/          fixed names, known official mints, labelled pairs, rubric, sampling
+data/derived/    the committed per-copy and per-name tables behind every claim
+tests/           Python and JavaScript tests
+CLAIMS.md        each headline, its file, its function and the count it rests on
+```
+
+Built for the Long Tail hackathon (CoinGecko x Superteam, Analytics track), starting 2 December 2026; the commit
+history shows the work.
