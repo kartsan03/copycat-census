@@ -86,6 +86,10 @@ test('wallet read failures do not become an empty balance result', async () => {
   await assert.rejects(S.walletAccounts(owner, S.DEFAULT_RPC, async () => ({ok: true, json: async () => ({owner: mint, accounts: []})})), /Invalid/);
   await assert.rejects(S.walletAccounts(owner, 'https://custom.test', async () => ({ok: true, json: async () => ({error: {}})})), /rejected/);
 });
+test('a network failure on the holdings function reads plainly, not as a raw error', async () => {
+  await assert.rejects(S.walletAccounts(owner, S.DEFAULT_RPC, async () => { throw new TypeError('Failed to fetch'); }),
+    {message: 'Wallet holdings unavailable. Try again or use your own RPC URL.'});
+});
 test('RPC serializes read parameters, preserves archival nulls and hides server echoes', async () => {
   const rpc = S.rpcClient('https://example.test', async (url, options) => {
     assert.equal(url, 'https://example.test');

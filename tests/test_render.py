@@ -414,3 +414,14 @@ class MethodAuditTests(unittest.TestCase):
         self.assertIn('2 labelled pairs refer to the coin under another ticker', page)
         self.assertNotIn('not measured yet', table(['A'], [['1']], 'Caption'))
         self.assertIn('not measured yet', table(['A'], [['–']], 'Caption'))
+
+
+class CreatorRoleTests(unittest.TestCase):
+    def test_wallet_in_both_roles_shows_both(self):
+        from census.render import role
+        pairs = [({}, {'mint': 'A', 'metrics': {'creator': 'W'}, 'launched_via': None}),
+                 ({}, {'mint': 'B', 'metrics': {'creator': 'X'}, 'launched_via': 'W'}),
+                 ({}, {'mint': 'C', 'metrics': {'creator': 'Y'}, 'launched_via': 'V'})]
+        self.assertEqual(role('W', pairs), 'creator and launch service')
+        self.assertEqual(role('V', pairs), 'launch service')
+        self.assertEqual(role('X', pairs), 'creator')

@@ -109,10 +109,13 @@
   async function walletAccounts(owner, url, transport = scope.fetch.bind(scope)) {
     publicKey(owner);
     if (url.trim() === DEFAULT_RPC) {
-      const response = await transport(`api/holdings?owner=${encodeURIComponent(owner)}`, {
-        method: 'GET', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
-        signal: AbortSignal.timeout(25000)
-      });
+      let response;
+      try {
+        response = await transport(`api/holdings?owner=${encodeURIComponent(owner)}`, {
+          method: 'GET', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
+          signal: AbortSignal.timeout(25000)
+        });
+      } catch (_) { throw new Error('Wallet holdings unavailable. Try again or use your own RPC URL.'); }
       if (response.status === 404 || response.status === 501) throw new Error('Wallet scan needs the deployed site or your own RPC URL.');
       if (!response.ok) throw new Error('Wallet holdings unavailable. Try again or use your own RPC URL.');
       const result = await response.json();

@@ -314,8 +314,14 @@ def creators_page(snapshot):
     if others:
         body += '<h2>Other resolved wallets</h2>' + table(['Wallet', 'Copies', 'Role', 'Explorer'], [
             (f' id="{esc(wallet)}"', [f'<span class="code">{esc(wallet)}</span>', number(len({row['mint'] for _, row in pairs if wallet in (creator_of(row), row.get('launched_via'))})),
-             'creator' if any(creator_of(row) == wallet for _, row in pairs) else 'launch service', explorer('account', wallet, 'Solscan')]) for wallet in others], 'Full addresses · observed roles')
+             role(wallet, pairs), explorer('account', wallet, 'Solscan')]) for wallet in others], 'Full addresses · observed roles')
     return body
+
+
+def role(wallet, pairs):
+    roles = [name for name, found in (('creator', any(creator_of(row) == wallet for _, row in pairs)),
+                                       ('launch service', any(row.get('launched_via') == wallet for _, row in pairs))) if found]
+    return ' and '.join(roles)
 
 
 def coverage_table(snapshot):
