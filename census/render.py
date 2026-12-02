@@ -117,11 +117,13 @@ def measured_usd(anchors, tier='lookalike'):
 
 
 def table(headers, rows, caption, ident=''):
-    result = []
+    result, dashes = [], False
     for row in rows:
         attrs, cells = row if isinstance(row, tuple) else ('', row)
+        dashes = dashes or any(cell == DASH for cell in cells)
         result.append('<tr' + attrs + '>' + ''.join('<td>' + quiet(cell) + '</td>' for cell in cells) + '</tr>')
-    return '<div class="table-scroll"' + (f' id="{esc(ident)}"' if ident else '') + '><table><caption>' + esc(caption) + ' · – not measured yet</caption><thead><tr>' + ''.join(
+    note = ' · – not measured yet' if dashes else ''
+    return '<div class="table-scroll"' + (f' id="{esc(ident)}"' if ident else '') + '><table><caption>' + esc(caption) + note + '</caption><thead><tr>' + ''.join(
         '<th scope="col">' + esc(title) + '</th>' for title in headers) + '</tr></thead><tbody>' + (
         ''.join(result) or f'<tr><td colspan="{len(headers)}">No observations available.</td></tr>') + '</tbody></table></div>'
 
@@ -327,9 +329,18 @@ def method_page(snapshot):
             ('Scored pairs', number(validation.get('labelled'))), ('True / false positives', f'{validation.get("tp", 0)} / {validation.get("fp", 0)}'),
             ('False negatives / true negatives', f'{validation.get("fn", 0)} / {validation.get("tn", 0)}'),
             ('Unsure / not retrieved', f'{validation.get("unsure", 0)} / {validation.get("unobserved", 0)}')]], 'Labelled, retrieved pairs only')
+        tiers = snapshot.get('validation_tiers', {})
+        rows = [[esc(name), esc(f'{result["tp"]} of {result["tp"] + result["fp"]}'), esc(percent(result.get('precision')))]
+                for name, result in (('Lookalike', tiers.get('lookalike')), ('Ticker share', tiers.get('ticker_share')))
+                if result and result.get('tp', 0) + result.get('fp', 0)]
+        if rows:
+            audit += table(['Tier', 'Labelled copies of the rule\'s copies', 'Precision'], rows, 'Precision per tier')
+        if validation.get('derivative'):
+            audit += (f'<p>{validation["derivative"]} labelled pairs refer to the coin under another ticker; '
+                      'they are outside the census by definition and not scored.</p>')
     limits = snapshot.get('coverage', {})
     return ('<div class="method"><h1>Method</h1><h2>Tier definitions</h2><p>A copy is an unlisted exact normalized ticker match. '
-    'Normalization lowercases and removes everything except ASCII letters and digits. Official listed Solana mints, the anchor’s own CoinGecko identity and hand-reviewed official overrides and tokens with the reason “bridge or wrapped name” are excluded. '
+    'Normalization lowercases and removes everything except ASCII letters and digits. Official listed Solana mints, the anchor’s own CoinGecko identity, listed overrides in labels/known_official.csv and tokens with the reason “bridge or wrapped name” are excluded. '
     'Near ticker matches are excluded from copy counts.</p><p><strong>Lookalike:</strong> the normalized token name matches the anchor name or ticker. '
     'Name normalization joins ASCII words and removes a final “token”, “coin” or “official” when there is more than one word. '
     '<strong>Ticker share:</strong> the ticker matches but the name differs. Missing tiers remain unknown; older snapshots are not reclassified here.</p>' + (
@@ -458,7 +469,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     snapshot = json.loads((args.snapshot / 'snapshot.json').read_text(encoding='utf-8'))
     if args.pairs.exists():
-        snapshot['validation'] = evaluate(snapshot['anchors'], read_pairs(args.pairs))
+        pairs = read_pairs(args.pairs)
+        snapshot['validation'] = evaluate(snapshot['anchors'], pairs)
+        snapshot['validation_tiers'] = {tier: evaluate(snapshot['anchors'], pairs, tier=tier)
+                                        for tier in ('lookalike', 'ticker_share')}
     render(snapshot, args.out)
     print('Static HTML, derived index and SVG written.')
     return 0

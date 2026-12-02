@@ -354,3 +354,21 @@ class RenderTests(unittest.TestCase):
             self.assertIn('How Solana is used', method)
             self.assertIn('keyless same-origin function', method)
             self.assertNotIn('derive associated accounts', method)
+
+
+class MethodAuditTests(unittest.TestCase):
+    def test_precision_per_tier_and_quiet_caption(self):
+        from census.demo import demo_snapshot
+        from census.render import method_page, table
+        snapshot = demo_snapshot()
+        snapshot['validation'] = {'labelled': 3, 'precision': .5, 'recall': 1.0, 'tp': 1, 'fp': 1, 'fn': 0, 'tn': 1,
+                                  'unsure': 0, 'unobserved': 0, 'derivative': 2}
+        snapshot['validation_tiers'] = {'lookalike': {'tp': 9, 'fp': 1, 'precision': .9},
+                                        'ticker_share': {'tp': 0, 'fp': 0, 'precision': None}}
+        page = method_page(snapshot)
+        self.assertIn('Precision per tier', page)
+        self.assertIn('9 of 10', page)
+        self.assertNotIn('Ticker share</td>', page)
+        self.assertIn('2 labelled pairs refer to the coin under another ticker', page)
+        self.assertNotIn('not measured yet', table(['A'], [['1']], 'Caption'))
+        self.assertIn('not measured yet', table(['A'], [['–']], 'Caption'))
