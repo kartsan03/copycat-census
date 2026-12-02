@@ -19,6 +19,14 @@ class LabelTests(unittest.TestCase):
         self.assertEqual((result['precision'], result['recall']), (.5, .5))
         self.assertEqual((result['unsure'], result['unobserved'], result['labelled']), (1, 1, 4))
 
+    def test_derivative_reported_not_scored(self):
+        anchors = [{'symbol': 'MUSE', 'candidates': [{'mint': 'A', 'classification': 'copy'},
+                                                     {'mint': 'B', 'classification': 'near'}]}]
+        labels = [{'anchor': 'MUSE', 'mint': 'A', 'label': 'copy', 'note': ''},
+                  {'anchor': 'MUSE', 'mint': 'B', 'label': 'derivative', 'note': 'BABYMUSE'}]
+        result = evaluate(anchors, labels)
+        self.assertEqual((result['tp'], result['fn'], result['derivative'], result['recall']), (1, 0, 1, 1.0))
+
     def test_no_labels_is_not_measured(self):
         result = evaluate(demo_snapshot()['anchors'], [])
         self.assertIsNone(result['precision'])

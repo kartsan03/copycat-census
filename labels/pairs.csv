@@ -1,1 +1,221 @@
 anchor,mint,label,note
+SEI,41F8uD5dZAbV3HLz3ob2Ue5Xei2nHjwsqz2QG5Tx8TRg,copy,name and symbol SEI = anchor ticker; not listed on CoinGecko
+MEME,Bb4jR951QtVjeFAYFLBYXDSMKjbTDroCLPbFLdd7pump,namesake,listed on CoinGecko as just-a-memecoin (different coin)
+STONK,CKgdzzmPQvGFV3MXJTKLYWuZNeaBy5cHMrSXnF9Zpump,namesake,listed on CoinGecko as useless-stonk (different coin)
+EVAA,DRCuBNyYNwXVnTcR5kA43v492NADmFNsZraSFbpmcXLB,copy,'EVAA Protocol-sol' = anchor name; CoinGecko lists EVAA on TON/BSC only https://www.coingecko.com/en/coins/evaa-protocol
+KNTQ,26bN7yPcyYUnzfk44tZUyw9HZznL8uYEtDBtjz9e5ECY,copy,name equals anchor name Kinetiq; not listed
+APT,BstUswE6f1dssPAcuL6BuWfSeZrkjLMKaoNoR28pbonk,namesake,different meme (Argentina Tornado); shares APT letters
+CASHCAT,4CP2m3GKdkqSjApDVbhqxPnbQo8KsC5XAtumeWTPVSXq,copy,name is the anchor ticker CASHCAT; not listed
+EUL,5MHhWtnZhKDj1WQobuZtk9Dhyb2G3YfTPMdcTFb3afEA,copy,'Euler Labs' is the anchor project's name; not listed
+STRK,STrKCYsswpFr4Wn49eMqdAarH8gjTbDycpUsGAt1XkL,namesake,crude STRK backronym; name unrelated to Starknet
+USELESS,5HGqW5QAiC8FkJEp8gGuVoyn9wuVwBeM1u4etfnVpump,derivative,'Baby Useless' derivative of anchor name; ticker BUseless; not listed [other ticker: BUseless]
+Bonk,oha3mwwm2tqWRouJ2KGUiz4Vz9FCRcPm1fApm87bonk,namesake,listed on CoinGecko as bonkyo (different coin)
+SI,qx4s7JsjZhquAGdqdh7vhC264NswN6z9e2ex9Bwpump,namesake,'Space Inu' is a different Inu meme; shares SI letters
+BUFFETT,EqQmMDzDkLW3QcXG4ehNuwv5NXimuxPnCMRxv9Aipump,copy,'BUFFETTCOIN' = anchor name; not listed; not a main BuffettCoin pool token
+JUP,JUPrJXKV6MyLkbFgZMDXPn7mYR4yqMNn5Pwg27zcyyG,copy,name/symbol JUP with vanity JUPr mint; anchor mint is JUPyiw...; not listed
+WLFI,5KLFMYjqqWSdXeoUebe39nG5WFDkarg8Gnf5tXBnbonk,copy,'We Literally Fuck Investors' backronym mocking World Liberty Financial; same ticker
+USELESS,GRFCHpy6Cdzj3VDRjpjd92fzVMrSCWT4Fhj4vVPmfp3F,copy,name equals anchor name USELESS COIN; not the anchor mint
+STRK,wSWSyYL3B9dadFVKJEejeF8NWust3y2mgpQmfC1pump,copy,'Strk.trade' built on anchor ticker STRK; same ticker; not listed
+EVAA,DY2dZS4ECnH1TiiUaddMVW29XchLr6C3hrLAHsozofEk,copy,name equals anchor ticker EVAA; not listed
+mihao,DyuPqjFbjYY59S3od4EshkTDvx56dpQvqbjabdwUpump,copy,'ni hai cat' one-letter play on anchor name ni hao cat
+Warren,5YhU5Bp7s8GkchCVqnfdJjLCLD3N3YqB7azbcaiYPgds,copy,'Warren Buffett' with anchor ticker WARREN; same Buffett-death wave; not listed
+STONK,367vunTZBux9UWLszoY9LUFKPBKgXmT1oMjiEjivRH1P,namesake,crude STONK backronym; name unrelated to anchor
+RITUAL,9BKsCtEMaMkH23aTmebn4YTg35PgSigmwwgyh4qupump,namesake,different meme (pump.fun cult); shares ticker ritual only
+TRUMP,HaP8r3ksG76PhQLTqR8FYBeNiQpejcFbQmiHbg787Ut1,namesake,"listed on CoinGecko as bridged-maga-wormhole (MAGA, a different coin)"
+TAO,GNSm3z7fc5BQKc14ghmxjES4QoDKAXqJfAQkymVhQADS,copy,name equals anchor ticker TAO; not listed
+INFINITE,28MrQbQyP1FaqXoQ48bAYnxMs73iRCSth2RTPh7Fpump,derivative,name equals anchor name FORTNITE INFINITE; not the anchor's main mint (daKZvB...) [other ticker: FNINFINITE]
+BLESS,PfpSobH9XEfaxbHB99589CXyY5U5bCTWwuJdNADajok,namesake,different meme ('blessing the trenches'); ticker blessing
+INFINITE,7i2vL1Hswvr6dvKg5e82z7xkmW4zt3rW2aa7UGVgpump,copy,'fornite infinite' misspelt anchor name; same ticker
+MONTRA,BnZ1fWKNER56fwLDuzLHydURCfTtBNkGr54zgbaAjuz,copy,name equals anchor name Montra; not listed
+INJ,4PnCxY2D413FH3NeTPyK69AH6KJ7K8VrzD3WGkWCpump,copy,'Inj proto' play on Injective Protocol; not the anchor mint
+SI,82ezhRLKdKwkSC9jkM3js1yf93VbmvLXNMPkBmompump,namesake,listed on CoinGecko as super-intelligence (different coin)
+INJ,DRAXGSc7yv1QPAwze4qbF1HVhdwQ9sxt8cSA13ANjnZv,copy,name equals anchor name Injective; not the CoinGecko-listed mint
+PENGU,2U4SrZMJfRkrvRMoPd7zBXC7hVqHSUDLokdgP1Xzjups,copy,name equals anchor name Pudgy Penguins; not the listed mint
+XLM,xKanHugM8bvDcwJZgNRxEgGF4HFd9pLtTbFAyjTo1nP,copy,name equals anchor ticker XLM; not listed
+mihao,Z5ijNneoDubKBEhzTumUgfm18m6PjUDred4gp7Xpump,copy,'mihao wif hat' play on anchor ticker mihao
+PENGU,FyLa2WwGBu6EkfkMj8Qve5t7TZqtLXzRLRGsJSkocBA,copy,name equals anchor name Pudgy Penguins; not the listed mint
+NEAR,6etbgFQaRdMYdFCsZmrF3U9MybiJRwCYj4sAKYN7z7jX,namesake,NearKat meerkat meme (CoinGecko nearkat-2 is another mint); not NEAR Protocol
+HYPE,HjrPnrFubnCskfhZGJ8vGm3dFesjLc995LZXZVcSb8rh,copy,'Huge Yams Perpetual Exchange' backronym invoking Hyperliquid's perp exchange
+APT,6uXDMoJsVZ6LZfZTGvyqtxH6cyqJ4P2qSDmcxZNfRg72,copy,name equals anchor name Aptos; not listed
+XMR,HgM3RD6jLB6SPGABpHKND4DrdJHy9DGpptGaTM1A5guD,copy,'XMR Faucet' names the anchor ticker; not listed
+SUI,BMeCpunE8UcXHxRbKRk4RDihPFUj6k7aAcosNY2W6Vj8,copy,'@SuiNetwork' is Sui's own handle; not listed
+FIGHT,GCYY1GQ6WqPSrjp5a5cqgtnVxnVGpK68jcjEKoncs9JG,namesake,different project 'Fight House'; ticker FIGHTHOUSE
+USELESS,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,official,mint equals CoinGecko-listed useless-3 Solana mint
+mihao,2HGEnSnjpbpakaqnbBW29robcvFKu593mt4VLjBJpump,copy,'Clapping Mihao' derivative of anchor ticker mihao
+BUFFETT,3C7MRu12seyiiwDR7x8diHbgTFv3wgujMcTw6xgZpump,namesake,Jan-2025 Buffett token; predates the Dec-2026 BuffettCoin anchor pools https://api.geckoterminal.com/api/v2/search/pools?query=BuffettCoin&network=solana
+INJ,EJBJLEMw9kmJQEoaqRveNBpnV75Xg5nuYUib3yvMKwpV,copy,name equals anchor name Injective; not the CoinGecko-listed mint
+EUL,CMTYwStU5hczs2dyZzmo2QF9ZjShgMrZ1PZextrbZvjy,copy,name equals anchor name Euler; not listed
+USELESS,Fw7ehKc2fJkRvbSnYopeqaqUwRPAdyc9ANMdD8QQHTt9,copy,name equals anchor name Useless Coin; not the anchor mint
+NEAR,6UtY9iTZMQQ5QZVrbzFnNaJntV7oySm9k97mvwnuZcxr,namesake,listed on CoinGecko as nearkat-2 (meerkat meme)
+BUFFETT,AUN8Yv6RBrN5ChrjiHkShVTrLRCi2jTXEewJ9zXAf4Uk,copy,name equals anchor name BuffettCoin; not listed
+ENA,EuiLQm2BL2BJGA6KaK4mTEM6w2e7BKveMSvhju6R8Y9P,copy,name equals anchor name Ethena; not the listed mint 72Qv...
+STONK,29wVoACa7VCsBBrhhB11BUuYiTe6Eb4HbzwTwqYRVfhz,namesake,crude STONK backronym; name unrelated to anchor
+MON,3k4YKrgKr72xiBZc11Q8vC8LUVW1qRr2aDP8P8XaHmzV,copy,name equals anchor name Monad; not listed
+SUI,3eLdTWwo8HcAK9pHzGe92DHKZAPuJUXqq9cBwApcjZjM,copy,'SUl' homoglyph of Sui (lowercase L); not listed
+FIGHT,7YnRNnAaWXqtjkm8xoGkGnKoFaGLkJnGv5JvT4v5QVmF,namesake,"'fight' launched 2025-06, before FIGHT's first pools (2026-01) https://www.geckoterminal.com/solana/tokens/8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU"
+STONK,DJCSf2ABReUPwN1w9AUKrcaweP1brsm1Xysgz2Dh48V7,copy,name equals anchor name STONK; not the anchor mint
+PENGU,8YWyaVyH3PpqCrHN6mbcKN8w7u58SCnwqb3Kpz7jxjYZ,copy,'Pengu Pengui' play on anchor ticker PENGU
+BLESS,vM8FtLvcC2gXjJfrEDJpXhHS5xM6WPD2CDAbr14pump,namesake,different meme ('Too Blessed'); predates the Bless token
+BLESS,5zdycb94vTZ5nbLggUsjL3Mk1Nz86wUkHjPJBobnLmk4,copy,name equals anchor name Bless; not the anchor mint
+PEPE,68AdCfRtrfjQV1iwNzwhNwUntCm4XQYQPCNKzXVxpump,copy,'Pepecoin' = anchor name + coin; not listed
+EUL,7ViGhSJHrpJpdeJzHGLZRZYLxdHfPR2PLRZ7NiNwKkU7,copy,'Euler Labs' is the anchor project's name; not listed
+HBAR,BqN3ANVtgxyXk9Hn4TVCU9zNAJUCArNEbVyo7wPFd2be,copy,name equals anchor name Hedera; not listed
+TRUMP,BKVPUFTaHZVaVSZWB9CCY1x5kQ7oEDiy57T7PHYepump,copy,'Trump Coin' names the anchor; not the listed mint
+EVAA,HYM2c3fRPxSYMg7o1445vEjVKmSkZ3GATNaV55w9m49H,copy,'evaa sol' = anchor name + sol; CoinGecko lists EVAA on TON/BSC only https://www.coingecko.com/en/coins/evaa-protocol
+MEME,2n4amttHhdAknDuWwmMHj3rn7r9x189VAgK7VKKtJTm4,copy,name equals anchor name Memecoin; not listed
+CLAUDIA,444sE6FHjVnDHdW3BczsgnuTKW4YZQMn3D16aaDWEzVB,copy,name equals anchor name Claudia; not the anchor mint
+mihao,4aqLBsqkhtGAoJig9jbWctYw485ji8x4TSP3Y5JTpump,derivative,'Black Friday Mihao' derivative of anchor ticker mihao [other ticker: BLACKMIHAO]
+MONTRA,EYZvLmCVKis9qd4DxPbyNd6oWeWyDpsjkC1ZkzGzpump,copy,'Montra Glich Infinite' contains anchor name; same ticker
+EUL,9RXYPZnFQZNTb8zS7HUviNZXEYH2yw1xKacG5qkHeatr,copy,name equals anchor name Euler; not listed
+mihao,C2DCLDarfkobyNuB7FxmCgTUzWeYbbzGQgN4eEPJpump,copy,name equals anchor name ni hao cat; not the anchor mint
+CLAUDIA,9U1QZ54hU6HkGmHHACdzMZCwmaD94azUAACjGWjW4frV,copy,name equals anchor name Claudia; not the anchor mint
+MEME,9gZ9zrSMfo8m5TgoCeSZTmUwSWGk7Lharc1KqcGvWCXy,copy,'A Meme Coin' = anchor name Memecoin with an article; generic
+PEPE,PE85tFDe19MhGLE7FrJEEEiFWPFsD2Zr16dGkhWgmQh,copy,name equals anchor name Pepe; not listed
+XMR,FAUcThHnG5srGis1gzcppqFhkYpSQHkjyH1oyqwz7xMr,copy,'XMR Faucet' names the anchor ticker; not listed
+ENA,258nB824VpSWyULE8xXjRDuGFkJg84iMKdxKCZmcU1Ln,copy,name equals anchor name Ethena; not the listed mint 72Qv...
+EUL,FG1addq8nRn6WRsqJakcm8un8paPb1hMHEZmgSi728fu,derivative,name equals anchor name Euler; ticker EULER; not listed [other ticker: EULER]
+FIGHT,J9Q53Kqh2221a6vmRjJYXJbuxGBwB1J62vD6StF9pump,namesake,Trump slogan 'FIGHT FIGHT FIGHT'; not the Fight.ID token
+APT,7PWwg6z5kDCegtqweTu8BxMy1VmBfgDnRLwogheMpump,namesake,different name 'Aputeus'; shares APT letters
+INJ,6uFeUVZP68p1u7VHE74jygmurJFTZbFp1Y99edUhnNG9,copy,'INJ Lounge' built on anchor ticker INJ; not listed
+XMR,6AMwpemZ2JP4zAgToZcPbppxJPfRAxMDckFWhGdetGuT,copy,name equals anchor name Monero; not listed
+WLFI,Cq16t8jRSxtQDcPyANothLYemBDkN6SVKjqSDZ99pump,copy,name equals anchor name World Liberty Financial; not the listed mint
+BLESS,A1t2UviBYwyfYZDJyKY2W6Td8ritgsCriUDuNaAQN49S,official,mint equals CoinGecko-listed bless-2 Solana mint
+KNTQ,9mwbyCifBd7yL9etmBMJ93AmkuNV7NR1Hr4qRw2vtfV5,copy,name equals anchor name Kinetiq; not listed
+SUI,7WmTQbAL4M54umYjiraZLaiMFtnjVBiNdq9wowsXenY4,copy,name equals anchor name Sui; not listed
+WLFI,vWGUw7QzXmAuRQpVttJDfacoNQzMVMVGvZBhTDbQazE,copy,'WLFIUSDT' is the anchor ticker as a trading pair; not listed
+NEAR,Essx2Hgerr4LmHsB6Ggp7AcTEgE9NDVKMQioyBLWtkbB,copy,name equals anchor name NEAR Protocol; not listed
+BUFFETT,G5wowzLH7L1T8sJsFKViwi6T3Z9wz3WomGRQrAYyqg67,copy,'RIP Warren Buffett' with ticker BUFFETT; same Buffett-death meme as anchor
+EVAA,6QaoWtLBnQMBx25PJp35QwWau2c8uTQHN79N7p9Wudxe,copy,name equals anchor name EVAA Protocol; CoinGecko lists no Solana mint
+BERA,DcHhVhnijEZseGrGSvfmD4HncMFsxGbDxLU7C9sXpump,namesake,different name 'BrixERA'; shares BERA letters
+BLESS,8Q9xTJuEUT6vSTwBtP6dwu3msBzt3GXXjLBZGSUgQ6sV,namesake,different phrase ('Bless Be Dei'); shares BLESS
+HYPE,98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g,official,Wormhole Bridged HYPE per CoinGecko https://www.coingecko.com/en/coins/wormhole-bridged-hype
+CLAUDIA,HJ8kbB8XRxmWXsvDsxHexmtkSe6wcBeTcnUMk5XPLSWG,copy,'Claudia Voice' contains anchor name; same ticker
+SEI,JC41RjyFAcwbGkaEP7MdMAJicWZVBxrQvdR8U6caL2zJ,copy,'SeiNetwork' is the anchor's network name; not listed
+ENA,5V6U5Gmqiy2DbxVn4HA1erNeDMjmXaPrUyCXfCg5pump,copy,'Ethena Labs' is the anchor project's name; not listed
+STRK,6YzsPHVDDTieWoWtxwNFA3GZxHjtfWMvmtT7AGSiKMjt,copy,name equals anchor ticker STRK; not the listed mint
+XLM,4emYe8ruBAEmKDYpL9vrhqK3RZr2PdnqUF6qTZgmouUh,copy,'Stellar Lumens' is XLM's full name; not listed
+NEAR,KFKfFbSADBAA8H87VUxSEJ1PgeuK5TV9oubtsCVpump,namesake,'The End is' (near) phrase; not NEAR Protocol
+MON,JAuN3RKZR9KSKdmBCH83VXGmTvkbobuLrawZ5G3upump,namesake,listed on CoinGecko as monk-2 (different coin)
+CLAUDIA,AHCBVx357RHVfW95oWPhFxdi2t8rEL5hLJcduxfgpump,copy,'Baby Claudia' derivative of anchor name; same ticker
+Warren,EBTHcm5hHkQJEZAaF6VqU3ZFcqq7N8gMhq6uiWqy8J6D,copy,name equals anchor name Warren Currency; not the main mint (A1Afer...)
+HYPE,FrrPbeBcdhDpmLQsZGDpdumWkgLqwAUb7DCD5s9rWhvo,copy,name equals anchor ticker HYPE; not listed
+STONK,ARj5E2kv47fTTkPXFdrDgQoSQQmBNXsDz4X1SMsfqAU7,copy,name equals anchor name STONK; not the anchor mint
+WLFI,AUki8ZKNUQQX25TNygfHpa32JRWyW6nMrWk7YGHwpump,copy,'Wurld Liburtee Finunshal' play on World Liberty Financial
+STRK,Dg2CFXEanKuyarybuJMSCQCCokvs6ZNR5N2Uh6AYkQLD,copy,'StarkNet Token' names the anchor; not the listed mint
+SI,94pXrLXzX7jMM9WfrySknrcCnYhLa2J8XpPA5S8bpump,copy,name equals anchor name Super Inu; not the anchor mint
+MON,BsNrBd6dNHkEuBUTrtZAYbgUjA2vewfRVUSyZp3a97Qv,copy,name equals anchor name Monad; not listed
+MONTRA,8EZBvACojCt5XBWtjqaqUUeASJrBcMY8ZvoPnD5NFPfQ,copy,name equals anchor name Montra; not listed
+mihao,2XMnqoJM2MBZxWWLvJkYzsDGGYjMyd1FccZy2GqJpump,copy,name equals anchor name ni hao cat; not the anchor mint
+ZEC,37Go886EJWUuR9wmqojRtrxyenHS16Tf85z1g5bkmH18,copy,name 'ZEC' + Chinese 'surge'; names anchor ticker; not listed
+PEPE,PEPEctkXt7qtvDfjqAGYUvfBtyrpG5MBxLTggmhHRhy,copy,'SUPER PEPE' play on anchor name Pepe; not listed
+TRUMP,4eMSkB936JD58btiKbWexx752iZQGQsfa6PrA7X3pump,copy,'TRUMPPPP' play on anchor ticker TRUMP; not listed
+MONTRA,4UShLA1UBMMxiTqnWwodnMw8yCnGitVHRxsPmzsBpump,copy,'Montra Pad' built on anchor name; same ticker
+WLFI,6UZSZ2ZWSSuLB6Lw5CLoeEmFjncxtE2BJA2wF3LFyzPM,copy,name equals anchor ticker WLFI; not the listed mint
+CASHCAT,A8DoWZhDqomGqs94kB9c8tQEqNTc7Bxc1rvREMa56eDq,copy,'ROBINHOOD ORIGINAL NAME' is Cash Cat's own narrative https://www.kucoin.com/news/flash/cashcat-surges-1700-on-robinhood-chain-driven-by-old-name-narrative
+ZEC,DdBxqtbwSUqnBWsTsXJafPy82ZafAofD3sXFkS4L8GoQ,copy,name equals anchor name Zcash; not the listed mint
+TRUMP,GqgKqbYZsJWVENVsW1xABAWf6SaqVyti93NKaop9B99d,copy,name 'Trump' names the anchor; not the listed mint
+KNTQ,3C82o3doGZtACiNsgcykEmpSK9UkRQVzMnDmcvjspump,copy,'Kinetiq Governance Token' names the anchor; not listed
+KNTQ,8x2mXt8vYYbjBUcjZ17F17ZASibeFKG1CGhzvnQWpump,copy,'Kinetiq Governance Token' names the anchor; not listed
+RITUAL,RboVE5bePDZ2uRA8mS2jBJfMByXZqBqepjndprHi2MT,copy,name equals anchor name Ritual; not listed
+STRK,EbhHEQY5qDgkYtCeMN7Eoii5VDWKSL9VXwKbNd2oR3jC,copy,'StarkNet Token' names the anchor; not the listed mint
+SEI,9vAKijNK8WgEvYSTTpqF6stZPZ9FHhSqMvs8vyoppump,copy,'sei is live' refers to Sei; same ticker
+BERA,9KsmMieZoJdanxnfiYLMhYxRzERk5S7s1GbPC8NSrcFq,copy,name is the anchor ticker bera; not listed
+PEPE,FapHHLT2Log3nX1RQynuYbTWPx5kwxswaJuYLxiwy8ir,copy,name equals anchor name Pepe; not listed
+HYPE,8pn9NPks7bwGzMC3SCDGj94wfLu2ysmVA7NTj4SUpump,namesake,crude HYPE backronym; name unrelated to Hyperliquid
+ZEC,7Grfv8fUpa7BSnTdVckqEUTiuwKtYwQHS1Eq2D6xXPJa,copy,'ZECUSD' is the anchor ticker as a pair; not listed
+BLESS,Fyi72eQeJsH7xgPGPQ2y3swTXegp8yjTPhn8Aars7Rzd,namesake,different phrase ('Bless Their Hearts'); shares BLESS
+TRUMP,TMPKzJfNTHAUYz7QsaB51pb6Dap5diwTxbUDksj7n8G,copy,name TRUMP with vanity TMP mint; not the listed mint
+DRV,BCCN9yCgmAgvREqweeGg4gd1UFb1SJdaRcqi7duNdG5K,copy,name equals anchor name Derive; CoinGecko lists no Solana DRV
+SEI,GdQsJgsjhSczmSqMSFwA4a7qLRKUBA8mSvz39sMipump,copy,name equals anchor ticker SEI; not listed
+CASHCAT,4roX6Jk1a5xfDUjcBFxspkJ4pNavF4vNdR2LjZosUDss,copy,name equals anchor name Cash Cat; not listed
+ENA,9tAAP5svJP8oYtLeKkDoJfPF576zZzGnbCiTbWGcNks5,copy,'Ethena Labs' is the anchor project's name; not listed
+HBAR,5UtmfYjV3Srz8LQB9z2vmBsBVfgfvfNoJi8Tfy64pump,namesake,crude HBAR backronym; name unrelated to Hedera
+MON,8WVEAxKc7H8kYXz6zrBq1M7aBL3kKCB5o756dxaJpump,namesake,different name 'MONEYY' (ticker MONY); not Monad
+FIGHT,Gkrg8xJCqQxDonLjd18eUYwut1ZixgMSWXyzu8Bapump,copy,name equals anchor name FIGHT; launched after FIGHT's 2026-01 pools
+CLAUDIA,FvemkE2rFrsk1Mr1tq7dXk44pdh6nmGN9X8LAxVRpump,namesake,"launched 2025-08, 14 months before the Claudia anchor mint (2026-10)"
+BERA,7ntTNK3wdSRvjbAmwu9UENMRUCfYgctWMPBkL3rPpump,namesake,'dumdum bera' bear meme; 'bera' slang may or may not mean Berachain [pass 2: namesake; resolved namesake]
+XMR,5tjpu9tzbY6TCUKiAuPLonceDQtCNsoWo1YRaHS1pump,unsure,'XMRPAD' launchpad named after XMR; different ticker; not clearly Monero
+CLAUDIA,Aqg169X8UpEXzokCZJUZYkLi3rg2y5GLCcUc8Lmcpump,derivative,'Baby Claudia' derivative of anchor name; ticker BABYCLAUDIA [other ticker: BABYCLAUDIA]
+XMR,83pdFoh15wzjcv2VogwpSfTnfC12k1ehpMBJwtHooVWc,copy,"meme claiming '$XMR on Solana'; no bridge, not listed https://www.geckoterminal.com/solana/tokens/83pdFoh15wzjcv2VogwpSfTnfC12k1ehpMBJwtHooVWc"
+INJ,3yvK6WWww1moF3qx3UvHngZCHy9kRCVd9Jva8tRrpump,namesake,'THE MIN INJECTOR' different meme; ticker INJECTOR
+APT,Fo1uFfDPCGn9cJRT3U6bEDcUyB3AyRumfpnn3RM54W1r,copy,name equals anchor name Aptos; not listed
+ZEC,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,official,mint equals anchor's CoinGecko-listed omnibridge-bridged-zcash-solana mint
+CASHCAT,2JatZCaMFaRc4uCbMNEvcJBJNJ76PwhzgFTHvcqhU7d6,copy,'Cashcat on CNY' play on anchor name; same ticker
+PEPE,2W3z2wc931uWieisNhYfHryozg31J8QXz6YGgbxqJHGv,copy,'Pepewifhat' play on anchor name Pepe; same ticker
+SI,J5h8bqFW7tncH2LM3ZvFxd1kZV2AJ4rq44Puc1sGpump,namesake,different name 'MEKU SI'; ticker MEKUSI
+TAO,9oU199KvpY3kmtmsEXpzvVv33YKGZUxAAbzfhuuXyBpm,copy,name equals anchor name Bittensor; not listed
+INFINITE,9SRkEQd6uNK8Nfm7m4H1DjNaQUGbkTqtfhhk6v59EDYx,copy,'Infinite Season 1' Fortnite-season play; 12 min after anchor pool https://www.geckoterminal.com/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or
+XLM,y1ubmSSpFMHBU94kvivbTNsReZYQNhcCp3ndrLim8vJ,copy,name equals anchor ticker XLM; not listed
+Warren,3GD5gzucokEtGr3PXYjWwkMFdRJhz5xNqDnweoZZWMKB,copy,name equals anchor name Warren Currency; not the main mint (A1Afer...)
+Bonk,4MiUpGuVjMcrVzw4pDuWhsyewYaspwomZtcwE1sapump,copy,name equals anchor name BONK; not the listed mint
+BERA,J8n5sPhc5vT1eoCjNXsmvMi4mrnf53iYnRssLZnGpump,copy,name is the anchor ticker bera; not listed
+BLESS,7w2Zcy18wroBhZfBH6uy7KP9wwR47LozpryFf8uQ7hbX,copy,name equals anchor name Bless; not the anchor mint
+MEME,B9m8GMhZZUaecm5ZKfucyRg8nJM53Bbz7ftWQAhkZUQB,namesake,different meme (cat) 'A MEME CAT'; shares MEME
+INFINITE,4DbnjwjzFA2mhSayZXNZZqVaSCkNZVFcL5yMSbbZpump,copy,name equals anchor name Fortnite Infinite; not the anchor's main mint
+Bonk,FaTFtBEGaCzXWJEZajNuK5KAGkbDX59yTq9urdi7bonk,copy,name equals anchor name bonk; not the listed mint
+SUI,4pkwBs3jf6KA3gVZy3V35rJFLcbcXtTM8oiETGh2iDPQ,copy,name equals anchor name Sui; not listed
+CATE,89x86Bx9rLGgrchyHw3S3avmykVKUEVsy2o9rrA1wYkP,copy,'Catecoin (cate.meme)' = anchor name; 30 holders; main Catecoin is Ai66LH...pump https://www.geckoterminal.com/solana/tokens/89x86Bx9rLGgrchyHw3S3avmykVKUEVsy2o9rrA1wYkP
+CLAUDIA,AzoGAW8TZMi2QQ3AGFNxeXFBSG12TVjv8otE41iwEvFp,copy,'Claudia Grok Companinion' contains anchor name; same ticker
+MEME,HiwXbQcsrQvFwT7FDv3pJ1fcEUTJj1nx3X5s8rbLTRiX,copy,name is the anchor ticker meme; not listed
+PEPE,2Xn4cBcrksaBMMxw8EbwuxY7iG8HUiZx1XEiCXQsGeSo,namesake,listed on CoinGecko as maga-pepe (different coin)
+RITUAL,BnTCDynAg2Abham1zcepfoxhD1y8E4oiFZvdFStNpump,copy,name equals anchor name Ritual; not listed
+MEME,B44TbuUWovUATg1PxbWihtMGJMiy7hncLfBLYNFnpump,namesake,different meme (cat) 'MEMECAT BY MEME DEV'
+HYPE,7JyoYZC6DMFtCjx3CPKLwHTsGdRPvpM64YKqi7BpRtZK,copy,name equals anchor name Hyperliquid; not listed
+HBAR,5XvCVmV8DbBXUwbwLYMPgou8SuhsWyeeJyCWKdDrpump,namesake,crude HBAR backronym; name unrelated to Hedera
+TRUMP,65k3by1XW9pP48LMSbuFMQvnL5raUqq6xYaVssQKbonk,derivative,'Trump Rage' names Trump; ticker TRUMPAGE; not listed [other ticker: TRUMPAGE]
+WLFI,WLFinEv6ypjkczcS83FZqFpgFZYwQXutRbxGe7oC16g,official,mint equals CoinGecko-listed world-liberty-financial Solana mint
+FIGHT,AEddBgtY6ufRFVoKKgaEQhrg46CADXS45D8xZ9N9pump,namesake,different project 'FightCloud'; not the Fight.ID token
+EUL,9FowWkJNqJtMHMgYvoHeGUvFrdCiCyibV8bcSe2Cg3fR,copy,name equals anchor ticker EUL; not listed
+Warren,2bubaLxrQ3pWzWf9YzazpNod6hQMx9Vo3CAiBLn4pump,copy,'Warren Dollar' play on anchor name Warren Currency
+INFINITE,B3AQ9AS6kMjkXytKTdzZ12wk47TJVKWDSZT1F3pZpump,namesake,different meme 'Infinite beam'; no Fortnite reference
+NEAR,CaXTqfNTMA91eVpeU1hhCnLiAZFVL22tyGtrCPvuHyuX,copy,name equals anchor name NEAR Protocol; not listed
+CATE,7wMwuNXeuwCVwSwxdAA7Hud6Tig2CEogmxu8erTHLxRx,copy,'CATE APE' built on anchor name Cate; same ticker
+TRUMP,EgDh5GnAoHv7iMpTpD4FP69YXERVTrfDDBY5YT7WpKwa,copy,'Trumpcoin' names the anchor; not the listed mint
+ZEC,4xnXRrAiwrzdBEVyt66kR5npmTj1W57UWj5hgDNrc89t,unsure,'Zecky' may be a pet form of ZEC; ticker ZECKY
+NEAR,CASXhrqgVGm2YE3eVtuuPvcL61FKrP9UYgnBGnmgkgSC,namesake,gibberish name; shares NEAR ticker only
+TAO,FrUq895tGHk8qYaYEzsHU9V1Z7GK37nTZF8JoEx5pump,namesake,crude TAO backronym; name unrelated to Bittensor
+Bonk,5T9B3hYUQfRxntizWFZj74JS6D7Z2CFQi9VuKmXLbonk,derivative,'BONKish' play on anchor name Bonk [other ticker: BONKish]
+XMR,58KeF9nzFaN7BK1mLbMJdMeLVwbqTbrjTDQJu321DNgx,copy,name equals anchor name Monero; not listed
+SI,EcUzasPDnJx7kecaCg9hyXDryfXRx5enSvhujj97bonk,copy,name equals anchor name Super Inu; not the anchor mint
+Bonk,FtTYJirrQsifNEiwv1TjSjymkQW9qNvqkQ4Tdnnpbonk,namesake,crude BONK backronym; name unrelated to Bonk
+Bonk,9BHz84EPUJ85k32jJ2FZsoDV3yS3DViRpRdT1sAgbz5T,namesake,crude BONK backronym; name unrelated to Bonk
+ENA,DrSvk6ikum6mooMHYXof9A27bKjk2b9MFUpsvMiMqDPg,namesake,different meme (Shima Enaga bird); ticker ENAGA
+TAO,DvyyAbL4cVroqBZRwYmpXDRc68kgWagoEyrjkMPZiXgZ,namesake,'The Anthropic Order' acronym TAO; not Bittensor
+Bonk,1sE6h66Tcw3LEF6kRouLkNVkJLugdgvZ1wNta89bonk,copy,'Bonk's Adventure' names the anchor's dog; same ticker
+XTEN,3MnvpVcush15XgEm3h26TQ3NR6C41ogYpiZF2oyUxmhv,copy,name equals anchor name; 28 holders; CoinGecko lists Extended only on Arc https://www.coingecko.com/en/coins/extended-2
+EVAA,5G4zr11KuUykQsGXFfuT1RpWmCG6BfKCj99zNhfJ45KK,copy,'EVAA Infrastructure' play on anchor name; same ticker
+SUI,2oKUgtTfMJFygYSNSSmtLbifC1gPQcQQjcGgyBpKpump,namesake,different meme 'Suilama' (llama); shares SUI ticker
+STONK,8BJptYrKvTojv5JbMpgyfJ8jwjJHwuau4t5NeQaJfNpY,namesake,crude STONK backronym; name unrelated to anchor
+SEI,5r5tEkxUEJ8LRJojaLeoJiEa8ctUQd7JpJLS7A5Apump,namesake,'Super Elon Inu' acronym SEI; not Sei
+MEME,4ZTyC6wEaUx8xpdKZF7t4aPfQ5qesbys9D7oYET5fDji,namesake,different project 'AI Encylopedia of Memes'; ticker Mememory
+PENGU,4KANBUozWtTAkTqnGdyhD1aDpgTcybTjLSpAChVUrgQ3,copy,'Little Pengu' derivative of anchor ticker PENGU
+CASHCAT,CZSmwPzKGJrCcDoMr8RyDasJtsSuKVq7DUCSJ6ytpump,copy,'1 cashcat & a dream' play on anchor name; same ticker
+ENA,CjfBXiGXK2JSrirB3QjzAnBBCE2ow1zL4orfEzHRAN5F,copy,'Ethena Labs' is the anchor project's name; not listed
+SUI,CmRWGQAdDgDb7dPyDqUZNagLg2s4hn9tUeEiyFfiQgjZ,namesake,listed on CoinGecko as sui-depin (different coin)
+XTEN,6m67Wfs2Gp8YYmV9PkzaJ61ynnGhTwiytrRsbdappump,copy,name equals anchor name Extended; not listed
+HBAR,AczdkRrJq37kCL4JRj8pR3eLNT3ZNv2mUE2p4xqktwjk,copy,name equals anchor name Hedera; not listed
+Warren,5DXfh6W8MazS2k334e8hYC6FDRXvzUwtJW7eUbDGpump,namesake,Sept-2026 Buffett meme; predates Warren Currency's Dec-2026 pools https://api.geckoterminal.com/api/v2/search/pools?query=Warren%20Currency&network=solana
+WLFI,3bvQZX5Sm5m2gQHFJba9YVpPbvG3zwQ1xFxNCBB7bonk,derivative,'WLFI Debit Card' refers to WLFI; ticker WLFICARD [other ticker: WLFICARD]
+JUP,DScww7mFEEwVreC3CsFofrnWNfYe8og2GTBpC2s6jkYb,unsure,"'Jupiter 2011' (ticker Jupiter); reference unclear, maybe not the exchange"
+PENGU,hsAgiRGvqBD5GeZxed9iDKpvFpwiq7iL7REjsB8pump,namesake,listed on CoinGecko as copper-penguin (different coin)
+ENA,72QvBVwpxqmheEPfaCwWSWqEFsUy3rhWt6JhQBMNTwD1,official,mint equals CoinGecko-listed ethena Solana mint
+Warren,E2uoUdsiWEJhpme9GmxY8N2KcdFs3djB1ye4qqyWpump,copy,name equals anchor name Warren Currency; not the main mint (A1Afer...)
+NEAR,BYPsjxa3YuZESQz1dKuBw1QSFCSpecsm8nCQhY5xbU1Z,official,Allbridge NEAR in Solana token list (coingeckoId near) https://raw.githubusercontent.com/solana-labs/token-list/main/src/tokens/solana.tokenlist.json
+SUI,EF4Pu279xFZEh6pibwYgKdDYD46h7GcJEn5GcebQuioP,copy,name equals anchor name Sui; not listed
+mihao,4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump,official,mint equals CoinGecko-listed ni-hao-cat-2 mint
+FIGHT,KMnDBXcPXoz6oMJW5XG4tXdwSWpmWEP2RQM1Uujpump,namesake,listed on CoinGecko as fight (different coin; 2024 launch)
+INJ,1NJMqVM4PadjuzYmeB7zV7q7DV8oB3ExaQCd9x6KsLz,official,mint equals CoinGecko-listed injective-protocol Solana mint
+CLAUDIA,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,official,mint equals CoinGecko-listed claudia-2 mint
+APT,GxTeN5M3aTGXRg7YA2hkd5ZGDrrSmaWBraZJtUwkpump,namesake,different meme 'ARGENTINA SKELETON'; ticker Aptango
+CATE,GTTQ4ChkFoHQnJgyyxCyig5JBsL4kj4bA6GoEP2J1Xq7,copy,name equals anchor name Catecoin; not the main Catecoin mint
+SI,4Zq3i2yAyA6SZbvECSFG8jn9T1pBHqNbJwXRMkZ9gYmz,namesake,'Sensitive Inu' different Inu meme; shares SI
+CATE,7T9451NHaQvC2JBmf8ZK7r5ZrbJQFA52jC3mnSuuEfK7,copy,name equals anchor name Catecoin; not the main Catecoin mint
+XMR,FXJawzLyiGhs4pJns6z9o667TqJrUoSX3LRPurraUCPQ,copy,name equals anchor name Monero; not listed
+BLESS,sVx937N8163oXxTUuQzzNXEkyd3T7hmeMZzz2AvcL68,copy,'Bless Token' = anchor's own token name; not the anchor mint
+XLM,3TMNczzo5fi7dwBN3SMz3kGm6vGXXwL7yfcw9tjspump,namesake,'X Language Model' AI meme; not Stellar
+INFINITE,FhVJdH3oWRakDyfocQ8zH2TsbWnNAyQrC4zheruZpump,copy,name equals anchor name Fortnite Infinite; not the anchor's main mint
+DRV,HBuRKZW5ztyGiYYBPnk7bfDPuUHPAvv7xq6dxYSf4zs9,copy,name equals anchor name Derive; CoinGecko lists no Solana DRV
+BUFFETT,4WoecU47iswHYaq4cpiraN7ChfGjpZZAdbjkkMETpump,copy,name equals anchor name BuffettCoin; not listed
+RITUAL,YBQch5EJ5btEiQB89DkxEKyr8YnuMdBVdpHRoUdpump,namesake,'riual' misspelt generic word (2024); may not mean Ritual network [pass 2: namesake; resolved namesake]
+STRK,BKc7Rx2yxzT7eFJq9gKxFuC6JuGmKAhoaoRMNgcgpump,namesake,different name 'Stratum'; shares STRK
+ZEC,9sTcbeo5edvvvGpb1JwyBPCiBnNL28zbijp1QD1aivxd,namesake,'Zero Effort Coin' acronym ZEC; not Zcash

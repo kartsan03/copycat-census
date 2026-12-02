@@ -8,7 +8,8 @@ from pathlib import Path
 from .classify import normalize
 
 FIELDS = ['anchor', 'mint', 'label', 'note']
-LABELS = {'copy', 'official', 'namesake', 'unsure'}
+# 'derivative' refers to the coin under another ticker (BABYCLAUDIA): outside the census by definition.
+LABELS = {'copy', 'official', 'namesake', 'unsure', 'derivative'}
 
 
 def read_pairs(path):
@@ -24,7 +25,7 @@ def read_pairs(path):
         for row in reader:
             row = {field: (row.get(field) or '').strip() for field in FIELDS}
             if row['label'] and row['label'] not in LABELS:
-                raise ValueError('Pair label must be copy, official, namesake, unsure, or blank.')
+                raise ValueError('Pair label must be copy, official, namesake, unsure, derivative, or blank.')
             key = (normalize(row['anchor']), row['mint'])
             if not key[0] or not key[1] or key in seen:
                 raise ValueError('Pair CSV has an empty or duplicate anchor/mint pair.')
@@ -42,7 +43,7 @@ def evaluate(anchors, labels, tier=None):
     outside_tier = {(normalize(anchor['symbol']), row['mint'])
                     for anchor in anchors for row in anchor.get('candidates', [])
                     if tier is not None and row.get('tier') != tier}
-    tp = fp = fn = tn = unsure = unobserved = labelled = 0
+    tp = fp = fn = tn = unsure = derivative = unobserved = labelled = 0
     for row in labels:
         if (normalize(row['anchor']), row['mint']) in outside_tier:
             continue
@@ -50,6 +51,9 @@ def evaluate(anchors, labels, tier=None):
             continue
         if row['label'] == 'unsure':
             unsure += 1
+            continue
+        if row['label'] == 'derivative':
+            derivative += 1
             continue
         key = (normalize(row['anchor']), row['mint'])
         if key not in predicted:
@@ -68,7 +72,7 @@ def evaluate(anchors, labels, tier=None):
     return {'precision': tp / (tp + fp) if tp + fp else None,
             'recall': tp / (tp + fn) if tp + fn else None,
             'tp': tp, 'fp': fp, 'fn': fn, 'tn': tn,
-            'labelled': labelled, 'unsure': unsure, 'unobserved': unobserved,
+            'labelled': labelled, 'unsure': unsure, 'derivative': derivative, 'unobserved': unobserved,
             'scope': 'Labelled, retrieved candidate pairs only; not global discovery recall.'}
 
 
