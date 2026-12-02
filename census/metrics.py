@@ -21,6 +21,16 @@ def money(amount):
     return float(amount.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
 
 
+# A buy's USD amount is trusted only when it was paid in SOL or a dollar stablecoin; a pool quoted in a thin token
+# could otherwise report an inflated amount. Other buys still count as buys, with no USD amount.
+PRICED_QUOTES = frozenset({
+    'So11111111111111111111111111111111111111112',   # wrapped SOL
+    'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',  # USDC
+    'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',  # USDT
+    'USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB',   # USD1
+})
+
+
 def trade_observations(trades, launch_time, now, mint=None):
     """Keep wallet aggregates privately so a recovered creator needs no trade refetch."""
     launch = parse_time(launch_time)
@@ -64,6 +74,9 @@ def trade_observations(trades, launch_time, now, mint=None):
         if kind == 'buy':
             counts['buys'] += 1
             amount = dollars(attr.get('volume_in_usd'))
+            paid_in = attr.get('from_token_address')
+            if mint and paid_in and paid_in not in PRICED_QUOTES:
+                amount = None
             if amount is None:
                 counts['missing_usd'] += 1
             else:

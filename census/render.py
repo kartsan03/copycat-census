@@ -380,6 +380,7 @@ def method_page(snapshot):
         'Any sell, even a partial sell, removes a wallet from the no-sell set. USD kept sums reported buy volumes for buyers with no sell in that window. '
         'It is buy-side exposure, not economic loss or a current balance. Transfers, later sells, bots, linked wallets and other venues can change the interpretation.</p>'
         '<p>Only mature, fully paginated windows with valid timestamps, wallets and directions contribute to measured USD. '
+        'Only buys paid in SOL, USDC, USDT or USD1 carry a USD amount; a buy paid in another token counts as a buy with no amount, so a thinly traded quote token cannot inflate the sum. '
         'Missing buy amounts are omitted, so USD can be a lower bound on observed buy volume. Empty trade pages, page caps, young windows and errors are unknown, not zero. '
         'The highlighted “no sells seen in the first 48 h” flag requires a complete window, a known creator, at least five non-creator buys and zero sells. It does not test whether selling is possible.</p>'
         '<p>pump.fun creator resolution reads bytes 49–81 of the bonding-curve account. Otherwise the oldest available successful transaction’s fee payer is a proxy. '

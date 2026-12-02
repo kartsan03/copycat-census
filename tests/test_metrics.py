@@ -76,6 +76,15 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(result['missing_buy_usd'], 4)
         self.assertEqual(result['stuck_buyer_usd'], 1.23)
 
+    def test_buy_usd_trusted_only_when_paid_in_sol_or_a_dollar_stablecoin(self):
+        sol, meme = 'So11111111111111111111111111111111111111112', 'ThinQuote111111111111111111111111111111pump'
+        rows = [trade(1, 'A', usd='5', from_token_address=sol, to_token_address='Copy'),
+                trade(2, 'B', usd='9000000', from_token_address=meme, to_token_address='Copy')]
+        result = trade_metrics(rows, LAUNCH, 'Creator', now=NOW, mint='Copy')
+        self.assertEqual((result['buyers'], result['stuck_buyers']), (2, 2))
+        self.assertEqual(result['missing_buy_usd'], 1)
+        self.assertEqual(result['stuck_buyer_usd'], 5)
+
     def test_invalid_wallet_or_time_invalidates_coverage(self):
         result = trade_metrics([trade(1), trade(2, timestamp='not-a-date'), trade(3, wallet='')], LAUNCH, 'Creator', now=NOW)
         self.assertIsNone(result['stuck_buyer_usd'])

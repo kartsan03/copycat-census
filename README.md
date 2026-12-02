@@ -105,9 +105,12 @@ In the browser (the check page):
 - **USD kept** sums the buys of buyers who sold nothing in that window. It is money put in and not taken out within
   48 hours, not a loss and not a current balance. It is too high when a buyer sold on a venue the trade feed does
   not cover, moved the tokens and sold from another wallet, or is the creator under another address. It is too low
-  when a buy has no USD amount. Windows that are open, partly paged or failed are unknown, never zero.
+  when a buy has no USD amount. Only buys paid in SOL, USDC, USDT or USD1 carry a USD amount, so a pool quoted in a
+  thinly traded token cannot inflate the sum. Windows that are open, partly paged or failed are unknown, never zero.
 - **"No sells seen in the first 48 h"** needs a closed, fully paged window, a known creator, at least five buys by
   others and zero sells. It does not test whether selling is possible.
+- **Labels are mine.** Tier, coverage, creator role and the flags are this project's own labels, computed from
+  CoinGecko and Solana data. None of them is a CoinGecko field.
 - **Creators** from a fee payer are a proxy: a fee payer can be a launch tool or a sponsor. Shared wallets show
   shared launches, not shared owners.
 - **Wallets** are shown with counts and roles only. Nothing here says why anyone launched a token.
@@ -162,5 +165,7 @@ tests/           Python and JavaScript tests
 CLAIMS.md        each headline, its file, its function and the count it rests on
 ```
 
-Built for the Long Tail hackathon (CoinGecko x Superteam, Analytics track), starting 2 December 2026; the commit
-history shows the work.
+## Built during the hackathon
+
+Everything here was made for the Long Tail hackathon (CoinGecko x Superteam, Analytics track), which opened on
+1 December 2026. The first commit is from 2 December 2026, and the commit history shows the work.
