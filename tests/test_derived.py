@@ -1,0 +1,437 @@
+"""Small invented derived rows and responses; no captured API data."""
+
+import base64
+import contextlib
+import io
+import json
+import os
+import tempfile
+import unittest
+from datetime import timedelta
+from pathlib import Path
+from unittest.mock import patch
+
+from census import derived, recheck
+from census.common import iso, write_json
+from census.fetch import FetchError, RPC_DEFAULT
+from census.metrics import trade_metrics
+from census.solana import PUMP, b58encode
+from fixtures import LAUNCH, NOW, trade
+
+
+def copy_row(anchor='ALFA', mint='MintA', tier='lookalike', **values):
+    row = dict.fromkeys(derived.COPY_FIELDS)
+    row.update(snapshot_date='2026-12-02', anchor=anchor, mint=mint, tier=tier,
+               anchor_listed_on_coingecko=True, anchor_has_listed_solana_mint=False, token_name='Alfa', launch_time=LAUNCH,
+               creator='Creator', creator_method='fee_payer', coverage='not_fetched')
+    row.update(values)
+    return row
+
+
+def anchor_row(symbol='ALFA', **values):
+    row = dict.fromkeys(derived.ANCHOR_FIELDS)
+    row.update(symbol=symbol, name='Alfa', listed_on_coingecko=True, has_listed_solana_mint=False,
+               sources='fixed', search_status='exhausted', search_pages=2)
+    row.update(values)
+    return row
+
+
+def pair(mint, label, anchor='ALFA'):
+    return {'anchor': anchor, 'mint': mint, 'label': label, 'note': ''}
+
+
+class TemporaryTests(unittest.TestCase):
+    def setUp(self):
+        Path('/tmp/ptC').mkdir(exist_ok=True)
+        folder = tempfile.TemporaryDirectory(dir='/tmp/ptC')
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name)
+
+    def call(self, function, args):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = function(args)
+        return status, output.getvalue()
+
+
+class DerivedTests(TemporaryTests):
+    def snapshot(self):
+        metric = trade_metrics([trade(1)], LAUNCH, 'Creator', now=NOW)
+        candidates = [{'mint': 'MintA', 'name': 'Alfa', 'tier': 'lookalike',
+                       'classification': 'copy', 'launch_time': LAUNCH, 'metrics': metric,
+                       'creator_method': 'fee_payer', 'creation_signature': 'Signature',
+                       'launched_via': 'Service', 'pool': 'PrivatePool', 'price': 'PrivatePrice'},
+                      {'mint': 'MintB', 'name': 'Another Alfa', 'tier': 'ticker_share',
+                       'classification': 'copy', 'metrics': trade_metrics([], LAUNCH, now=NOW,
+                                                                       complete=False, reason='not_fetched')},
+                      {'mint': 'Wrapped', 'name': 'Wrapped Alfa', 'classification': 'official',
+                       'official_reason': 'bridge or wrapped name'},
+                      {'mint': 'Near', 'classification': 'near'}]
+        return {'date': '2026-12-02', 'anchors': [{'symbol': 'ALFA', 'name': 'Alfa', 'official_mints': [],
+                'sources': ['fixed', 'trending searches'], 'first_selected': '2026-12-01',
+                'search_status': 'exhausted', 'search_pages': 2, 'candidates': candidates,
+                'trend': {'t0': LAUNCH, 'trend_status': 'open', 'tiers': {
+                    'lookalike': {'before_per_day': 1, 'after_per_day': 2, 'after_hours_observed': 24}}}}],
+                'repeat_creators': [{'creator': 'Creator', 'rate': {'high_volume': False}}],
+                'high_volume_launchers': [{'wallet': 'Service'}]}
+
+    def test_export_whitelist_unknowns_booleans_and_deduplication(self):
+        snapshot = self.snapshot()
+        snapshot['anchors'][0]['candidates'].append(snapshot['anchors'][0]['candidates'][0])
+        rows = derived.copy_rows(snapshot)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(set(rows[0]), set(derived.COPY_FIELDS))
+        self.assertFalse(rows[0]['creator_high_volume'])
+        self.assertTrue(rows[0]['launched_via_high_volume'])
+        self.assertEqual(rows[0]['stuck_buyer_usd'], 10)
+        self.assertIsNone(rows[1]['creator'])
+        for field in ('buyers', 'buys', 'sells', 'stuck_buyers', 'stuck_buyer_usd', 'no_sells_seen_48h'):
+            self.assertIsNone(rows[1][field])
+        path = self.path / 'copies.csv'
+        derived.write_csv(path, derived.COPY_FIELDS, rows)
+        saved = derived.read_csv(path, derived.COPY_FIELDS)
+        self.assertEqual(saved[0]['creator_high_volume'], 'false')
+        self.assertEqual(saved[0]['launched_via_high_volume'], 'true')
+        self.assertEqual(saved[1]['stuck_buyer_usd'], '')
+        self.assertNotIn('PrivatePool', path.read_text())
+        self.assertNotIn('PrivatePrice', path.read_text())
+
+    def test_unmeasured_usd_and_flags_stay_blank_even_with_partial_counts(self):
+        for status in ('trade_page_cap', 'immature', 'window_open', 'not_fetched', 'no_trades_seen'):
+            cells = derived.metric_cells({'coverage': status, 'window_complete': False,
+                                          'buyers': 3, 'stuck_buyer_usd': 20, 'no_sells_seen_48h': True})
+            self.assertIsNone(cells['stuck_buyer_usd'])
+            self.assertIsNone(cells['no_sells_seen_48h'])
+        self.assertEqual(derived.metric_cells({'coverage': 'trade_page_cap', 'buyers': 3})['buyers'], 3)
+
+    def test_anchor_export_includes_names_without_copies(self):
+        snapshot = self.snapshot()
+        snapshot['anchors'].append({'symbol': 'BETA', 'name': 'Beta', 'official_mints': ['Listed'],
+                                    'candidates': [], 'search_status': 'not_started'})
+        rows = derived.anchor_rows(snapshot)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['sources'], 'fixed; trending searches')
+        self.assertEqual(rows[0]['lookalike_after_hours_observed'], 24)
+        self.assertIsNone(rows[0]['ticker_share_before_per_day'])
+        self.assertTrue(rows[1]['has_listed_solana_mint'])
+        self.assertIsNone(rows[1]['search_pages'])
+
+    def test_h1_filters_tier_and_reports_unknown_listing(self):
+        rows = [copy_row(), copy_row(mint='MintB'), copy_row('BETA', 'MintC'),
+                copy_row('GAMMA', 'MintD', anchor_has_listed_solana_mint='true'),
+                copy_row('DELTA', 'MintE', anchor_has_listed_solana_mint=''),
+                copy_row('EPSILON', 'MintF', tier='ticker_share')]
+        value = derived.other_chain_lookalikes(rows)
+        self.assertEqual((value['copies'], value['anchors'], value['listing_unknown']), (3, 2, 1))
+        self.assertEqual(value['top_anchors'], [{'anchor': 'ALFA', 'copies': 2}, {'anchor': 'BETA', 'copies': 1}])
+
+    def test_h2_distinct_anchors_mints_signatures_and_high_volume_exclusion(self):
+        rows = [copy_row(creator='Repeat', creation_signature='Sig'),
+                copy_row('BETA', creator='Repeat'), copy_row('GAMMA', mint='MintB', creator='Repeat'),
+                copy_row(creator='Service', creator_high_volume='true'),
+                copy_row('BETA', creator='Service'), copy_row('BETA', creator='unknown'),
+                copy_row(creator=None)]
+        value = derived.repeat_creators(rows)
+        self.assertEqual(value['wallets'], 1)
+        self.assertEqual(value['top_wallet'], {'creator': 'Repeat', 'anchors': ['ALFA', 'BETA', 'GAMMA'],
+                                              'copies': 2, 'creation_signatures': 1})
+        self.assertEqual(value['rate_unknown_creators'], 1)
+
+    def test_h3_launcher_role_and_global_wallet_flags(self):
+        rows = [copy_row(launched_via='Service', launched_via_high_volume='true'),
+                copy_row(mint='MintB', creator='Service', creator_high_volume=''),
+                copy_row(mint='MintC', creator_high_volume='false'),
+                copy_row(mint='MintD', creator=None)]
+        value = derived.high_volume_launchers(rows)
+        self.assertEqual((value['wallets'], value['copies'], value['share']), (1, 2, .5))
+        self.assertEqual(value['volume_unknown_copies'], 1)
+
+    def test_h4_open_final_and_unknown_rates(self):
+        anchors = [anchor_row(trend_status='open', lookalike_before_per_day='1',
+                              lookalike_after_per_day='3', lookalike_after_hours_observed='12'),
+                   anchor_row('BETA', trend_status='final', lookalike_before_per_day='2',
+                              lookalike_after_per_day='1', lookalike_after_hours_observed='72'),
+                   anchor_row('GAMMA', trend_status='open', lookalike_before_per_day=''),
+                   anchor_row('DELTA', trend_status='trending_at_record_start')]
+        value = derived.trend_bursts([], anchors)
+        self.assertEqual((value['bursts'], value['measured_anchors'], value['eligible_anchors']), (1, 2, 3))
+        self.assertEqual(value['anchors'][0]['before_hours'], 168)
+        self.assertIsNone(value['anchors'][2]['before_per_day'])
+
+    def test_h5_exact_decimal_sum_zero_unknown_and_empty_windows(self):
+        rows = [copy_row(coverage='complete', stuck_buyer_usd='0.10'),
+                copy_row(mint='MintB', coverage='complete', stuck_buyer_usd='0.20'),
+                copy_row(mint='MintC', coverage='no_trades_seen'),
+                copy_row(mint='MintD', coverage='trade_page_cap', stuck_buyer_usd='100'),
+                copy_row(mint='MintE', tier='ticker_share', coverage='complete', stuck_buyer_usd='0')]
+        value = derived.usd_kept_lookalike(rows)
+        self.assertEqual(value['lookalike'], {'usd_kept': .3, 'measured': 2, 'total': 4, 'no_trades_seen': 1})
+        self.assertEqual(value['ticker_share']['usd_kept'], 0)
+        self.assertIsNone(derived.usd_kept_lookalike([copy_row()])['lookalike']['usd_kept'])
+
+    def test_h6_known_false_is_in_denominator_blank_is_not(self):
+        rows = [copy_row(no_sells_seen_48h='true'), copy_row(mint='MintB', no_sells_seen_48h='false'),
+                copy_row(mint='MintC', no_sells_seen_48h=''),
+                copy_row(mint='MintD', tier='ticker_share', no_sells_seen_48h=False)]
+        self.assertEqual(derived.no_sells_seen(rows), {'lookalike': {'true': 1, 'known': 2, 'total': 3},
+                                                     'ticker_share': {'true': 0, 'known': 1, 'total': 1}})
+
+    def test_h7_labels_evaluator_with_missing_pairs_and_unscored_labels(self):
+        rows = [copy_row(mint='A'), copy_row(mint='B'), copy_row(mint='C', tier='ticker_share'),
+                copy_row(mint='D', tier='ticker_share'), copy_row(mint='E'), copy_row(mint='F')]
+        pairs = [pair('A', 'copy', '$Al-fa'), pair('B', 'namesake'), pair('C', 'copy'),
+                 pair('D', 'official'), pair('E', 'derivative'), pair('F', ''),
+                 pair('MissingPositive', 'copy'), pair('MissingNegative', 'official'), pair('Uncertain', 'unsure')]
+        value = derived.tier_precision_recall(rows, pairs=pairs)
+        self.assertEqual(value['precision']['lookalike'], {'value': .5, 'copy': 1, 'negative': 1, 'scored': 2})
+        self.assertEqual(value['precision']['ticker_share']['value'], .5)
+        self.assertEqual((value['recall'], value['found'], value['labelled_copies']), (2 / 3, 2, 3))
+        self.assertEqual((value['unsure'], value['derivative'], value['blank'], value['absent_pairs']), (1, 1, 1, 3))
+        self.assertEqual(value['labelled'], 6)
+
+    def test_h8_exhaustive_coverage_and_searches(self):
+        statuses = ['complete', 'no_trades_seen', 'trade_page_cap', 'window_open', 'immature',
+                    'not_fetched', 'trades_unavailable', 'missing_launch', 'repeated_cursor']
+        rows = [copy_row(mint=str(index), coverage=status,
+                         creator_method='bonding_curve' if index == 0 else 'fee_payer' if index == 1 else 'unknown')
+                for index, status in enumerate(statuses)]
+        anchors = [anchor_row(), anchor_row('BETA', search_status='search_page_cap'),
+                   anchor_row('GAMMA', search_status='daily_cap')]
+        value = derived.coverage(rows, anchors)
+        self.assertEqual(value['copies'], 9)
+        self.assertEqual(value['creators'], {'curve': 1, 'fee_payer': 1, 'unknown': 7})
+        self.assertEqual(value['windows'], {'complete': 1, 'no_trades_seen': 1, 'page_cap': 1,
+                                            'open': 2, 'unavailable': 4})
+        self.assertEqual(value['names'], {'total': 3, 'fully_searched': 1, 'page_capped': 1, 'other': 1})
+
+    def test_empty_claims_have_unknown_rates_and_usd(self):
+        summary = derived.summarize([], [], [])
+        self.assertEqual(len(summary['claims']), 8)
+        self.assertIsNone(summary['claims']['H3']['value']['share'])
+        self.assertIsNone(summary['claims']['H5']['value']['lookalike']['usd_kept'])
+        self.assertIsNone(summary['claims']['H7']['value']['recall'])
+        self.assertIn('0 of 0 lookalike copies measured', summary['claims']['H5']['count'])
+
+    def test_cli_exports_then_claims_can_be_regenerated_without_snapshot(self):
+        source = self.path / 'snapshot'
+        out = self.path / 'derived'
+        labels = self.path / 'pairs.csv'
+        claims = self.path / 'CLAIMS.md'
+        write_json(source / 'snapshot.json', self.snapshot())
+        derived.write_csv(labels, ['anchor', 'mint', 'label', 'note'], [pair('MintA', 'copy')])
+        args = ['--out', str(out), '--pairs', str(labels), '--claims', str(claims)]
+        self.assertEqual(self.call(derived.main, ['--snapshot', str(source)] + args)[0], 0)
+        summary = json.loads((out / 'summary.json').read_text())
+        self.assertEqual(summary['claims']['H5']['value']['lookalike']['usd_kept'], 10)
+        self.assertEqual(summary['claims']['H5']['value']['ticker_share']['usd_kept'], None)
+        for claim_id, function, _ in derived.HEADLINES:
+            self.assertIn('| ' + claim_id + ' |', claims.read_text())
+            self.assertEqual(summary['claims'][claim_id]['function'], function.__name__)
+            self.assertTrue(summary['claims'][claim_id]['definition'])
+            self.assertTrue(summary['claims'][claim_id]['count'])
+        before = claims.read_text()
+        (source / 'snapshot.json').unlink()
+        self.assertEqual(self.call(derived.main, args)[0], 0)
+        self.assertEqual(claims.read_text(), before)
+        self.assertEqual(self.call(recheck.main, ['--derived', str(out), '--pairs', str(labels)])[0], 0)
+
+    def test_csv_errors_and_missing_labels_do_not_produce_claims(self):
+        path = self.path / 'bad.csv'
+        for text in ('wrong,headers\n', 'a,b\n1\n', 'a,b\n1,2,3\n'):
+            path.write_text(text)
+            with self.assertRaises(ValueError):
+                derived.read_csv(path, ['a', 'b'])
+        self.assertEqual(self.call(derived.main, ['--pairs', str(self.path / 'missing')])[0], 1)
+
+
+class FakeClient:
+    def __init__(self, result=None, account=None):
+        self.result = result or {'data': [trade(1)], 'complete': True, 'reason': None}
+        self.account = account
+        self.requests = []
+
+    def now(self):
+        return NOW
+
+    def cg(self, path, **params):
+        self.requests.append((path, params))
+        if isinstance(self.result, Exception):
+            raise self.result
+        return {'data': self.result['data'], 'meta': {}}
+
+    def rpc(self, method, params):
+        self.requests.append((method, params))
+        if isinstance(self.account, Exception):
+            raise self.account
+        return {'value': self.account}
+
+
+class RecheckTests(TemporaryTests):
+    def files(self):
+        copies = [copy_row()]
+        anchors = [anchor_row()]
+        pairs = [pair('MintA', 'copy')]
+        derived.write_csv(self.path / 'copies.csv', derived.COPY_FIELDS, copies)
+        derived.write_csv(self.path / 'anchors.csv', derived.ANCHOR_FIELDS, anchors)
+        derived.write_csv(self.path / 'pairs.csv', ['anchor', 'mint', 'label', 'note'], pairs)
+        write_json(self.path / 'summary.json', derived.summarize(copies, anchors, pairs))
+        return ['--derived', str(self.path), '--pairs', str(self.path / 'pairs.csv')]
+
+    def test_pass_prints_all_eight_claims(self):
+        status, output = self.call(recheck.main, self.files())
+        self.assertEqual(status, 0)
+        self.assertEqual(len(output.splitlines()), 8)
+        for claim_id, _, _ in derived.HEADLINES:
+            self.assertIn('PASS ' + claim_id + ' ', output)
+
+    def test_fail_for_changed_csv_value(self):
+        args = self.files()
+        derived.write_csv(self.path / 'copies.csv', derived.COPY_FIELDS, [copy_row(tier='ticker_share')])
+        status, output = self.call(recheck.main, args)
+        self.assertEqual(status, 1)
+        self.assertIn('FAIL H1 expected ', output)
+        self.assertIn(' got ', output)
+        self.assertIn('PASS H8 ', output)
+
+    def test_fail_for_changed_or_missing_summary_claim(self):
+        args = self.files()
+        path = self.path / 'summary.json'
+        summary = json.loads(path.read_text())
+        summary['claims']['H8']['value']['copies'] = 999
+        del summary['claims']['H4']
+        write_json(path, summary)
+        status, output = self.call(recheck.main, args)
+        self.assertEqual(status, 1)
+        self.assertIn('FAIL H8 expected ', output)
+        self.assertIn('FAIL H4 expected ', output)
+
+    def test_missing_or_malformed_input_fails(self):
+        args = self.files()
+        (self.path / 'anchors.csv').unlink()
+        self.assertEqual(self.call(recheck.main, args)[0], 1)
+        self.assertEqual(self.call(recheck.main, ['--pairs', str(self.path / 'missing')])[0], 1)
+        (self.path / 'summary.json').write_text('[]')
+        derived.write_csv(self.path / 'anchors.csv', derived.ANCHOR_FIELDS, [])
+        self.assertEqual(self.call(recheck.main, args)[0], 1)
+
+    def test_live_without_key_exits_two_before_any_network(self):
+        with patch.dict(os.environ, {}, clear=True), patch.object(recheck, 'LiveClient') as client:
+            status, output = self.call(recheck.main, ['--live', '2'])
+        self.assertEqual(status, 2)
+        self.assertIn('needs COINGECKO_API_KEY', output)
+        client.assert_not_called()
+
+    def test_live_seed_closed_windows_and_distinct_mints(self):
+        rows = [copy_row(mint='Mint' + str(index), **derived.metric_cells(
+                    trade_metrics([trade(1)], LAUNCH, 'Creator', now=NOW))) for index in range(5)]
+        rows += [copy_row('BETA', mint='Mint0'), copy_row(mint='Young', launch_time=iso(NOW - timedelta(hours=47))),
+                 copy_row(mint='Missing', launch_time='')]
+        outputs = []
+        for _ in range(2):
+            client = FakeClient()
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                status = recheck.live_recheck(rows, 3, 42, client)
+            self.assertEqual(status, 0)
+            self.assertEqual(len(client.requests), 3)
+            for _, params in client.requests:
+                self.assertEqual(params['to'] - params['from'], 48 * 3600)
+            outputs.append(output.getvalue())
+        self.assertEqual(outputs[0], outputs[1])
+        self.assertIn('seed=42 requested=3 eligible=5 sampled=3', outputs[0])
+        self.assertEqual(outputs[0].count('LIVE match'), 3)
+
+    def test_other_chain_lookalikes_leave_out_unlisted_names(self):
+        rows = [copy_row('ALFA', mint='A'), copy_row('MEMEPOOL', mint='B', anchor_listed_on_coingecko=False),
+                copy_row('SOLCOIN', mint='C', anchor_has_listed_solana_mint=True)]
+        value = derived.other_chain_lookalikes(rows)
+        self.assertEqual((value['copies'], value['anchors']), (1, 1))
+        self.assertEqual(value['top_anchors'], [{'anchor': 'ALFA', 'copies': 1}])
+
+    def test_live_samples_only_measured_windows(self):
+        client = FakeClient()
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = recheck.live_recheck([copy_row(mint='Unmeasured')], 1, 0, client)
+        self.assertEqual(status, 0)
+        self.assertEqual(client.requests, [])
+        self.assertIn('eligible=0 sampled=0', output.getvalue())
+
+    def test_live_lists_metric_differences_including_unknown_to_measured(self):
+        row = copy_row(**derived.metric_cells(trade_metrics([trade(1)], LAUNCH, 'Creator', now=NOW)))
+        row['buyers'] = '8'
+        row['stuck_buyer_usd'] = ''
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = recheck.live_recheck([row], 1, 0, FakeClient())
+        self.assertEqual(status, 1)
+        self.assertIn('LIVE differs ALFA MintA', output.getvalue())
+        self.assertIn('buyers expected=8.0 got=1.0', output.getvalue())
+        self.assertIn('stuck_buyer_usd expected=unknown got=10.0', output.getvalue())
+
+    def test_live_pump_curve_creator_and_role_exclusion(self):
+        # A generated base58 address with the pump suffix, not a captured mint.
+        mint = '1' * 29 + 'pump'
+        wallet = b58encode(bytes([7]) * 32)
+        account = {'owner': PUMP, 'data': [base64.b64encode(b'\0' * 49 + bytes([7]) * 32).decode(), 'base64']}
+        trades = [trade(1, wallet=wallet), trade(2, wallet='Service'), trade(3)]
+        metric = trade_metrics(trades, LAUNCH, wallet, now=NOW, exclude={'Service'})
+        row = copy_row(mint=mint, creator=wallet, creator_method='bonding_curve', launched_via='Service',
+                       **derived.metric_cells(metric))
+        client = FakeClient({'data': trades}, account)
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = recheck.live_recheck([row], 1, 0, client)
+        self.assertEqual(status, 0)
+        self.assertEqual(client.requests[0][0], 'getAccountInfo')
+        self.assertIn('LIVE match', output.getvalue())
+        row['creator'] = 'OldCreator'
+        with contextlib.redirect_stdout(output):
+            status = recheck.live_recheck([row], 1, 0, FakeClient({'data': trades}, account))
+        self.assertEqual(status, 1)
+        self.assertIn('curve creator expected=OldCreator got=' + wallet, output.getvalue())
+
+    def test_live_unavailable_checks_are_never_matches_or_error_echoes(self):
+        client = FakeClient(FetchError('private-response-marker'), FetchError('private-response-marker'))
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = recheck.live_recheck([copy_row(mint='1' * 29 + 'pump', coverage='complete')], 1, 0, client)
+        self.assertEqual(status, 1)
+        self.assertIn('curve creator check unavailable', output.getvalue())
+        self.assertIn('trade window check incomplete', output.getvalue())
+        self.assertNotIn('private-response-marker', output.getvalue())
+        self.assertNotIn('LIVE match', output.getvalue())
+
+    def test_live_transport_is_fresh_public_and_reads_key_per_request(self):
+        requests = []
+
+        def opener(request, timeout):
+            requests.append(request)
+            return io.BytesIO(json.dumps({'result': {}} if request.data else {}).encode())
+
+        client = recheck.LiveClient(cache=self.path / 'cache', opener=opener, now=lambda: NOW,
+                                    sleep=lambda delay: None, monotonic=lambda: 0, retries=0)
+        with patch.dict(os.environ, {'COINGECKO_API_KEY': 'invented-key-one',
+                                    'SOLANA_RPC_URL': 'https://private.invalid/invented-secret'}, clear=True):
+            client.cg('/same')
+            os.environ['COINGECKO_API_KEY'] = 'invented-key-two'
+            client.cg('/same')
+            client.rpc('getAccountInfo', ['Invented', {'encoding': 'base64'}])
+        self.assertEqual(len(requests), 3)
+        headers = [{key.lower(): value for key, value in request.header_items()} for request in requests[:2]]
+        self.assertEqual(headers[0]['x-cg-pro-api-key'], 'invented-key-one')
+        self.assertEqual(headers[1]['x-cg-pro-api-key'], 'invented-key-two')
+        self.assertEqual(requests[2].full_url, RPC_DEFAULT)
+        for path in (self.path / 'cache').glob('*'):
+            self.assertNotIn('invented-key', path.read_text())
+            self.assertNotIn('invented-secret', path.read_text())
+
+    def test_live_cli_dispatch_and_temporary_cache_cleanup(self):
+        args = self.files()
+        with patch.dict(os.environ, {'COINGECKO_API_KEY': 'invented-key'}), \
+                patch.object(recheck, 'LiveClient') as client, \
+                patch.object(recheck, 'live_recheck', return_value=0) as live:
+            status, _ = self.call(recheck.main, args + ['--live', '3', '--seed', '19'])
+        self.assertEqual(status, 0)
+        self.assertEqual(live.call_args.args[1:3], (3, 19))
+        self.assertFalse(Path(client.call_args.kwargs['cache']).exists())

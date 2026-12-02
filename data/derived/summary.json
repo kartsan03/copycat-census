@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "claims": {
+    "H1": {
+      "value": {
+        "copies": 916,
+        "anchors": 21,
+        "top_anchors": [
+          {
+            "anchor": "XLM",
+            "copies": 159
+          },
+          {
+            "anchor": "CASHCAT",
+            "copies": 142
+          },
+          {
+            "anchor": "XMR",
+            "copies": 118
+          }
+        ],
+        "listing_unknown": 0,
+        "lookalike_copies": 1639
+      },
+      "definition": "Lookalike pairs of coins CoinGecko lists with no Solana address (issued on other chains); top three.\n    Unlisted names (memes that trended only as a pool) are not other-chain coins and are left out.",
+      "function": "other_chain_lookalikes",
+      "files": [
+        "copies.csv"
+      ],
+      "statement": "916 lookalikes of 21 coins CoinGecko lists with no Solana address; top: XLM (159), CASHCAT (142), XMR (118).",
+      "count": "1639 of 1639 listing statuses known"
+    },
+    "H2": {
+      "value": {
+        "wallets": 26,
+        "top_wallet": {
+          "creator": "CJYNMqDZcDwDshCSRgBmtDJmgzdvE5AejmvP918w51iL",
+          "anchors": [
+            "BUFFETT",
+            "Bonk",
+            "CLAUDIA",
+            "SI"
+          ],
+          "copies": 7,
+          "creation_signatures": 7
+        },
+        "eligible_creators": 329,
+        "rate_unknown_creators": 303
+      },
+      "definition": "Known creators spanning at least two anchors, excluding wallets flagged high-volume in either role; unknown rates remain eligible. Copies and signatures count distinct mints.",
+      "function": "repeat_creators",
+      "files": [
+        "copies.csv"
+      ],
+      "statement": "26 repeat creator wallets. Top wallet CJYNMqDZcDwDshCSRgBmtDJmgzdvE5AejmvP918w51iL: 4 anchors (BUFFETT, Bonk, CLAUDIA, SI), 7 distinct mints, 7 with creation signatures.",
+      "count": "329 eligible creators; 303 have unknown volume"
+    },
+    "H3": {
+      "value": {
+        "wallets": 165,
+        "copies": 325,
+        "total_copies": 2314,
+        "share": 0.1404494382022472,
+        "volume_unknown_copies": 1909
+      },
+      "definition": "Wallets flagged high-volume as creator or launched-via; share of all anchor/mint pairs listing one in either role.",
+      "function": "high_volume_launchers",
+      "files": [
+        "copies.csv"
+      ],
+      "statement": "165 high-volume launcher wallets; 325 of 2314 copies (14.04%) list one in either role.",
+      "count": "405 of 2314 volume statuses known"
+    },
+    "H4": {
+      "value": {
+        "anchors": [],
+        "eligible_anchors": 0,
+        "measured_anchors": 0,
+        "bursts": 0
+      },
+      "definition": "Open/final anchors: lookalike copies/day in the 168 hours before t0 versus up to 72 hours after; compare only known rates and report hours observed.",
+      "function": "trend_bursts",
+      "files": [
+        "anchors.csv"
+      ],
+      "statement": "0 anchors have higher rates after t0.",
+      "count": "0 of 0 eligible anchors measured"
+    },
+    "H5": {
+      "value": {
+        "lookalike": {
+          "usd_kept": null,
+          "measured": 0,
+          "total": 1639,
+          "no_trades_seen": 0
+        },
+        "ticker_share": {
+          "usd_kept": null,
+          "measured": 0,
+          "total": 675,
+          "no_trades_seen": 0
+        }
+      },
+      "definition": "Per tier, sum USD kept by buyers who did not sell in complete first-48-hour windows. Blank USD is excluded; no-trades windows are counted separately, never dollar zeroes. Counts are anchor/mint pairs.",
+      "function": "usd_kept_lookalike",
+      "files": [
+        "copies.csv"
+      ],
+      "statement": "lookalike: USD kept by buyers who did not sell not measured yet; 0 had no trades seen; ticker_share: USD kept by buyers who did not sell not measured yet; 0 had no trades seen.",
+      "count": "0 of 1639 lookalike copies measured; 0 of 675 ticker_share copies measured"
+    },
+    "H6": {
+      "value": {
+        "lookalike": {
+          "true": 0,
+          "known": 0,
+          "total": 1639
+        },
+        "ticker_share": {
+          "true": 0,
+          "known": 0,
+          "total": 675
+        }
+      },
+      "definition": "Per tier, true no-sells-seen-48h flags out of known flags; blanks excluded. The existing metric requires a complete nonempty 48-hour window, known creator, at least five buys and zero sells after role exclusions.",
+      "function": "no_sells_seen",
+      "files": [
+        "copies.csv"
+      ],
+      "statement": "lookalike: 0 of 0 known flags show no sells seen in 48 h; ticker_share: 0 of 0 known flags show no sells seen in 48 h.",
+      "count": "lookalike: 0 of 1639 flags known; ticker_share: 0 of 675 flags known"
+    },
+    "H7": {
+      "value": {
+        "precision": {
+          "lookalike": {
+            "value": 0.9777777777777777,
+            "copy": 88,
+            "negative": 2,
+            "scored": 90
+          },
+          "ticker_share": {
+            "value": 0.5888888888888889,
+            "copy": 53,
+            "negative": 37,
+            "scored": 90
+          }
+        },
+        "recall": 1.0,
+        "found": 141,
+        "labelled_copies": 141,
+        "labelled": 209,
+        "unsure": 3,
+        "derivative": 8,
+        "blank": 0,
+        "absent_pairs": 40,
+        "total_pairs": 220
+      },
+      "definition": "Precision per tier on copy versus namesake/official labels; recall across either tier over all labelled copies. Absent pairs predict negative. Unsure, derivative and blank labels are reported, never scored; this is not global discovery recall.",
+      "function": "tier_precision_recall",
+      "files": [
+        "copies.csv",
+        "labels/pairs.csv"
+      ],
+      "statement": "lookalike precision 97.78% (88/90); ticker_share precision 58.89% (53/90); either-tier recall 100.00% (141/141).",
+      "count": "209 scored of 220 pairs; 3 unsure, 8 derivative, 0 blank; 40 absent predict negative"
+    },
+    "H8": {
+      "value": {
+        "copies": 2314,
+        "creators": {
+          "curve": 344,
+          "fee_payer": 396,
+          "unknown": 1574
+        },
+        "windows": {
+          "complete": 0,
+          "no_trades_seen": 0,
+          "page_cap": 45,
+          "open": 756,
+          "unavailable": 1513
+        },
+        "names": {
+          "total": 41,
+          "fully_searched": 6,
+          "page_capped": 35,
+          "other": 0
+        }
+      },
+      "definition": "All anchor/mint pairs: creator resolution by curve/fee payer/unknown; windows complete/no trades/page cap/open/unavailable; all anchors fully searched/page capped/other.",
+      "function": "coverage",
+      "files": [
+        "copies.csv",
+        "anchors.csv"
+      ],
+      "statement": "2314 copies; creators: curve 344, fee_payer 396, unknown 1574; windows: complete 0, no_trades_seen 0, page_cap 45, open 756, unavailable 1513; names fully searched 6, page capped 35, other 0.",
+      "count": "2314 copy rows; 41 anchor rows"
+    }
+  }
+}

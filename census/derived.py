@@ -1,0 +1,391 @@
+"""Publish derived copy rows and reproducible headlines, without raw responses."""
+
+import argparse
+import csv
+import json
+from collections import Counter, defaultdict
+from decimal import Decimal
+from pathlib import Path
+
+from .classify import normalize
+from .common import write_json
+from .labels import evaluate, read_pairs
+from .metrics import dollars, money
+
+TIERS = ('lookalike', 'ticker_share')
+COPY_FIELDS = ['snapshot_date', 'anchor', 'anchor_listed_on_coingecko', 'anchor_has_listed_solana_mint', 'mint', 'token_name',
+               'tier', 'launch_time', 'launchpad', 'creator', 'creator_method', 'launched_via',
+               'creation_signature', 'creator_high_volume', 'launched_via_high_volume', 'coverage',
+               'buyers', 'buys', 'sells', 'stuck_buyers', 'stuck_buyer_usd', 'no_sells_seen_48h']
+ANCHOR_FIELDS = ['symbol', 'name', 'listed_on_coingecko', 'has_listed_solana_mint', 'sources', 'first_selected',
+                 'search_status', 'search_pages', 'trend_t0', 'trend_status'] + [
+    tier + '_' + field for tier in TIERS
+    for field in ('before_per_day', 'after_per_day', 'after_hours_observed')]
+UNOBSERVED = {'', 'not_fetched', 'missing_launch', 'trades_unavailable', 'window_open',
+              'window_not_started', 'unavailable'}
+
+
+def boolean(value):
+    if value is True or value == 'true':
+        return True
+    if value is False or value == 'false':
+        return False
+    return None
+
+
+def number(value):
+    amount = dollars(value)
+    return float(amount) if amount is not None else None
+
+
+def metric_cells(metric):
+    """Keep partial counts as observations, but never export an unfetched zero."""
+    coverage = metric.get('coverage') or ''
+    observed = coverage not in UNOBSERVED
+    measured = coverage == 'complete' and metric.get('window_complete') is True
+    return {'coverage': coverage,
+            **{field: metric.get(field) if observed else None
+               for field in ('buyers', 'buys', 'sells', 'stuck_buyers')},
+            'stuck_buyer_usd': metric.get('stuck_buyer_usd') if measured else None,
+            'no_sells_seen_48h': metric.get('no_sells_seen_48h') if measured else None}
+
+
+def copy_rows(snapshot):
+    """One derived row per anchor/mint classified as a copy; no candidate payloads."""
+    rates = {}
+    for entry in snapshot.get('repeat_creators', []):
+        rates[entry['creator']] = (entry.get('rate') or {}).get('high_volume')
+    for entry in snapshot.get('high_volume_launchers', []):
+        rates[entry['wallet']] = True
+    rows, seen = [], set()
+    for anchor in snapshot['anchors']:
+        listed = bool(anchor['official_mints']) if 'official_mints' in anchor else None
+        on_coingecko = bool(anchor['coin_ids']) if 'coin_ids' in anchor else None
+        for copy in anchor.get('candidates', []):
+            if copy['classification'] != 'copy':
+                continue
+            key = (normalize(anchor['symbol']), copy['mint'])
+            if key in seen:
+                continue
+            seen.add(key)
+            metric = copy.get('metrics', {})
+            creator = metric.get('creator')
+            creator = creator if creator and creator != 'unknown' else None
+            via = copy.get('launched_via')
+            rows.append({'snapshot_date': snapshot['date'], 'anchor': anchor['symbol'],
+                         'anchor_listed_on_coingecko': on_coingecko,
+                         'anchor_has_listed_solana_mint': listed, 'mint': copy['mint'],
+                         'token_name': copy.get('name'), 'tier': copy.get('tier'),
+                         'launch_time': copy.get('launch_time'), 'launchpad': copy.get('launchpad'),
+                         'creator': creator, 'creator_method': copy.get('creator_method', 'unknown'),
+                         'launched_via': via, 'creation_signature': copy.get('creation_signature'),
+                         'creator_high_volume': boolean(rates.get(creator)),
+                         'launched_via_high_volume': boolean(rates.get(via)), **metric_cells(metric)})
+    return sorted(rows, key=lambda row: (row['anchor'], row['mint']))
+
+
+def anchor_rows(snapshot):
+    rows = []
+    for anchor in snapshot['anchors']:
+        trend = anchor.get('trend', {})
+        row = {'symbol': anchor['symbol'], 'name': anchor.get('name'),
+               'listed_on_coingecko': bool(anchor['coin_ids']) if 'coin_ids' in anchor else None,
+               'has_listed_solana_mint': bool(anchor['official_mints']) if 'official_mints' in anchor else None,
+               'sources': '; '.join(anchor.get('sources', [])), 'first_selected': anchor.get('first_selected'),
+               'search_status': anchor.get('search_status'), 'search_pages': anchor.get('search_pages'),
+               'trend_t0': trend.get('t0'), 'trend_status': trend.get('trend_status')}
+        for tier in TIERS:
+            for field in ('before_per_day', 'after_per_day', 'after_hours_observed'):
+                row[tier + '_' + field] = trend.get('tiers', {}).get(tier, {}).get(field)
+        rows.append(row)
+    return sorted(rows, key=lambda row: row['symbol'])
+
+
+def write_csv(path, fields, rows):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows({key: 'true' if value is True else 'false' if value is False else value
+                          for key, value in row.items()} for row in rows)
+
+
+def read_csv(path, fields):
+    with Path(path).open(newline='', encoding='utf-8') as stream:
+        reader = csv.DictReader(stream)
+        if not set(fields).issubset(reader.fieldnames or []):
+            raise ValueError('Derived CSV is missing required columns.')
+        rows = list(reader)
+        if any(None in row or any(value is None for value in row.values()) for row in rows):
+            raise ValueError('Derived CSV has an incomplete row.')
+        return rows
+
+
+def other_chain_lookalikes(copies, anchors=(), pairs=()):
+    """Lookalike pairs of coins CoinGecko lists with no Solana address (issued on other chains); top three.
+    Unlisted names (memes that trended only as a pool) are not other-chain coins and are left out."""
+    selected = [row for row in copies if row['tier'] == 'lookalike']
+    counts = Counter(row['anchor'] for row in selected
+                     if boolean(row['anchor_listed_on_coingecko']) is True
+                     and boolean(row['anchor_has_listed_solana_mint']) is False)
+    return {'copies': sum(counts.values()), 'anchors': len(counts),
+            'top_anchors': [{'anchor': anchor, 'copies': count}
+                            for anchor, count in sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:3]],
+            'listing_unknown': sum(boolean(row['anchor_has_listed_solana_mint']) is None
+                                   or boolean(row['anchor_listed_on_coingecko']) is None for row in selected),
+            'lookalike_copies': len(selected)}
+
+
+def high_volume_wallets(copies):
+    return {row[role] for row in copies for role in ('creator', 'launched_via')
+            if row.get(role) and boolean(row.get(role + '_high_volume')) is True}
+
+
+def repeat_creators(copies, anchors=(), pairs=()):
+    """Known creators spanning at least two anchors, excluding wallets flagged high-volume in either role; unknown rates remain eligible. Copies and signatures count distinct mints."""
+    high_volume = high_volume_wallets(copies)
+    groups = defaultdict(list)
+    for row in copies:
+        if row.get('creator') and row['creator'] != 'unknown' and row['creator'] not in high_volume:
+            groups[row['creator']].append(row)
+    repeated = []
+    for creator, rows in groups.items():
+        names = sorted({row['anchor'] for row in rows})
+        if len(names) >= 2:
+            repeated.append({'creator': creator, 'anchors': names,
+                             'copies': len({row['mint'] for row in rows}),
+                             'creation_signatures': len({row['mint'] for row in rows
+                                                         if row.get('creation_signature')})})
+    repeated.sort(key=lambda row: (-len(row['anchors']), -row['copies'], row['creator']))
+    return {'wallets': len(repeated), 'top_wallet': repeated[0] if repeated else None,
+            'eligible_creators': len(groups),
+            'rate_unknown_creators': sum(all(boolean(row.get('creator_high_volume')) is None
+                                            for row in rows) for rows in groups.values())}
+
+
+def high_volume_launchers(copies, anchors=(), pairs=()):
+    """Wallets flagged high-volume as creator or launched-via; share of all anchor/mint pairs listing one in either role."""
+    wallets = high_volume_wallets(copies)
+    count = sum(row.get('creator') in wallets or row.get('launched_via') in wallets for row in copies)
+    unknown = sum(not (row.get('creator') in wallets or row.get('launched_via') in wallets)
+                  and (not row.get('creator') or boolean(row.get('creator_high_volume')) is None
+                       or (bool(row.get('launched_via')) and boolean(row.get('launched_via_high_volume')) is None))
+                  for row in copies)
+    return {'wallets': len(wallets), 'copies': count, 'total_copies': len(copies),
+            'share': count / len(copies) if copies else None, 'volume_unknown_copies': unknown}
+
+
+def trend_bursts(copies, anchors=(), pairs=()):
+    """Open/final anchors: lookalike copies/day in the 168 hours before t0 versus up to 72 hours after; compare only known rates and report hours observed."""
+    rows = []
+    for anchor in anchors:
+        if anchor.get('trend_status') not in ('open', 'final'):
+            continue
+        before = number(anchor.get('lookalike_before_per_day'))
+        rows.append({'anchor': anchor['symbol'], 't0': anchor.get('trend_t0') or None,
+                     'status': anchor['trend_status'], 'before_per_day': before,
+                     'after_per_day': number(anchor.get('lookalike_after_per_day')),
+                     'before_hours': 168 if before is not None else None,
+                     'after_hours_observed': number(anchor.get('lookalike_after_hours_observed'))})
+    measured = [row for row in rows if row['before_per_day'] is not None
+                and row['after_per_day'] is not None and row['after_hours_observed'] is not None]
+    return {'anchors': sorted(rows, key=lambda row: row['anchor']), 'eligible_anchors': len(rows),
+            'measured_anchors': len(measured),
+            'bursts': sum(row['after_per_day'] > row['before_per_day'] for row in measured)}
+
+
+def usd_kept_lookalike(copies, anchors=(), pairs=()):
+    """Per tier, sum USD kept by buyers who did not sell in complete first-48-hour windows. Blank USD is excluded; no-trades windows are counted separately, never dollar zeroes. Counts are anchor/mint pairs."""
+    result = {}
+    for tier in TIERS:
+        rows = [row for row in copies if row['tier'] == tier]
+        amounts = [dollars(row.get('stuck_buyer_usd')) for row in rows if row.get('coverage') == 'complete']
+        amounts = [amount for amount in amounts if amount is not None]
+        result[tier] = {'usd_kept': money(sum(amounts, Decimal(0))) if amounts else None,
+                        'measured': len(amounts), 'total': len(rows),
+                        'no_trades_seen': sum(row.get('coverage') == 'no_trades_seen' for row in rows)}
+    return result
+
+
+def no_sells_seen(copies, anchors=(), pairs=()):
+    """Per tier, true no-sells-seen-48h flags out of known flags; blanks excluded. The existing metric requires a complete nonempty 48-hour window, known creator, at least five buys and zero sells after role exclusions."""
+    result = {}
+    for tier in TIERS:
+        flags = [boolean(row.get('no_sells_seen_48h')) for row in copies if row['tier'] == tier]
+        result[tier] = {'true': sum(flag is True for flag in flags),
+                        'known': sum(flag is not None for flag in flags), 'total': len(flags)}
+    return result
+
+
+def tier_precision_recall(copies, anchors=(), pairs=()):
+    """Precision per tier on copy versus namesake/official labels; recall across either tier over all labelled copies. Absent pairs predict negative. Unsure, derivative and blank labels are reported, never scored; this is not global discovery recall."""
+    grouped = defaultdict(dict)
+    for row in copies:
+        grouped[normalize(row['anchor'])][row['mint']] = {
+            'mint': row['mint'], 'classification': 'copy', 'tier': row['tier']}
+    absent = 0
+    for row in pairs:
+        candidates = grouped[normalize(row['anchor'])]
+        if row['mint'] not in candidates:
+            absent += 1
+            # evaluate normally excludes unobserved pairs. H7 explicitly scores them as negative.
+            candidates[row['mint']] = {'mint': row['mint'], 'classification': 'not_copy'}
+    candidates = [{'symbol': symbol, 'candidates': list(rows.values())} for symbol, rows in grouped.items()]
+    score = evaluate(candidates, pairs)
+    precision = {}
+    for tier in TIERS:
+        result = evaluate(candidates, pairs, tier=tier)
+        precision[tier] = {'value': result['precision'], 'copy': result['tp'],
+                           'negative': result['fp'], 'scored': result['tp'] + result['fp']}
+    return {'precision': precision, 'recall': score['recall'], 'found': score['tp'],
+            'labelled_copies': score['tp'] + score['fn'], 'labelled': score['labelled'],
+            'unsure': score['unsure'], 'derivative': score['derivative'],
+            'blank': sum(not row['label'] for row in pairs), 'absent_pairs': absent,
+            'total_pairs': len(pairs)}
+
+
+def coverage(copies, anchors=(), pairs=()):
+    """All anchor/mint pairs: creator resolution by curve/fee payer/unknown; windows complete/no trades/page cap/open/unavailable; all anchors fully searched/page capped/other."""
+    creators = Counter({'curve': 0, 'fee_payer': 0, 'unknown': 0})
+    windows = Counter({'complete': 0, 'no_trades_seen': 0, 'page_cap': 0, 'open': 0, 'unavailable': 0})
+    for row in copies:
+        method = row.get('creator_method') if row.get('creator') and row['creator'] != 'unknown' else None
+        creators['curve' if method == 'bonding_curve' else 'fee_payer' if method == 'fee_payer' else 'unknown'] += 1
+        status = row.get('coverage')
+        category = (status if status in ('complete', 'no_trades_seen') else
+                    'page_cap' if status == 'trade_page_cap' else
+                    'open' if status in ('immature', 'window_open', 'window_not_started') else 'unavailable')
+        windows[category] += 1
+    searches = Counter(row.get('search_status') for row in anchors)
+    return {'copies': len(copies), 'creators': dict(creators), 'windows': dict(windows),
+            'names': {'total': len(anchors), 'fully_searched': searches['exhausted'],
+                      'page_capped': searches['search_page_cap'],
+                      'other': len(anchors) - searches['exhausted'] - searches['search_page_cap']}}
+
+
+HEADLINES = [
+    ('H1', other_chain_lookalikes, ('copies.csv',)),
+    ('H2', repeat_creators, ('copies.csv',)),
+    ('H3', high_volume_launchers, ('copies.csv',)),
+    ('H4', trend_bursts, ('anchors.csv',)),
+    ('H5', usd_kept_lookalike, ('copies.csv',)),
+    ('H6', no_sells_seen, ('copies.csv',)),
+    ('H7', tier_precision_recall, ('copies.csv', 'labels/pairs.csv')),
+    ('H8', coverage, ('copies.csv', 'anchors.csv')),
+]
+
+
+def display(value):
+    return 'not measured' if value is None else str(value)
+
+
+def percent(value):
+    return 'not measured' if value is None else f'{100 * value:.2f}%'
+
+
+def claim_text(claim_id, value):
+    if claim_id == 'H1':
+        top = ', '.join(f"{row['anchor']} ({row['copies']})" for row in value['top_anchors']) or 'none'
+        return (f"{value['copies']} lookalikes of {value['anchors']} coins CoinGecko lists with no Solana address; top: {top}.",
+                f"{value['lookalike_copies'] - value['listing_unknown']} of {value['lookalike_copies']} listing statuses known")
+    if claim_id == 'H2':
+        top = value['top_wallet']
+        detail = (f" Top wallet {top['creator']}: {len(top['anchors'])} anchors ({', '.join(top['anchors'])}), "
+                  f"{top['copies']} distinct mints, {top['creation_signatures']} with creation signatures." if top else '')
+        return (f"{value['wallets']} repeat creator wallets.{detail}",
+                f"{value['eligible_creators']} eligible creators; {value['rate_unknown_creators']} have unknown volume")
+    if claim_id == 'H3':
+        return (f"{value['wallets']} high-volume launcher wallets; {value['copies']} of {value['total_copies']} copies "
+                f"({percent(value['share'])}) list one in either role.",
+                f"{value['total_copies'] - value['volume_unknown_copies']} of {value['total_copies']} volume statuses known")
+    if claim_id == 'H4':
+        detail = '; '.join(f"{row['anchor']}: {display(row['before_per_day'])}/day before "
+                           f"({display(row['before_hours'])} h), {display(row['after_per_day'])}/day after "
+                           f"({display(row['after_hours_observed'])} h, {row['status']})" for row in value['anchors'])
+        return (f"{value['bursts']} anchors have higher rates after t0." + (' ' + detail if detail else ''),
+                f"{value['measured_anchors']} of {value['eligible_anchors']} eligible anchors measured")
+    if claim_id == 'H5':
+        statements, counts = [], []
+        for tier in TIERS:
+            row = value[tier]
+            amount = 'not measured yet' if row['usd_kept'] is None else f"USD {row['usd_kept']:.2f}"
+            statements.append(f"{tier}: USD kept by buyers who did not sell {amount}; {row['no_trades_seen']} had no trades seen")
+            counts.append(f"{row['measured']} of {row['total']} {tier} copies measured")
+        return '; '.join(statements) + '.', '; '.join(counts)
+    if claim_id == 'H6':
+        return ('; '.join(f"{tier}: {value[tier]['true']} of {value[tier]['known']} known flags show no sells seen in 48 h"
+                          for tier in TIERS) + '.',
+                '; '.join(f"{tier}: {value[tier]['known']} of {value[tier]['total']} flags known" for tier in TIERS))
+    if claim_id == 'H7':
+        precisions = '; '.join(f"{tier} precision {percent(value['precision'][tier]['value'])} "
+                               f"({value['precision'][tier]['copy']}/{value['precision'][tier]['scored']})" for tier in TIERS)
+        return (f"{precisions}; either-tier recall {percent(value['recall'])} ({value['found']}/{value['labelled_copies']}).",
+                f"{value['labelled']} scored of {value['total_pairs']} pairs; {value['unsure']} unsure, "
+                f"{value['derivative']} derivative, {value['blank']} blank; {value['absent_pairs']} absent predict negative")
+    creators, windows, names = value['creators'], value['windows'], value['names']
+    return (f"{value['copies']} copies; creators: " + ', '.join(f'{key} {count}' for key, count in creators.items())
+            + '; windows: ' + ', '.join(f'{key} {count}' for key, count in windows.items())
+            + f"; names fully searched {names['fully_searched']}, page capped {names['page_capped']}, other {names['other']}.",
+            f"{value['copies']} copy rows; {names['total']} anchor rows")
+
+
+def summarize(copies, anchors, pairs):
+    claims = {}
+    for claim_id, function, files in HEADLINES:
+        value = function(copies, anchors, pairs)
+        statement, count = claim_text(claim_id, value)
+        claims[claim_id] = {'value': value, 'definition': function.__doc__, 'function': function.__name__,
+                            'files': list(files), 'statement': statement, 'count': count}
+    return {'schema_version': 1, 'claims': claims}
+
+
+def write_claims(path, summary, out, pairs_path):
+    def cell(value):
+        return str(value).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('|', '\\|').replace('\n', ' ')
+
+    lines = ['# Copycat Census claims', '',
+             'Counts use anchor/mint pairs unless stated otherwise. Blank values are unknown and excluded.',
+             f'Definitions and exact values are in `{Path(out) / "summary.json"}`. Recheck: `python3 -m census.recheck`.', '',
+             '| Claim id | Statement | Source files | Function in census.derived | Count behind claim |',
+             '| --- | --- | --- | --- | --- |']
+    for claim_id, entry in summary['claims'].items():
+        sources = [str(pairs_path if name == 'labels/pairs.csv' else Path(out) / name) for name in entry['files']]
+        lines.append('| ' + ' | '.join(cell(value) for value in
+                     (claim_id, entry['statement'], ', '.join(sources), entry['function'], entry['count'])) + ' |')
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--snapshot', type=Path, help='Snapshot directory or snapshot JSON file.')
+    parser.add_argument('--out', type=Path, default=Path('data/derived'))
+    parser.add_argument('--pairs', type=Path, default=Path('labels/pairs.csv'))
+    parser.add_argument('--claims', type=Path)
+    args = parser.parse_args(argv)
+    try:
+        if not args.pairs.is_file():
+            raise ValueError('Labelled pairs CSV is required.')
+        if args.snapshot:
+            source = args.snapshot / 'snapshot.json' if args.snapshot.is_dir() else args.snapshot
+            snapshot = json.loads(source.read_text(encoding='utf-8'))
+            write_csv(args.out / 'copies.csv', COPY_FIELDS, copy_rows(snapshot))
+            write_csv(args.out / 'anchors.csv', ANCHOR_FIELDS, anchor_rows(snapshot))
+        # Headline values are always computed by reading the CSVs, never snapshot summaries.
+        copies = read_csv(args.out / 'copies.csv', COPY_FIELDS)
+        anchors = read_csv(args.out / 'anchors.csv', ANCHOR_FIELDS)
+        summary = summarize(copies, anchors, read_pairs(args.pairs))
+        write_json(args.out / 'summary.json', summary)
+        if args.claims:
+            write_claims(args.claims, summary, args.out, args.pairs)
+    except (OSError, ValueError, KeyError, TypeError):
+        print('Unable to build derived claims; check snapshot, CSV files and labels.')
+        return 1
+    print(f'Derived claims written; {len(copies)} copy rows, {len(anchors)} anchor rows.')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
