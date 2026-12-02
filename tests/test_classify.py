@@ -1,0 +1,79 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from census.classify import classify_candidates, listed_mints, load_official, normalize, select_anchors
+from fixtures import LAUNCH, pools, trending
+
+
+class ClassificationTests(unittest.TestCase):
+    def setUp(self):
+        self.anchor = {'symbol': 'MUSE', 'official_mints': ['AnchorOwnMint']}
+        self.response = pools(('CopyMint', '$Mu-se!', 'CopyPool', LAUNCH, None),
+                              ('ListedMint', 'MUSE', 'ListedPool', LAUNCH, 'muse'),
+                              ('NearMint', 'MUSE2', 'NearPool', LAUNCH, None),
+                              ('OtherMint', 'OTHER', 'OtherPool', LAUNCH, None),
+                              ('AnchorOwnMint', 'MUSE', 'OwnPool', LAUNCH, 'muse'))
+
+    def test_normalization(self):
+        self.assertEqual(normalize(' $Mu-Se_2! '), 'muse2')
+        self.assertEqual(normalize('★'), '')
+
+    def test_exact_near_and_official(self):
+        rows = {row['mint']: row for row in classify_candidates(self.anchor, [self.response], {'ListedMint'})}
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows['CopyMint']['classification'], 'copy')
+        self.assertEqual(rows['NearMint']['classification'], 'near')
+        self.assertEqual(rows['ListedMint']['classification'], 'official')
+        self.assertEqual(rows['AnchorOwnMint']['classification'], 'official')
+
+    def test_exception_and_case_sensitive_mints(self):
+        rows = classify_candidates(self.anchor, [self.response], {'copymint'}, {('muse', 'CopyMint')})
+        row = next(row for row in rows if row['mint'] == 'CopyMint')
+        self.assertEqual(row['official_reason'], 'hand label')
+        rows = classify_candidates(self.anchor, [self.response], {'copymint'}, {('*', 'CopyMint')})
+        self.assertEqual(next(row for row in rows if row['mint'] == 'CopyMint')['classification'], 'official')
+
+    def test_anchor_identity_is_official_even_if_platform_listing_is_missing(self):
+        anchor = {'symbol': 'MUSE', 'coin_ids': ['muse'], 'official_mints': []}
+        response = pools(('OwnMint', 'MUSE', 'Pool', LAUNCH, 'muse'))
+        row = classify_candidates(anchor, [response], set())[0]
+        self.assertEqual(row['classification'], 'official')
+        self.assertEqual(row['official_reason'], 'anchor CoinGecko identity')
+
+    def test_deduplicate_mints_keep_earliest_pool(self):
+        earlier = pools(('CopyMint', 'MUSE', 'EarlierPool', '2026-11-28T00:00:00Z', None))
+        rows = classify_candidates(self.anchor, [self.response, earlier, earlier], set())
+        copy = next(row for row in rows if row['mint'] == 'CopyMint')
+        self.assertEqual(copy['pool'], 'EarlierPool')
+        self.assertEqual(copy['pools'], ['CopyPool', 'EarlierPool'])
+
+    def test_missing_metadata_and_wrong_network_are_not_guessed(self):
+        response = pools(('Mint', 'MUSE', 'Pool', LAUNCH, None))
+        response['included'] = []
+        self.assertEqual(classify_candidates(self.anchor, [response], set()), [])
+        response = pools(('Mint', 'MUSE', 'Pool', LAUNCH, None))
+        response['data'][0]['id'] = 'ethereum_Pool'
+        self.assertEqual(classify_candidates(self.anchor, [response], set()), [])
+
+    def test_sol_only_coin_listing(self):
+        self.assertEqual(listed_mints([{'platforms': {'solana': 'SolMint', 'ethereum': 'EthMint'}},
+                                       {'platforms': {}}, {'platforms': {'solana': ''}}]), {'SolMint'})
+
+    def test_anchor_merge_skip_and_listing(self):
+        response = pools(('OwnMint', '$MUSE', 'Pool', LAUNCH, 'muse'),
+                         ('Unlisted', 'LUMA', 'SecondPool', LAUNCH, None))
+        coins = [{'id': 'muse', 'platforms': {'solana': 'OwnMint'}}]
+        anchors = select_anchors(trending('SOL', 'USDC', 'MUSE'), response, coins, 10)
+        self.assertEqual([anchor['id'] for anchor in anchors], ['muse', 'luma'])
+        self.assertEqual(anchors[0]['official_mints'], ['OwnMint'])
+        self.assertEqual(anchors[1]['official_mints'], [])
+        self.assertEqual(len(anchors[0]['sources']), 2)
+        self.assertEqual(len(select_anchors(trending('MUSE', 'LUMA'), response, coins, 1)), 1)
+
+    def test_official_csv(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'official.csv'
+            self.assertEqual(load_official(path), set())
+            path.write_text('anchor,mint,note\n$MUSE,BridgeMint,verified elsewhere\n*,GlobalMint,\n')
+            self.assertEqual(load_official(path), {('muse', 'BridgeMint'), ('*', 'GlobalMint')})

@@ -1,0 +1,112 @@
+"""Symbol matching is evidence of a lookalike, never evidence of intent."""
+
+import csv
+import re
+from pathlib import Path
+
+from .common import iso, parse_time
+
+# Explicit, reproducible exclusions; this is not a changing market-cap cutoff.
+SKIP_SYMBOLS = frozenset('btc wbtc cbbtc eth weth sol wsol bnb xrp ada doge trx '
+                         'avax dot link ltc bch ton usdc usdt dai usds usde '
+                         'susde fdusd tusd pyusd eurc'.split())
+
+
+def normalize(symbol):
+    return re.sub(r'[^a-z0-9]', '', str(symbol).lower())
+
+
+def listed_mints(coins):
+    return {row.get('platforms', {}).get('solana') for row in coins
+            if row.get('platforms', {}).get('solana')}
+
+
+def pool_tokens(response):
+    """Use included metadata, not a guessed symbol from a pool's display name."""
+    included = {row['id']: row.get('attributes', {})
+                for row in response.get('included', []) if row.get('type') == 'token'}
+    for pool in response.get('data', []):
+        if not pool.get('id', '').startswith('solana_'):
+            continue
+        ref = pool.get('relationships', {}).get('base_token', {}).get('data') or {}
+        token = included.get(ref.get('id'))
+        if not token or not token.get('address') or not normalize(token.get('symbol', '')):
+            continue
+        attr = pool.get('attributes', {})
+        launch = parse_time(attr.get('pool_created_at'))
+        yield {
+            'mint': token['address'], 'symbol': token['symbol'],
+            'name': token.get('name', token['symbol']),
+            'coin_id': token.get('coingecko_coin_id'),
+            'pool': attr.get('address') or pool['id'].removeprefix('solana_'),
+            'launch_time': iso(launch) if launch else None,
+        }
+
+
+def select_anchors(trending, pools, coins, limit=10):
+    by_symbol = {}
+    coin_addresses = {row['id']: row.get('platforms', {}).get('solana') for row in coins}
+
+    def add(symbol, name, coin_id, source, own_mint=None):
+        symbol_key = normalize(symbol)
+        if not symbol_key or symbol_key in SKIP_SYMBOLS:
+            return
+        anchor = by_symbol.setdefault(symbol_key, {
+            'id': symbol_key, 'symbol': symbol, 'name': name,
+            'coin_ids': [], 'official_mints': [], 'sources': [],
+        })
+        if source not in anchor['sources']:
+            anchor['sources'].append(source)
+        if coin_id and coin_id not in anchor['coin_ids']:
+            anchor['coin_ids'].append(coin_id)
+        # An unlisted trending pool does not certify its base token as official.
+        address = coin_addresses.get(coin_id) or (own_mint if coin_id else None)
+        if address and address not in anchor['official_mints']:
+            anchor['official_mints'].append(address)
+
+    for row in trending.get('coins', []):
+        item = row.get('item', {})
+        add(item.get('symbol', ''), item.get('name', ''), item.get('id'), 'trending searches')
+    for token in pool_tokens(pools):
+        add(token['symbol'], token['name'], token['coin_id'], 'trending pools', token['mint'])
+    return list(by_symbol.values())[:limit]
+
+
+def load_official(path):
+    """CSV: anchor,mint,note. '*' applies to every anchor; addresses are case-sensitive."""
+    path = Path(path)
+    if not path.exists():
+        return set()
+    with path.open(newline='', encoding='utf-8') as stream:
+        return {('*' if row['anchor'].strip() == '*' else normalize(row['anchor']), row['mint'].strip())
+                for row in csv.DictReader(stream) if row.get('mint', '').strip()}
+
+
+def classify_candidates(anchor, responses, official_mints, exceptions=()):
+    candidates = {}
+    anchor_id = normalize(anchor['symbol'])
+    official_mints = set(official_mints) | set(anchor.get('official_mints', []))
+    for response in responses:
+        for token in pool_tokens(response):
+            symbol = normalize(token['symbol'])
+            match = 'exact' if symbol == anchor_id else 'near' if anchor_id in symbol else None
+            if not match:
+                continue
+            mint = token['mint']
+            override = (anchor_id, mint) in exceptions or ('*', mint) in exceptions
+            listed = mint in official_mints
+            own_identity = bool(token['coin_id'] and token['coin_id'] in anchor.get('coin_ids', []))
+            classification = 'official' if listed or override or own_identity else 'copy' if match == 'exact' else 'near'
+            token.update(match=match, classification=classification,
+                         official_reason='hand label' if override else 'CoinGecko listing' if listed
+                         else 'anchor CoinGecko identity' if own_identity else None)
+            if mint in candidates:
+                prior = candidates[mint]
+                pools = sorted(set(prior['pools']) | {token['pool']})
+                if token['launch_time'] and (not prior['launch_time'] or token['launch_time'] < prior['launch_time']):
+                    candidates[mint] = token
+                candidates[mint]['pools'] = pools
+            else:
+                token['pools'] = [token['pool']]
+                candidates[mint] = token
+    return sorted(candidates.values(), key=lambda row: row['mint'])
