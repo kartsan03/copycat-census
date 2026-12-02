@@ -1,6 +1,9 @@
 import contextlib
+import copy
+import html
 import io
 import json
+import re
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -12,7 +15,7 @@ from urllib.parse import unquote, urlparse
 from census.demo import demo_snapshot
 from census.fetch import main as fetch_main
 from census.labels import main as labels_main
-from census.render import main as render_main, render
+from census.render import CSS, badge, derived_index, format_time, launch_strips, main as render_main, page, ranking, render
 
 
 class Links(HTMLParser):
@@ -20,80 +23,91 @@ class Links(HTMLParser):
         super().__init__()
         self.links = []
         self.tags = []
+        self.scripts = []
 
     def handle_starttag(self, tag, attrs):
         self.tags.append(tag)
+        if tag == 'script':
+            self.scripts.append(dict(attrs))
         for name, value in attrs:
             if name in ('href', 'src'):
                 self.links.append(value)
 
 
 class RenderTests(unittest.TestCase):
+    def setUp(self):
+        Path('/tmp/ptB').mkdir(exist_ok=True)
+
     def test_no_sells_field_and_text(self):
         snapshot = demo_snapshot()
         self.assertTrue(snapshot['anchors'][0]['candidates'][0]['metrics']['no_sells_seen_48h'])
-        Path('/tmp/ptA').mkdir(exist_ok=True)
-        with tempfile.TemporaryDirectory(dir='/tmp/ptA') as directory:
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             render(snapshot, directory)
             text = (Path(directory) / 'names/muse.html').read_text()
             self.assertIn('no sells seen in the first 48 h', text)
             self.assertNotIn('honeypot', text.lower())
 
     def test_render_smoke_all_links_and_attribution(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             out = Path(directory) / 'site'
             render(demo_snapshot(), out)
             pages = list(out.rglob('*.html'))
-            self.assertEqual(len(pages), 7)
+            self.assertEqual(len(pages), 6)
             for path in pages:
                 content = path.read_text()
-                self.assertIn('Data provided by CoinGecko', content)
-                self.assertIn('On-chain data provided by GeckoTerminal', content)
+                self.assertIn('Data powered by CoinGecko', content)
+                self.assertIn('On-chain data powered by GeckoTerminal', content)
                 self.assertIn('https://www.coingecko.com/en/api', content)
-                self.assertIn('SYNTHETIC DEMO', content)
+                self.assertIn('https://www.geckoterminal.com', content)
+                self.assertIn('assets/logos/CG-Lockup.svg', content)
+                self.assertIn('assets/logos/GT-Lockup-1.svg', content)
+                self.assertIn('Synthetic demo', content)
                 parser = Links()
                 parser.feed(content)
                 self.assertIn('main', parser.tags)
                 for link in parser.links:
                     if not urlparse(link).scheme and not link.startswith('#'):
-                        self.assertTrue((path.parent / unquote(link)).is_file(), link)
-            for path in out.rglob('*.svg'):
+                        self.assertTrue((path.parent / unquote(urlparse(link).path)).is_file(), link)
+            for path in list((out / 'cards').glob('*.svg')) + list((out / 'badges').glob('*.svg')):
                 ET.fromstring(path.read_text())
-                self.assertIn('Data provided by CoinGecko', path.read_text())
-                self.assertIn('On-chain data provided by GeckoTerminal', path.read_text())
-                self.assertIn('SYNTHETIC DEMO', path.read_text())
+                self.assertIn('Data powered by CoinGecko', path.read_text())
+                self.assertIn('On-chain data powered by GeckoTerminal', path.read_text())
+                self.assertIn('https://www.geckoterminal.com', path.read_text())
+                self.assertIn('Synthetic demo', path.read_text())
             self.assertIn('SharedCreator', (out / 'creators.html').read_text())
             self.assertIn('not measured', (out / 'method.html').read_text())
 
     def test_html_svg_escaping_and_safe_filenames(self):
         snapshot = demo_snapshot()
         snapshot['anchors'][0]['symbol'] = '<script>alert("x")</script>'
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             out = Path(directory)
             render(snapshot, out)
             content = (out / 'names' / 'scriptalertxscript.html').read_text()
             parser = Links()
             parser.feed(content)
-            self.assertNotIn('script', parser.tags)
+            self.assertEqual(len(parser.scripts), 1)
+            self.assertEqual(parser.scripts[0]['src'], '../assets/site.js')
+            self.assertNotIn('<script>alert', content)
             self.assertIn('&lt;script&gt;', content)
-            for path in out.rglob('*.svg'):
+            for path in list((out / 'cards').glob('*.svg')) + list((out / 'badges').glob('*.svg')):
                 ET.fromstring(path.read_text())
 
     def test_share_card_seven_day_cohort_and_coverage(self):
         snapshot = demo_snapshot()
         anchor = snapshot['anchors'][0]
-        anchor['summary'].update(copies=50, copies_7d=3, stuck_buyer_usd=999,
+        anchor['summary']['tiers']['lookalike'].update(copies=50, copies_7d=3, stuck_buyer_usd=999,
                                  stuck_buyer_usd_7d=12, measured_copies_7d=1)
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             render(snapshot, directory)
             card = (Path(directory) / 'cards/muse.svg').read_text()
-            self.assertIn('3 copies in 7 days', card)
-            self.assertIn('$12.00 stuck', card)
-            self.assertIn('1/3 complete', card)
+            self.assertIn('3 lookalikes', card)
+            self.assertIn('$12.00 buy-side exposure', card)
+            self.assertIn('1 of 3 windows measured', card)
             self.assertNotIn('$999', card)
 
     def test_offline_cli_fetch_label_render_and_rerender_audit(self):
-        with tempfile.TemporaryDirectory() as directory, patch('urllib.request.urlopen', side_effect=AssertionError('Network forbidden')):
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory, patch('urllib.request.urlopen', side_effect=AssertionError('Network forbidden')):
             root = Path(directory)
             snapshot, out, pairs = root / 'snapshot', root / 'site', root / 'pairs.csv'
             with contextlib.redirect_stdout(io.StringIO()):
@@ -114,8 +128,229 @@ class RenderTests(unittest.TestCase):
         anchor = snapshot['anchors'][0]
         anchor['candidates'][0]['metrics'].update(coverage='not_fetched', stuck_buyer_usd=None, no_sells_seen_48h=None, creator='unknown')
         anchor['summary']['stuck_buyer_usd'] = None
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             render(snapshot, directory)
             text = (Path(directory) / 'names/muse.html').read_text()
-            self.assertIn('unavailable', text)
-            self.assertIn('unknown', text)
+            self.assertIn('<span class="muted">–</span>', text)
+            self.assertIn('– not measured yet</caption>', text)
+            self.assertNotIn('>unknown<', text)
+            self.assertNotIn('>unavailable<', text)
+
+    def test_token_name_is_verbatim_escaped_data(self):
+        snapshot = demo_snapshot()
+        original = 'World Liberty Fraud Institution <script>alert("x")</script> & "Coin"'
+        snapshot['anchors'][0]['candidates'][0]['name'] = original
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory); render(snapshot, out)
+            content = (out / 'names/muse.html').read_text()
+            self.assertIn(html.escape(original, quote=True), content)
+            self.assertNotIn('[omitted]', content)
+            self.assertNotIn('<script>alert', content)
+            self.assertEqual(snapshot['anchors'][0]['candidates'][0]['name'], original)
+
+    def test_style_contract_and_local_assets(self):
+        sizes = set(re.findall(r'font-size:\s*(\d+)px', CSS))
+        sizes.update(re.findall(r'font:\s*400\s+(\d+)px', CSS))
+        self.assertEqual(sizes, {'12', '14', '20', '64'})
+        self.assertEqual(set(re.findall(r'font-weight:\s*([^;}]+)', CSS)), {'400', '500', '400 500'})
+        self.assertEqual(set(re.findall(r'border-radius:\s*([^;}]+)', CSS)), {'0', '50%'})
+        for banned in ('box-shadow', 'gradient(', '@import', 'https://'):
+            self.assertNotIn(banned, CSS)
+        for token in ('#000000', '#ffffff', '#b2b2b2', '#4a4a4a', '#f2ff66'):
+            self.assertIn(token, CSS)
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory)
+            render(demo_snapshot(), out)
+            for path in ('fonts/SpaceGrotesk[wght].ttf', 'fonts/SpaceMono-Regular.ttf',
+                         'fonts/SpaceGrotesk-OFL.txt', 'fonts/SpaceMono-OFL.txt',
+                         'logos/CG-Lockup.svg', 'logos/GT-Lockup-1.svg', 'site.js', 'check.js', 'solana.js'):
+                self.assertTrue((out / 'assets' / path).is_file())
+            for path in list((out / 'cards').glob('*.svg')) + list((out / 'badges').glob('*.svg')):
+                tree = ET.fromstring(path.read_text())
+                ns = {'s': 'http://www.w3.org/2000/svg'}
+                expected = {'24', '30', '44', '120'} if path.parent.name == 'cards' else {'12', '14'}
+                self.assertEqual({e.attrib['font-size'] for e in tree.findall('.//s:text', ns)}, expected)
+                self.assertEqual(len(tree.findall('.//s:image', ns)), 2)
+                self.assertTrue(all(e.attrib['href'].startswith('data:image/svg+xml;base64,') for e in tree.findall('.//s:image', ns)))
+
+    def test_public_allowlist_no_private_fields_and_escaped_script_index(self):
+        snapshot = demo_snapshot()
+        candidate = snapshot['anchors'][0]['candidates'][0]
+        candidate.update(price_usd='PRIVATE_PRICE', attributes={'PRIVATE_RAW': 'secret'},
+                         trades=[{'volume_in_usd': 'PRIVATE_TRADE'}])
+        snapshot['anchors'][0]['symbol'] = '</script><img src=x onerror=alert(1)>'
+        index = derived_index(snapshot)
+        expected = {'mint', 'anchor', 'tier', 'creator', 'launched_via', 'creation_signature', 'launch_time'}
+        self.assertTrue(all(set(row) == expected for row in index))
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory)
+            render(snapshot, out)
+            for path in list(out.rglob('*.html')) + list((out / 'data').glob('*.json')):
+                content = path.read_text()
+                for banned in ('price_usd', 'volume_in_usd', 'token_info', 'PRIVATE_PRICE', 'PRIVATE_RAW', 'PRIVATE_TRADE',
+                               'pool_created_at', 'tx_from_address', 'data/cache', 'COINGECKO_API_KEY'):
+                    self.assertNotIn(banned, content)
+            self.assertFalse((out / 'assets/copies.js').exists())
+            self.assertNotIn('CENSUS_COPIES', (out / 'index.html').read_text())
+            self.assertEqual(json.loads((out / 'data/copies.json').read_text()), index)
+
+    def test_missing_new_fields_are_unknown_not_reclassified(self):
+        snapshot = demo_snapshot()
+        snapshot.pop('high_volume_launchers')
+        for anchor in snapshot['anchors']:
+            anchor['summary'].pop('tiers')
+            anchor.pop('trend')
+            for row in anchor['candidates']:
+                for key in ('tier', 'creator_method', 'launched_via', 'creation_signature', 'launchpad'):
+                    row.pop(key)
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory); render(snapshot, out)
+            self.assertIn('<div class="pri"><span class="muted">–</span></div>', (out / 'index.html').read_text())
+            self.assertTrue(all(row['tier'] == 'unknown' for row in json.loads((out / 'data/copies.json').read_text())))
+            self.assertIn('<span class="muted">–</span>', (out / 'names/muse.html').read_text())
+
+    def test_counts_sorting_creator_dossier_and_repeat_strip(self):
+        snapshot = demo_snapshot()
+        a, b = snapshot['anchors']
+        a['summary']['tiers']['lookalike'].update(copies=7, measured_copies=1, stuck_buyer_usd=12)
+        b['summary']['tiers']['lookalike'].update(copies=2, measured_copies=0)
+        a['candidates'][0]['creation_signature'] = 'testSignature'
+        snapshot['high_volume_launchers'] = [{'wallet': 'SERVICE', 'anchors': ['MUSE'], 'copies': 1,
+                                               'names': 1, 'rate': {'tx_per_day': 600}}]
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory); render(snapshot, out)
+            home = (out / 'index.html').read_text()
+            self.assertIn('<div class="pri">9</div>', home)
+            self.assertIn('1 of 9 windows measured', home)
+            self.assertIn('$12.00', home)
+            self.assertLess(home.index('data-anchor="MUSE" tabindex="0"'), home.index('data-anchor="LUMA" tabindex="0"'))
+            self.assertEqual(home.count('class="launch-dot repeat"'), 2)
+            creator = (out / 'creators.html').read_text()
+            self.assertIn('Creator dossier', creator)
+            self.assertIn('https://solscan.io/tx/testSignature', creator)
+            self.assertIn('600.00', creator)
+            self.assertIn('High-volume launchers (likely services)', creator)
+            self.assertIn('data-drawer="copy-detail"', (out / 'names/muse.html').read_text())
+            self.assertIn('Labelled set in progress', (out / 'method.html').read_text())
+
+
+    def test_date_helper_all_display_locations_and_utc_conversion(self):
+        self.assertEqual(format_time('2026-12-02T10:59:22Z', 'header'), '2 Dec 2026, 10:59 UTC')
+        self.assertEqual(format_time('2026-12-01T15:04:59Z'), '2026-12-01 15:04')
+        self.assertEqual(format_time('2026-12-02T00:04:59+02:00'), '2026-12-01 22:04')
+        self.assertEqual(format_time('2026-12-02', 'date'), '2026-12-02')
+        self.assertEqual(format_time('2026-12-02T10:59:22Z', 'date'), '2026-12-02')
+        self.assertEqual(format_time(None), '–')
+        self.assertEqual(format_time('invalid'), '–')
+        snapshot = demo_snapshot()
+        snapshot['as_of'] = '2026-12-02T10:59:22Z'
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory); render(snapshot, out)
+            for path in out.rglob('*.html'):
+                content = path.read_text()
+                self.assertIn('as of 2 Dec 2026, 10:59 UTC', content)
+                content = re.sub(r'<time[^>]+>', '<time>', content)
+                self.assertNotRegex(content, r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}')
+            name = (out / 'names/muse.html').read_text()
+            self.assertIn('2026-11-29 12:00', name)
+            self.assertIn('2026-09-03', name)
+            self.assertIn('2026-11-29 12:00', (out / 'creators.html').read_text())
+            self.assertEqual(json.loads((out / 'data/copies.json').read_text())[0]['launch_time'], '2026-11-29 12:00')
+            self.assertIn('2 Dec 2026, 10:59 UTC', (out / 'cards/muse.svg').read_text())
+            self.assertIn('2 Dec 2026, 10:59 UTC', (out / 'badges/muse.svg').read_text())
+
+    def test_quiet_cells_and_unmeasured_kpi_keep_real_zero_counts(self):
+        snapshot = demo_snapshot()
+        anchor = snapshot['anchors'][0]
+        anchor['summary']['tiers']['lookalike'].update(copies=1639, measured_copies=0)
+        row = anchor['candidates'][0]
+        row.pop('launch_time'); row.pop('launchpad'); row.pop('tier')
+        row['metrics'].update(creator='unknown', coverage='not_fetched', window_complete=False,
+                              buys=0, sells=0, buyers=0, stuck_buyer_usd=None, no_sells_seen_48h=None)
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory); render(snapshot, out)
+            content = (out / 'names/muse.html').read_text()
+            self.assertIn('USD kept · lookalikes · 0 of 1,639 windows measured', content)
+            self.assertIn('<span class="sec"><span class="muted">–</span></span>', content)
+            self.assertEqual(content.count('– not measured yet</caption>'), 1)
+            self.assertNotIn('>unknown<', content)
+            self.assertNotIn('>unavailable<', content)
+            self.assertGreaterEqual(content.count('<td><span class="muted">–</span></td>'), 7)
+
+    def test_mobile_strip_contract_and_compact_dot_geometry(self):
+        mobile = CSS.split('@media(max-width:600px){', 1)[1].split('\n', 1)[0]
+        for rule in ('.strip-scroll{overflow-x:visible}', '.strips,.axis{min-width:0}',
+                     '.strip-row{display:block}', '.strip-name{display:block;width:auto;',
+                     '.launch-strip{width:100%;min-width:0;', '.axis{padding:8px 0}'):
+            self.assertIn(rule, mobile)
+        snapshot = demo_snapshot()
+        anchor = snapshot['anchors'][0]
+        anchor['candidates'] += [dict(anchor['candidates'][0], mint='Another', launch_time='2026-08-01T00:00:00Z'),
+                                 dict(anchor['candidates'][0], mint='Normal', metrics={'creator': 'other'})]
+        content = launch_strips([anchor], snapshot)
+        self.assertNotIn('<circle', content)
+        self.assertNotIn('DEMOMUSECopy', content)
+        paths = re.findall(r'<path(?: class="launch-dot"| id="repeat-[^\"]+") d="([^\"]+)"', content)
+        self.assertEqual(sum(path.count('M') for path in paths), 2)
+        self.assertEqual(len(paths), 2)
+        self.assertTrue(all(re.fullmatch(r'(?:M\d+ 20h\.01)+', path) for path in paths))
+
+    def test_home_weight_at_120_names_and_obsolete_outputs_removed(self):
+        snapshot = demo_snapshot()
+        template = snapshot['anchors'][0]
+        snapshot['anchors'] = []
+        # 12,000 copies: twice the current copies/name ratio, with full-length mints.
+        for index in range(120):
+            anchor = copy.deepcopy(template)
+            anchor['symbol'] = f'NAME{index}'
+            anchor['candidates'] = [dict(template['candidates'][0], mint=f'{index:04d}{n:040d}') for n in range(100)]
+            snapshot['anchors'].append(anchor)
+        content = page('Names', ranking(snapshot), snapshot)
+        self.assertLess(len(content.encode('utf-8')), 250_000)
+        self.assertNotIn('assets/copies.js', content)
+        self.assertEqual(content.count('<dialog'), 1)
+        self.assertNotIn('0000000000000000000000000000000000000000', content)
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory); (out / 'assets').mkdir()
+            for folder, filename in (('names', 'stale.html'), ('cards', 'stale.svg'), ('badges', 'stale.svg')):
+                (out / folder).mkdir(); (out / folder / filename).write_text('obsolete')
+            for filename in ('rank-stuck.html', 'rank-creators.html', 'assets/copies.js'):
+                (out / filename).write_text('obsolete')
+            render(demo_snapshot(), out)
+            for filename in ('rank-stuck.html', 'rank-creators.html', 'assets/copies.js'):
+                self.assertFalse((out / filename).exists())
+            self.assertFalse((out / 'names/stale.html').exists())
+            self.assertFalse((out / 'cards/stale.svg').exists())
+            self.assertFalse((out / 'badges/stale.svg').exists())
+            self.assertIn('data-sort="1"', (out / 'index.html').read_text())
+            self.assertNotIn('data:font', (out / 'badges/muse.svg').read_text())
+            self.assertNotIn('@font-face', (out / 'badges/muse.svg').read_text())
+            self.assertIn("'Space Grotesk',system-ui,sans-serif", (out / 'badges/muse.svg').read_text())
+            self.assertIn('data:font/ttf;base64,', (out / 'cards/muse.svg').read_text())
+
+    def test_bridge_or_wrapped_exclusion_is_documented_and_not_indexed(self):
+        snapshot = demo_snapshot()
+        row = copy.deepcopy(snapshot['anchors'][0]['candidates'][0])
+        row.update(mint='BridgeMint', name='NEAR (Allbridge from Near)', classification='official',
+                   official_reason='bridge or wrapped name')
+        snapshot['anchors'][0]['candidates'].append(row)
+        self.assertNotIn('BridgeMint', [row['mint'] for row in derived_index(snapshot)])
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory); render(snapshot, out)
+            self.assertIn('bridge or wrapped name', (out / 'method.html').read_text())
+            self.assertNotIn('BridgeMint', (out / 'names/muse.html').read_text())
+
+
+    def test_keyless_holdings_function_is_copied_and_wallet_method_documented(self):
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory); render(demo_snapshot(), out)
+            source = Path(__file__).resolve().parents[1] / 'census/static/api/holdings.js'
+            self.assertEqual((out / 'api/holdings.js').read_bytes(), source.read_bytes())
+            self.assertFalse((out / 'assets/api/holdings.js').exists())
+            check = (out / 'check.html').read_text()
+            self.assertIn('Current non-zero balances only; sold or closed positions are not seen; public key only.', check)
+            self.assertNotIn('Check open accounts', check)
+            method = (out / 'method.html').read_text()
+            self.assertIn('How Solana is used', method)
+            self.assertIn('keyless same-origin function', method)
+            self.assertNotIn('derive associated accounts', method)
