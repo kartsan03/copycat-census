@@ -143,10 +143,19 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(len(result['data']), 2)
         for request in opener.requests:
             query = parse_qs(urlparse(request.full_url).query)
-            self.assertLessEqual(parse_time(query['to'][0]), NOW)
+            self.assertLessEqual(int(query['to'][0]), int(NOW.timestamp()))
         query = parse_qs(urlparse(opener.requests[1].full_url).query)
         self.assertEqual(query['cursor'], ['synthetic-cursor'])
         self.assertEqual(query['per_page'], ['300'])
+
+    def test_trade_window_sent_as_unix_seconds(self):
+        # Regression 2026-12-02: ISO seconds with "Z" got 400 "Invalid from" on every copy.
+        opener = Opener([{'data': [], 'meta': {'next_cursor': None}}])
+        start, end = NOW - timedelta(hours=48), NOW - timedelta(hours=1)
+        fetch_trades(self.client(opener), 'Mint', start, end)
+        query = parse_qs(urlparse(opener.requests[0].full_url).query)
+        self.assertEqual(query['from'], [str(int(start.timestamp()))])
+        self.assertEqual(query['to'], [str(int(end.timestamp()))])
 
     def test_trade_window_limit_and_not_yet_started(self):
         opener = Opener([])

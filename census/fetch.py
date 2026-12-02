@@ -84,13 +84,13 @@ class Client:
                 self.sleep(delay)
         self.last[service] = self.monotonic()
 
-    def _request(self, url, service, body=None):
+    def _request(self, url, service, body=None, fresh=False):
         encoded = json.dumps(body, sort_keys=True).encode() if body is not None else None
         digest = hashlib.sha256(url.encode() + (encoded or b'')).hexdigest()
         path = self.cache / (digest + '.json')
         try:
             cached = json.loads(path.read_text(encoding='utf-8'))
-            if cached['date'] == self.now().date().isoformat():
+            if not fresh and cached['date'] == self.now().date().isoformat():
                 return self.clean(cached['response'])
         except (OSError, ValueError, KeyError, TypeError):
             pass
@@ -135,9 +135,9 @@ class Client:
                 self.sleep(delay)
         raise FetchError('Request failed after retries; response details withheld to protect credentials.') from None
 
-    def cg(self, path, **params):
+    def cg(self, path, fresh=False, **params):
         query = urllib.parse.urlencode(sorted(params.items()))
-        return self._request(CG_BASE + path + ('?' + query if query else ''), 'cg')
+        return self._request(CG_BASE + path + ('?' + query if query else ''), 'cg', fresh=fresh)
 
     def rpc(self, method, params):
         return self._request(os.environ.get('SOLANA_RPC_URL') or RPC_DEFAULT, 'rpc',
@@ -154,7 +154,8 @@ def fetch_trades(client, mint, start, end, max_pages=20):
     rows, seen = [], set()
     cursor = None
     for _ in range(max_pages):
-        params = {'from': iso(start), 'to': iso(end), 'per_page': 300}
+        # The API accepts UNIX seconds or YYYY-MM-DDTHH:MM; ISO with seconds and "Z" gets 400 "Invalid from".
+        params = {'from': int(start.timestamp()), 'to': int(end.timestamp()), 'per_page': 300}
         if cursor:
             params['cursor'] = cursor
         try:
