@@ -224,7 +224,7 @@ def trend_bursts(copies, anchors=(), pairs=()):
 
 
 def usd_kept_lookalike(copies, anchors=(), pairs=()):
-    """Per tier, sum USD kept by buyers who did not sell in complete first-48-hour windows, and the part of it kept by wallets whose first buy came in the launch second (the same second as the first pool). Blank USD is excluded; no-trades windows are counted separately, never dollar zeroes. Counts are anchor/mint pairs."""
+    """Per tier, sum the USD put in by buyers who sold nothing in complete first-48-hour windows, and the part of it put in by wallets whose first buy came in the launch second (the same second as the first pool). Blank USD is excluded; no-trades windows are counted separately, never dollar zeroes. Counts are anchor/mint pairs."""
     result = {}
     for tier in TIERS:
         rows = [row for row in copies if row['tier'] == tier]
@@ -279,7 +279,7 @@ def tier_precision_recall(copies, anchors=(), pairs=()):
 
 
 def coverage(copies, anchors=(), pairs=()):
-    """All anchor/mint pairs: creator resolution by curve/fee payer/unknown; windows complete/no trades/page cap/open/unavailable; returned by today's finished search / seen on an earlier day but not returned / search unfinished or not recorded; all anchors fully searched/page capped/other."""
+    """All anchor/mint pairs: creator resolution by curve/fee payer/unknown; windows complete/no trades/page cap/open/unavailable; returned by today's finished search / seen on an earlier day but not returned / search unfinished or not recorded, and how many were first seen on an earlier day; all anchors fully searched/page capped/other."""
     creators = Counter({'curve': 0, 'fee_payer': 0, 'unknown': 0})
     windows = Counter({'complete': 0, 'no_trades_seen': 0, 'page_cap': 0, 'open': 0, 'unavailable': 0})
     for row in copies:
@@ -291,10 +291,12 @@ def coverage(copies, anchors=(), pairs=()):
                     'open' if status in ('immature', 'window_open', 'window_not_started') else 'unavailable')
         windows[category] += 1
     searches = Counter(row.get('search_status') for row in anchors)
-    returned = Counter({'returned': 0, 'not_returned': 0, 'unknown': 0})
+    returned = Counter({'returned': 0, 'not_returned': 0, 'unknown': 0, 'seen_earlier': 0})
     for row in copies:
         flag = boolean(row.get('returned_today'))
         returned['returned' if flag else 'not_returned' if flag is False else 'unknown'] += 1
+        first = row.get('first_seen_at') or ''
+        returned['seen_earlier'] += bool(first and row.get('snapshot_date') and first[:10] < row['snapshot_date'])
     return {'copies': len(copies), 'creators': dict(creators), 'windows': dict(windows),
             'search': dict(returned),
             'names': {'total': len(anchors), 'fully_searched': searches['exhausted'],
@@ -355,7 +357,7 @@ def claim_text(claim_id, value):
             early = row.get('launch_second_usd')
             if early is not None and row['usd_kept'] is not None:
                 amount += f", of which USD {early:,.2f} by wallets whose first buy came in the launch second"
-            statements.append(f"{tier}: USD kept by buyers who did not sell {amount}; {row['no_trades_seen']} had no trades seen")
+            statements.append(f"{tier}: USD put in by buyers who sold nothing {amount}; {row['no_trades_seen']} had no trades seen")
             counts.append(f"{row['measured']} of {row['total']} {tier} copies measured; "
                           f"launch-second split known for {row.get('split_known', 0)} of them")
         return '; '.join(statements) + '.', '; '.join(counts)
@@ -373,7 +375,8 @@ def claim_text(claim_id, value):
     return (f"{value['copies']} copies; creators: " + ', '.join(f'{key} {count}' for key, count in creators.items())
             + '; windows: ' + ', '.join(f'{key} {count}' for key, count in windows.items())
             + f"; today's search returned {value['search']['returned']}, seen earlier but not returned "
-            f"{value['search']['not_returned']}, unknown {value['search']['unknown']}"
+            f"{value['search']['not_returned']} of {value['search'].get('seen_earlier', 0)} first seen on an earlier day, "
+            f"unknown {value['search']['unknown']}"
             + f"; names fully searched {names['fully_searched']}, page capped {names['page_capped']}, other {names['other']}.",
             f"{value['copies']} copy rows; {names['total']} anchor rows")
 

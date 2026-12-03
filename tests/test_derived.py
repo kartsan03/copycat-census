@@ -261,7 +261,8 @@ class DerivedTests(TemporaryTests):
                     'not_fetched', 'trades_unavailable', 'missing_launch', 'repeated_cursor']
         rows = [copy_row(mint=str(index), coverage=status,
                          creator_method='bonding_curve' if index == 0 else 'fee_payer' if index == 1 else 'unknown',
-                         returned_today='true' if index < 5 else 'false' if index < 8 else '')
+                         returned_today='true' if index < 5 else 'false' if index < 8 else '',
+                         first_seen_at='2026-12-01T00:40:01Z' if index in (4, 5, 6, 7) else '2026-12-02T00:40:01Z')
                 for index, status in enumerate(statuses)]
         anchors = [anchor_row(), anchor_row('BETA', search_status='search_page_cap'),
                    anchor_row('GAMMA', search_status='daily_cap')]
@@ -271,8 +272,9 @@ class DerivedTests(TemporaryTests):
         self.assertEqual(value['windows'], {'complete': 1, 'no_trades_seen': 1, 'page_cap': 1,
                                             'open': 2, 'unavailable': 4})
         self.assertEqual(value['names'], {'total': 3, 'fully_searched': 1, 'page_capped': 1, 'other': 1})
-        self.assertEqual(value['search'], {'returned': 5, 'not_returned': 3, 'unknown': 1})
-        self.assertIn("today's search returned 5, seen earlier but not returned 3, unknown 1",
+        self.assertEqual(value['search'], {'returned': 5, 'not_returned': 3, 'unknown': 1, 'seen_earlier': 4})
+        self.assertIn("today's search returned 5, seen earlier but not returned 3 of 4 first seen on an earlier day, "
+                      "unknown 1",
                       derived.claim_text('H8', value)[0])
 
     def test_empty_claims_have_unknown_rates_and_usd(self):

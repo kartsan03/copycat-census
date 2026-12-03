@@ -172,7 +172,7 @@ def page(title, body, snapshot, prefix='', script=None, path='', image=None):
     notices = '<div class="notice">Synthetic demo · invented observations</div>' if snapshot.get('demo') else ''
     # Full warning sentences are kept in tooltips; the screen stays wordless.
     if snapshot.get('warnings'):
-        notices += f'<div class="notice muted" title="{esc(" ".join(snapshot["warnings"]))}">{esc(snapshot.get("status", "unknown"))} · coverage notes <a href="{prefix}method.html">Method</a></div>'
+        notices += f'<div class="notice muted" title="{esc(" ".join(snapshot["warnings"]))}">observed minima · coverage <a href="{prefix}method.html">Method</a></div>'
     scripts = f'<script src="{prefix}assets/site.js" defer></script>'
     if script:
         scripts += f'<script src="{prefix}assets/solana.js" defer></script><script src="{prefix}assets/{script}" defer></script>'
@@ -201,7 +201,7 @@ def kpi(anchors, snapshot, name=None, prefix=''):
         metric(number(total(anchors, 'copies', 'ticker_share')), 'ticker-share copies', '#copies' if name else '#names') +
         metric(DASH if unknown_scope else number(len(repeats)), 'repeat creators', prefix + 'creators.html') +
         metric(DASH if unknown_scope or 'high_volume_launchers' not in snapshot else number(len(launchers)), 'high-volume launchers', prefix + 'creators.html#launchers') +
-        metric(usd(measured_usd(anchors)), f'USD kept · lookalikes · {number(measured)} of {number(count)} windows measured', prefix + 'method.html#windows')) + '</div></section>'
+        metric(usd(measured_usd(anchors)), f'USD in, not sold · lookalikes · {number(measured)} of {number(count)} windows measured', prefix + 'method.html#windows')) + '</div></section>'
 
 
 def launch_strips(anchors, snapshot, large=False, prefix='names/'):
@@ -267,7 +267,10 @@ def ranking(snapshot):
 
 def name_page(anchor, snapshot):
     rows = []
-    ordered = sorted(copies(anchor), key=lambda row: (row.get('launch_time') or '9999', row['mint']))
+    # Measured copies first, largest USD first; then the rest, newest launch first.
+    ordered = sorted(copies(anchor), key=lambda row: (row.get('launch_time') or '', row['mint']), reverse=True)
+    ordered.sort(key=lambda row: (row.get('metrics', {}).get('stuck_buyer_usd') is None,
+                                  -(row.get('metrics', {}).get('stuck_buyer_usd') or 0)))
     for row in ordered:
         observed = row.get('metrics', {})
         known = buyers_known(observed)
@@ -288,7 +291,7 @@ def name_page(anchor, snapshot):
             number(observed.get('buyers')) if known else DASH, money_cell(observed.get('stuck_buyer_usd')), flag_text]))
     return (f'<h1>${esc(anchor["symbol"])}</h1>' + kpi([anchor], snapshot, anchor['symbol'], '../') +
             launch_strips([anchor], snapshot, True, '') + table(
-                ['Mint', 'Token name', 'Tier', 'Launched · UTC', 'Launchpad', 'Creator', 'Launched via', 'Buyers', 'USD kept', 'Flags'], rows,
+                ['Mint', 'Token name', 'Tier', 'Launched · UTC', 'Launchpad', 'Creator', 'Launched via', 'Buyers', 'USD in, not sold', 'Flags'], rows,
                 'Earliest pool observed · first 48 h · resolved creator and launch service excluded · select row for evidence', 'copies') +
             drawer('copy-detail', 'Copy evidence', '<div data-copy-evidence></div>') +
             f'<div class="downloads"><a href="../cards/{slug(anchor)}.svg" download>Share card · SVG</a><a href="../badges/{slug(anchor)}.svg" download>Name badge · SVG</a></div>')
@@ -318,7 +321,7 @@ def creators_page(snapshot):
                             explorer('tx', row.get('creation_signature'), 'Creation transaction'),
                             number(m.get('buyers')) if known else DASH, money_cell(m.get('stuck_buyer_usd'))])
         body += '<h2>Creator dossier</h2><div class="table-scroll"><p class="code">' + esc(top['creator']) + '</p></div>' + table(
-            ['Name', 'Mint', 'Launched · UTC', 'Transaction', 'Buyers', 'USD kept'], dossier,
+            ['Name', 'Mint', 'Launched · UTC', 'Transaction', 'Buyers', 'USD in, not sold'], dossier,
             f'{top["names"]} names · {top["copies"]} copies · first-48-hour observations')
     launchers = snapshot.get('high_volume_launchers', [])
     if 'high_volume_launchers' not in snapshot:
@@ -427,11 +430,11 @@ def method_page(snapshot, downloads=()):
         '<h2>What is measured and what is assumed</h2><p>“Launched” is the earliest pool creation found, which may follow mint creation. '
         'The strip covers the 90 days before the snapshot; undated and older copies still contribute to observed totals. The seven-day count uses that same proxy time.</p>'
         '<p>Buyer counts use trade wallet addresses in the first 48 hours after the launch proxy. The resolved creator and a distinct launch service are excluded. '
-        'Any sell, even a partial sell, removes a wallet from the no-sell set. USD kept sums reported buy volumes for buyers with no sell in that window. '
+        'Any sell, even a partial sell, removes a wallet from the no-sell set. “USD in, not sold” sums reported buy volumes for buyers with no sell in that window. '
         'It is buy-side exposure, not economic loss or a current balance. Transfers, later sells, bots, linked wallets and other venues can change the interpretation.</p>'
         '<p>Only mature, fully paginated windows with valid timestamps, wallets and directions contribute to measured USD. '
         'Only buys paid in SOL, USDC, USDT or USD1 carry a USD amount; a buy paid in another token counts as a buy with no amount, so a thinly traded quote token cannot inflate the sum. '
-        'The part kept by wallets whose first buy came in the launch second, the same second as the first pool, is also reported apart in copies.csv and the claims. '
+        'The part put in by wallets whose first buy came in the launch second, the same second as the first pool, is also reported apart in copies.csv and the claims. '
         'Missing buy amounts are omitted, so USD can be a lower bound on observed buy volume. Empty trade pages, page caps, young windows and errors are unknown, not zero. '
         'The highlighted “no sells seen in the first 48 h” flag requires a complete window, a known creator, at least five non-creator buys and zero sells. It does not test whether selling is possible.</p>'
         '<p>pump.fun creator resolution reads bytes 49–81 of the bonding-curve account. Otherwise the oldest available successful transaction’s fee payer is a proxy. '
@@ -494,7 +497,7 @@ def share_card(anchor, snapshot):
 <text class="primary" x="40" y="207" fill="{'#f2ff66' if count else '#ffffff'}" font-size="120">{esc(number(count))}</text>
 <text x="40" y="264" fill="#b2b2b2" font-size="30">{esc(scope)}</text>
 <text x="40" y="351" fill="white" font-size="44">{esc(number(shares))}</text><text x="540" y="351" fill="white" font-size="44">{esc(usd(look.get('stuck_buyer_usd_7d')))}</text>
-<text x="40" y="393" fill="#b2b2b2" font-size="30">Ticker shares · 7 days</text><text x="540" y="393" fill="#b2b2b2" font-size="30">USD kept · lookalikes</text>
+<text x="40" y="393" fill="#b2b2b2" font-size="30">Ticker shares · 7 days</text><text x="540" y="393" fill="#b2b2b2" font-size="30">USD in, not sold · lookalikes</text>
 <text x="40" y="451" fill="#b2b2b2" font-size="24">{number(measured)} of {number(count)} windows measured · first 48 h · exposure</text>
 {svg_attribution(502)}</svg>'''
 

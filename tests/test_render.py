@@ -47,6 +47,24 @@ class RenderTests(unittest.TestCase):
             self.assertIn('no sells seen in the first 48 h', text)
             self.assertNotIn('honeypot', text.lower())
 
+    def test_name_page_lists_measured_copies_first_then_newest(self):
+        snapshot = demo_snapshot()
+        anchor = snapshot['anchors'][0]
+        base = next(row for row in anchor['candidates'] if row['classification'] == 'copy')
+        rows = []
+        for mint, launch, usd in (('OldOpen', '2024-01-01T00:00:00Z', None), ('NewOpen', '2026-12-01T00:00:00Z', None),
+                                  ('SmallUsd', '2025-06-01T00:00:00Z', 5), ('BigUsd', '2025-01-01T00:00:00Z', 50)):
+            row = copy.deepcopy(base)
+            row.update(mint=mint, launch_time=launch)
+            row['metrics'] = dict(row.get('metrics', {}), stuck_buyer_usd=usd)
+            rows.append(row)
+        anchor['candidates'] = rows
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            render(snapshot, directory)
+            text = (Path(directory) / f"names/{anchor['symbol'].lower()}.html").read_text()
+        order = [mint for mint in re.findall(r'id="mint-([A-Za-z]+)"', text)]
+        self.assertEqual(order, ['BigUsd', 'SmallUsd', 'NewOpen', 'OldOpen'])
+
     def test_open_data_only_from_the_same_snapshot(self):
         snapshot = demo_snapshot()
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
@@ -314,7 +332,7 @@ class RenderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             out = Path(directory); render(snapshot, out)
             content = (out / 'names/muse.html').read_text()
-            self.assertIn('USD kept · lookalikes · 0 of 1,639 windows measured', content)
+            self.assertIn('USD in, not sold · lookalikes · 0 of 1,639 windows measured', content)
             self.assertIn('<span class="sec"><span class="muted">–</span></span>', content)
             self.assertEqual(content.count('– not measured yet</caption>'), 1)
             self.assertNotIn('>unknown<', content)
