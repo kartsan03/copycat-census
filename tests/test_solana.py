@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 
 from census.fetch import FetchError, fetch_creator
-from census.solana import PUMP, b58decode, b58encode, bonding_curve, curve_creator, on_curve
+from census.solana import (PUMP, TOKEN_2022, TOKEN_CLASSIC, b58decode, b58encode, bonding_curve, curve_creator,
+                           mint_facts, on_curve)
 
 VECTORS = json.loads((Path(__file__).parent / 'data/pump_curve_samples.json').read_text())
 
@@ -30,6 +31,24 @@ class CurveClient:
 
 
 class SolanaTests(unittest.TestCase):
+    def test_mint_facts_program_fee_in_effect_and_delegate(self):
+        self.assertEqual(mint_facts({'owner': TOKEN_CLASSIC}, 900),
+                         {'token_program': 'token', 'transfer_fee_bps': 0, 'permanent_delegate': False})
+        fee = {'extension': 'transferFeeConfig', 'state': {
+            'newerTransferFee': {'epoch': 901, 'transferFeeBasisPoints': 1000},
+            'olderTransferFee': {'epoch': 10, 'transferFeeBasisPoints': 250}}}
+        delegate = {'extension': 'permanentDelegate', 'state': {'delegate': 'Delegate1111111111111111111111111111111111'}}
+        account = {'owner': TOKEN_2022, 'data': {'parsed': {'info': {'extensions': [fee, delegate]}}}}
+        # The newer fee applies from its epoch on; before that the older one is in effect.
+        self.assertEqual(mint_facts(account, 900),
+                         {'token_program': 'token-2022', 'transfer_fee_bps': 250, 'permanent_delegate': True})
+        self.assertEqual(mint_facts(account, 901)['transfer_fee_bps'], 1000)
+        cleared = {'owner': TOKEN_2022, 'data': {'parsed': {'info': {'extensions': [
+            {'extension': 'permanentDelegate', 'state': {'delegate': None}}]}}}}
+        self.assertFalse(mint_facts(cleared, 900)['permanent_delegate'])
+        self.assertIsNone(mint_facts(None, 900))
+        self.assertIsNone(mint_facts({'owner': 'OtherProgram1111111111111111111111111111111'}, 900))
+
     def test_real_pda_addresses_and_bumps(self):
         for label, vector in VECTORS.items():
             with self.subTest(label=label):

@@ -14,7 +14,8 @@ from .metrics import dollars, money
 
 TIERS = ('lookalike', 'ticker_share')
 COPY_FIELDS = ['snapshot_date', 'anchor', 'anchor_listed_on_coingecko', 'anchor_has_listed_solana_mint', 'mint', 'token_name',
-               'tier', 'launch_time', 'launchpad', 'creator', 'creator_method', 'launched_via',
+               'tier', 'launch_time', 'launchpad', 'token_program', 'transfer_fee_bps', 'permanent_delegate',
+               'creator', 'creator_method', 'launched_via',
                'creation_signature', 'creator_high_volume', 'launched_via_high_volume', 'coverage',
                'buyers', 'buys', 'sells', 'stuck_buyers', 'stuck_buyer_usd', 'stuck_launch_second_buyers',
                'stuck_launch_second_usd', 'no_sells_seen_48h']
@@ -84,6 +85,9 @@ def copy_rows(snapshot):
                          'anchor_has_listed_solana_mint': listed, 'mint': copy['mint'],
                          'token_name': copy.get('name'), 'tier': copy.get('tier'),
                          'launch_time': copy.get('launch_time'), 'launchpad': copy.get('launchpad'),
+                         'token_program': (copy.get('mint_facts') or {}).get('token_program'),
+                         'transfer_fee_bps': (copy.get('mint_facts') or {}).get('transfer_fee_bps'),
+                         'permanent_delegate': boolean((copy.get('mint_facts') or {}).get('permanent_delegate')),
                          'creator': creator, 'creator_method': copy.get('creator_method', 'unknown'),
                          'launched_via': via, 'creation_signature': copy.get('creation_signature'),
                          'creator_high_volume': boolean(rates.get(creator)),

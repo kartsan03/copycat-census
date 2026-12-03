@@ -257,7 +257,12 @@ def name_page(anchor, snapshot):
         observed = row.get('metrics', {})
         known = buyers_known(observed)
         flag = observed.get('no_sells_seen_48h')
-        flag_text = '<span class="flag">no sells seen in the first 48 h</span>' if flag else 'none' if flag is False else DASH
+        facts = row.get('mint_facts') or {}
+        flags = (['no sells seen in the first 48 h'] if flag else []) + (
+            [f"transfer fee {facts['transfer_fee_bps'] / 100:g}%"] if facts.get('transfer_fee_bps') else []) + (
+            ['permanent delegate'] if facts.get('permanent_delegate') else [])
+        flag_text = (' '.join(f'<span class="flag">{item}</span>' for item in flags) if flags
+                     else 'none' if flag is False else DASH)
         evidence = ' '.join(f'data-{key}="{esc(value or "")}"' for key, value in [
             ('tier', row.get('tier')), ('method', row.get('creator_method')),
             ('coverage', observed.get('coverage')), ('signature', row.get('creation_signature'))])
@@ -420,6 +425,7 @@ def method_page(snapshot, downloads=()):
         '<p>Trend compares launches per day in the seven days before first locally recorded trending with up to 72 hours after. '
         'An open after-window is provisional; its denominator is the hours observed so far. Trend is unknown for names already trending at the record start, names not observed trending and unavailable searches.</p>'
         '<h2>How Solana is used</h2><p>Browser checks use the published derived copy index and Solana RPC. Creator verification reads the current curve account; older transactions may be absent from public nodes. '
+        'Each copy mint is read once in the daily run for its token program, the Token-2022 transfer fee in effect and whether a permanent delegate is set; a fee or a delegate shows as a flag. '
         'The wallet check uses a keyless same-origin function to read current token accounts under both token programs; a custom RPC URL is called directly from the browser. '
         'Index launch times are UTC to the minute. Wallet connections request a public key only; no signing or transfer calls are used.</p>'
         '<h2>Labelled-set audit</h2>' + audit + '<p>Precision is TP / (TP + FP); recall is TP / (TP + FN). Copy is positive; official and namesake are negative. '

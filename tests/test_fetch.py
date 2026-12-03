@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, urlparse
 
 from census.common import iso, parse_time
 from census.fetch import Client, DailyCapReached, FetchError, build_snapshot, fetch_creator, fetch_trades
+from census.solana import TOKEN_2022
 from fixtures import LAUNCH, NOW, pools, trade, trending
 
 
@@ -254,10 +255,17 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(snapshot['anchors'], [])
 
     def test_pipeline_cap_stops_cleanly_with_discovered_candidates(self):
-        opener = Opener([[], trending('MUSE'), pools(), pools(('Copy', 'MUSE', 'Pool', LAUNCH, None))])
+        opener = Opener([[], trending('MUSE'), pools(), pools(('Copy', 'MUSE', 'Pool', LAUNCH, None)),
+                         {'result': {'epoch': 900}}, {'result': {'value': [{'owner': TOKEN_2022, 'data': {'parsed': {'info': {
+                             'extensions': [{'extension': 'transferFeeConfig', 'state': {
+                                 'newerTransferFee': {'epoch': 800, 'transferFeeBasisPoints': 500},
+                                 'olderTransferFee': {'epoch': 0, 'transferFeeBasisPoints': 0}}}]}}}}]}}])
         snapshot = self.snapshot(self.client(opener, daily_cap=4), anchors=1)
         self.assertEqual(snapshot['status'], 'partial')
         self.assertEqual(snapshot['anchors'][0]['summary']['copies'], 1)
+        # Mint facts come from Solana RPC, so the CoinGecko cap does not stop them.
+        self.assertEqual(snapshot['anchors'][0]['candidates'][0]['mint_facts'],
+                         {'token_program': 'token-2022', 'transfer_fee_bps': 500, 'permanent_delegate': False})
         self.assertIsNone(snapshot['anchors'][0]['candidates'][0]['metrics']['stuck_buyer_usd'])
 
     def test_cap_during_trades_preserves_resolved_creator(self):
@@ -265,6 +273,7 @@ class FetchTests(unittest.TestCase):
                          pools(), {'data': {'attributes': {'address': 'Copy'}}},
                          {'result': [{'signature': 'Old', 'err': None}]},
                          {'result': {'meta': {'err': None}, 'transaction': {'message': {'accountKeys': ['Creator']}}}},
+                         {'result': {'epoch': 900}}, {'result': {'value': [None]}},
                          {'result': [{'blockTime': int(NOW.timestamp())}]}])
         snapshot = self.snapshot(self.client(opener, daily_cap=6), anchors=1)
         row = snapshot['anchors'][0]['candidates'][0]

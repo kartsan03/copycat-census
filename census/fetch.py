@@ -18,7 +18,7 @@ from .classify import classify_candidates, listed_mints, load_official
 from .common import iso, parse_time, utcnow, write_json
 from .metrics import (anchor_metrics, high_volume_launchers, repeat_creators, trade_metrics,
                       trade_observations)
-from .solana import PUMP, bonding_curve, curve_creator
+from .solana import PUMP, bonding_curve, curve_creator, mint_facts
 from .store import Store
 from .trend import read_trends, trend_metrics
 
@@ -380,6 +380,40 @@ def enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, *, re
         store.write(name, saved)
 
 
+def read_mint_facts(client, rows, store, batch=100):
+    """Token program, transfer fee and permanent delegate per copy mint: read once over Solana RPC (no CoinGecko
+    calls) and kept in the store. A mint whose account cannot be read stays without facts (unknown)."""
+    pending = {}
+    for row in rows:
+        saved = store.read('mints/' + row['mint'] + '.json')
+        if isinstance(saved.get('mint_facts'), dict):
+            row['mint_facts'] = saved['mint_facts']
+        else:
+            pending.setdefault(row['mint'], []).append(row)
+    if not pending:
+        return
+    try:
+        epoch = int(client.rpc('getEpochInfo', [])['epoch'])
+    except (FetchError, KeyError, TypeError, ValueError):
+        return
+    mints = sorted(pending)
+    for start in range(0, len(mints), batch):
+        chunk = mints[start:start + batch]
+        try:
+            accounts = client.rpc('getMultipleAccounts', [chunk, {'encoding': 'jsonParsed'}])['value']
+        except (FetchError, KeyError, TypeError):
+            continue
+        for mint, account in zip(chunk, accounts):
+            facts = mint_facts(account, epoch)
+            if facts is None:
+                continue
+            saved = store.read('mints/' + mint + '.json')
+            saved['mint_facts'] = facts
+            store.write('mints/' + mint + '.json', saved)
+            for row in pending[mint]:
+                row['mint_facts'] = facts
+
+
 def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_pages=5,
                    official_path='labels/known_official.csv', pairs_path='labels/pairs.csv',
                    fixed_path='labels/fixed_anchors.csv', store_path='data/store',
@@ -457,6 +491,9 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
     except FetchError:
         snapshot['status'] = 'partial'
         snapshot['warnings'].append('A required data source was unavailable. Check API access and retry.')
+    # Solana RPC only, so it runs even when the CoinGecko cap stopped the run.
+    read_mint_facts(client, [row for anchor in snapshot['anchors'] for row in anchor['candidates']
+                             if row['classification'] == 'copy'], store)
     trends = read_trends(trending_path, as_of)
     for anchor in snapshot['anchors']:
         for row in anchor['candidates']:

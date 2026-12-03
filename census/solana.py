@@ -57,3 +57,30 @@ def curve_creator(account):
     except (KeyError, ValueError, TypeError, binascii.Error):
         return None
     return b58encode(raw[49:81]) if len(raw) >= 81 and any(raw[49:81]) else None
+
+
+TOKEN_CLASSIC = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'
+TOKEN_2022 = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
+
+
+def mint_facts(account, epoch):
+    """Token program, the transfer fee in effect at `epoch` (basis points) and whether a permanent delegate is set,
+    from a jsonParsed mint account. Classic mints cannot carry either extension; anything else is unknown (None)."""
+    if not isinstance(account, dict):
+        return None
+    if account.get('owner') == TOKEN_CLASSIC:
+        return {'token_program': 'token', 'transfer_fee_bps': 0, 'permanent_delegate': False}
+    data = account.get('data')
+    info = ((data.get('parsed') or {}).get('info') or {}) if isinstance(data, dict) else None
+    if account.get('owner') != TOKEN_2022 or not isinstance(info, dict):
+        return None
+    fee, delegate = 0, False
+    for extension in info.get('extensions') or []:
+        state = extension.get('state') or {}
+        if extension.get('extension') == 'transferFeeConfig':
+            newer, older = state.get('newerTransferFee') or {}, state.get('olderTransferFee') or {}
+            active = newer if int(newer.get('epoch') or 0) <= epoch else older
+            fee = int(active.get('transferFeeBasisPoints') or 0)
+        elif extension.get('extension') == 'permanentDelegate':
+            delegate = bool(state.get('delegate'))
+    return {'token_program': 'token-2022', 'transfer_fee_bps': fee, 'permanent_delegate': delegate}

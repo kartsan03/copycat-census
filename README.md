@@ -67,6 +67,9 @@ In the daily run, over public Solana RPC with no key:
   `getTransaction`). When the fee payer differs from the curve creator, it is kept as "launched via".
 - **Launch services.** One page of each creator's signatures gives its transactions per day. Wallets at 500 or more a
   day are listed apart as high-volume launchers (likely services) and never counted as repeat creators.
+- **Mint facts.** `getMultipleAccounts` (100 mints a call) reads each copy's mint once: its token program, the
+  Token-2022 transfer fee in effect and whether a permanent delegate is set. A fee or a delegate shows as a flag on
+  the name page; both are facts about the token, not about who launched it.
 
 In the browser (the check page):
 

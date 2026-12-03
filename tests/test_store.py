@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from census.common import iso, parse_time
 from census.fetch import DailyCapReached, FetchError, build_snapshot, wallet_rate
+from census.solana import TOKEN_CLASSIC
 from census.store import Store
 from fixtures import LAUNCH, NOW, pools, trade, trending
 from test_solana import VECTORS
@@ -26,6 +27,7 @@ class FixtureClient:
                        ('Open', 'MUSE', 'OpenPool', iso(NOW - timedelta(hours=1)), None)]
         self.creators = {}
         self.curves = {}
+        self.mint_accounts = {}
         self.signature_error = False
         self.trade_error = False
         self.info_error = False
@@ -68,6 +70,10 @@ class FixtureClient:
         self.requests.append(('rpc', method, params))
         if self.signature_error:
             raise FetchError('Fixture error')
+        if method == 'getEpochInfo':
+            return {'epoch': 900}
+        if method == 'getMultipleAccounts':
+            return {'value': [self.mint_accounts.get(mint, {'owner': TOKEN_CLASSIC}) for mint in params[0]]}
         if method == 'getAccountInfo':
             return {'value': self.curves.get(params[0])}
         if method == 'getSignaturesForAddress':
@@ -149,7 +155,11 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(rows['Final']['metrics']['stuck_buyer_usd'], 10)
         self.assertIsNone(rows['New']['metrics']['stuck_buyer_usd'])
         self.assertEqual(result['anchors'][0]['summary']['measured_copies'], 1)
-        self.assertEqual(second.calls['rpc'], 0)
+        # Stored parts cost no RPC; the only reads are the new copy's mint facts.
+        self.assertEqual([(method, params[0] if method == 'getMultipleAccounts' else None)
+                          for service, method, params in second.requests if service == 'rpc'],
+                         [('getEpochInfo', None), ('getMultipleAccounts', ['New'])])
+        self.assertEqual(rows['New']['mint_facts']['token_program'], 'token')
 
     def test_corrupt_mint_store_is_refetched(self):
         self.store.write('mints/Final.json', {})

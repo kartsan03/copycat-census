@@ -63,6 +63,22 @@ class RenderTests(unittest.TestCase):
             self.assertFalse((out / 'data/copies.csv').exists())
             self.assertNotIn('Open data', (out / 'method.html').read_text())
 
+    def test_mint_facts_reach_the_copy_table_and_name_flags(self):
+        from census.derived import copy_rows
+        snapshot = demo_snapshot()
+        copies = [row for anchor in snapshot['anchors'] for row in anchor['candidates'] if row['classification'] == 'copy']
+        self.assertIn(copies[0], snapshot['anchors'][0]['candidates'])
+        copies[0]['mint_facts'] = {'token_program': 'token-2022', 'transfer_fee_bps': 500, 'permanent_delegate': True}
+        rows = {row['mint']: row for row in copy_rows(snapshot)}
+        self.assertEqual([rows[copies[0]['mint']][key] for key in ('token_program', 'transfer_fee_bps', 'permanent_delegate')],
+                         ['token-2022', 500, True])
+        self.assertEqual([rows[copies[1]['mint']][key] for key in ('token_program', 'transfer_fee_bps', 'permanent_delegate')],
+                         [None, None, None])
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            render(snapshot, directory)
+            text = (Path(directory) / 'names/muse.html').read_text()
+            self.assertIn('<span class="flag">transfer fee 5%</span> <span class="flag">permanent delegate</span>', text)
+
     def test_render_smoke_all_links_and_attribution(self):
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             out = Path(directory) / 'site'
