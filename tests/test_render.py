@@ -47,6 +47,22 @@ class RenderTests(unittest.TestCase):
             self.assertIn('no sells seen in the first 48 h', text)
             self.assertNotIn('honeypot', text.lower())
 
+    def test_open_data_only_from_the_same_snapshot(self):
+        snapshot = demo_snapshot()
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            derived, out = Path(directory) / 'derived', Path(directory) / 'site'
+            derived.mkdir()
+            (derived / 'anchors.csv').write_text('symbol\nMUSE\n')
+            (derived / 'summary.json').write_text('{}\n')
+            (derived / 'copies.csv').write_text('snapshot_date,mint\n' + snapshot['date'] + ',M1\n')
+            render(snapshot, out, derived)
+            self.assertEqual((out / 'data/copies.csv').read_text(), (derived / 'copies.csv').read_text())
+            self.assertIn('href="data/copies.csv" download', (out / 'method.html').read_text())
+            (derived / 'copies.csv').write_text('snapshot_date,mint\n1999-01-01,M1\n')
+            render(snapshot, out, derived)
+            self.assertFalse((out / 'data/copies.csv').exists())
+            self.assertNotIn('Open data', (out / 'method.html').read_text())
+
     def test_render_smoke_all_links_and_attribution(self):
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             out = Path(directory) / 'site'

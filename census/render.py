@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+import csv
 import html
 import json
 import shutil
@@ -344,7 +345,34 @@ def coverage_table(snapshot):
     ], 'Coverage per observed copy mint', 'windows')
 
 
-def method_page(snapshot):
+DOWNLOADS = ('copies.csv', 'anchors.csv', 'summary.json')
+
+
+def copy_downloads(snapshot, derived, out):
+    """Publish the derived tables behind every number, only when they were built from this snapshot."""
+    copied = []
+    if derived and all((Path(derived) / name).exists() for name in DOWNLOADS):
+        with (Path(derived) / 'copies.csv').open(encoding='utf-8', newline='') as handle:
+            first = next(csv.DictReader(handle), None)
+        if first and first.get('snapshot_date') == snapshot.get('date'):
+            for name in DOWNLOADS:
+                shutil.copyfile(Path(derived) / name, out / 'data' / name)
+            copied = list(DOWNLOADS)
+    for name in set(DOWNLOADS) - set(copied):
+        (out / 'data' / name).unlink(missing_ok=True)
+    return copied
+
+
+def open_data(downloads):
+    if not downloads:
+        return ''
+    links = ' · '.join(f'<a href="data/{name}" download>{name}</a>' for name in downloads)
+    return ('<h2>Open data</h2><p>' + links + '</p><p>One derived row per copy and per name, and every headline with the '
+            'function that computes it. No prices and no trade rows. <span class="code">python3 -m census.recheck</span> '
+            'recomputes every headline from these files.</p>')
+
+
+def method_page(snapshot, downloads=()):
     validation = snapshot.get('validation', {})
     audit = '<p>Labelled set in progress · precision and recall not measured.</p>'
     if validation.get('labelled', 0):
@@ -394,7 +422,7 @@ def method_page(snapshot):
         'The wallet check uses a keyless same-origin function to read current token accounts under both token programs; a custom RPC URL is called directly from the browser. '
         'Index launch times are UTC to the minute. Wallet connections request a public key only; no signing or transfer calls are used.</p>'
         '<h2>Labelled-set audit</h2>' + audit + '<p>Precision is TP / (TP + FP); recall is TP / (TP + FN). Copy is positive; official and namesake are negative. '
-        'Unsure labels and pairs not retrieved are counted separately. This audit measures classification on retrieved labelled pairs, not discovery recall over Solana, and is not claimed to be held out from official-token overrides.</p></div>'))
+        'Unsure labels and pairs not retrieved are counted separately. This audit measures classification on retrieved labelled pairs, not discovery recall over Solana, and is not claimed to be held out from official-token overrides.</p>' + open_data(downloads) + '</div>'))
 
 
 def check_page(snapshot):
@@ -461,7 +489,7 @@ def derived_index(snapshot):
             for anchor, row in all_copies(snapshot)]
 
 
-def render(snapshot, out):
+def render(snapshot, out, derived=None):
     out = Path(out)
     for folder in ('names', 'cards', 'badges', 'data'):
         (out / folder).mkdir(parents=True, exist_ok=True)
@@ -472,13 +500,14 @@ def render(snapshot, out):
                 path.unlink()
     shutil.copytree(STATIC, out / 'assets', dirs_exist_ok=True, ignore=shutil.ignore_patterns('api'))
     shutil.copytree(STATIC / 'api', out / 'api', dirs_exist_ok=True)
+    downloads = copy_downloads(snapshot, derived, out)
     index = derived_index(snapshot)
     (out / 'data/copies.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     # Remove obsolete generated entry points and the eager index script on rerender.
     for filename in ('rank-stuck.html', 'rank-creators.html', 'assets/copies.js'):
         (out / filename).unlink(missing_ok=True)
     (out / 'index.html').write_text(page('Names', ranking(snapshot), snapshot), encoding='utf-8')
-    for title, filename, content in [('Creators', 'creators.html', creators_page(snapshot)), ('Method', 'method.html', method_page(snapshot)), ('Check', 'check.html', check_page(snapshot))]:
+    for title, filename, content in [('Creators', 'creators.html', creators_page(snapshot)), ('Method', 'method.html', method_page(snapshot, downloads)), ('Check', 'check.html', check_page(snapshot))]:
         (out / filename).write_text(page(title, content, snapshot, script='check.js' if filename == 'check.html' else None), encoding='utf-8')
     for anchor in snapshot.get('anchors', []):
         (out / 'names' / (slug(anchor) + '.html')).write_text(page('$' + anchor['symbol'], name_page(anchor, snapshot), snapshot, '../'), encoding='utf-8')
@@ -491,6 +520,8 @@ def main(argv=None):
     parser.add_argument('--snapshot', type=Path, required=True)
     parser.add_argument('--out', type=Path, default=Path('site'))
     parser.add_argument('--pairs', type=Path, default=Path('labels/pairs.csv'))
+    parser.add_argument('--derived', type=Path, default=Path('data/derived'),
+                        help='Derived tables to offer as downloads when built from this snapshot.')
     args = parser.parse_args(argv)
     snapshot = json.loads((args.snapshot / 'snapshot.json').read_text(encoding='utf-8'))
     if args.pairs.exists():
@@ -498,7 +529,7 @@ def main(argv=None):
         snapshot['validation'] = evaluate(snapshot['anchors'], pairs)
         snapshot['validation_tiers'] = {tier: evaluate(snapshot['anchors'], pairs, tier=tier)
                                         for tier in ('lookalike', 'ticker_share')}
-    render(snapshot, args.out)
+    render(snapshot, args.out, args.derived)
     print('Static HTML, derived index and SVG written.')
     return 0
 
