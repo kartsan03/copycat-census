@@ -3,8 +3,8 @@
   "claims": {
     "H1": {
       "value": {
-        "copies": 1372,
-        "anchors": 28,
+        "copies": 1242,
+        "anchors": 27,
         "top_anchors": [
           {
             "anchor": "CASHCAT",
@@ -15,11 +15,11 @@
             "copies": 173
           },
           {
-            "anchor": "Jellykit",
-            "copies": 130
+            "anchor": "XMR",
+            "copies": 123
           }
         ],
-        "listing_unknown": 0,
+        "listing_unknown": 130,
         "lookalike_copies": 2770
       },
       "definition": "Lookalike pairs of coins CoinGecko lists with no Solana address (issued on other chains); top three.\n    Unlisted names (memes that trended only as a pool) are not other-chain coins and are left out.",
@@ -27,8 +27,8 @@
       "files": [
         "copies.csv"
       ],
-      "statement": "1372 lookalikes of 28 coins CoinGecko lists with no Solana address; top: CASHCAT (203), XLM (173), Jellykit (130).",
-      "count": "2770 of 2770 listing statuses known"
+      "statement": "1242 lookalikes of 27 coins CoinGecko lists with no Solana address; top: CASHCAT (203), XLM (173), XMR (123).",
+      "count": "2640 of 2770 listing statuses known"
     },
     "H2": {
       "value": {
