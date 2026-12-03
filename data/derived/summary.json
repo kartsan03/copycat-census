@@ -19,15 +19,30 @@
             "copies": 123
           }
         ],
+        "top_fixed": [
+          {
+            "anchor": "XLM",
+            "copies": 173
+          },
+          {
+            "anchor": "XMR",
+            "copies": 123
+          },
+          {
+            "anchor": "HBAR",
+            "copies": 122
+          }
+        ],
         "listing_unknown": 130,
         "lookalike_copies": 2770
       },
-      "definition": "Lookalike pairs of coins CoinGecko lists with no Solana address (issued on other chains); top three.\n    Unlisted names (memes that trended only as a pool) are not other-chain coins and are left out.",
+      "definition": "Lookalike pairs of coins CoinGecko lists with no Solana address (issued on other chains); top three, and top\n    three among the fixed big names (labels/fixed_anchors.csv, \"fixed\" in anchors.csv sources).\n    Unlisted names (memes that trended only as a pool) are not other-chain coins and are left out.",
       "function": "other_chain_lookalikes",
       "files": [
-        "copies.csv"
+        "copies.csv",
+        "anchors.csv"
       ],
-      "statement": "1242 lookalikes of 27 coins CoinGecko lists with no Solana address; top: CASHCAT (203), XLM (173), XMR (123).",
+      "statement": "1242 lookalikes of 27 coins CoinGecko lists with no Solana address; top: CASHCAT (203), XLM (173), XMR (123); big coins from other chains: XLM (173), XMR (123), HBAR (122).",
       "count": "2640 of 2770 listing statuses known"
     },
     "H2": {

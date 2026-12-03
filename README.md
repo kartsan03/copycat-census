@@ -8,8 +8,8 @@ A daily count of lookalike Solana tokens of well-known coins, who launches them,
 ## What I found (snapshot of 3 December 2026)
 
 1. **Coins that are not on Solana are copied there.** CoinGecko lists 27 of the names with no Solana address, so no
-   Solana token with their ticker is the coin. Solana had 1,242 lookalikes of them; the most copied were CASHCAT
-   (203), XLM (173) and XMR (123). [H1 · `/coins/list`, `/onchain/search/pools`]
+   Solana token with their ticker is the coin. Solana had 1,242 lookalikes of them; among the big coins from other
+   chains, XLM had 173, XMR 123 and HBAR 122. [H1 · `/coins/list`, `/onchain/search/pools`]
 
    ![1,242 Solana lookalikes of 27 coins CoinGecko lists with no Solana token](docs/findings/h1.png)
 

@@ -458,6 +458,17 @@ class RecheckTests(TemporaryTests):
         self.assertEqual((value['copies'], value['anchors']), (1, 1))
         self.assertEqual(value['top_anchors'], [{'anchor': 'ALFA', 'copies': 1}])
 
+    def test_other_chain_lookalikes_name_the_most_copied_fixed_big_coins(self):
+        rows = ([copy_row('MEME', mint=f'M{i}') for i in range(3)] + [copy_row('XLM', mint=f'X{i}') for i in range(2)]
+                + [copy_row('HBAR', mint='H0')])
+        anchors = [{'symbol': 'MEME', 'sources': 'trending searches'}, {'symbol': 'XLM', 'sources': 'fixed; trending searches'},
+                   {'symbol': 'HBAR', 'sources': 'fixed'}]
+        value = derived.other_chain_lookalikes(rows, anchors)
+        self.assertEqual(value['top_anchors'][0], {'anchor': 'MEME', 'copies': 3})
+        self.assertEqual(value['top_fixed'], [{'anchor': 'XLM', 'copies': 2}, {'anchor': 'HBAR', 'copies': 1}])
+        self.assertIn('; big coins from other chains: XLM (2), HBAR (1).', derived.claim_text('H1', value)[0])
+        self.assertEqual(derived.other_chain_lookalikes(rows)['top_fixed'], [])
+
     def test_live_samples_only_measured_windows(self):
         client = FakeClient()
         output = io.StringIO()

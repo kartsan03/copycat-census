@@ -57,10 +57,13 @@ def split_bar(left_value, right_value, left_text, right_text, y=320):
 
 
 def h1(snapshot, value):
-    rows = [(row['anchor'], row['copies']) for row in value['top_anchors']]
+    # Lead with big coins a reader knows when the fixed names are among them; else the overall top three.
+    fixed = value.get('top_fixed') or []
+    rows = [(row['anchor'], row['copies']) for row in (fixed or value['top_anchors'])]
+    caption = label(LEFT, 300, 'most copied big coins from other chains' if fixed else 'most copied', META)
     return card(snapshot, number(value['copies']),
                 f"Solana lookalikes of {number(value['anchors'])} coins CoinGecko lists with no Solana token",
-                bars(rows), 'Lookalikes of coins with no Solana token')
+                caption + bars(rows, top=322), 'Lookalikes of coins with no Solana token')
 
 
 def h2(snapshot, value):

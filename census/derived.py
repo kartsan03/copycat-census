@@ -152,15 +152,18 @@ def read_csv(path, fields):
 
 
 def other_chain_lookalikes(copies, anchors=(), pairs=()):
-    """Lookalike pairs of coins CoinGecko lists with no Solana address (issued on other chains); top three.
+    """Lookalike pairs of coins CoinGecko lists with no Solana address (issued on other chains); top three, and top
+    three among the fixed big names (labels/fixed_anchors.csv, "fixed" in anchors.csv sources).
     Unlisted names (memes that trended only as a pool) are not other-chain coins and are left out."""
     selected = [row for row in copies if row['tier'] == 'lookalike']
     counts = Counter(row['anchor'] for row in selected
                      if boolean(row['anchor_listed_on_coingecko']) is True
                      and boolean(row['anchor_has_listed_solana_mint']) is False)
+    fixed = {row['symbol'] for row in anchors if 'fixed' in (row.get('sources') or '').split('; ')}
+    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
     return {'copies': sum(counts.values()), 'anchors': len(counts),
-            'top_anchors': [{'anchor': anchor, 'copies': count}
-                            for anchor, count in sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:3]],
+            'top_anchors': [{'anchor': anchor, 'copies': count} for anchor, count in ranked[:3]],
+            'top_fixed': [{'anchor': anchor, 'copies': count} for anchor, count in ranked if anchor in fixed][:3],
             'listing_unknown': sum(boolean(row['anchor_has_listed_solana_mint']) is None
                                    or boolean(row['anchor_listed_on_coingecko']) is None for row in selected),
             'lookalike_copies': len(selected)}
@@ -349,7 +352,7 @@ def usd_in_quiet_copies(copies, anchors=(), pairs=()):
 
 
 HEADLINES = [
-    ('H1', other_chain_lookalikes, ('copies.csv',)),
+    ('H1', other_chain_lookalikes, ('copies.csv', 'anchors.csv')),
     ('H2', repeat_creators, ('copies.csv',)),
     ('H3', high_volume_launchers, ('copies.csv',)),
     ('H4', trend_bursts, ('anchors.csv',)),
@@ -373,7 +376,9 @@ def percent(value):
 def claim_text(claim_id, value):
     if claim_id == 'H1':
         top = ', '.join(f"{row['anchor']} ({row['copies']})" for row in value['top_anchors']) or 'none'
-        return (f"{value['copies']} lookalikes of {value['anchors']} coins CoinGecko lists with no Solana address; top: {top}.",
+        big = ', '.join(f"{row['anchor']} ({row['copies']})" for row in value.get('top_fixed', []))
+        return (f"{value['copies']} lookalikes of {value['anchors']} coins CoinGecko lists with no Solana address; top: {top}"
+                + (f"; big coins from other chains: {big}." if big else '.'),
                 f"{value['lookalike_copies'] - value['listing_unknown']} of {value['lookalike_copies']} listing statuses known")
     if claim_id == 'H2':
         top = value['top_wallet']

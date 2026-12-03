@@ -5,7 +5,7 @@ Definitions and exact values are in `data/derived/summary.json`. Recheck: `pytho
 
 | Claim id | Statement | Source files | Function in census.derived | Count behind claim |
 | --- | --- | --- | --- | --- |
-| H1 | 1242 lookalikes of 27 coins CoinGecko lists with no Solana address; top: CASHCAT (203), XLM (173), XMR (123). | data/derived/copies.csv | other_chain_lookalikes | 2640 of 2770 listing statuses known |
+| H1 | 1242 lookalikes of 27 coins CoinGecko lists with no Solana address; top: CASHCAT (203), XLM (173), XMR (123); big coins from other chains: XLM (173), XMR (123), HBAR (122). | data/derived/copies.csv, data/derived/anchors.csv | other_chain_lookalikes | 2640 of 2770 listing statuses known |
 | H2 | 70 repeat creator wallets. Top wallet BZWLSFPHXmMPCcEJJdRtGS6vaUf4omVLf9AKFHBEywwS: 8 anchors (EUL, EVAA, FIGHT, HBAR, HYPE, MEME, NEAR, RITUAL), 8 distinct mints, 8 with creation signatures. | data/derived/copies.csv | repeat_creators | 1252 eligible creators; 119 have unknown volume |
 | H3 | 454 high-volume launcher wallets; 917 of 4236 copies (21.65%) list one in either role. | data/derived/copies.csv | high_volume_launchers | 2361 of 4236 volume statuses known |
 | H4 | 0 of 0 measured names have more lookalikes per day after t0 than before, counting copies a search saw within 26 h of launch. | data/derived/anchors.csv | trend_bursts | 0 of 18 eligible names have at least 24 h watched before and 24 h observed after t0 |
