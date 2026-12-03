@@ -153,7 +153,22 @@ def attribution(prefix=''):
             '<span>On-chain data powered by GeckoTerminal</span></div>')
 
 
-def page(title, body, snapshot, prefix='', script=None):
+SITE_URL = 'https://copycat-census.vercel.app'  # the project's production address once published
+DESCRIPTION = 'Observed lookalike tokens on Solana, creator counts and first-48-hour buyer exposure.'
+
+
+def preview_tags(title, path, image=None):
+    """Link-preview tags with absolute URLs; a name page shows its own 1200x630 card."""
+    tags = (f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)} · Copycat Census">'
+            f'<meta property="og:description" content="{DESCRIPTION}"><meta property="og:url" content="{SITE_URL}/{esc(path)}">')
+    if not image:
+        return tags + '<meta name="twitter:card" content="summary">'
+    return tags + (f'<meta property="og:image" content="{SITE_URL}/{esc(image)}"><meta property="og:image:width" content="1200">'
+                   f'<meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
+                   f'<meta name="twitter:image" content="{SITE_URL}/{esc(image)}">')
+
+
+def page(title, body, snapshot, prefix='', script=None, path='', image=None):
     notices = '<div class="notice">Synthetic demo · invented observations</div>' if snapshot.get('demo') else ''
     # Full warning sentences are kept in tooltips; the screen stays wordless.
     if snapshot.get('warnings'):
@@ -163,7 +178,7 @@ def page(title, body, snapshot, prefix='', script=None):
         scripts += f'<script src="{prefix}assets/solana.js" defer></script><script src="{prefix}assets/{script}" defer></script>'
     return f'''<!doctype html>
 <html lang="en" data-prefix="{prefix}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Observed lookalike tokens on Solana, creator counts and first-48-hour buyer exposure.">
+<meta name="description" content="{DESCRIPTION}">{preview_tags(title, path, image)}
 <title>{esc(title)} · Copycat Census</title><link rel="stylesheet" href="{prefix}assets/style.css">{scripts}</head>
 <body><header class="meta"><a class="brand" href="{prefix}index.html">Copycat Census</a>
 <nav aria-label="Main"><a href="{prefix}index.html">Names</a><a href="{prefix}creators.html">Creators</a><a href="{prefix}check.html">Check</a><a href="{prefix}method.html">Method</a></nav>
@@ -515,9 +530,11 @@ def render(snapshot, out, derived=None):
         (out / filename).unlink(missing_ok=True)
     (out / 'index.html').write_text(page('Names', ranking(snapshot), snapshot), encoding='utf-8')
     for title, filename, content in [('Creators', 'creators.html', creators_page(snapshot)), ('Method', 'method.html', method_page(snapshot, downloads)), ('Check', 'check.html', check_page(snapshot))]:
-        (out / filename).write_text(page(title, content, snapshot, script='check.js' if filename == 'check.html' else None), encoding='utf-8')
+        (out / filename).write_text(page(title, content, snapshot, script='check.js' if filename == 'check.html' else None,
+                                         path=filename), encoding='utf-8')
     for anchor in snapshot.get('anchors', []):
-        (out / 'names' / (slug(anchor) + '.html')).write_text(page('$' + anchor['symbol'], name_page(anchor, snapshot), snapshot, '../'), encoding='utf-8')
+        (out / 'names' / (slug(anchor) + '.html')).write_text(page('$' + anchor['symbol'], name_page(anchor, snapshot), snapshot, '../',
+                                                                   path=f'names/{slug(anchor)}.html', image=f'cards/{slug(anchor)}.png'), encoding='utf-8')
         (out / 'cards' / (slug(anchor) + '.svg')).write_text(share_card(anchor, snapshot), encoding='utf-8')
         (out / 'badges' / (slug(anchor) + '.svg')).write_text(badge(anchor, snapshot), encoding='utf-8')
 

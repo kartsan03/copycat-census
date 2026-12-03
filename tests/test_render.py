@@ -79,6 +79,18 @@ class RenderTests(unittest.TestCase):
             text = (Path(directory) / 'names/muse.html').read_text()
             self.assertIn('<span class="flag">transfer fee 5%</span> <span class="flag">permanent delegate</span>', text)
 
+    def test_link_previews_use_absolute_urls_and_the_name_card(self):
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            render(demo_snapshot(), directory)
+            name = (Path(directory) / 'names/muse.html').read_text()
+            self.assertIn('<meta property="og:image" content="https://copycat-census.vercel.app/cards/muse.png">', name)
+            self.assertIn('<meta property="og:url" content="https://copycat-census.vercel.app/names/muse.html">', name)
+            self.assertIn('<meta name="twitter:card" content="summary_large_image">', name)
+            method = (Path(directory) / 'method.html').read_text()
+            self.assertIn('<meta property="og:url" content="https://copycat-census.vercel.app/method.html">', method)
+            self.assertIn('<meta name="twitter:card" content="summary">', method)
+            self.assertNotIn('og:image', method)
+
     def test_render_smoke_all_links_and_attribution(self):
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             out = Path(directory) / 'site'
