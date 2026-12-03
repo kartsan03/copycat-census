@@ -17,7 +17,13 @@ table for the current snapshot.
   48 hours, not a loss and not a current balance. It is too high when a buyer sold on a venue the trade feed does
   not cover, moved the tokens and sold from another wallet, or is the creator under another address. It is too low
   when a buy has no USD amount. Only buys paid in SOL, USDC, USDT or USD1 carry a USD amount, so a pool quoted in a
-  thinly traded token cannot inflate the sum. Windows that are open, partly paged or failed are unknown, never zero.
+  thinly traded token cannot inflate the sum. Pool liquidity is not used for the same reason: on 3 December 2026 two
+  pools pairing STONK with a same-ticker token
+  ([GJ349iNo…ZAPh8](https://www.geckoterminal.com/solana/pools/GJ349iNoEq9akK5z2w1YKTMaTvfXpz6uRD5vNSrZAPh8) and
+  [DRjjBaJH…keb2w](https://www.geckoterminal.com/solana/pools/DRjjBaJHX4za7qSCDbFbanod9mgfn9LkPaBoc81keb2w))
+  showed $526 million and $123 million of liquidity, with $0.24 and $1,341 traded in 24 hours, while the other 236
+  STONK pools the searches returned held $4.5 million between them. Windows that are open, partly paged or failed are
+  unknown, never zero.
   The part put in by wallets whose first buy came in the launch second (the same second as the first pool) is reported
   apart: such a buy is placed together with the launch or ahead of everyone else, so it is not a typical later buyer.
 - **"No sells seen in the first 48 h"** needs a closed, fully paged window, a known creator, at least five buys by

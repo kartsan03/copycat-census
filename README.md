@@ -87,9 +87,9 @@ In the browser (the check page):
   chains ([labels/fixed_anchors.csv](labels/fixed_anchors.csv)). A name stays once selected. Majors and
   stablecoins are skipped.
 - **Copy.** An unlisted Solana token with exactly the coin's ticker after normalising (lower case, ASCII letters and
-  digits only). Set aside: mints CoinGecko lists for the coin, the coin's own CoinGecko identity, overrides in
-  [labels/known_official.csv](labels/known_official.csv), bridged or wrapped versions by name, and the token that
-  itself trended under that name.
+  digits only). Set aside: every Solana mint CoinGecko lists, for this coin or as a coin in its own right, the
+  coin's own CoinGecko identity, overrides in [labels/known_official.csv](labels/known_official.csv), bridged or
+  wrapped versions by name, and the token that itself trended under that name.
 - **Two tiers.** Lookalike: the token's name is the coin's name or ticker (a trailing "token", "coin" or "official"
   is ignored). Ticker share: same ticker, another name. The headlines use lookalikes.
 - **Window.** The first 48 hours after launch, measured only once it has closed and every trade page was read.
