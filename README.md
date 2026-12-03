@@ -13,7 +13,8 @@ A daily count of lookalike Solana tokens of well-known coins, who launches them,
 
    ![1,242 Solana lookalikes of 27 coins CoinGecko lists with no Solana token](docs/findings/h1.png)
 
-2. **The same wallets come back.** 70 wallets launched copies of two or more names; one launched copies of 8
+2. **The same wallets come back.** 70 wallets launched copies of two or more names; one,
+   [BZWL…ywwS](https://solscan.io/account/BZWLSFPHXmMPCcEJJdRtGS6vaUf4omVLf9AKFHBEywwS), launched copies of 8
    (EUL, EVAA, FIGHT, HBAR, HYPE, MEME, NEAR, RITUAL). [H2 · creator from Solana RPC]
 
    ![70 wallets launched copies of 2 or more names](docs/findings/h2.png)
