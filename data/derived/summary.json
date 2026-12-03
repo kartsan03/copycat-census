@@ -310,12 +310,12 @@
           "split_known": 393
         }
       },
-      "definition": "Per tier, sum USD kept by buyers who did not sell in complete first-48-hour windows, and the part of it kept by wallets whose first buy came in the launch second (the same second as the first pool). Blank USD is excluded; no-trades windows are counted separately, never dollar zeroes. Counts are anchor/mint pairs.",
+      "definition": "Per tier, sum the USD put in by buyers who sold nothing in complete first-48-hour windows, and the part of it put in by wallets whose first buy came in the launch second (the same second as the first pool). Blank USD is excluded; no-trades windows are counted separately, never dollar zeroes. Counts are anchor/mint pairs.",
       "function": "usd_kept_lookalike",
       "files": [
         "copies.csv"
       ],
-      "statement": "lookalike: USD kept by buyers who did not sell USD 620,061.84, of which USD 283,885.51 by wallets whose first buy came in the launch second; 0 had no trades seen; ticker_share: USD kept by buyers who did not sell USD 152,923.67, of which USD 62,516.62 by wallets whose first buy came in the launch second; 0 had no trades seen.",
+      "statement": "lookalike: USD put in by buyers who sold nothing USD 620,061.84, of which USD 283,885.51 by wallets whose first buy came in the launch second; 0 had no trades seen; ticker_share: USD put in by buyers who sold nothing USD 152,923.67, of which USD 62,516.62 by wallets whose first buy came in the launch second; 0 had no trades seen.",
       "count": "411 of 2770 lookalike copies measured; launch-second split known for 411 of them; 393 of 1466 ticker_share copies measured; launch-second split known for 393 of them"
     },
     "H6": {
@@ -392,7 +392,8 @@
         "search": {
           "returned": 3244,
           "not_returned": 992,
-          "unknown": 0
+          "unknown": 0,
+          "seen_earlier": 2308
         },
         "names": {
           "total": 57,
@@ -401,13 +402,13 @@
           "other": 0
         }
       },
-      "definition": "All anchor/mint pairs: creator resolution by curve/fee payer/unknown; windows complete/no trades/page cap/open/unavailable; returned by today's finished search / seen on an earlier day but not returned / search unfinished or not recorded; all anchors fully searched/page capped/other.",
+      "definition": "All anchor/mint pairs: creator resolution by curve/fee payer/unknown; windows complete/no trades/page cap/open/unavailable; returned by today's finished search / seen on an earlier day but not returned / search unfinished or not recorded, and how many were first seen on an earlier day; all anchors fully searched/page capped/other.",
       "function": "coverage",
       "files": [
         "copies.csv",
         "anchors.csv"
       ],
-      "statement": "4236 copies; creators: curve 1364, fee_payer 1092, unknown 1780; windows: complete 875, no_trades_seen 0, page_cap 71, open 1670, unavailable 1620; today's search returned 3244, seen earlier but not returned 992, unknown 0; names fully searched 7, page capped 50, other 0.",
+      "statement": "4236 copies; creators: curve 1364, fee_payer 1092, unknown 1780; windows: complete 875, no_trades_seen 0, page_cap 71, open 1670, unavailable 1620; today's search returned 3244, seen earlier but not returned 992 of 2308 first seen on an earlier day, unknown 0; names fully searched 7, page capped 50, other 0.",
       "count": "4236 copy rows; 57 anchor rows"
     }
   }
