@@ -447,7 +447,7 @@ def method_page(snapshot, downloads=()):
                       'they are outside the census by definition and not scored.</p>')
     limits = snapshot.get('coverage', {})
     return ('<div class="method"><h1>Method</h1><h2>Tier definitions</h2><p>A copy is an unlisted exact normalized ticker match. '
-    'Normalization lowercases and removes everything except ASCII letters and digits. Official listed Solana mints, the anchor’s own CoinGecko identity, listed overrides in labels/known_official.csv and tokens with the reason “bridge or wrapped name” are excluded. Listed mints are every Solana address CoinGecko lists for any coin, so a same-ticker token that CoinGecko lists as a coin in its own right is never a copy. '
+    'Normalization lowercases and removes everything except ASCII letters and digits. Official listed Solana mints, the anchor’s own CoinGecko identity, listed overrides in labels/known_official.csv and tokens with the reason “bridge or wrapped name” are excluded. Listed mints are every Solana address CoinGecko lists for any coin, so a same-ticker token that CoinGecko lists as a coin in its own right is never a copy. A shared name alone never makes a token a copy: identity comes from CoinGecko’s /coins/list platform addresses, not from which tokens one wallet happens to hold. '
     'Near ticker matches are excluded from copy counts.</p><p><strong>Lookalike:</strong> the normalized token name matches the anchor name or ticker. '
     'Name normalization joins ASCII words and removes a final “token”, “coin” or “official” when there is more than one word. '
     '<strong>Ticker share:</strong> the ticker matches but the name differs. Missing tiers remain unknown; older snapshots are not reclassified here.</p>'
@@ -494,7 +494,7 @@ def check_page(snapshot):
     return f'''<h1>Check a token or wallet</h1><section class="kpi"><div><div class="pri">{number(count)}</div><div class="scope">copy mints in the index · all tiers</div></div></section>
 <label for="rpc">Solana RPC URL</label><input id="rpc" type="url" value="https://solana-rpc.publicnode.com" spellcheck="false" autocomplete="off">
 <section class="check-section"><h2>Is this token a copy?</h2><form id="mint-form"><div class="form-line"><label class="grow" for="mint">Token mint<input id="mint" class="code" required autocomplete="off" spellcheck="false"></label><button type="submit">Look up mint</button></div></form><div id="mint-result" class="result" aria-live="polite"></div><div id="verify-result" class="result" aria-live="polite"></div></section>
-<section class="check-section"><h2>Copies in my wallet</h2><form id="wallet-form"><div class="form-line"><label class="grow" for="wallet">Wallet address<input id="wallet" class="code" required autocomplete="off" spellcheck="false"></label><button id="scan" type="submit">Check balances</button></div></form><div class="form-line"><button type="button" data-connect="phantom">Connect Phantom</button><button type="button" data-connect="solflare">Connect Solflare</button></div><div class="muted">Current non-zero balances only; sold or closed positions are not seen; public key only.</div><div id="wallet-result" class="result" aria-live="polite"></div></section><noscript>Browser checks require JavaScript.</noscript>'''
+<section class="check-section" data-as-of="{esc(format_time(snapshot.get('as_of'), 'header'))}" id="wallet-section"><h2>Copies in my wallet</h2><form id="wallet-form"><div class="form-line"><label class="grow" for="wallet">Wallet address<input id="wallet" class="code" required autocomplete="off" spellcheck="false"></label><button id="scan" type="submit">Check balances</button></div></form><div class="form-line"><button type="button" data-connect="phantom">Connect Phantom</button><button type="button" data-connect="solflare">Connect Solflare</button></div><div class="muted">Current non-zero balances only; sold or closed positions are not seen; public key only.</div><div id="wallet-result" class="result" aria-live="polite"></div></section><noscript>Browser checks require JavaScript.</noscript>'''
 
 
 @lru_cache(maxsize=None)
@@ -548,8 +548,17 @@ def derived_index(snapshot):
     return [dict(mint=row['mint'], anchor=anchor['symbol'], tier=row.get('tier') or 'unknown',
                  creator=creator_of(row), launched_via=row.get('launched_via') or 'unknown',
                  creation_signature=row.get('creation_signature'),
-                 launch_time=format_time(row.get('launch_time')) if parse_time(row.get('launch_time')) else None)
+                 launch_time=format_time(row.get('launch_time')) if parse_time(row.get('launch_time')) else None,
+                 traded_24h=traded_24h(row.get('volume_24h_usd')))
             for anchor, row in all_copies(snapshot)]
+
+
+def traded_24h(volume):
+    """True/False from the copy's 24 h volume at the run; None when it was not read."""
+    try:
+        return float(volume) > 0 if volume not in (None, '') else None
+    except (TypeError, ValueError):
+        return None
 
 
 def render(snapshot, out, derived=None):

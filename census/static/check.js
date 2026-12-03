@@ -26,11 +26,71 @@
     if (row.creator !== 'unknown') link(creator, row.creator, `creators.html#${encodeURIComponent(row.creator)}`, true);
     else { const span = document.createElement('span'); span.textContent = '–'; span.className = 'muted'; creator.append(span); }
     value(parent, 'Launched via · ', row.launched_via, 'code');
+    value(parent, 'Traded in the 24 h before the snapshot · ', row.traded_24h === true ? 'yes' : row.traded_24h === false ? 'no' : null);
     const tx = paragraph(parent, 'Creation transaction · ');
     if (row.creation_signature) link(tx, 'Solscan transaction', `https://solscan.io/tx/${encodeURIComponent(row.creation_signature)}`);
     else { const span = document.createElement('span'); span.textContent = '–'; span.className = 'muted'; tx.append(span); }
   }
   const rpc = () => S.rpcClient(el('rpc').value.trim());
+  // Share card for one wallet: drawn in this browser from the public copy index; nothing is uploaded.
+  const xml = text => String(text).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const shortKey = key => key.length > 9 ? `${key.slice(0, 4)}…${key.slice(-4)}` : key;
+  function walletSummary(held) {
+    const mints = new Map(held.map(row => [row.mint, row]));
+    const names = [...new Set(held.map(row => row.anchor))].sort();
+    const rows = [...mints.values()];
+    return {copies: mints.size, names, quiet: rows.filter(row => row.traded_24h === false).length,
+      known: rows.filter(row => row.traded_24h === true || row.traded_24h === false).length};
+  }
+  function shareSvg({wallet, held, asOf, font = '', logos = {}}) {
+    const sum = walletSummary(held);
+    let list = '', shown = 0;
+    for (const name of sum.names) { const next = list ? `${list} · ${name}` : name; if (next.length > 40) break; list = next; shown += 1; }
+    if (shown < sum.names.length) list += ` +${sum.names.length - shown}`;
+    const text = (x, y, size, fill, value, anchor = 'start', extra = '') =>
+      `<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" text-anchor="${anchor}"${extra}>${xml(value)}</text>`;
+    const lines = [['https://www.coingecko.com/en/api', logos.cg, 'Data powered by CoinGecko'],
+      ['https://www.geckoterminal.com', logos.gt, 'On-chain data powered by GeckoTerminal']];
+    const attribution = '<path d="M40 546H1160" stroke="white" stroke-opacity=".2"/>' + lines.map(([url, logo, label], i) =>
+      `<a href="${url}">${logo ? `<image x="40" y="${560 + i * 44}" width="142" height="28" href="${logo}"/>` : ''}` +
+      text(206, 585 + i * 44, 24, '#b2b2b2', label) + '</a>').join('');
+    const face = font ? `@font-face{font-family:Space;src:url(${font})}` : '';
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">` +
+      `<style>${face}text{font-family:Space,sans-serif;font-weight:400;font-variant-numeric:tabular-nums}</style>` +
+      '<rect width="1200" height="675" fill="#000000"/>' +
+      text(40, 46, 24, '#b2b2b2', 'Copycat Census · wallet check') + text(1160, 46, 24, '#b2b2b2', `As of ${asOf || '–'}`, 'end') +
+      '<path d="M40 68H1160" stroke="white" stroke-opacity=".2"/>' +
+      text(40, 196, 120, sum.copies ? '#f2ff66' : '#ffffff', sum.copies.toLocaleString('en-US'), 'start', ' font-weight="500" letter-spacing="-2.4"') +
+      text(40, 246, 30, '#b2b2b2', `copies of ${sum.names.length} names in wallet ${shortKey(wallet)}`) +
+      (list ? text(40, 336, 44, '#ffffff', list) : '') +
+      (sum.known ? text(40, 400, 30, '#ffffff', `${sum.quiet} of ${sum.known} had no trade in the 24 h before the snapshot`) : '') +
+      attribution + '</svg>';
+  }
+  async function dataUrl(path, type) {
+    const response = await fetch(path, {credentials: 'omit'});
+    if (!response.ok) throw new Error('Asset unavailable.');
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    let binary = ''; for (let i = 0; i < bytes.length; i += 32768) binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
+    return `data:${type};base64,${btoa(binary)}`;
+  }
+  async function sharePng(wallet, held, button) {
+    button.disabled = true;
+    try {
+      const [font, cg, gt] = await Promise.all([dataUrl('assets/fonts/SpaceGrotesk%5Bwght%5D.ttf', 'font/ttf'),
+        dataUrl('assets/logos/CG-Lockup.svg', 'image/svg+xml'), dataUrl('assets/logos/GT-Lockup-1.svg', 'image/svg+xml')]);
+      const svg = shareSvg({wallet, held, asOf: el('wallet-section')?.dataset.asOf, font, logos: {cg, gt}});
+      const image = new Image();
+      image.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+      await image.decode();
+      const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 675;
+      canvas.getContext('2d').drawImage(image, 0, 0);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `copycat-wallet-${shortKey(wallet).replace('…', '-')}.png`;
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    } catch (_) { paragraph(el('wallet-result'), 'Share card unavailable in this browser.'); }
+    finally { button.disabled = false; }
+  }
+  window.CensusShare = {shareSvg, walletSummary};
   async function verify(row, button) {
     const output = document.createElement('div'); el('verify-result').replaceChildren(output); button.disabled = true;
     try {
@@ -95,8 +155,13 @@
       const accounts = await S.walletAccounts(owner, rpcUrl);
       const mints = new Set(accounts.map(account => account.mint));
       const held = rows.filter(row => mints.has(row.mint));
-      status.textContent = `${new Set(held.map(row => row.mint)).size} copy mints held`;
+      const sum = walletSummary(held);
+      status.textContent = `${sum.copies} copy mints held` + (sum.known ? ` · ${sum.quiet} with no trade in the 24 h before the snapshot` : '');
       if (!held.length) paragraph(output, 'No copies from this snapshot in current non-zero balances.');
+      else {
+        const share = document.createElement('button'); share.type = 'button'; share.textContent = 'Share card · PNG';
+        share.addEventListener('click', () => sharePng(owner, held, share)); output.append(share);
+      }
       for (const row of held) copyDetails(output, row);
     } catch (error) { status.textContent = error.message; }
     finally { scanning = false; controls.forEach(button => { button.disabled = false; }); }

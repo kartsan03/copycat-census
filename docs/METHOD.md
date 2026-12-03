@@ -40,4 +40,7 @@ table for the current snapshot.
 - **Creators** from a fee payer are a proxy: a fee payer can be a launch tool or a sponsor. Shared wallets show
   shared launches, not shared owners.
 - **Wallets** are shown with counts and roles only. Nothing here says why anyone launched a token.
-- **The wallet check** sees current non-zero balances only; sold or closed positions do not show.
+- **A shared name alone never makes a copy.** Identity comes from CoinGecko's `/coins/list` platform addresses: a
+  same-ticker token that CoinGecko lists as a coin in its own right is set aside, whatever wallet holds it.
+- **The wallet check** sees current non-zero balances only; sold or closed positions do not show. Its share card is
+  drawn in the browser from the public copy index and holds counts only, no amounts: what a wallet paid is not read.

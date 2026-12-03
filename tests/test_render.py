@@ -243,7 +243,7 @@ class RenderTests(unittest.TestCase):
                          trades=[{'volume_in_usd': 'PRIVATE_TRADE'}])
         snapshot['anchors'][0]['symbol'] = '</script><img src=x onerror=alert(1)>'
         index = derived_index(snapshot)
-        expected = {'mint', 'anchor', 'tier', 'creator', 'launched_via', 'creation_signature', 'launch_time'}
+        expected = {'mint', 'anchor', 'tier', 'creator', 'launched_via', 'creation_signature', 'launch_time', 'traded_24h'}
         self.assertTrue(all(set(row) == expected for row in index))
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             out = Path(directory)

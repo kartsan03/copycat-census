@@ -104,7 +104,8 @@ In the browser (the check page):
   and shows its creator next to mine, with the creation transaction on Solscan.
 - **Copies in my wallet.** Paste an address, or connect Phantom or Solflare for the public key only (nothing to
   sign). A read-only function, `site/api/holdings.js`, lists the wallet's token accounts under both token programs;
-  it holds no key. The page matches the mints against the copy index.
+  it holds no key. The page matches the mints against the copy index and can draw a share card (PNG) of the result
+  in the browser; nothing is uploaded.
 
 ## Method in short
 

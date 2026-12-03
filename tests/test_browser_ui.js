@@ -221,3 +221,30 @@ test('wallet UI intersects balances with the index and counts distinct copy mint
   assert.match(e['wallet-result'].textContent, /2026-11-29 12:00/);
   assert.ok(descendants(e['wallet-result']).some(node => node.href === `creators.html#${copy.creator}`));
 });
+test('wallet share card counts copy mints once, lists names and the no-trade count, and escapes text', () => {
+  const {window} = setup();
+  const held = [{mint: 'A', anchor: 'XLM', traded_24h: false}, {mint: 'A', anchor: 'XLM', traded_24h: false},
+    {mint: 'B', anchor: 'XMR', traded_24h: true}, {mint: 'C', anchor: '<b>', traded_24h: null}];
+  const sum = window.CensusShare.walletSummary(held);
+  assert.deepEqual({...sum, names: [...sum.names]}, {copies: 3, names: ['<b>', 'XLM', 'XMR'], quiet: 1, known: 2});
+  const svg = window.CensusShare.shareSvg({wallet: 'BZWLabcdefghywwS', held, asOf: '3 Dec 2026, 00:40 UTC'});
+  assert.match(svg, />3</);
+  assert.match(svg, /copies of 3 names in wallet BZWL…ywwS/);
+  assert.match(svg, /&lt;b&gt; · XLM · XMR/);
+  assert.match(svg, /1 of 2 had no trade in the 24 h before the snapshot/);
+  assert.match(svg, /Data powered by CoinGecko/);
+  assert.match(svg, /On-chain data powered by GeckoTerminal/);
+  assert.deepEqual([...new Set([...svg.matchAll(/font-size="(\d+)"/g)].map(m => m[1]))].sort(), ['120', '24', '30', '44']);
+  const many = Array.from({length: 12}, (_, i) => ({mint: `M${i}`, anchor: `NAME${i}`, traded_24h: null}));
+  const long = window.CensusShare.shareSvg({wallet: 'W', held: many, asOf: ''});
+  assert.match(long, / \+\d+</);
+  assert.doesNotMatch(long, /had no trade/);
+});
+test('a wallet holding copies gets a share button and the no-trade count in its status line', async () => {
+  const {elements: e, copy, window} = setup({walletAccounts: async () => [{mint: vectors.match_166.mint}]});
+  window.CensusData.loadCopies = async () => [{...copy, traded_24h: false}];
+  e.wallet.value = 'Owner1111'; await e['wallet-form'].fire('submit');
+  assert.match(e['wallet-result'].textContent, /1 copy mints held · 1 with no trade in the 24 h before the snapshot/);
+  assert.match(e['wallet-result'].textContent, /Traded in the 24 h before the snapshot · no/);
+  assert.ok(descendants(e['wallet-result']).some(node => node.tagName === 'button' && node.textContent === 'Share card · PNG'));
+});
