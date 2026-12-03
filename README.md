@@ -107,6 +107,8 @@ In the browser (the check page):
   not cover, moved the tokens and sold from another wallet, or is the creator under another address. It is too low
   when a buy has no USD amount. Only buys paid in SOL, USDC, USDT or USD1 carry a USD amount, so a pool quoted in a
   thinly traded token cannot inflate the sum. Windows that are open, partly paged or failed are unknown, never zero.
+  The part kept by wallets whose first buy came in the launch second (the same second as the first pool) is reported
+  apart: such a buy is placed together with the launch or ahead of everyone else, so it is not a typical later buyer.
 - **"No sells seen in the first 48 h"** needs a closed, fully paged window, a known creator, at least five buys by
   others and zero sells. It does not test whether selling is possible.
 - **Labels are mine.** Tier, coverage, creator role and the flags are this project's own labels, computed from

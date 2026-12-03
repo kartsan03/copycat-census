@@ -85,6 +85,21 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(result['missing_buy_usd'], 1)
         self.assertEqual(result['stuck_buyer_usd'], 5)
 
+    def test_no_sell_buyers_whose_first_buy_came_in_the_launch_second_are_split_out(self):
+        launch_second = LAUNCH
+        rows = [trade(1, 'Bundle', usd='90', timestamp=launch_second), trade(2, 'Bundle', usd='5'),
+                trade(3, 'Later', usd='10'), trade(4, 'Seller', usd='1', timestamp=launch_second),
+                trade(5, 'Seller', 'sell', '1')]
+        result = trade_metrics(rows, LAUNCH, 'Creator', now=NOW)
+        self.assertEqual((result['stuck_buyer_usd'], result['stuck_launch_second_buyers'],
+                          result['stuck_launch_second_usd']), (105, 1, 95))
+        # Windows stored before the split existed carry no per-wallet launch-second count: unknown, not zero.
+        stored = {'wallets': {'Old': {'buys': 1, 'sells': 0, 'buy_usd': '7', 'missing_usd': 0, 'invalid_trades': 0}},
+                  'invalid_trades': 0, 'anomalous_trades': 0, 'rows_seen': 1}
+        old = trade_metrics([], LAUNCH, 'Creator', now=NOW, observations=stored)
+        self.assertEqual(old['stuck_buyer_usd'], 7)
+        self.assertIsNone(old['stuck_launch_second_usd'])
+
     def test_invalid_wallet_or_time_invalidates_coverage(self):
         result = trade_metrics([trade(1), trade(2, timestamp='not-a-date'), trade(3, wallet='')], LAUNCH, 'Creator', now=NOW)
         self.assertIsNone(result['stuck_buyer_usd'])

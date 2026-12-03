@@ -16,7 +16,8 @@ TIERS = ('lookalike', 'ticker_share')
 COPY_FIELDS = ['snapshot_date', 'anchor', 'anchor_listed_on_coingecko', 'anchor_has_listed_solana_mint', 'mint', 'token_name',
                'tier', 'launch_time', 'launchpad', 'creator', 'creator_method', 'launched_via',
                'creation_signature', 'creator_high_volume', 'launched_via_high_volume', 'coverage',
-               'buyers', 'buys', 'sells', 'stuck_buyers', 'stuck_buyer_usd', 'no_sells_seen_48h']
+               'buyers', 'buys', 'sells', 'stuck_buyers', 'stuck_buyer_usd', 'stuck_launch_second_buyers',
+               'stuck_launch_second_usd', 'no_sells_seen_48h']
 ANCHOR_FIELDS = ['symbol', 'name', 'listed_on_coingecko', 'has_listed_solana_mint', 'sources', 'first_selected',
                  'search_status', 'search_pages', 'trend_t0', 'trend_status'] + [
     tier + '_' + field for tier in TIERS
@@ -47,8 +48,9 @@ def metric_cells(metric):
                             and any(metric.get(field) for field in ('buyers', 'buys', 'sells')))
     return {'coverage': coverage,
             **{field: metric.get(field) if observed else None
-               for field in ('buyers', 'buys', 'sells', 'stuck_buyers')},
+               for field in ('buyers', 'buys', 'sells', 'stuck_buyers', 'stuck_launch_second_buyers')},
             'stuck_buyer_usd': metric.get('stuck_buyer_usd') if measured else None,
+            'stuck_launch_second_usd': metric.get('stuck_launch_second_usd') if measured else None,
             'no_sells_seen_48h': metric.get('no_sells_seen_48h') if measured else None}
 
 
@@ -181,8 +183,11 @@ def high_volume_launchers(copies, anchors=(), pairs=()):
             'share': count / len(copies) if copies else None, 'volume_unknown_copies': unknown}
 
 
+MIN_AFTER_HOURS = 24
+
+
 def trend_bursts(copies, anchors=(), pairs=()):
-    """Open/final anchors: lookalike copies/day in the 168 hours before t0 versus up to 72 hours after; compare only known rates and report hours observed."""
+    """Open/final anchors: lookalike copies/day in the 168 hours before t0 versus up to 72 hours after. An anchor is measured only once at least 24 hours after t0 are observed (a few hours would turn one or two copies into a large daily rate); hours observed are reported."""
     rows = []
     for anchor in anchors:
         if anchor.get('trend_status') not in ('open', 'final'):
@@ -194,22 +199,30 @@ def trend_bursts(copies, anchors=(), pairs=()):
                      'before_hours': 168 if before is not None else None,
                      'after_hours_observed': number(anchor.get('lookalike_after_hours_observed'))})
     measured = [row for row in rows if row['before_per_day'] is not None
-                and row['after_per_day'] is not None and row['after_hours_observed'] is not None]
+                and row['after_per_day'] is not None and (row['after_hours_observed'] or 0) >= MIN_AFTER_HOURS]
+    for row in rows:
+        row['measured'] = row in measured
+        row['burst'] = row['measured'] and row['after_per_day'] > row['before_per_day']
     return {'anchors': sorted(rows, key=lambda row: row['anchor']), 'eligible_anchors': len(rows),
-            'measured_anchors': len(measured),
-            'bursts': sum(row['after_per_day'] > row['before_per_day'] for row in measured)}
+            'measured_anchors': len(measured), 'min_after_hours': MIN_AFTER_HOURS,
+            'bursts': sum(row['burst'] for row in rows)}
 
 
 def usd_kept_lookalike(copies, anchors=(), pairs=()):
-    """Per tier, sum USD kept by buyers who did not sell in complete first-48-hour windows. Blank USD is excluded; no-trades windows are counted separately, never dollar zeroes. Counts are anchor/mint pairs."""
+    """Per tier, sum USD kept by buyers who did not sell in complete first-48-hour windows, and the part of it kept by wallets whose first buy came in the launch second (the same second as the first pool). Blank USD is excluded; no-trades windows are counted separately, never dollar zeroes. Counts are anchor/mint pairs."""
     result = {}
     for tier in TIERS:
         rows = [row for row in copies if row['tier'] == tier]
         amounts = [dollars(row.get('stuck_buyer_usd')) for row in rows if row.get('coverage') == 'complete']
         amounts = [amount for amount in amounts if amount is not None]
+        measured = [row for row in rows if row.get('coverage') == 'complete' and dollars(row.get('stuck_buyer_usd')) is not None]
+        split = [dollars(row.get('stuck_launch_second_usd')) for row in measured]
+        split = [amount for amount in split if amount is not None]
         result[tier] = {'usd_kept': money(sum(amounts, Decimal(0))) if amounts else None,
                         'measured': len(amounts), 'total': len(rows),
-                        'no_trades_seen': sum(row.get('coverage') == 'no_trades_seen' for row in rows)}
+                        'no_trades_seen': sum(row.get('coverage') == 'no_trades_seen' for row in rows),
+                        'launch_second_usd': money(sum(split, Decimal(0))) if split else None,
+                        'split_known': len(split)}
     return result
 
 
@@ -305,18 +318,23 @@ def claim_text(claim_id, value):
                 f"({percent(value['share'])}) list one in either role.",
                 f"{value['total_copies'] - value['volume_unknown_copies']} of {value['total_copies']} volume statuses known")
     if claim_id == 'H4':
-        detail = '; '.join(f"{row['anchor']}: {display(row['before_per_day'])}/day before "
-                           f"({display(row['before_hours'])} h), {display(row['after_per_day'])}/day after "
-                           f"({display(row['after_hours_observed'])} h, {row['status']})" for row in value['anchors'])
-        return (f"{value['bursts']} anchors have higher rates after t0." + (' ' + detail if detail else ''),
-                f"{value['measured_anchors']} of {value['eligible_anchors']} eligible anchors measured")
+        detail = '; '.join(f"{row['anchor']}: {row['before_per_day']:.1f}/day before, {row['after_per_day']:.1f}/day "
+                           f"in the {row['after_hours_observed']:.0f} h after" for row in value['anchors'] if row.get('burst'))
+        return (f"{value['bursts']} of {value['measured_anchors']} measured names have more lookalikes per day after "
+                f"t0 than in the 7 days before." + (' ' + detail + '.' if detail else ''),
+                f"{value['measured_anchors']} of {value['eligible_anchors']} eligible names have at least "
+                f"{value.get('min_after_hours', MIN_AFTER_HOURS)} h observed after t0")
     if claim_id == 'H5':
         statements, counts = [], []
         for tier in TIERS:
             row = value[tier]
-            amount = 'not measured yet' if row['usd_kept'] is None else f"USD {row['usd_kept']:.2f}"
+            amount = 'not measured yet' if row['usd_kept'] is None else f"USD {row['usd_kept']:,.2f}"
+            early = row.get('launch_second_usd')
+            if early is not None and row['usd_kept'] is not None:
+                amount += f", of which USD {early:,.2f} by wallets whose first buy came in the launch second"
             statements.append(f"{tier}: USD kept by buyers who did not sell {amount}; {row['no_trades_seen']} had no trades seen")
-            counts.append(f"{row['measured']} of {row['total']} {tier} copies measured")
+            counts.append(f"{row['measured']} of {row['total']} {tier} copies measured; "
+                          f"launch-second split known for {row.get('split_known', 0)} of them")
         return '; '.join(statements) + '.', '; '.join(counts)
     if claim_id == 'H6':
         return ('; '.join(f"{tier}: {value[tier]['true']} of {value[tier]['known']} known flags show no sells seen in 48 h"

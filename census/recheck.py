@@ -85,7 +85,7 @@ def live_recheck(copies, count, seed, client, trade_pages=20):
                                    exclude={row['launched_via']} if row.get('launched_via') else ())
             actual = metric_cells(metric)
             for field in ('coverage', 'buyers', 'buys', 'sells', 'stuck_buyers',
-                          'stuck_buyer_usd', 'no_sells_seen_48h'):
+                          'stuck_buyer_usd', 'stuck_launch_second_usd', 'no_sells_seen_48h'):
                 convert = boolean if field == 'no_sells_seen_48h' else str if field == 'coverage' else number
                 wanted, got = convert(row.get(field)), convert(actual[field])
                 if wanted != got:

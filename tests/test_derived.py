@@ -193,11 +193,19 @@ class DerivedTests(TemporaryTests):
                    anchor_row('BETA', trend_status='final', lookalike_before_per_day='2',
                               lookalike_after_per_day='1', lookalike_after_hours_observed='72'),
                    anchor_row('GAMMA', trend_status='open', lookalike_before_per_day=''),
-                   anchor_row('DELTA', trend_status='trending_at_record_start')]
+                   anchor_row('DELTA', trend_status='trending_at_record_start'),
+                   anchor_row('EPSILON', trend_status='open', lookalike_before_per_day='1',
+                              lookalike_after_per_day='3', lookalike_after_hours_observed='30')]
         value = derived.trend_bursts([], anchors)
-        self.assertEqual((value['bursts'], value['measured_anchors'], value['eligible_anchors']), (1, 2, 3))
+        # ALFA has 12 h after t0: too few hours for a daily rate, so it is not measured.
+        self.assertEqual((value['bursts'], value['measured_anchors'], value['eligible_anchors']), (1, 2, 4))
+        self.assertEqual([row['anchor'] for row in value['anchors'] if row['burst']], ['EPSILON'])
+        text, count = derived.claim_text('H4', value)
+        self.assertEqual(text, '1 of 2 measured names have more lookalikes per day after t0 than in the 7 days before. '
+                               'EPSILON: 1.0/day before, 3.0/day in the 30 h after.')
+        self.assertEqual(count, '2 of 4 eligible names have at least 24 h observed after t0')
         self.assertEqual(value['anchors'][0]['before_hours'], 168)
-        self.assertIsNone(value['anchors'][2]['before_per_day'])
+        self.assertIsNone(next(row for row in value['anchors'] if row['anchor'] == 'GAMMA')['before_per_day'])
 
     def test_h5_exact_decimal_sum_zero_unknown_and_empty_windows(self):
         rows = [copy_row(coverage='complete', stuck_buyer_usd='0.10'),
@@ -206,9 +214,21 @@ class DerivedTests(TemporaryTests):
                 copy_row(mint='MintD', coverage='trade_page_cap', stuck_buyer_usd='100'),
                 copy_row(mint='MintE', tier='ticker_share', coverage='complete', stuck_buyer_usd='0')]
         value = derived.usd_kept_lookalike(rows)
-        self.assertEqual(value['lookalike'], {'usd_kept': .3, 'measured': 2, 'total': 4, 'no_trades_seen': 1})
+        self.assertEqual(value['lookalike'], {'usd_kept': .3, 'measured': 2, 'total': 4, 'no_trades_seen': 1,
+                                              'launch_second_usd': None, 'split_known': 0})
         self.assertEqual(value['ticker_share']['usd_kept'], 0)
         self.assertIsNone(derived.usd_kept_lookalike([copy_row()])['lookalike']['usd_kept'])
+
+    def test_h5_launch_second_part_is_reported_with_its_count(self):
+        rows = [copy_row(coverage='complete', stuck_buyer_usd='100', stuck_launch_second_usd='90'),
+                copy_row(mint='MintB', coverage='complete', stuck_buyer_usd='10', stuck_launch_second_usd='0'),
+                copy_row(mint='MintC', coverage='complete', stuck_buyer_usd='5', stuck_launch_second_usd='')]
+        value = derived.usd_kept_lookalike(rows)
+        self.assertEqual((value['lookalike']['usd_kept'], value['lookalike']['launch_second_usd'],
+                          value['lookalike']['split_known']), (115, 90, 2))
+        text, count = derived.claim_text('H5', value)
+        self.assertIn('USD 115.00, of which USD 90.00 by wallets whose first buy came in the launch second', text)
+        self.assertIn('3 of 3 lookalike copies measured; launch-second split known for 2 of them', count)
 
     def test_h6_known_false_is_in_denominator_blank_is_not(self):
         rows = [copy_row(no_sells_seen_48h='true'), copy_row(mint='MintB', no_sells_seen_48h='false'),
