@@ -42,5 +42,7 @@ def registry_anchors(store, trending, pools, coins, date, limit, fixed_path):
     addresses = {coin['id']: coin.get('platforms', {}).get('solana') for coin in coins}
     for anchor in registry.values():
         anchor['official_mints'] = sorted({addresses[coin] for coin in anchor['coin_ids'] if addresses.get(coin)})
+        # A coin id missing from /coins/list (e.g. from a trending pool's token) leaves the listing status unknown.
+        anchor['unlisted_coin_ids'] = sorted(coin for coin in anchor['coin_ids'] if coin not in addresses)
     store.write('anchors.json', registry)
     return [dict(registry[key]) for key in fixed + older + [anchor['id'] for anchor in new]]

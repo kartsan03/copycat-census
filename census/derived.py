@@ -55,6 +55,13 @@ def metric_cells(metric):
             'no_sells_seen_48h': metric.get('no_sells_seen_48h') if measured else None}
 
 
+def solana_listing(anchor):
+    """True/False when every coin id of the name is in /coins/list; unknown when one is missing or none recorded."""
+    if 'official_mints' not in anchor or anchor.get('unlisted_coin_ids'):
+        return None
+    return bool(anchor['official_mints'])
+
+
 def copy_rows(snapshot):
     """One derived row per anchor/mint classified as a copy; no candidate payloads."""
     rates = {}
@@ -67,7 +74,7 @@ def copy_rows(snapshot):
         rates[entry['wallet']] = True
     rows, seen = [], set()
     for anchor in snapshot['anchors']:
-        listed = bool(anchor['official_mints']) if 'official_mints' in anchor else None
+        listed = solana_listing(anchor)
         on_coingecko = bool(anchor['coin_ids']) if 'coin_ids' in anchor else None
         for copy in anchor.get('candidates', []):
             if copy['classification'] != 'copy':
@@ -102,7 +109,7 @@ def anchor_rows(snapshot):
         trend = anchor.get('trend', {})
         row = {'symbol': anchor['symbol'], 'name': anchor.get('name'),
                'listed_on_coingecko': bool(anchor['coin_ids']) if 'coin_ids' in anchor else None,
-               'has_listed_solana_mint': bool(anchor['official_mints']) if 'official_mints' in anchor else None,
+               'has_listed_solana_mint': solana_listing(anchor),
                'sources': '; '.join(anchor.get('sources', [])), 'first_selected': anchor.get('first_selected'),
                'search_status': anchor.get('search_status'), 'search_pages': anchor.get('search_pages'),
                'trend_t0': trend.get('t0'), 'trend_status': trend.get('trend_status')}

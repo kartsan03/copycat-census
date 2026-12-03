@@ -118,3 +118,19 @@ class AnchorRegistryTests(unittest.TestCase):
         rows = {row['mint']: row for row in classify_candidates(anchor, [search], set())}
         self.assertEqual(rows['CashcatMint']['classification'], 'official')
         self.assertEqual(rows['CopyMint']['classification'], 'copy')
+        self.assertEqual(anchor['unlisted_coin_ids'], [])
+
+    def test_coin_id_missing_from_coin_list_leaves_solana_listing_unknown(self):
+        from census import derived
+
+        # A trending Solana pool names a coin id that /coins/list does not hold: not "no Solana address".
+        trending_pools = pools(('JellyMint', 'JELLY', 'MainPool', LAUNCH, 'jellykit'))
+        selected = registry_anchors(self.store, trending(), trending_pools, [{'id': 'other', 'platforms': {}}],
+                                    '2026-12-02', 5, self.path / 'missing.csv')
+        anchor = next(row for row in selected if row['symbol'] == 'JELLY')
+        self.assertEqual(anchor['unlisted_coin_ids'], ['jellykit'])
+        anchor.update(candidates=[{'mint': 'CopyMint', 'classification': 'copy', 'tier': 'lookalike'}])
+        self.assertIsNone(derived.anchor_rows({'anchors': [anchor]})[0]['has_listed_solana_mint'])
+        row = derived.copy_rows({'date': '2026-12-02', 'anchors': [anchor]})[0]
+        self.assertIsNone(row['anchor_has_listed_solana_mint'])
+        self.assertTrue(row['anchor_listed_on_coingecko'])
