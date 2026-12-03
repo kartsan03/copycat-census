@@ -295,9 +295,28 @@ class DerivedTests(TemporaryTests):
                       "Telegram (website 2, X 2, Telegram 0); top: XLM (2), HBAR (1)", statement)
         self.assertEqual(count, 'lookalike: 4 of 5 token info read; ticker_share: 1 of 1 token info read')
 
+    def test_usd_in_copies_with_no_trade_in_24h_claim_h10(self):
+        def row(usd, volume, tier='lookalike', coverage='complete'):
+            return {'tier': tier, 'coverage': coverage, 'stuck_buyer_usd': usd, 'volume_24h_usd': volume}
+        rows = [row('100.50', '0'), row('50', '7.25'), row('20', ''), row('', '0', coverage='window_open'),
+                row('9', '0', 'ticker_share')]
+        value = derived.usd_in_quiet_copies(rows)
+        self.assertEqual(value['lookalike'], {'usd_kept': 170.5, 'measured': 3, 'quiet_usd': 100.5, 'quiet': 1,
+                                              'unread': 1, 'unread_usd': 20.0, 'volume_known': 3, 'no_trade_24h': 2,
+                                              'total': 4})
+        statement, count = derived.claim_text('H10', value)
+        self.assertIn('lookalike: USD 100.50 of the USD 170.50 put in by buyers who sold nothing is in 1 of 3 measured '
+                      'copies with no trade in the 24 hours before the snapshot; 2 of 3 copies with a known 24 h volume '
+                      'had no trade', statement)
+        self.assertIn('lookalike: 24 h volume read for 3 of 4 copies; 1 measured copies unread', count)
+        unread = derived.usd_in_quiet_copies([row('10', '')])['lookalike']
+        self.assertIsNone(unread['quiet_usd'])
+        self.assertEqual(derived.claim_text('H10', derived.usd_in_quiet_copies([row('10', '')]))[0],
+                         'lookalike: 24 h volume of measured copies not read yet; ticker_share: 24 h volume of measured copies not read yet.')
+
     def test_empty_claims_have_unknown_rates_and_usd(self):
         summary = derived.summarize([], [], [])
-        self.assertEqual(len(summary['claims']), 9)
+        self.assertEqual(len(summary['claims']), 10)
         self.assertIsNone(summary['claims']['H3']['value']['share'])
         self.assertIsNone(summary['claims']['H5']['value']['lookalike']['usd_kept'])
         self.assertIsNone(summary['claims']['H7']['value']['recall'])
@@ -368,10 +387,10 @@ class RecheckTests(TemporaryTests):
         write_json(self.path / 'summary.json', derived.summarize(copies, anchors, pairs))
         return ['--derived', str(self.path), '--pairs', str(self.path / 'pairs.csv')]
 
-    def test_pass_prints_all_nine_claims(self):
+    def test_pass_prints_every_claim(self):
         status, output = self.call(recheck.main, self.files())
         self.assertEqual(status, 0)
-        self.assertEqual(len(output.splitlines()), 9)
+        self.assertEqual(len(output.splitlines()), 10)
         for claim_id, _, _ in derived.HEADLINES:
             self.assertIn('PASS ' + claim_id + ' ', output)
 

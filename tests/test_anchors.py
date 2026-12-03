@@ -78,7 +78,7 @@ class AnchorRegistryTests(unittest.TestCase):
                                   trending_path=self.path / 'trending')
         searches = [index for index, (service, path, _) in enumerate(client.requests) if path.endswith('/search/pools')]
         info = [(index, path) for index, (service, path, _) in enumerate(client.requests)
-                if service == 'cg' and '/tokens/' in path and not path.endswith('/trades/range')]
+                if service == 'cg' and '/tokens/' in path and '/tokens/multi/' not in path and not path.endswith('/trades/range')]
         self.assertLess(max(searches), info[0][0])
         self.assertTrue(info[0][1].endswith('/Newer/info'))
         self.assertTrue(info[1][1].endswith('/Older/info'))

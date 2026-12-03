@@ -300,6 +300,28 @@ def fetch_token_info(client, mint):
                             mint)
 
 
+def read_activity(client, rows, batch=30):
+    """Each copy's 24 h trading volume at the run, from /tokens/multi (30 mints a call). A failed batch stays unknown;
+    the daily cap stops the reads like any other call."""
+    mints = sorted({row['mint'] for row in rows})
+    activity = {}
+    for start in range(0, len(mints), batch):
+        chunk = mints[start:start + batch]
+        try:
+            response = client.cg('/onchain/networks/solana/tokens/multi/' + ','.join(
+                urllib.parse.quote(mint, safe='') for mint in chunk))
+        except DailyCapReached:
+            raise
+        except FetchError:
+            continue
+        for token in response.get('data', []) if isinstance(response, dict) and isinstance(response.get('data'), list) else []:
+            attr = token.get('attributes') if isinstance(token, dict) else None
+            if isinstance(attr, dict) and attr.get('address') in chunk:
+                volume = (attr.get('volume_usd') or {}).get('h24') if isinstance(attr.get('volume_usd'), dict) else None
+                activity[attr['address']] = str(volume) if volume not in (None, '') else None
+    return activity
+
+
 COIN_LINKS_DAYS = 7
 
 
@@ -506,7 +528,7 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
                 'coverage': {'requested_anchors': anchors, 'search_page_limit': search_pages,
                              'trade_page_limit': trade_pages, 'signature_page_limit': rpc_pages}}
     store = Store(store_path)
-    official, exceptions, carried = None, set(), set()
+    official, exceptions, carried, activity = None, set(), set(), {}
     try:
         # Listing availability is required before calling any unlisted token a copy.
         coins = client.cg('/coins/list', include_platform='true')
@@ -557,6 +579,9 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
         # The coin's own links (one call per coin id a week), before its copies are read.
         for anchor in selected:
             anchor['coin_links'] = {coin: coin_links(client, store, coin, as_of) for coin in anchor.get('coin_ids', [])}
+        # Whether each copy still trades: one call per 30 copies, before the trade windows take the budget.
+        activity = read_activity(client, [row for anchor in selected for row in anchor['candidates']
+                                          if row['classification'] == 'copy'])
         # Discover all names before spending the remaining budget on enrichment.
         pending = [(row, anchor) for anchor in selected for row in anchor['candidates']
                    if row['classification'] == 'copy']
@@ -595,6 +620,7 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
                 enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, refresh=False)
             if row['classification'] == 'copy':
                 row['coin_link_match'] = coin_link_match(row.get('token_info'), list(links.values()))
+                row['volume_24h_usd'] = activity.get(row['mint'])
                 row.setdefault('launchpad', 'bonk suffix' if row['mint'].endswith('bonk') else
                                'unknown' if row['mint'].endswith('pump') else 'other')
         anchor['summary'] = anchor_metrics(anchor['candidates'], as_of)

@@ -454,7 +454,8 @@ def method_page(snapshot, downloads=()):
     '<h2 id="coin-links">Coin links</h2><p>Each copy’s CoinGecko token info is read once, and the website, X account and Telegram it lists are compared with the ones CoinGecko lists for the coin. '
     'A copy lists the coin’s own website when one of its websites has the same host as one of the coin’s homepages; hosts many projects share, such as medium.com, github.com or pump.fun, never count. '
     'It lists the coin’s own X account or Telegram when the handle is the same, ignoring case and a leading @. Copies whose token info was not read yet are unknown, not “no”. '
-    'This describes what the token info lists on the day it was read; it says nothing about who set it or why.</p>' + (
+    'This describes what the token info lists on the day it was read; it says nothing about who set it or why.</p>'
+    '<p>Each copy’s 24-hour volume is read at the daily run from /tokens/multi, 30 copies a call. “No trade in 24 h” means that volume was zero: nobody traded the copy that day. It does not mean its pool is closed or that a sale is impossible.</p>' + (
         '<h2>Selection and coverage</h2><p>Names combine fixed anchors, previously discovered names and new trending-search or trending-pool selections. '
         'Majors and stablecoins are excluded: <code>' + esc(', '.join(sorted(SKIP_SYMBOLS))) + '</code>. '
         'Search uses included base-token metadata and deduplicates pools by mint. Pool search does not return the same pools every day, so once a search returns a copy it is followed by its address and stays in the census; copies.csv records when it was first seen and whether today’s search still returned it. '

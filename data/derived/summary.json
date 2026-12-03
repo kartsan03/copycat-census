@@ -439,6 +439,39 @@
       ],
       "statement": "lookalike: 0 of 0 copies whose token info was read list the coin's own website, X account or Telegram (website 0, X 0, Telegram 0); ticker_share: 0 of 0 copies whose token info was read list the coin's own website, X account or Telegram (website 0, X 0, Telegram 0).",
       "count": "lookalike: 0 of 2770 token info read; ticker_share: 0 of 1466 token info read"
+    },
+    "H10": {
+      "value": {
+        "lookalike": {
+          "usd_kept": 620061.84,
+          "measured": 411,
+          "quiet_usd": null,
+          "quiet": 0,
+          "unread": 411,
+          "unread_usd": 620061.84,
+          "volume_known": 0,
+          "no_trade_24h": 0,
+          "total": 2770
+        },
+        "ticker_share": {
+          "usd_kept": 152923.67,
+          "measured": 393,
+          "quiet_usd": null,
+          "quiet": 0,
+          "unread": 393,
+          "unread_usd": 152923.67,
+          "volume_known": 0,
+          "no_trade_24h": 0,
+          "total": 1466
+        }
+      },
+      "definition": "Per tier: of the USD put in by buyers who sold nothing in complete first-48-hour windows (as in H5), the part in copies with no trade in the 24 hours before the snapshot (24 h volume 0 on /tokens/multi); copies whose volume was not read are counted apart. Also how many of all copies with a known volume had no trade in those 24 hours.",
+      "function": "usd_in_quiet_copies",
+      "files": [
+        "copies.csv"
+      ],
+      "statement": "lookalike: 24 h volume of measured copies not read yet; ticker_share: 24 h volume of measured copies not read yet.",
+      "count": "lookalike: 24 h volume read for 0 of 2770 copies; 411 measured copies unread; ticker_share: 24 h volume read for 0 of 1466 copies; 393 measured copies unread"
     }
   }
 }

@@ -15,7 +15,7 @@ from .metrics import dollars, money
 TIERS = ('lookalike', 'ticker_share')
 COPY_FIELDS = ['snapshot_date', 'anchor', 'anchor_listed_on_coingecko', 'anchor_has_listed_solana_mint', 'mint', 'token_name',
                'tier', 'launch_time', 'first_seen_at', 'returned_today', 'launchpad', 'token_program', 'transfer_fee_bps', 'permanent_delegate',
-               'coin_link_match',
+               'coin_link_match', 'volume_24h_usd',
                'creator', 'creator_method', 'launched_via',
                'creation_signature', 'creator_high_volume', 'launched_via_high_volume', 'coverage',
                'buyers', 'buys', 'sells', 'stuck_buyers', 'stuck_buyer_usd', 'stuck_launch_second_buyers',
@@ -105,6 +105,7 @@ def copy_rows(snapshot):
                          'transfer_fee_bps': (copy.get('mint_facts') or {}).get('transfer_fee_bps'),
                          'permanent_delegate': boolean((copy.get('mint_facts') or {}).get('permanent_delegate')),
                          'coin_link_match': link_cell(copy.get('coin_link_match')),
+                         'volume_24h_usd': copy.get('volume_24h_usd'),
                          'creator': creator, 'creator_method': copy.get('creator_method', 'unknown'),
                          'launched_via': via, 'creation_signature': copy.get('creation_signature'),
                          'creator_high_volume': boolean(rates.get(creator)),
@@ -328,6 +329,25 @@ def coin_link_copies(copies, anchors=(), pairs=()):
     return result
 
 
+def usd_in_quiet_copies(copies, anchors=(), pairs=()):
+    """Per tier: of the USD put in by buyers who sold nothing in complete first-48-hour windows (as in H5), the part in copies with no trade in the 24 hours before the snapshot (24 h volume 0 on /tokens/multi); copies whose volume was not read are counted apart. Also how many of all copies with a known volume had no trade in those 24 hours."""
+    result = {}
+    for tier in TIERS:
+        rows = [row for row in copies if row['tier'] == tier]
+        measured = [row for row in rows if row.get('coverage') == 'complete' and dollars(row.get('stuck_buyer_usd')) is not None]
+        known = [row for row in rows if dollars(row.get('volume_24h_usd')) is not None]
+        quiet = [row for row in measured if dollars(row.get('volume_24h_usd')) == 0]
+        unread = [row for row in measured if dollars(row.get('volume_24h_usd')) is None]
+        total = lambda group: money(sum((dollars(row['stuck_buyer_usd']) for row in group), Decimal(0))) if group else None
+        read = [row for row in measured if dollars(row.get('volume_24h_usd')) is not None]
+        result[tier] = {'usd_kept': total(measured), 'measured': len(measured),
+                        'quiet_usd': total(quiet) if quiet else (0.0 if read else None),
+                        'quiet': len(quiet), 'unread': len(unread), 'unread_usd': total(unread),
+                        'volume_known': len(known), 'no_trade_24h': sum(dollars(row['volume_24h_usd']) == 0 for row in known),
+                        'total': len(rows)}
+    return result
+
+
 HEADLINES = [
     ('H1', other_chain_lookalikes, ('copies.csv',)),
     ('H2', repeat_creators, ('copies.csv',)),
@@ -338,6 +358,7 @@ HEADLINES = [
     ('H7', tier_precision_recall, ('copies.csv', 'labels/pairs.csv')),
     ('H8', coverage, ('copies.csv', 'anchors.csv')),
     ('H9', coin_link_copies, ('copies.csv',)),
+    ('H10', usd_in_quiet_copies, ('copies.csv',)),
 ]
 
 
@@ -396,6 +417,22 @@ def claim_text(claim_id, value):
         return (f"{precisions}; either-tier recall {percent(value['recall'])} ({value['found']}/{value['labelled_copies']}).",
                 f"{value['labelled']} scored of {value['total_pairs']} pairs; {value['unsure']} unsure, "
                 f"{value['derivative']} derivative, {value['blank']} blank; {value['absent_pairs']} absent predict negative")
+    if claim_id == 'H10':
+        statements, counts = [], []
+        for tier in TIERS:
+            row = value[tier]
+            if row['quiet_usd'] is None or row['usd_kept'] is None:
+                statements.append(f"{tier}: 24 h volume of measured copies not read yet")
+                counts.append(f"{tier}: 24 h volume read for {row['volume_known']} of {row['total']} copies; "
+                              f"{row['unread']} measured copies unread")
+                continue
+            quiet, kept = f"USD {row['quiet_usd']:,.2f}", f"USD {row['usd_kept']:,.2f}"
+            statements.append(f"{tier}: {quiet} of the {kept} put in by buyers who sold nothing is in {row['quiet']} of "
+                              f"{row['measured']} measured copies with no trade in the 24 hours before the snapshot; "
+                              f"{row['no_trade_24h']} of {row['volume_known']} copies with a known 24 h volume had no trade")
+            counts.append(f"{tier}: 24 h volume read for {row['volume_known']} of {row['total']} copies; "
+                          f"{row['unread']} measured copies unread")
+        return '; '.join(statements) + '.', '; '.join(counts)
     if claim_id == 'H9':
         statements = []
         for tier in TIERS:

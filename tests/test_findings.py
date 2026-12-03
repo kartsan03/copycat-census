@@ -15,7 +15,8 @@ SUMMARY = {'claims': {
     'H4': {'value': {'bursts': 0, 'measured_anchors': 0, 'anchors': []}},
     'H5': {'value': {'lookalike': {'usd_kept': 620061.84, 'launch_second_usd': 283885.51, 'measured': 411}}},
     'H8': {'value': {'search': {'seen_earlier': 2308, 'not_returned': 992}}},
-    'H9': {'value': {'lookalike': {'known': 0, 'matched': 0, 'top_anchors': []}}}}}
+    'H9': {'value': {'lookalike': {'known': 0, 'matched': 0, 'top_anchors': []}}},
+    'H10': {'value': {'lookalike': {'usd_kept': 620061.84, 'quiet_usd': 443750.4, 'unread': 0}}}}}
 SIZES = {'24', '30', '44', '120'}
 WORDS = re.compile(r'\b(scam|fraud|rug|honeypot|victim|loss|steal|fake)', re.I)
 
@@ -29,7 +30,7 @@ class FindingCardTests(unittest.TestCase):
 
     def test_cards_show_the_summary_numbers_and_skip_unmeasured_findings(self):
         out, written = self.write()
-        self.assertEqual(written, ['h1', 'h2', 'h5', 'h8'])
+        self.assertEqual(written, ['h1', 'h2', 'h5', 'h10', 'h8'])
         text = {name: (out / 'findings' / (name + '.svg')).read_text() for name in written}
         self.assertIn('>1,242<', text['h1'])
         self.assertIn('BZWL…ywwS', text['h2'])
@@ -37,6 +38,8 @@ class FindingCardTests(unittest.TestCase):
         self.assertIn('$283,886 launch second', text['h5'])
         self.assertIn('$336,176 later buyers', text['h5'])
         self.assertIn('>992<', text['h8'])
+        self.assertIn('>$443,750<', text['h10'])
+        self.assertIn('$176,312 traded in the last 24 h', text['h10'])
         self.assertFalse((out / 'findings' / 'h9.svg').exists())
 
     def test_cards_follow_the_design_rules(self):

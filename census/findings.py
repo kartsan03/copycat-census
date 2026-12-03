@@ -82,11 +82,24 @@ def h5(snapshot, value):
     if total is None:
         return None
     early = early or 0
-    later = total - early
+    later = round(total) - round(early)
     item = split_bar(early, later, f'{dollars(early)} launch second', f'{dollars(later)} later buyers')
     return card(snapshot, dollars(total),
                 f"put in by first buyers who sold nothing in 48 h · {number(row['measured'])} lookalikes measured",
                 item, 'USD put in by first buyers who sold nothing')
+
+
+def h10(snapshot, value):
+    row = value['lookalike']
+    quiet, total = row.get('quiet_usd'), row.get('usd_kept')
+    if quiet is None or not total:
+        return None
+    rest = 'traded in the last 24 h' if not row.get('unread') else 'traded, or not read'
+    # Labels add up to the headline total after rounding.
+    other = round(total) - round(quiet)
+    item = split_bar(other, round(quiet), f'{dollars(other)} {rest}', f'{dollars(quiet)} no trade in 24 h')
+    return card(snapshot, dollars(quiet), f'of {dollars(total)} put in and not sold, in lookalikes with no trade in 24 h',
+                item, 'USD put in and not sold, in lookalikes nobody traded in the last 24 hours')
 
 
 def h8(snapshot, value):
@@ -125,7 +138,7 @@ def h4(snapshot, value):
                 item, 'Lookalikes per day before and after a name trends')
 
 
-CARDS = (('h1', 'H1', h1), ('h2', 'H2', h2), ('h5', 'H5', h5), ('h8', 'H8', h8), ('h9', 'H9', h9), ('h4', 'H4', h4))
+CARDS = (('h1', 'H1', h1), ('h2', 'H2', h2), ('h5', 'H5', h5), ('h10', 'H10', h10), ('h8', 'H8', h8), ('h9', 'H9', h9), ('h4', 'H4', h4))
 
 
 def write_finding_cards(summary, snapshot, out):

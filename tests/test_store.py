@@ -32,6 +32,7 @@ class FixtureClient:
         self.trade_error = False
         self.info_error = False
         self.info = {}
+        self.volumes = {}
         self.cap = None
 
     def now(self):
@@ -64,6 +65,9 @@ class FixtureClient:
             return {'data': rows, 'meta': {'next_cursor': None}}
         if self.info_error:
             raise FetchError('Fixture error')
+        if '/tokens/multi/' in path:
+            return {'data': [{'attributes': {'address': mint, 'volume_usd': {'h24': self.volumes.get(mint, '0')}}}
+                             for mint in path.rsplit('/', 1)[-1].split(',')]}
         if path.startswith('/coins/'):
             return {'id': path.split('/')[-1], 'links': {'homepage': ['https://muse.example/'],
                                                          'twitter_screen_name': 'muse', 'telegram_channel_identifier': ''}}
@@ -206,6 +210,20 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(rows['Final']['coin_link_match'], ['website', 'x'])
         self.assertFalse(any(path == '/coins/muse' or path.endswith('/Final/info') for _, path, _ in second.requests))
 
+    def test_each_copy_carries_its_24h_volume_from_one_batched_read(self):
+        client = FixtureClient()
+        client.volumes = {'Final': '12.5'}
+        rows = {row['mint']: row for row in self.snapshot(client)['anchors'][0]['candidates']}
+        self.assertEqual((rows['Final']['volume_24h_usd'], rows['Empty']['volume_24h_usd']), ('12.5', '0'))
+        reads = [path for _, path, _ in client.requests if '/tokens/multi/' in path]
+        self.assertEqual(reads, ['/onchain/networks/solana/tokens/multi/Empty,Final,Open'])
+        second = FixtureClient(NOW + timedelta(days=1))
+        second.tokens = second.tokens[:1]
+        second.volumes = {'Open': '3'}
+        rows = {row['mint']: row for row in self.snapshot(second)['anchors'][0]['candidates']}
+        self.assertFalse(rows['Open']['returned_today'])
+        self.assertEqual(rows['Open']['volume_24h_usd'], '3')
+
     def test_token_info_stored_before_links_stays_unknown_without_a_call(self):
         self.store.write('mints/Final.json', {'token_info': {'status': 'available', 'coin_id': None}})
         client = FixtureClient()
@@ -285,7 +303,8 @@ class StoreTests(unittest.TestCase):
         retry.tokens = client.tokens
         second = self.snapshot(retry)
         self.assertEqual(second['anchors'][0]['candidates'][0]['metrics'], row['metrics'])
-        self.assertEqual(retry.calls, {'cg': 5, 'rpc': 0})
+        # 5 as before, plus the daily 24 h activity read (one call per 30 copies).
+        self.assertEqual(retry.calls, {'cg': 6, 'rpc': 0})
 
     def test_launch_service_buys_are_not_counted_as_buyers(self):
         vector = VECTORS['differs_206']

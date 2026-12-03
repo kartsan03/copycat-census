@@ -71,6 +71,7 @@ function). No packages are installed for either.
 | `/onchain/search/pools?query=<ticker>&network=solana` | Every pool whose token carries the ticker, up to 10 pages | The copies: mint, name and launch time (earliest pool found) |
 | `/onchain/networks/solana/tokens/{mint}/info` | The token's CoinGecko coin id, and the website, X account and Telegram its token info lists | A token that is the coin itself is set aside; copies that list the coin's own links [H9] |
 | `/coins/{id}` | The coin's own website, X account and Telegram as CoinGecko lists them | What a copy's links are compared with [H9] |
+| `/onchain/networks/solana/tokens/multi/{mints}` | Each copy's 24-hour volume at the daily run, 30 copies a call | Money put in and not sold that sits in copies nobody traded that day [H10] |
 | `/onchain/networks/solana/tokens/{mint}/trades/range` | Trades in the first 48 hours after launch | Buyers, sells, USD put in and not sold, the "no sells seen" flag |
 
 What only CoinGecko gives here: which coins are real and which Solana addresses are theirs (`/coins/list` and the
@@ -99,13 +100,11 @@ In the daily run, over public Solana RPC with no key:
 
 In the browser (the check page):
 
-- **Verify a creator.** The page derives the bonding-curve address itself (SHA-256, ed25519 curve test, program
-  address), reads the account from a public RPC node and shows its creator next to mine, with the creation
-  transaction on Solscan.
-- **Copies in my wallet.** Paste an address, or connect Phantom or Solflare for the public key only (the page never
-  asks to sign anything). A small read-only function, `site/api/holdings.js`, asks Solana for the wallet's token
-  accounts under both token programs; it holds no key and makes no other call. The page intersects the mints with
-  the copy index. With your own RPC URL, the browser asks that node directly instead.
+- **Verify a creator.** The page derives the bonding-curve address itself, reads the account from a public RPC node
+  and shows its creator next to mine, with the creation transaction on Solscan.
+- **Copies in my wallet.** Paste an address, or connect Phantom or Solflare for the public key only (nothing to
+  sign). A read-only function, `site/api/holdings.js`, lists the wallet's token accounts under both token programs;
+  it holds no key. The page matches the mints against the copy index.
 
 ## Method in short
 
@@ -123,9 +122,8 @@ In the browser (the check page):
   with the evidence for each label in [labels/pairs.csv](labels/pairs.csv) and the sampling in
   [labels/SAMPLE.md](labels/SAMPLE.md). An independent second pass over 44 of them agreed on 42 (both passes per row in
   [labels/second_pass.csv](labels/second_pass.csv)). Precision: lookalike 88 of 90, ticker share 53 of 89 (the 90th
-  sampled row, a bridged NEAR, is now set aside as official by the rule, as its label says). Recall: 141 of 141 labelled copies were found, within what the
-  ticker search returns (not a count of every copy on Solana). 8 candidates are the coin under another ticker: outside
-  the census and not scored.
+  sampled row, a bridged NEAR, is now set aside by the rule). Recall: 141 of 141 labelled copies were found, within
+  what ticker search returns. 8 candidates are the coin under another ticker: outside the census, not scored.
 
 ## Real and simplified
 

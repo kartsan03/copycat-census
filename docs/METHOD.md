@@ -31,6 +31,8 @@ table for the current snapshot.
   unknown, never zero.
   The part put in by wallets whose first buy came in the launch second (the same second as the first pool) is reported
   apart: such a buy is placed together with the launch or ahead of everyone else, so it is not a typical later buyer.
+- **No trade in 24 hours [H10]** means the copy's 24-hour volume on `/tokens/multi` was zero at the daily run. It
+  says nobody traded the copy that day, not that its pool is closed or that a sale is impossible.
 - **"No sells seen in the first 48 h"** needs a closed, fully paged window, a known creator, at least five buys by
   others and zero sells. It does not test whether selling is possible.
 - **Labels are mine.** Tier, coverage, creator role and the flags are this project's own labels, computed from
