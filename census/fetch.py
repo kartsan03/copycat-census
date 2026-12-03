@@ -6,6 +6,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -14,7 +15,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from .anchors import registry_anchors
-from .classify import classify_candidates, listed_mints, load_official
+from .classify import classify_candidates, classify_token, listed_mints, load_official
 from .common import iso, parse_time, utcnow, write_json
 from .metrics import (anchor_metrics, high_volume_launchers, repeat_creators, trade_metrics,
                       trade_observations)
@@ -414,6 +415,38 @@ def read_mint_facts(client, rows, store, batch=100):
                 row['mint_facts'] = facts
 
 
+SEEN_FIELDS = ('mint', 'name', 'symbol', 'coin_id', 'launch_time', 'pool', 'pools')
+SEARCHED = ('search_page_cap', 'exhausted')
+
+
+def carry_seen(anchor, store, seen_at, official, exceptions):
+    """Follow each copy by address once a search has returned it. Pool search does not return the same pools
+    every day, so a copy seen on an earlier day stays in the census, its classification checked again today.
+    returned_today is False only when today's search finished; otherwise unknown."""
+    name = 'seen/' + re.sub(r'[^A-Za-z0-9._-]', '_', anchor['id']) + '.json'
+    seen = store.read(name)
+    copies = seen.setdefault('copies', {})
+    if anchor.get('search_pages') and not seen.get('first_searched_at'):
+        seen['first_searched_at'] = seen_at
+    anchor['first_searched_at'] = seen.get('first_searched_at')
+    today = {row['mint'] for row in anchor['candidates']}
+    for row in anchor['candidates']:
+        if row['classification'] == 'copy':
+            entry = copies.setdefault(row['mint'], {'first_seen_at': seen_at})
+            entry['token'] = {field: row.get(field) for field in SEEN_FIELDS}
+            row.update(first_seen_at=entry['first_seen_at'], returned_today=True)
+    for mint, entry in sorted(copies.items()):
+        if mint in today:
+            continue
+        token = dict(entry['token'])
+        if classify_token(anchor, token, official, exceptions) and token['classification'] == 'copy':
+            token.update(first_seen_at=entry['first_seen_at'],
+                         returned_today=False if anchor['search_status'] in SEARCHED else None)
+            anchor['candidates'].append(token)
+    anchor['candidates'].sort(key=lambda row: row['mint'])
+    store.write(name, seen)
+
+
 def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_pages=5,
                    official_path='labels/known_official.csv', pairs_path='labels/pairs.csv',
                    fixed_path='labels/fixed_anchors.csv', store_path='data/store',
@@ -426,6 +459,7 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
                 'coverage': {'requested_anchors': anchors, 'search_page_limit': search_pages,
                              'trade_page_limit': trade_pages, 'signature_page_limit': rpc_pages}}
     store = Store(store_path)
+    official, exceptions, carried = None, set(), set()
     try:
         # Listing availability is required before calling any unlisted token a copy.
         coins = client.cg('/coins/list', include_platform='true')
@@ -471,6 +505,8 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
                 if not response['data']:
                     anchor['search_status'] = 'exhausted'
                     break
+            carry_seen(anchor, store, snapshot['as_of'], official, exceptions)
+            carried.add(anchor['id'])
         # Discover all names before spending the remaining budget on enrichment.
         pending = [(row, anchor) for anchor in selected for row in anchor['candidates']
                    if row['classification'] == 'copy']
@@ -491,6 +527,10 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
     except FetchError:
         snapshot['status'] = 'partial'
         snapshot['warnings'].append('A required data source was unavailable. Check API access and retry.')
+    if official is not None:
+        for anchor in snapshot['anchors']:
+            if anchor['id'] not in carried:
+                carry_seen(anchor, store, snapshot['as_of'], official, exceptions)
     # Solana RPC only, so it runs even when the CoinGecko cap stopped the run.
     read_mint_facts(client, [row for anchor in snapshot['anchors'] for row in anchor['candidates']
                              if row['classification'] == 'copy'], store)

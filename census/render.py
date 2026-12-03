@@ -352,6 +352,7 @@ def coverage_table(snapshot):
         ['Search pages fetched', number(sum(a.get('search_pages', 0) for a in snapshot.get('anchors', [])))],
         ['Names with search page cap', number(sum(a.get('search_status') == 'search_page_cap' for a in snapshot.get('anchors', [])))],
         ['Names with search exhausted', number(sum(a.get('search_status') == 'exhausted' for a in snapshot.get('anchors', [])))],
+        ['Copies seen earlier, not returned by today’s search', number(sum(row.get('returned_today') is False for row in rows))],
         ['Copy windows complete', number(sum(bool(m.get('window_complete')) for m in metrics))],
         ['No trades seen', number(sum(m.get('coverage') == 'no_trades_seen' for m in metrics))],
         ['Trade page cap', number(sum(m.get('coverage') == 'trade_page_cap' for m in metrics))],
@@ -418,7 +419,8 @@ def method_page(snapshot, downloads=()):
     '<strong>Ticker share:</strong> the ticker matches but the name differs. Missing tiers remain unknown; older snapshots are not reclassified here.</p>' + (
         '<h2>Selection and coverage</h2><p>Names combine fixed anchors, previously discovered names and new trending-search or trending-pool selections. '
         'Majors and stablecoins are excluded: <code>' + esc(', '.join(sorted(SKIP_SYMBOLS))) + '</code>. '
-        'Search uses included base-token metadata and deduplicates pools by mint. Counts are observed minima within search coverage; the selected universe can change.</p>'
+        'Search uses included base-token metadata and deduplicates pools by mint. Pool search does not return the same pools every day, so once a search returns a copy it is followed by its address and stays in the census; copies.csv records when it was first seen and whether today’s search still returned it. '
+        'Counts are observed minima: a copy that dropped out of search before its name was first searched is missed. The selected universe can change.</p>'
         '<p>Snapshot: ' + esc(format_time(snapshot.get('as_of'), 'header')) + ' · status: ' + esc(snapshot.get('status', 'unknown')) +
         '. Page limits — search: ' + number(limits.get('search_page_limit')) + '; trades per mint: ' + number(limits.get('trade_page_limit')) +
         '; signatures per mint: ' + number(limits.get('signature_page_limit')) + '.</p>' + coverage_table(snapshot) +
@@ -437,7 +439,8 @@ def method_page(snapshot, downloads=()):
         'A signature page cap leaves the signature unknown. A pump suffix without a curve does not confirm a launchpad.</p>'
         '<p>Repeat creators have copies of at least two distinct names. Wallets with at least 500 observed transactions per day are listed separately as high-volume launchers, likely services. '
         'The rate is a transaction rate, not a count of token launches.</p>'
-        '<p>Trend compares launches per day in the seven days before first locally recorded trending with up to 72 hours after. '
+        '<p>Trend compares launches per day before the first locally recorded trending hour with up to 72 hours after, counting only copies a search saw within 26 hours of launch, so that copies launched before and after had the same time to drop out of search. '
+        'The before window is at most seven days and starts 26 hours before the name’s first search; the trend claim counts a name only with at least 24 hours watched before and 24 hours observed after. '
         'An open after-window is provisional; its denominator is the hours observed so far. Trend is unknown for names already trending at the record start, names not observed trending and unavailable searches.</p>'
         '<h2>How Solana is used</h2><p>Browser checks use the published derived copy index and Solana RPC. Creator verification reads the current curve account; older transactions may be absent from public nodes. '
         'Each copy mint is read once in the daily run for its token program, the Token-2022 transfer fee in effect and whether a permanent delegate is set; a fee or a delegate shows as a flag. '

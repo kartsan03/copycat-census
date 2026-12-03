@@ -188,22 +188,28 @@ class DerivedTests(TemporaryTests):
         self.assertEqual(value['volume_unknown_copies'], 1)
 
     def test_h4_open_final_and_unknown_rates(self):
-        anchors = [anchor_row(trend_status='open', lookalike_before_per_day='1',
+        anchors = [anchor_row(trend_status='open', lookalike_before_per_day='1', lookalike_before_hours_watched='168',
                               lookalike_after_per_day='3', lookalike_after_hours_observed='12'),
                    anchor_row('BETA', trend_status='final', lookalike_before_per_day='2',
+                              lookalike_before_hours_watched='168',
                               lookalike_after_per_day='1', lookalike_after_hours_observed='72'),
                    anchor_row('GAMMA', trend_status='open', lookalike_before_per_day=''),
                    anchor_row('DELTA', trend_status='trending_at_record_start'),
                    anchor_row('EPSILON', trend_status='open', lookalike_before_per_day='1',
+                              lookalike_before_hours_watched='48',
+                              lookalike_after_per_day='3', lookalike_after_hours_observed='30'),
+                   anchor_row('ZETA', trend_status='open', lookalike_before_per_day='0',
+                              lookalike_before_hours_watched='6',
                               lookalike_after_per_day='3', lookalike_after_hours_observed='30')]
         value = derived.trend_bursts([], anchors)
-        # ALFA has 12 h after t0: too few hours for a daily rate, so it is not measured.
-        self.assertEqual((value['bursts'], value['measured_anchors'], value['eligible_anchors']), (1, 2, 4))
+        # ALFA has 12 h after t0 and ZETA 6 h watched before: too few hours for a daily rate, so not measured.
+        self.assertEqual((value['bursts'], value['measured_anchors'], value['eligible_anchors']), (1, 2, 5))
         self.assertEqual([row['anchor'] for row in value['anchors'] if row['burst']], ['EPSILON'])
         text, count = derived.claim_text('H4', value)
-        self.assertEqual(text, '1 of 2 measured names have more lookalikes per day after t0 than in the 7 days before. '
-                               'EPSILON: 1.0/day before, 3.0/day in the 30 h after.')
-        self.assertEqual(count, '2 of 4 eligible names have at least 24 h observed after t0')
+        self.assertEqual(text, '1 of 2 measured names have more lookalikes per day after t0 than before, counting '
+                               'copies a search saw within 26 h of launch. '
+                               'EPSILON: 1.0/day in the 48 h before, 3.0/day in the 30 h after.')
+        self.assertEqual(count, '2 of 5 eligible names have at least 24 h watched before and 24 h observed after t0')
         self.assertEqual(value['anchors'][0]['before_hours'], 168)
         self.assertIsNone(next(row for row in value['anchors'] if row['anchor'] == 'GAMMA')['before_per_day'])
 
@@ -254,7 +260,8 @@ class DerivedTests(TemporaryTests):
         statuses = ['complete', 'no_trades_seen', 'trade_page_cap', 'window_open', 'immature',
                     'not_fetched', 'trades_unavailable', 'missing_launch', 'repeated_cursor']
         rows = [copy_row(mint=str(index), coverage=status,
-                         creator_method='bonding_curve' if index == 0 else 'fee_payer' if index == 1 else 'unknown')
+                         creator_method='bonding_curve' if index == 0 else 'fee_payer' if index == 1 else 'unknown',
+                         returned_today='true' if index < 5 else 'false' if index < 8 else '')
                 for index, status in enumerate(statuses)]
         anchors = [anchor_row(), anchor_row('BETA', search_status='search_page_cap'),
                    anchor_row('GAMMA', search_status='daily_cap')]
@@ -264,6 +271,9 @@ class DerivedTests(TemporaryTests):
         self.assertEqual(value['windows'], {'complete': 1, 'no_trades_seen': 1, 'page_cap': 1,
                                             'open': 2, 'unavailable': 4})
         self.assertEqual(value['names'], {'total': 3, 'fully_searched': 1, 'page_capped': 1, 'other': 1})
+        self.assertEqual(value['search'], {'returned': 5, 'not_returned': 3, 'unknown': 1})
+        self.assertIn("today's search returned 5, seen earlier but not returned 3, unknown 1",
+                      derived.claim_text('H8', value)[0])
 
     def test_empty_claims_have_unknown_rates_and_usd(self):
         summary = derived.summarize([], [], [])

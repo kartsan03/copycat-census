@@ -161,6 +161,29 @@ class StoreTests(unittest.TestCase):
                          [('getEpochInfo', None), ('getMultipleAccounts', ['New'])])
         self.assertEqual(rows['New']['mint_facts']['token_program'], 'token')
 
+    def test_copies_seen_earlier_stay_in_the_census_by_address(self):
+        first = self.snapshot(FixtureClient())
+        second = FixtureClient(NOW + timedelta(days=1))
+        # Search no longer returns Empty or Open; Empty has meanwhile become a listed mint.
+        second.tokens = second.tokens[:1]
+        second.coins = [{'id': 'other', 'symbol': 'oth', 'name': 'Other', 'platforms': {'solana': 'Empty'}}]
+        result = self.snapshot(second)
+        anchor = result['anchors'][0]
+        rows = {row['mint']: row for row in anchor['candidates']}
+        self.assertEqual(sorted(rows), ['Final', 'Open'])
+        self.assertEqual((rows['Final']['returned_today'], rows['Open']['returned_today']), (True, False))
+        self.assertEqual({row['first_seen_at'] for row in rows.values()}, {first['as_of']})
+        self.assertEqual(anchor['first_searched_at'], first['as_of'])
+        self.assertEqual(rows['Open']['metrics']['coverage'], 'window_open')
+        capped = FixtureClient(NOW + timedelta(days=2))
+        capped.cap = 3
+        result = self.snapshot(capped)
+        rows = {row['mint']: row for row in result['anchors'][0]['candidates']}
+        # The cap stopped the search, so whether today's search returns them is unknown.
+        self.assertEqual(sorted(rows), ['Empty', 'Final', 'Open'])
+        self.assertEqual({row['returned_today'] for row in rows.values()}, {None})
+        self.assertEqual(rows['Final']['metrics']['stuck_buyer_usd'], 10)
+
     def test_corrupt_mint_store_is_refetched(self):
         self.store.write('mints/Final.json', {})
         path = self.store.path / 'mints/Final.json'

@@ -103,7 +103,14 @@ In the browser (the check page):
 ## What is measured and what is assumed
 
 - **Launch time** is the earliest pool creation found. The mint can be older.
-- **Counts are floors.** Search returns at most 10 pages per name, and most big names hit that limit.
+- **Counts are floors.** Search returns at most 10 pages per name, and most big names hit that limit. It also does
+  not return the same pools every day: of the 2,314 copies in the 2 December table, 998 were missing from the
+  3 December one (the same search no longer returned 992; 6 had been set aside as official). So every copy is
+  followed by its address once a search has found it, and stays counted; copies.csv says when it was first seen and
+  whether that day's search still returned it. Copies that dropped out before a name was first searched are missed.
+- **Trend** counts only copies a search saw within 26 hours of launch, so copies launched before and after a name
+  starts trending had the same time to drop out of search. The before window starts 26 hours before the name's first
+  search, and a name counts only with at least 24 hours watched on each side.
 - **Buyers** are wallets that bought in the first 48 hours, excluding the creator and the launch service.
 - **USD kept** sums the buys of buyers who sold nothing in that window. It is money put in and not taken out within
   48 hours, not a loss and not a current balance. It is too high when a buyer sold on a venue the trade feed does

@@ -14,7 +14,7 @@ from .metrics import dollars, money
 
 TIERS = ('lookalike', 'ticker_share')
 COPY_FIELDS = ['snapshot_date', 'anchor', 'anchor_listed_on_coingecko', 'anchor_has_listed_solana_mint', 'mint', 'token_name',
-               'tier', 'launch_time', 'launchpad', 'token_program', 'transfer_fee_bps', 'permanent_delegate',
+               'tier', 'launch_time', 'first_seen_at', 'returned_today', 'launchpad', 'token_program', 'transfer_fee_bps', 'permanent_delegate',
                'creator', 'creator_method', 'launched_via',
                'creation_signature', 'creator_high_volume', 'launched_via_high_volume', 'coverage',
                'buyers', 'buys', 'sells', 'stuck_buyers', 'stuck_buyer_usd', 'stuck_launch_second_buyers',
@@ -22,7 +22,7 @@ COPY_FIELDS = ['snapshot_date', 'anchor', 'anchor_listed_on_coingecko', 'anchor_
 ANCHOR_FIELDS = ['symbol', 'name', 'listed_on_coingecko', 'has_listed_solana_mint', 'sources', 'first_selected',
                  'search_status', 'search_pages', 'trend_t0', 'trend_status'] + [
     tier + '_' + field for tier in TIERS
-    for field in ('before_per_day', 'after_per_day', 'after_hours_observed')]
+    for field in ('before_per_day', 'after_per_day', 'after_hours_observed', 'before_hours_watched')]
 UNOBSERVED = {'', 'not_fetched', 'missing_launch', 'trades_unavailable', 'window_open',
               'window_not_started', 'unavailable', 'no_trades_seen', 'invalid_trades',
               'repeated_cursor', 'incomplete'}
@@ -84,7 +84,8 @@ def copy_rows(snapshot):
                          'anchor_listed_on_coingecko': on_coingecko,
                          'anchor_has_listed_solana_mint': listed, 'mint': copy['mint'],
                          'token_name': copy.get('name'), 'tier': copy.get('tier'),
-                         'launch_time': copy.get('launch_time'), 'launchpad': copy.get('launchpad'),
+                         'launch_time': copy.get('launch_time'), 'first_seen_at': copy.get('first_seen_at'),
+                         'returned_today': boolean(copy.get('returned_today')), 'launchpad': copy.get('launchpad'),
                          'token_program': (copy.get('mint_facts') or {}).get('token_program'),
                          'transfer_fee_bps': (copy.get('mint_facts') or {}).get('transfer_fee_bps'),
                          'permanent_delegate': boolean((copy.get('mint_facts') or {}).get('permanent_delegate')),
@@ -106,7 +107,7 @@ def anchor_rows(snapshot):
                'search_status': anchor.get('search_status'), 'search_pages': anchor.get('search_pages'),
                'trend_t0': trend.get('t0'), 'trend_status': trend.get('trend_status')}
         for tier in TIERS:
-            for field in ('before_per_day', 'after_per_day', 'after_hours_observed'):
+            for field in ('before_per_day', 'after_per_day', 'after_hours_observed', 'before_hours_watched'):
                 row[tier + '_' + field] = trend.get('tiers', {}).get(tier, {}).get(field)
         rows.append(row)
     return sorted(rows, key=lambda row: row['symbol'])
@@ -188,10 +189,11 @@ def high_volume_launchers(copies, anchors=(), pairs=()):
 
 
 MIN_AFTER_HOURS = 24
+MIN_BEFORE_HOURS = 24
 
 
 def trend_bursts(copies, anchors=(), pairs=()):
-    """Open/final anchors: lookalike copies/day in the 168 hours before t0 versus up to 72 hours after. An anchor is measured only once at least 24 hours after t0 are observed (a few hours would turn one or two copies into a large daily rate); hours observed are reported."""
+    """Open/final anchors: lookalike copies/day before t0 (up to 168 hours, only the hours the name's daily search was watching) versus up to 72 hours after, counting only copies a search saw within 26 hours of launch. An anchor is measured only with at least 24 hours watched before and 24 hours observed after t0 (a few hours would turn one or two copies into a large daily rate); hours are reported."""
     rows = []
     for anchor in anchors:
         if anchor.get('trend_status') not in ('open', 'final'):
@@ -200,15 +202,17 @@ def trend_bursts(copies, anchors=(), pairs=()):
         rows.append({'anchor': anchor['symbol'], 't0': anchor.get('trend_t0') or None,
                      'status': anchor['trend_status'], 'before_per_day': before,
                      'after_per_day': number(anchor.get('lookalike_after_per_day')),
-                     'before_hours': 168 if before is not None else None,
+                     'before_hours': number(anchor.get('lookalike_before_hours_watched')),
                      'after_hours_observed': number(anchor.get('lookalike_after_hours_observed'))})
-    measured = [row for row in rows if row['before_per_day'] is not None
-                and row['after_per_day'] is not None and (row['after_hours_observed'] or 0) >= MIN_AFTER_HOURS]
+    measured = [row for row in rows if row['before_per_day'] is not None and row['after_per_day'] is not None
+                and (row['before_hours'] or 0) >= MIN_BEFORE_HOURS
+                and (row['after_hours_observed'] or 0) >= MIN_AFTER_HOURS]
     for row in rows:
         row['measured'] = row in measured
         row['burst'] = row['measured'] and row['after_per_day'] > row['before_per_day']
     return {'anchors': sorted(rows, key=lambda row: row['anchor']), 'eligible_anchors': len(rows),
             'measured_anchors': len(measured), 'min_after_hours': MIN_AFTER_HOURS,
+            'min_before_hours': MIN_BEFORE_HOURS,
             'bursts': sum(row['burst'] for row in rows)}
 
 
@@ -268,7 +272,7 @@ def tier_precision_recall(copies, anchors=(), pairs=()):
 
 
 def coverage(copies, anchors=(), pairs=()):
-    """All anchor/mint pairs: creator resolution by curve/fee payer/unknown; windows complete/no trades/page cap/open/unavailable; all anchors fully searched/page capped/other."""
+    """All anchor/mint pairs: creator resolution by curve/fee payer/unknown; windows complete/no trades/page cap/open/unavailable; returned by today's finished search / seen on an earlier day but not returned / search unfinished or not recorded; all anchors fully searched/page capped/other."""
     creators = Counter({'curve': 0, 'fee_payer': 0, 'unknown': 0})
     windows = Counter({'complete': 0, 'no_trades_seen': 0, 'page_cap': 0, 'open': 0, 'unavailable': 0})
     for row in copies:
@@ -280,7 +284,12 @@ def coverage(copies, anchors=(), pairs=()):
                     'open' if status in ('immature', 'window_open', 'window_not_started') else 'unavailable')
         windows[category] += 1
     searches = Counter(row.get('search_status') for row in anchors)
+    returned = Counter({'returned': 0, 'not_returned': 0, 'unknown': 0})
+    for row in copies:
+        flag = boolean(row.get('returned_today'))
+        returned['returned' if flag else 'not_returned' if flag is False else 'unknown'] += 1
     return {'copies': len(copies), 'creators': dict(creators), 'windows': dict(windows),
+            'search': dict(returned),
             'names': {'total': len(anchors), 'fully_searched': searches['exhausted'],
                       'page_capped': searches['search_page_cap'],
                       'other': len(anchors) - searches['exhausted'] - searches['search_page_cap']}}
@@ -322,11 +331,14 @@ def claim_text(claim_id, value):
                 f"({percent(value['share'])}) list one in either role.",
                 f"{value['total_copies'] - value['volume_unknown_copies']} of {value['total_copies']} volume statuses known")
     if claim_id == 'H4':
-        detail = '; '.join(f"{row['anchor']}: {row['before_per_day']:.1f}/day before, {row['after_per_day']:.1f}/day "
-                           f"in the {row['after_hours_observed']:.0f} h after" for row in value['anchors'] if row.get('burst'))
+        detail = '; '.join(f"{row['anchor']}: {row['before_per_day']:.1f}/day in the {row['before_hours']:.0f} h "
+                           f"before, {row['after_per_day']:.1f}/day in the {row['after_hours_observed']:.0f} h after"
+                           for row in value['anchors'] if row.get('burst'))
         return (f"{value['bursts']} of {value['measured_anchors']} measured names have more lookalikes per day after "
-                f"t0 than in the 7 days before." + (' ' + detail + '.' if detail else ''),
+                f"t0 than before, counting copies a search saw within 26 h of launch."
+                + (' ' + detail + '.' if detail else ''),
                 f"{value['measured_anchors']} of {value['eligible_anchors']} eligible names have at least "
+                f"{value.get('min_before_hours', MIN_BEFORE_HOURS)} h watched before and "
                 f"{value.get('min_after_hours', MIN_AFTER_HOURS)} h observed after t0")
     if claim_id == 'H5':
         statements, counts = [], []
@@ -353,6 +365,8 @@ def claim_text(claim_id, value):
     creators, windows, names = value['creators'], value['windows'], value['names']
     return (f"{value['copies']} copies; creators: " + ', '.join(f'{key} {count}' for key, count in creators.items())
             + '; windows: ' + ', '.join(f'{key} {count}' for key, count in windows.items())
+            + f"; today's search returned {value['search']['returned']}, seen earlier but not returned "
+            f"{value['search']['not_returned']}, unknown {value['search']['unknown']}"
             + f"; names fully searched {names['fully_searched']}, page capped {names['page_capped']}, other {names['other']}.",
             f"{value['copies']} copy rows; {names['total']} anchor rows")
 

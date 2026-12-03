@@ -125,32 +125,40 @@ def load_official(path):
                 for row in csv.DictReader(stream) if row.get('mint', '').strip()}
 
 
+def classify_token(anchor, token, official_mints, exceptions=()):
+    """Set match, classification, official_reason and tier on one token; False when the symbol does not match."""
+    anchor_id = normalize(anchor['symbol'])
+    symbol = normalize(token['symbol'])
+    match = 'exact' if symbol == anchor_id else 'near' if anchor_id in symbol else None
+    if not match:
+        return False
+    mint = token['mint']
+    override = (anchor_id, mint) in exceptions or ('*', mint) in exceptions
+    listed = mint in official_mints or mint in anchor.get('official_mints', ())
+    own_identity = bool(token['coin_id'] and token['coin_id'] in anchor.get('coin_ids', []))
+    bridge = bool(BRIDGE_NAME.search(token['name'] or ''))
+    trended = mint in anchor.get('trending_mints', ())
+    classification = ('official' if listed or override or own_identity or trended
+                      or (bridge and match == 'exact')
+                      else 'copy' if match == 'exact' else 'near')
+    token.update(match=match, classification=classification,
+                 official_reason='hand label' if override else 'CoinGecko listing' if listed
+                 else 'anchor CoinGecko identity' if own_identity
+                 else 'trending token (unlisted)' if trended
+                 else 'bridge or wrapped name' if classification == 'official' else None)
+    if classification == 'copy':
+        token['tier'] = copy_tier(anchor, token['name'])
+    return True
+
+
 def classify_candidates(anchor, responses, official_mints, exceptions=()):
     candidates = {}
-    anchor_id = normalize(anchor['symbol'])
     official_mints = set(official_mints) | set(anchor.get('official_mints', []))
     for response in responses:
         for token in pool_tokens(response):
-            symbol = normalize(token['symbol'])
-            match = 'exact' if symbol == anchor_id else 'near' if anchor_id in symbol else None
-            if not match:
+            if not classify_token(anchor, token, official_mints, exceptions):
                 continue
             mint = token['mint']
-            override = (anchor_id, mint) in exceptions or ('*', mint) in exceptions
-            listed = mint in official_mints
-            own_identity = bool(token['coin_id'] and token['coin_id'] in anchor.get('coin_ids', []))
-            bridge = bool(BRIDGE_NAME.search(token['name'] or ''))
-            trended = mint in anchor.get('trending_mints', ())
-            classification = ('official' if listed or override or own_identity or trended
-                              or (bridge and match == 'exact')
-                              else 'copy' if match == 'exact' else 'near')
-            token.update(match=match, classification=classification,
-                         official_reason='hand label' if override else 'CoinGecko listing' if listed
-                         else 'anchor CoinGecko identity' if own_identity
-                         else 'trending token (unlisted)' if trended
-                         else 'bridge or wrapped name' if classification == 'official' else None)
-            if classification == 'copy':
-                token['tier'] = copy_tier(anchor, token['name'])
             if mint in candidates:
                 prior = candidates[mint]
                 pools = sorted(set(prior['pools']) | {token['pool']})
