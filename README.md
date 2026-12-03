@@ -5,26 +5,22 @@ among them 173 of Stellar (XLM) and 123 of Monero (XMR).**
 
 A daily count of lookalike Solana tokens of well-known coins, who launches them, and how much their first buyers put in and never sold.
 
-<!-- BADGES: tests (CI) and "data as of" go here after publishing. -->
-
 ## What I found (snapshot of 3 December 2026)
-
-<!-- FILL at the final pull: refresh every number and image from that day's CLAIMS.md; add the live-site links. -->
 
 1. **Coins that are not on Solana are copied there.** CoinGecko lists 27 of the names with no Solana address, so no
    Solana token with their ticker is the coin. Solana had 1,242 lookalikes of them; the most copied were CASHCAT
-   (203), XLM (173) and XMR (123). [H1]
+   (203), XLM (173) and XMR (123). [H1 · `/coins/list`, `/onchain/search/pools`]
 
    ![1,242 Solana lookalikes of 27 coins CoinGecko lists with no Solana token](docs/findings/h1.png)
 
 2. **The same wallets come back.** 70 wallets launched copies of two or more names; one launched copies of 8
-   (EUL, EVAA, FIGHT, HBAR, HYPE, MEME, NEAR, RITUAL). [H2]
+   (EUL, EVAA, FIGHT, HBAR, HYPE, MEME, NEAR, RITUAL). [H2 · creator from Solana RPC]
 
    ![70 wallets launched copies of 2 or more names](docs/findings/h2.png)
 
 3. **First buyers put money in and did not sell.** In the 411 lookalikes measured over their first 48 hours, buyers
    who sold nothing put in $620,062. $283,886 of it came in the launch second, together with the launch; later
-   buyers put in $336,176. [H5]
+   buyers put in $336,176. [H5 · `/onchain/networks/solana/tokens/{mint}/trades/range`]
 
    ![$620,062 put in by first buyers who sold nothing](docs/findings/h5.png)
 
@@ -34,7 +30,13 @@ search, so every copy is followed by its address once found [H8].
 
 ## See it live
 
-<!-- FILL: live URL, then 2-4 screenshots: home, a name page, the creators dossier, the check page on a phone. -->
+The site is rebuilt from each day's snapshot. Home, one name, the creators and the wallet check on a phone
+(3 December 2026):
+
+| | |
+|---|---|
+| ![Home: 1,242 lookalikes of coins with no Solana token](docs/screenshots/home_1440.png) | ![XLM: every copy, measured first](docs/screenshots/xlm_1440.png) |
+| ![Creators: wallets that launched copies of several names](docs/screenshots/creators_1440.png) | ![Check a wallet on a phone](docs/screenshots/check_375.png) |
 
 ## Check it yourself
 
@@ -79,7 +81,7 @@ are read after that window has closed, often days later, with trades within a ti
 A ledger counts every request per UTC day. The daily run stops at 5,900, so the hourly recorder (about 48 calls)
 always fits under 6,000 a day. A copy's closed window and its
 known creator are stored and never fetched again, so each day's calls go to new copies and newly closed windows.
-<!-- FILL: calls per day from data/cache/cg-calls-<date>.json for the last days. -->
+Calls per day so far: 6,022 on 2 December (the first full run) and 5,937 on 3 December.
 
 ## How Solana is used
 
@@ -123,6 +125,16 @@ In the browser (the check page):
   sampled row, a bridged NEAR, is now set aside as official by the rule, as its label says). Recall: 141 of 141 labelled copies were found, within what the
   ticker search returns (not a count of every copy on Solana). 8 candidates are the coin under another ticker: outside
   the census and not scored.
+
+## Real and simplified
+
+Real: every number comes from live CoinGecko and Solana data pulled by the daily run; nothing is simulated, and the
+`--demo` mode is labelled synthetic on every page. Simplified: search reads 10 pages per name; a creator that is not
+in a pump.fun curve account is the first fee payer; USD counts only buys paid in SOL, USDC, USDT or USD1; coin links
+compare hosts and handles, not page content.
+
+Track: Analytics. None of the listing's Analytics ideas matches exactly; this is a long-tail question they don't
+cover: which Solana tokens copy known coins, and what happens to the people who buy them.
 
 ## Limits in short
 

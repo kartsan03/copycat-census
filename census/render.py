@@ -186,8 +186,9 @@ def page(title, body, snapshot, prefix='', script=None, path='', image=None):
 <main>{notices}{body}</main><footer>{attribution(prefix)}<a class="meta footer-note" href="{prefix}method.html">Counts are floors · method &amp; limits</a></footer></body></html>'''
 
 
-def metric(value, label, href):
-    return f'<a class="metric" href="{href}"><span class="sec">{quiet(esc(value))}</span><span class="meta">{esc(label)}</span></a>'
+def metric(value, label, href, source=''):
+    title = f' title="{esc(source)}"' if source else ''
+    return f'<a class="metric" href="{href}"{title}><span class="sec">{quiet(esc(value))}</span><span class="meta">{esc(label)}</span></a>'
 
 
 def other_chain(anchors):
@@ -212,17 +213,19 @@ def kpi(anchors, snapshot, name=None, prefix=''):
     scope = f'lookalikes of {len(anchors)} names' if name is None else f'lookalikes of ${name}'
     listed, read = coin_links_listed(anchors)
     links = (metric(number(listed), f'lookalikes list the coin’s own website, X or Telegram · {number(read)} read',
-                    prefix + 'method.html#coin-links') if read else '')
+                    prefix + 'method.html#coin-links', 'CoinGecko /onchain/networks/solana/tokens/{mint}/info and /coins/{id}') if read else '')
     usd_metric = metric(usd(measured_usd(anchors)), f'USD in, not sold · {number(measured)} lookalikes measured, first 48 h',
-                        prefix + 'method.html#windows')
+                        prefix + 'method.html#windows', 'CoinGecko /onchain/networks/solana/tokens/{mint}/trades/range')
     flagship = other_chain(anchors) if name is None else []
     if flagship and total(flagship, 'copies'):
         # The home page leads with the one finding only CoinGecko's listing can show (claim H1).
         return ('<section class="kpi" aria-label="Observed counts"><div><div class="pri">' + quiet(esc(number(total(flagship, 'copies'))))
                 + '</div><div class="scope">' + esc(f'Solana lookalikes of {len(flagship)} coins CoinGecko lists with no Solana token')
-                + '</div></div><div class="secondaries">' + metric(number(count), f'lookalikes of all {len(anchors)} names', '#names')
+                + '</div><div class="meta source">CoinGecko /coins/list · /onchain/search/pools</div></div><div class="secondaries">'
+                + metric(number(count), f'lookalikes of all {len(anchors)} names', '#names', 'CoinGecko /onchain/search/pools')
                 + metric(number(total(anchors, 'copies', 'ticker_share')), 'ticker-share copies', '#names') + links
-                + metric(DASH if unknown_scope else number(len(snapshot.get('repeat_creators', []))), 'repeat creators', prefix + 'creators.html')
+                + metric(DASH if unknown_scope else number(len(snapshot.get('repeat_creators', []))), 'repeat creators', prefix + 'creators.html',
+                         'Solana RPC: pump.fun curve account or first fee payer')
                 + usd_metric + '</div></section>')
     repeats = [row for row in snapshot.get('repeat_creators', []) if name is None or name in row['anchors']]
     launchers = [row for row in snapshot.get('high_volume_launchers', []) if name is None or name in row['anchors']]
