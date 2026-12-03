@@ -1,0 +1,145 @@
+"""One share image per finding, 1200x675, drawn only from the derived summary (the numbers in CLAIMS.md)."""
+
+from .render import data_uri, esc, format_time, number, svg_attribution, svg_style
+
+W, H = 1200, 675
+INK, INK2, LINE, ACCENT = '#ffffff', '#b2b2b2', 'rgba(255,255,255,.2)', '#f2ff66'
+META, BASE, SECONDARY, PRIMARY = 24, 30, 44, 120
+LEFT, RIGHT = 40, 1160
+
+
+def dollars(value):
+    return '$' + f'{round(value):,}'
+
+
+def short_wallet(wallet):
+    return wallet[:4] + '…' + wallet[-4:] if wallet and len(wallet) > 9 else wallet or '–'
+
+
+def label(x, y, value, size=BASE, fill=INK2, anchor='start', cls=''):
+    extra = f' class="{cls}"' if cls else ''
+    return (f'<text x="{x}" y="{y}" fill="{fill}" font-size="{size}" text-anchor="{anchor}"{extra}>'
+            f'{esc(value)}</text>')
+
+
+def card(snapshot, primary, scope, item, title, accent=True):
+    style = svg_style().replace('</style>', '@font-face{font-family:Mono;src:url(' + data_uri('fonts/SpaceMono-Regular.ttf')
+                                + ')}.code{font-family:Mono,monospace}</style>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
+            f'aria-labelledby="title"><title id="title">{esc(title)}</title>{style}'
+            f'<rect width="{W}" height="{H}" fill="#000000"/>'
+            + label(LEFT, 46, 'Copycat Census · ' + format_time(snapshot.get('date'), 'date'), META)
+            + label(RIGHT, 46, 'As of ' + format_time(snapshot.get('as_of'), 'header'), META, anchor='end')
+            + f'<path d="M{LEFT} 68H{RIGHT}" stroke="white" stroke-opacity=".2"/>'
+            + f'<text class="primary" x="{LEFT}" y="196" fill="{ACCENT if accent else INK}" font-size="{PRIMARY}">'
+            f'{esc(primary)}</text>' + label(LEFT, 246, scope) + item + svg_attribution(560) + '</svg>')
+
+
+def bars(rows, top=310, step=56):
+    """Rows of (name, count) as accent bars scaled to the largest."""
+    largest = max((count for _, count in rows), default=0) or 1
+    out = ''
+    for index, (name, count) in enumerate(rows):
+        y = top + index * step
+        width = max(2, round(720 * count / largest))
+        out += (label(LEFT, y + 22, name, BASE, INK) + f'<rect x="300" y="{y}" width="{width}" height="28" fill="{ACCENT}"/>'
+                + label(300 + width + 16, y + 24, number(count), BASE, INK))
+    return out
+
+
+def split_bar(left_value, right_value, left_text, right_text, y=320):
+    """One bar: the left part as a hairline outline, the right part (the problem) in accent."""
+    whole = (left_value + right_value) or 1
+    split = LEFT + round((RIGHT - LEFT) * left_value / whole)
+    return (f'<rect x="{LEFT + .5}" y="{y + .5}" width="{max(split - LEFT - 1, 1)}" height="40" fill="none" stroke="{LINE}"/>'
+            f'<rect x="{split}" y="{y}" width="{max(RIGHT - split, 1)}" height="41" fill="{ACCENT}"/>'
+            + label(LEFT, y + 86, left_text, BASE, INK) + label(RIGHT, y + 86, right_text, BASE, INK, 'end'))
+
+
+def h1(snapshot, value):
+    rows = [(row['anchor'], row['copies']) for row in value['top_anchors']]
+    return card(snapshot, number(value['copies']),
+                f"Solana lookalikes of {number(value['anchors'])} coins CoinGecko lists with no Solana token",
+                bars(rows), 'Lookalikes of coins with no Solana token')
+
+
+def h2(snapshot, value):
+    top = value.get('top_wallet') or {}
+    names = top.get('anchors') or []
+    item = ''
+    if top:
+        item = (f'<text class="code" x="{LEFT}" y="338" fill="{INK}" font-size="{SECONDARY}">'
+                f'{esc(short_wallet(top["creator"]))}</text>'
+                + label(LEFT, 382, f'one wallet, copies of {number(len(names))} names', META)
+                + label(LEFT, 446, ' · '.join(names), BASE, INK))
+    return card(snapshot, number(value['wallets']), 'wallets that launched copies of 2 or more names', item,
+                'Repeat creator wallets')
+
+
+def h5(snapshot, value):
+    row = value['lookalike']
+    total, early = row.get('usd_kept'), row.get('launch_second_usd')
+    if total is None:
+        return None
+    early = early or 0
+    later = total - early
+    item = split_bar(early, later, f'{dollars(early)} launch second', f'{dollars(later)} later buyers')
+    return card(snapshot, dollars(total),
+                f"put in by first buyers who sold nothing in 48 h · {number(row['measured'])} lookalikes measured",
+                item, 'USD put in by first buyers who sold nothing')
+
+
+def h8(snapshot, value):
+    search = value['search']
+    seen, gone = search.get('seen_earlier', 0), search.get('not_returned', 0)
+    if not seen:
+        return None
+    item = split_bar(seen - gone, gone, f'{number(seen - gone)} returned again', f'{number(gone)} not returned, kept by address')
+    return card(snapshot, number(gone), f'of {number(seen)} copies seen on an earlier day, missing from the next search',
+                item, 'Copies search stopped returning')
+
+
+def h9(snapshot, value):
+    row = value['lookalike']
+    if not row.get('known'):
+        return None
+    rows = [(item['anchor'], item['matched']) for item in row['top_anchors']]
+    return card(snapshot, number(row['matched']),
+                f"of {number(row['known'])} lookalikes read list the coin’s own website, X or Telegram",
+                bars(rows), 'Lookalikes that list the coin’s own links')
+
+
+def h4(snapshot, value):
+    rows = [row for row in value.get('anchors', []) if row.get('measured')]
+    if not value.get('measured_anchors') or not rows:
+        return None
+    item = ''
+    for index, row in enumerate(sorted(rows, key=lambda row: -row['after_per_day'])[:4]):
+        y = 330 + index * 52
+        rise = row['after_per_day'] > row['before_per_day']
+        item += (label(LEFT, y, row['anchor'], BASE, INK)
+                 + label(300, y, f"{row['before_per_day']:.1f} a day before", BASE, INK2)
+                 + label(700, y, f"{row['after_per_day']:.1f} a day after", BASE, ACCENT if rise else INK))
+    return card(snapshot, number(value['bursts']),
+                f"of {number(value['measured_anchors'])} names measured get more lookalikes a day after they trend",
+                item, 'Lookalikes per day before and after a name trends')
+
+
+CARDS = (('h1', 'H1', h1), ('h2', 'H2', h2), ('h5', 'H5', h5), ('h8', 'H8', h8), ('h9', 'H9', h9), ('h4', 'H4', h4))
+
+
+def write_finding_cards(summary, snapshot, out):
+    """Write <out>/findings/<id>.svg for every finding that has a measured value; remove stale ones."""
+    folder = out / 'findings'
+    folder.mkdir(parents=True, exist_ok=True)
+    written = []
+    for name, claim, draw in CARDS:
+        entry = (summary or {}).get('claims', {}).get(claim)
+        svg = draw(snapshot, entry['value']) if entry else None
+        path = folder / (name + '.svg')
+        if svg:
+            path.write_text(svg, encoding='utf-8')
+            written.append(name)
+        else:
+            path.unlink(missing_ok=True)
+    return written

@@ -31,6 +31,7 @@ class FixtureClient:
         self.signature_error = False
         self.trade_error = False
         self.info_error = False
+        self.info = {}
         self.cap = None
 
     def now(self):
@@ -63,7 +64,12 @@ class FixtureClient:
             return {'data': rows, 'meta': {'next_cursor': None}}
         if self.info_error:
             raise FetchError('Fixture error')
-        return {'data': {'attributes': {'address': path.rsplit('/', 1)[-1], 'coingecko_coin_id': None}}}
+        if path.startswith('/coins/'):
+            return {'id': path.split('/')[-1], 'links': {'homepage': ['https://muse.example/'],
+                                                         'twitter_screen_name': 'muse', 'telegram_channel_identifier': ''}}
+        mint = path.split('/')[-2]
+        return {'data': {'attributes': {'address': mint, 'coingecko_coin_id': None, 'websites': [],
+                                        **self.info.get(mint, {})}}}
 
     def rpc(self, method, params):
         self.calls['rpc'] += 1
@@ -106,7 +112,7 @@ class StoreTests(unittest.TestCase):
         self.assertEqual([path for path, _ in requests if path.endswith('/trades/range')], [])
         rows = {row['mint']: row for row in second['anchors'][0]['candidates']}
         self.assertEqual(rows['Open']['metrics']['coverage'], 'window_open')
-        self.assertFalse(any(path.endswith(('/Final', '/Empty', '/Open')) for path, _ in requests))
+        self.assertFalse(any(path.endswith(('/Final/info', '/Empty/info', '/Open/info')) for path, _ in requests))
         self.assertEqual(second_client.calls['rpc'], 0)
         self.assertEqual(second['anchors'][0]['summary']['stuck_buyer_usd'], 10)
         self.assertEqual(self.store.read('mints/Final.json')['metrics']['stuck_buyer_usd'], 10)
@@ -138,7 +144,7 @@ class StoreTests(unittest.TestCase):
         second.tokens = second.tokens[:1]
         self.snapshot(second)
         paths = [path for service, path, _ in second.requests if service == 'cg']
-        self.assertIn('/onchain/networks/solana/tokens/Final', paths)
+        self.assertIn('/onchain/networks/solana/tokens/Final/info', paths)
         self.assertIn('/onchain/networks/solana/tokens/Final/trades/range', paths)
         self.assertEqual(second.calls['rpc'], 0)
 
@@ -183,6 +189,30 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(sorted(rows), ['Empty', 'Final', 'Open'])
         self.assertEqual({row['returned_today'] for row in rows.values()}, {None})
         self.assertEqual(rows['Final']['metrics']['stuck_buyer_usd'], 10)
+
+    def test_copy_listing_the_coins_own_links_is_matched_also_when_carried(self):
+        client = FixtureClient()
+        client.info = {'Final': {'websites': ['https://www.muse.example/about'], 'twitter_handle': '@Muse'},
+                       'Empty': {'websites': ['https://pump.fun/coin/Empty'], 'twitter_handle': 'someone'}}
+        first = self.snapshot(client)
+        rows = {row['mint']: row for row in first['anchors'][0]['candidates']}
+        self.assertEqual(rows['Final']['coin_link_match'], ['website', 'x'])
+        self.assertEqual(rows['Empty']['coin_link_match'], [])
+        self.assertEqual([path for _, path, _ in client.requests if path == '/coins/muse'], ['/coins/muse'])
+        second = FixtureClient(NOW + timedelta(days=1))
+        second.tokens = second.tokens[1:2]
+        rows = {row['mint']: row for row in self.snapshot(second)['anchors'][0]['candidates']}
+        self.assertFalse(rows['Final']['returned_today'])
+        self.assertEqual(rows['Final']['coin_link_match'], ['website', 'x'])
+        self.assertFalse(any(path == '/coins/muse' or path.endswith('/Final/info') for _, path, _ in second.requests))
+
+    def test_token_info_stored_before_links_stays_unknown_without_a_call(self):
+        self.store.write('mints/Final.json', {'token_info': {'status': 'available', 'coin_id': None}})
+        client = FixtureClient()
+        client.tokens = client.tokens[:1]
+        row = self.snapshot(client)['anchors'][0]['candidates'][0]
+        self.assertIsNone(row['coin_link_match'])
+        self.assertNotIn('/onchain/networks/solana/tokens/Final/info', [path for _, path, _ in client.requests])
 
     def test_corrupt_mint_store_is_refetched(self):
         self.store.write('mints/Final.json', {})

@@ -277,9 +277,27 @@ class DerivedTests(TemporaryTests):
                       "unknown 1",
                       derived.claim_text('H8', value)[0])
 
+    def test_coin_link_column_and_claim_h9(self):
+        self.assertEqual([derived.link_cell(value) for value in (['website', 'x'], [], None)], ['website;x', 'none', None])
+        rows = [{'anchor': 'XLM', 'tier': 'lookalike', 'coin_link_match': 'website;x'},
+                {'anchor': 'XLM', 'tier': 'lookalike', 'coin_link_match': 'x'},
+                {'anchor': 'HBAR', 'tier': 'lookalike', 'coin_link_match': 'website'},
+                {'anchor': 'HBAR', 'tier': 'lookalike', 'coin_link_match': 'none'},
+                {'anchor': 'XMR', 'tier': 'lookalike', 'coin_link_match': ''},
+                {'anchor': 'XMR', 'tier': 'ticker_share', 'coin_link_match': 'none'}]
+        value = derived.coin_link_copies(rows)
+        self.assertEqual(value['lookalike'], {'known': 4, 'total': 5, 'matched': 3, 'website': 2, 'x': 2, 'telegram': 0,
+                                              'top_anchors': [{'anchor': 'XLM', 'matched': 2},
+                                                              {'anchor': 'HBAR', 'matched': 1}]})
+        self.assertEqual(value['ticker_share']['known'], 1)
+        statement, count = derived.claim_text('H9', value)
+        self.assertIn("lookalike: 3 of 4 copies whose token info was read list the coin's own website, X account or "
+                      "Telegram (website 2, X 2, Telegram 0); top: XLM (2), HBAR (1)", statement)
+        self.assertEqual(count, 'lookalike: 4 of 5 token info read; ticker_share: 1 of 1 token info read')
+
     def test_empty_claims_have_unknown_rates_and_usd(self):
         summary = derived.summarize([], [], [])
-        self.assertEqual(len(summary['claims']), 8)
+        self.assertEqual(len(summary['claims']), 9)
         self.assertIsNone(summary['claims']['H3']['value']['share'])
         self.assertIsNone(summary['claims']['H5']['value']['lookalike']['usd_kept'])
         self.assertIsNone(summary['claims']['H7']['value']['recall'])
@@ -350,10 +368,10 @@ class RecheckTests(TemporaryTests):
         write_json(self.path / 'summary.json', derived.summarize(copies, anchors, pairs))
         return ['--derived', str(self.path), '--pairs', str(self.path / 'pairs.csv')]
 
-    def test_pass_prints_all_eight_claims(self):
+    def test_pass_prints_all_nine_claims(self):
         status, output = self.call(recheck.main, self.files())
         self.assertEqual(status, 0)
-        self.assertEqual(len(output.splitlines()), 8)
+        self.assertEqual(len(output.splitlines()), 9)
         for claim_id, _, _ in derived.HEADLINES:
             self.assertIn('PASS ' + claim_id + ' ', output)
 

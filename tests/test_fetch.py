@@ -270,12 +270,12 @@ class FetchTests(unittest.TestCase):
 
     def test_cap_during_trades_preserves_resolved_creator(self):
         opener = Opener([[], trending('MUSE'), pools(), pools(('Copy', 'MUSE', 'Pool', LAUNCH, None)),
-                         pools(), {'data': {'attributes': {'address': 'Copy'}}},
+                         pools(), {'id': 'muse', 'links': {}}, {'data': {'attributes': {'address': 'Copy'}}},
                          {'result': [{'signature': 'Old', 'err': None}]},
                          {'result': {'meta': {'err': None}, 'transaction': {'message': {'accountKeys': ['Creator']}}}},
                          {'result': {'epoch': 900}}, {'result': {'value': [None]}},
                          {'result': [{'blockTime': int(NOW.timestamp())}]}])
-        snapshot = self.snapshot(self.client(opener, daily_cap=6), anchors=1)
+        snapshot = self.snapshot(self.client(opener, daily_cap=7), anchors=1)
         row = snapshot['anchors'][0]['candidates'][0]
         self.assertEqual(snapshot['status'], 'partial')
         self.assertEqual(row['metrics']['creator'], 'Creator')
@@ -283,6 +283,7 @@ class FetchTests(unittest.TestCase):
 
     def test_token_info_anchor_identity_removes_false_copy(self):
         opener = Opener([[], trending('MUSE'), pools(), pools(('OwnMint', 'MUSE', 'Pool', LAUNCH, None)), pools(),
+                         {'id': 'muse', 'links': {}},
                          {'data': {'attributes': {'address': 'OwnMint', 'coingecko_coin_id': 'muse'}}}])
         snapshot = self.snapshot(self.client(opener), anchors=1)
         self.assertEqual(snapshot['anchors'][0]['summary']['copies'], 0)

@@ -172,7 +172,7 @@ def page(title, body, snapshot, prefix='', script=None, path='', image=None):
     notices = '<div class="notice">Synthetic demo · invented observations</div>' if snapshot.get('demo') else ''
     # Full warning sentences are kept in tooltips; the screen stays wordless.
     if snapshot.get('warnings'):
-        notices += f'<div class="notice muted" title="{esc(" ".join(snapshot["warnings"]))}">observed minima · coverage <a href="{prefix}method.html">Method</a></div>'
+        notices += f'<div class="notice muted" title="{esc(" ".join(snapshot["warnings"]))}">counts are floors · <a href="{prefix}method.html">how they are counted</a></div>'
     scripts = f'<script src="{prefix}assets/site.js" defer></script>'
     if script:
         scripts += f'<script src="{prefix}assets/solana.js" defer></script><script src="{prefix}assets/{script}" defer></script>'
@@ -183,11 +183,26 @@ def page(title, body, snapshot, prefix='', script=None, path='', image=None):
 <body><header class="meta"><a class="brand" href="{prefix}index.html">Copycat Census</a>
 <nav aria-label="Main"><a href="{prefix}index.html">Names</a><a href="{prefix}creators.html">Creators</a><a href="{prefix}check.html">Check</a><a href="{prefix}method.html">Method</a></nav>
 <div class="header-data"><time datetime="{esc(snapshot.get('as_of', ''))}">as of {esc(format_time(snapshot.get('as_of'), 'header'))}</time><button class="theme" type="button" data-theme-toggle aria-label="Toggle light theme (t)">Light / dark · t</button></div></header>
-<main>{notices}{body}</main><footer>{attribution(prefix)}<a class="meta footer-note" href="{prefix}method.html">Observed minima · method &amp; limits</a></footer></body></html>'''
+<main>{notices}{body}</main><footer>{attribution(prefix)}<a class="meta footer-note" href="{prefix}method.html">Counts are floors · method &amp; limits</a></footer></body></html>'''
 
 
 def metric(value, label, href):
     return f'<a class="metric" href="{href}"><span class="sec">{quiet(esc(value))}</span><span class="meta">{esc(label)}</span></a>'
+
+
+def other_chain(anchors):
+    """Names CoinGecko lists with no Solana address (every coin id found in /coins/list), as in claim H1."""
+    return [anchor for anchor in anchors if anchor.get('coin_ids') and 'official_mints' in anchor
+            and not anchor.get('unlisted_coin_ids') and not anchor['official_mints']]
+
+
+def coin_links_listed(anchors):
+    rows = [row for anchor in anchors for row in copies(anchor) if row.get('tier') == 'lookalike']
+    known = [row for row in rows if row.get('coin_link_match') is not None]
+    return sum(bool(row['coin_link_match']) for row in known), len(known)
+
+
+LINK_KINDS = {'website': 'website', 'x': 'X account', 'telegram': 'Telegram'}
 
 
 def kpi(anchors, snapshot, name=None, prefix=''):
@@ -195,13 +210,27 @@ def kpi(anchors, snapshot, name=None, prefix=''):
     measured = total(anchors, 'measured_copies')
     unknown_scope = bool(anchors) and all(unsearched(anchor) for anchor in anchors)
     scope = f'lookalikes of {len(anchors)} names' if name is None else f'lookalikes of ${name}'
+    listed, read = coin_links_listed(anchors)
+    links = (metric(number(listed), f'lookalikes list the coin’s own website, X or Telegram · {number(read)} read',
+                    prefix + 'method.html#coin-links') if read else '')
+    usd_metric = metric(usd(measured_usd(anchors)), f'USD in, not sold · {number(measured)} lookalikes measured, first 48 h',
+                        prefix + 'method.html#windows')
+    flagship = other_chain(anchors) if name is None else []
+    if flagship and total(flagship, 'copies'):
+        # The home page leads with the one finding only CoinGecko's listing can show (claim H1).
+        return ('<section class="kpi" aria-label="Observed counts"><div><div class="pri">' + quiet(esc(number(total(flagship, 'copies'))))
+                + '</div><div class="scope">' + esc(f'Solana lookalikes of {len(flagship)} coins CoinGecko lists with no Solana token')
+                + '</div></div><div class="secondaries">' + metric(number(count), f'lookalikes of all {len(anchors)} names', '#names')
+                + metric(number(total(anchors, 'copies', 'ticker_share')), 'ticker-share copies', '#names') + links
+                + metric(DASH if unknown_scope else number(len(snapshot.get('repeat_creators', []))), 'repeat creators', prefix + 'creators.html')
+                + usd_metric + '</div></section>')
     repeats = [row for row in snapshot.get('repeat_creators', []) if name is None or name in row['anchors']]
     launchers = [row for row in snapshot.get('high_volume_launchers', []) if name is None or name in row['anchors']]
     return '<section class="kpi" aria-label="Observed counts"><div><div class="pri">' + quiet(esc(number(count))) + '</div><div class="scope">' + esc(scope) + '</div></div><div class="secondaries">' + (
         metric(number(total(anchors, 'copies', 'ticker_share')), 'ticker-share copies', '#copies' if name else '#names') +
         metric(DASH if unknown_scope else number(len(repeats)), 'repeat creators', prefix + 'creators.html') +
         metric(DASH if unknown_scope or 'high_volume_launchers' not in snapshot else number(len(launchers)), 'high-volume launchers', prefix + 'creators.html#launchers') +
-        metric(usd(measured_usd(anchors)), f'USD in, not sold · lookalikes · {number(measured)} of {number(count)} windows measured', prefix + 'method.html#windows')) + '</div></section>'
+        links + usd_metric) + '</div></section>'
 
 
 def launch_strips(anchors, snapshot, large=False, prefix='names/'):
@@ -249,14 +278,12 @@ def ranking(snapshot):
         rates = DASH if before is None and after is None else ' / '.join(
             quiet(DASH) if value is None else f'{value:,.2f}' for value in (before, after))
         measured, count = look.get('measured_copies'), look.get('copies')
-        windows = DASH if measured is None or count is None else f'{number(measured)} / {number(count)}'
         rows.append((f' data-drawer="name-detail" data-anchor="{esc(anchor["symbol"])}" tabindex="0" aria-label="Inspect ${esc(anchor["symbol"])}"', [
             f'<a href="names/{slug(anchor)}.html">${esc(anchor["symbol"])}</a>', number(count),
             number(tier_summary(anchor, 'ticker_share').get('copies')), number(None if unsearched(anchor) else summary.get('copies_7d')),
-            rates, money_cell(look.get('stuck_buyer_usd')), windows,
-            text(anchor.get('search_status', 'unknown').replace('_', ' '))]))
+            rates, money_cell(look.get('stuck_buyer_usd')), number(measured) if measured else DASH]))
     search = '<section class="search"><label for="search">Search names or mints</label><input id="search" type="search" placeholder="Name or mint" autocomplete="off"><div id="search-results" class="result" aria-live="polite"></div><noscript>Search requires JavaScript. All names are listed below.</noscript></section>'
-    names = table(['Name', 'Lookalikes', 'Ticker shares', 'Copies 7 d', 'Trend before / after per day', 'Measured USD · lookalikes', 'Windows measured', 'Search'], rows,
+    names = table(['Name', 'Lookalikes', 'Ticker shares', 'Copies 7 d', 'Trend before / after per day', 'Measured USD · lookalikes', 'Lookalikes measured'], rows,
                   'All copy tiers in 7 d and trend · USD: buyers with no sell in first 48 h · open trend windows provisional', 'names')
     for column, title in enumerate(['Name', 'Lookalikes', 'Ticker shares', 'Copies 7 d', None, 'Measured USD · lookalikes']):
         if title:
@@ -276,7 +303,8 @@ def name_page(anchor, snapshot):
         known = buyers_known(observed)
         flag = observed.get('no_sells_seen_48h')
         facts = row.get('mint_facts') or {}
-        flags = (['no sells seen in the first 48 h'] if flag else []) + (
+        links = ' and '.join(LINK_KINDS[kind] for kind in row.get('coin_link_match') or ())
+        flags = (['no sells seen in the first 48 h'] if flag else []) + ([f'lists the coin’s own {links}'] if links else []) + (
             [f"transfer fee {facts['transfer_fee_bps'] / 100:g}%"] if facts.get('transfer_fee_bps') else []) + (
             ['permanent delegate'] if facts.get('permanent_delegate') else [])
         flag_text = (' '.join(f'<span class="flag">{item}</span>' for item in flags) if flags
@@ -419,7 +447,11 @@ def method_page(snapshot, downloads=()):
     'Normalization lowercases and removes everything except ASCII letters and digits. Official listed Solana mints, the anchor’s own CoinGecko identity, listed overrides in labels/known_official.csv and tokens with the reason “bridge or wrapped name” are excluded. Listed mints are every Solana address CoinGecko lists for any coin, so a same-ticker token that CoinGecko lists as a coin in its own right is never a copy. '
     'Near ticker matches are excluded from copy counts.</p><p><strong>Lookalike:</strong> the normalized token name matches the anchor name or ticker. '
     'Name normalization joins ASCII words and removes a final “token”, “coin” or “official” when there is more than one word. '
-    '<strong>Ticker share:</strong> the ticker matches but the name differs. Missing tiers remain unknown; older snapshots are not reclassified here.</p>' + (
+    '<strong>Ticker share:</strong> the ticker matches but the name differs. Missing tiers remain unknown; older snapshots are not reclassified here.</p>'
+    '<h2 id="coin-links">Coin links</h2><p>Each copy’s CoinGecko token info is read once, and the website, X account and Telegram it lists are compared with the ones CoinGecko lists for the coin. '
+    'A copy lists the coin’s own website when one of its websites has the same host as one of the coin’s homepages; hosts many projects share, such as medium.com, github.com or pump.fun, never count. '
+    'It lists the coin’s own X account or Telegram when the handle is the same, ignoring case and a leading @. Copies whose token info was not read yet are unknown, not “no”. '
+    'This describes what the token info lists on the day it was read; it says nothing about who set it or why.</p>' + (
         '<h2>Selection and coverage</h2><p>Names combine fixed anchors, previously discovered names and new trending-search or trending-pool selections. '
         'Majors and stablecoins are excluded: <code>' + esc(', '.join(sorted(SKIP_SYMBOLS))) + '</code>. '
         'Search uses included base-token metadata and deduplicates pools by mint. Pool search does not return the same pools every day, so once a search returns a copy it is followed by its address and stays in the census; copies.csv records when it was first seen and whether today’s search still returned it. '
@@ -484,21 +516,20 @@ def svg_attribution(y, small=False):
 
 def share_card(anchor, snapshot):
     look = tier_summary(anchor)
-    # Keep one cohort for count, dollars and coverage in the image.
-    count, measured = look.get('copies_7d'), look.get('measured_copies_7d')
-    shares = tier_summary(anchor, 'ticker_share').get('copies_7d')
+    # One cohort (every lookalike seen so far) for count, dollars and coverage in the image.
+    count, measured, recent = look.get('copies'), look.get('measured_copies'), look.get('copies_7d')
     demo = 'Synthetic demo · ' if snapshot.get('demo') else ''
     time_label = format_time(snapshot.get('as_of'), 'header')
-    scope = '$' + anchor['symbol'] + ' · lookalikes observed in 7 days'
+    scope = '$' + anchor['symbol'] + ' lookalikes on Solana' + (' · CoinGecko lists no Solana token' if other_chain([anchor]) else '')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-<title id="title">{esc(demo + scope)}</title><desc id="desc">{esc(number(count))} lookalikes; {esc(usd(look.get('stuck_buyer_usd_7d')))} buy-side exposure; {number(measured)} of {number(count)} windows measured. Observed minima.</desc>
+<title id="title">{esc(demo + scope)}</title><desc id="desc">{esc(number(count))} lookalikes; {esc(usd(look.get('stuck_buyer_usd')))} put in by buyers who sold nothing; {number(measured)} lookalikes measured. Counts are floors.</desc>
 {svg_style()}<rect width="1200" height="630" fill="#000000"/>
 <text x="40" y="46" fill="#b2b2b2" font-size="24">{esc(demo)}Copycat Census · {esc(format_time(snapshot.get('date'), 'date'))}</text><text x="1160" y="46" text-anchor="end" fill="#b2b2b2" font-size="24">As of {esc(time_label)}</text><path d="M40 68H1160" stroke="white" stroke-opacity=".2"/>
 <text class="primary" x="40" y="207" fill="{'#f2ff66' if count else '#ffffff'}" font-size="120">{esc(number(count))}</text>
 <text x="40" y="264" fill="#b2b2b2" font-size="30">{esc(scope)}</text>
-<text x="40" y="351" fill="white" font-size="44">{esc(number(shares))}</text><text x="540" y="351" fill="white" font-size="44">{esc(usd(look.get('stuck_buyer_usd_7d')))}</text>
-<text x="40" y="393" fill="#b2b2b2" font-size="30">Ticker shares · 7 days</text><text x="540" y="393" fill="#b2b2b2" font-size="30">USD in, not sold · lookalikes</text>
-<text x="40" y="451" fill="#b2b2b2" font-size="24">{number(measured)} of {number(count)} windows measured · first 48 h · exposure</text>
+<text x="40" y="351" fill="white" font-size="44">{esc(number(recent))}</text><text x="540" y="351" fill="white" font-size="44">{esc(usd(look.get('stuck_buyer_usd')))}</text>
+<text x="40" y="393" fill="#b2b2b2" font-size="30">launched in the last 7 days</text><text x="540" y="393" fill="#b2b2b2" font-size="30">USD in, not sold · lookalikes</text>
+<text x="40" y="451" fill="#b2b2b2" font-size="24">{number(measured)} lookalikes measured · first 48 h after launch</text>
 {svg_attribution(502)}</svg>'''
 
 
@@ -529,6 +560,10 @@ def render(snapshot, out, derived=None):
     shutil.copytree(STATIC, out / 'assets', dirs_exist_ok=True, ignore=shutil.ignore_patterns('api'))
     shutil.copytree(STATIC / 'api', out / 'api', dirs_exist_ok=True)
     downloads = copy_downloads(snapshot, derived, out)
+    from .findings import write_finding_cards
+    summary = (json.loads((out / 'data' / 'summary.json').read_text(encoding='utf-8'))
+               if 'summary.json' in downloads else None)
+    write_finding_cards(summary, snapshot, out)
     index = derived_index(snapshot)
     (out / 'data/copies.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     # Remove obsolete generated entry points and the eager index script on rerender.

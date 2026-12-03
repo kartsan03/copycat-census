@@ -155,18 +155,19 @@ class RenderTests(unittest.TestCase):
             for path in list((out / 'cards').glob('*.svg')) + list((out / 'badges').glob('*.svg')):
                 ET.fromstring(path.read_text())
 
-    def test_share_card_seven_day_cohort_and_coverage(self):
+    def test_share_card_uses_every_lookalike_seen_so_far(self):
         snapshot = demo_snapshot()
         anchor = snapshot['anchors'][0]
         anchor['summary']['tiers']['lookalike'].update(copies=50, copies_7d=3, stuck_buyer_usd=999,
-                                 stuck_buyer_usd_7d=12, measured_copies_7d=1)
+                                 stuck_buyer_usd_7d=12, measured_copies=4, measured_copies_7d=1)
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             render(snapshot, directory)
             card = (Path(directory) / 'cards/muse.svg').read_text()
-            self.assertIn('3 lookalikes', card)
-            self.assertIn('$12.00 buy-side exposure', card)
-            self.assertIn('1 of 3 windows measured', card)
-            self.assertNotIn('$999', card)
+            self.assertIn('>50</text>', card)
+            self.assertIn('>3</text>', card)
+            self.assertIn('$999.00 put in by buyers who sold nothing', card)
+            self.assertIn('4 lookalikes measured', card)
+            self.assertNotIn('$12.00', card)
 
     def test_offline_cli_fetch_label_render_and_rerender_audit(self):
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory, patch('urllib.request.urlopen', side_effect=AssertionError('Network forbidden')):
@@ -283,7 +284,7 @@ class RenderTests(unittest.TestCase):
             out = Path(directory); render(snapshot, out)
             home = (out / 'index.html').read_text()
             self.assertIn('<div class="pri">9</div>', home)
-            self.assertIn('1 of 9 windows measured', home)
+            self.assertIn('1 lookalikes measured, first 48 h', home)
             self.assertIn('$12.00', home)
             self.assertLess(home.index('data-anchor="MUSE" tabindex="0"'), home.index('data-anchor="LUMA" tabindex="0"'))
             self.assertEqual(home.count('class="launch-dot repeat"'), 2)
@@ -332,7 +333,7 @@ class RenderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             out = Path(directory); render(snapshot, out)
             content = (out / 'names/muse.html').read_text()
-            self.assertIn('USD in, not sold · lookalikes · 0 of 1,639 windows measured', content)
+            self.assertIn('USD in, not sold · 0 lookalikes measured, first 48 h', content)
             self.assertIn('<span class="sec"><span class="muted">–</span></span>', content)
             self.assertEqual(content.count('– not measured yet</caption>'), 1)
             self.assertNotIn('>unknown<', content)
@@ -451,11 +452,11 @@ class RenderTests(unittest.TestCase):
             self.assertNotIn('0 / 0', new_row)
             name_html = (out / 'names/new.html').read_text()
             self.assertIn('<div class="pri"><span class="muted">–</span></div>', name_html)
-            self.assertIn('– of – windows measured', name_html)
+            self.assertIn('– lookalikes measured, first 48 h', name_html)
             self.assertNotIn('<span class="sec">0</span>', name_html)
             card = (out / 'cards/new.svg').read_text()
             self.assertIn('– lookalikes', card)
-            self.assertIn('– of – windows measured', card)
+            self.assertIn('– lookalikes measured · first 48 h after launch', card)
             badge_svg = (out / 'badges/new.svg').read_text()
             self.assertIn('NEW · – lookalikes · – ticker shares', badge_svg)
 

@@ -80,8 +80,8 @@ class AnchorRegistryTests(unittest.TestCase):
         info = [(index, path) for index, (service, path, _) in enumerate(client.requests)
                 if service == 'cg' and '/tokens/' in path and not path.endswith('/trades/range')]
         self.assertLess(max(searches), info[0][0])
-        self.assertTrue(info[0][1].endswith('/Newer'))
-        self.assertTrue(info[1][1].endswith('/Older'))
+        self.assertTrue(info[0][1].endswith('/Newer/info'))
+        self.assertTrue(info[1][1].endswith('/Older/info'))
         self.assertEqual(len([1 for service, method, params in client.requests
                               if service == 'rpc' and method == 'getSignaturesForAddress' and params[0] == 'SharedCreator']), 1)
         self.assertEqual(snapshot['anchors'][0]['symbol'], 'FIX')

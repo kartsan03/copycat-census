@@ -15,7 +15,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from .anchors import registry_anchors
-from .classify import classify_candidates, classify_token, listed_mints, load_official
+from .classify import classify_candidates, classify_token, coin_link_match, listed_mints, load_official
 from .common import iso, parse_time, utcnow, write_json
 from .metrics import (anchor_metrics, high_volume_launchers, repeat_creators, trade_metrics,
                       trade_observations)
@@ -282,6 +282,55 @@ def wallet_rate(client, wallet, store, as_of):
     return result
 
 
+def parse_token_info(response, mint):
+    """Coin id and the links a token's /info lists; None when the response is not about this mint."""
+    data = response.get('data') if isinstance(response, dict) else None
+    attr = data.get('attributes') if isinstance(data, dict) else None
+    if not isinstance(attr, dict) or attr.get('address') != mint:
+        return None
+    websites = attr.get('websites') if isinstance(attr.get('websites'), list) else []
+    return {'status': 'available', 'coin_id': attr.get('coingecko_coin_id'), 'source': 'info',
+            'websites': [url for url in websites if isinstance(url, str) and url],
+            'twitter_handle': attr.get('twitter_handle') or None,
+            'telegram_handle': attr.get('telegram_handle') or None}
+
+
+def fetch_token_info(client, mint):
+    return parse_token_info(client.cg('/onchain/networks/solana/tokens/' + urllib.parse.quote(mint, safe='') + '/info'),
+                            mint)
+
+
+COIN_LINKS_DAYS = 7
+
+
+def coin_links(client, store, coin_id, as_of, refresh=True):
+    """The coin's own website, X account and Telegram from /coins/{id}, kept in the store for 7 days."""
+    name = 'coins/' + re.sub(r'[^A-Za-z0-9._-]', '_', coin_id) + '.json'
+    saved = store.read(name)
+    fetched = parse_time(saved.get('fetched_at'))
+    if (isinstance(saved.get('links'), dict) and fetched
+            and timedelta(0) <= as_of - fetched <= timedelta(days=COIN_LINKS_DAYS)):
+        return saved['links']
+    if not refresh:
+        return saved.get('links') if isinstance(saved.get('links'), dict) else None
+    try:
+        response = client.cg('/coins/' + urllib.parse.quote(coin_id, safe=''), localization='false',
+                             tickers='false', market_data='false', community_data='false',
+                             developer_data='false', sparkline='false')
+    except DailyCapReached:
+        raise
+    except FetchError:
+        response = None
+    if not isinstance(response, dict) or response.get('id') != coin_id:
+        return saved.get('links') if isinstance(saved.get('links'), dict) else None
+    links = response.get('links') if isinstance(response.get('links'), dict) else {}
+    value = {'homepage': [url for url in links.get('homepage') or [] if isinstance(url, str) and url],
+             'twitter': links.get('twitter_screen_name') or None,
+             'telegram': links.get('telegram_channel_identifier') or None}
+    store.write(name, {'links': value, 'fetched_at': iso(as_of)})
+    return value
+
+
 def enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, *, refresh=True):
     name = 'mints/' + row['mint'] + '.json'
     saved = store.read(name)
@@ -289,11 +338,9 @@ def enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, *, re
     if not isinstance(info, dict) or info.get('status') != 'available' or 'coin_id' not in info:
         info = {'coin_id': None, 'status': 'unavailable'}
         try:
-            response = (client.cg('/onchain/networks/solana/tokens/' + urllib.parse.quote(row['mint'], safe=''))
-                        if refresh else {})
-            attr = response.get('data', {}).get('attributes', {})
-            if attr.get('address') == row['mint']:
-                info = {'coin_id': attr.get('coingecko_coin_id'), 'status': 'available'}
+            fetched = fetch_token_info(client, row['mint']) if refresh else None
+            if fetched:
+                info = fetched
                 saved['token_info'] = info
                 store.write(name, saved)
         except DailyCapReached:
@@ -507,6 +554,9 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
                     break
             carry_seen(anchor, store, snapshot['as_of'], official, exceptions)
             carried.add(anchor['id'])
+        # The coin's own links (one call per coin id a week), before its copies are read.
+        for anchor in selected:
+            anchor['coin_links'] = {coin: coin_links(client, store, coin, as_of) for coin in anchor.get('coin_ids', [])}
         # Discover all names before spending the remaining budget on enrichment.
         pending = [(row, anchor) for anchor in selected for row in anchor['candidates']
                    if row['classification'] == 'copy']
@@ -536,10 +586,15 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
                              if row['classification'] == 'copy'], store)
     trends = read_trends(trending_path, as_of)
     for anchor in snapshot['anchors']:
+        links = anchor.setdefault('coin_links', {})
+        for coin in anchor.get('coin_ids', []):
+            if links.get(coin) is None:
+                links[coin] = coin_links(client, store, coin, as_of, refresh=False)
         for row in anchor['candidates']:
             if row['classification'] == 'copy' and 'metrics' not in row:
                 enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, refresh=False)
             if row['classification'] == 'copy':
+                row['coin_link_match'] = coin_link_match(row.get('token_info'), list(links.values()))
                 row.setdefault('launchpad', 'bonk suffix' if row['mint'].endswith('bonk') else
                                'unknown' if row['mint'].endswith('pump') else 'other')
         anchor['summary'] = anchor_metrics(anchor['candidates'], as_of)

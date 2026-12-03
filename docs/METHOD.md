@@ -12,6 +12,11 @@ table for the current snapshot.
 - **Trend** counts only copies a search saw within 26 hours of launch, so copies launched before and after a name
   starts trending had the same time to drop out of search. The before window starts 26 hours before the name's first
   search, and a name counts only with at least 24 hours watched on each side.
+- **Coin links [H9]**: each copy's CoinGecko token info (`/info`) is read once and its websites, X handle and
+  Telegram are compared with those CoinGecko lists for the coin (`/coins/{id}`). A website counts when its host is
+  the same as one of the coin's homepages, after dropping a leading "www."; hosts many projects share (medium.com,
+  github.com, pump.fun, x.com and the like) never count. A handle counts when it is the same, ignoring case and a
+  leading @. Copies whose token info was read before 4 December 2026 are read again once; until then they are unknown.
 - **Buyers** are wallets that bought in the first 48 hours, excluding the creator and the launch service.
 - **USD in, not sold** sums the buys of buyers who sold nothing in that window. It is money put in and not taken out within
   48 hours, not a loss and not a current balance. It is too high when a buyer sold on a venue the trade feed does

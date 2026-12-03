@@ -2,6 +2,7 @@
 
 import csv
 import re
+import urllib.parse
 from pathlib import Path
 
 from .common import iso, parse_time
@@ -169,3 +170,59 @@ def classify_candidates(anchor, responses, official_mints, exceptions=()):
                 token['pools'] = [token['pool']]
                 candidates[mint] = token
     return sorted(candidates.values(), key=lambda row: row['mint'])
+
+
+# Links many projects share; a match on one of these (or a subdomain) says nothing about the coin.
+SHARED_HOSTS = frozenset('medium.com github.com x.com twitter.com t.me telegram.me linktr.ee youtube.com youtu.be '
+                         'discord.gg discord.com reddit.com facebook.com instagram.com tiktok.com pump.fun '
+                         'dexscreener.com coingecko.com geckoterminal.com google.com notion.site gitbook.io '
+                         'substack.com linkedin.com warpcast.com bitcointalk.org'.split())
+X_HOSTS = frozenset({'x.com', 'twitter.com', 'mobile.twitter.com'})
+TELEGRAM_HOSTS = frozenset({'t.me', 'telegram.me'})
+
+
+def url_host(value):
+    text = str(value or '').strip().lower()
+    if not text:
+        return ''
+    host = urllib.parse.urlsplit(text if '://' in text else 'http://' + text).hostname or ''
+    return host[4:] if host.startswith('www.') else host
+
+
+def shared_host(host):
+    return any(host == shared or host.endswith('.' + shared) for shared in SHARED_HOSTS)
+
+
+def handle(value, hosts):
+    """A social handle from '@name', 'name', 'name/status/1' or a URL on one of hosts; '' when none."""
+    text = str(value or '').strip()
+    if not text:
+        return ''
+    first = text.lower().split('/')[0]
+    if '://' in text or first.removeprefix('www.') in hosts:
+        host = url_host(text)
+        if host not in hosts:
+            return ''
+        text = urllib.parse.urlsplit(text if '://' in text else 'http://' + text).path.strip('/')
+    return text.lstrip('@').split('/')[0].split('?')[0].strip().lower()
+
+
+def coin_link_match(token_info, coin_links):
+    """Kinds of the coin's own links ('website', 'x', 'telegram') that a copy's token info lists; [] when read with no
+    match; None when the token info (from /info) or every link set of the coin is unknown."""
+    if not isinstance(token_info, dict) or token_info.get('source') != 'info':
+        return None
+    known = [links for links in coin_links or () if isinstance(links, dict)]
+    if not known:
+        return None
+    kinds = set()
+    homes = {url_host(url) for links in known for url in links.get('homepage') or ()}
+    homes = {host for host in homes if host and not shared_host(host)}
+    if any(url_host(url) in homes for url in token_info.get('websites') or ()):
+        kinds.add('website')
+    for kind, field, coin_field, hosts in (('x', 'twitter_handle', 'twitter', X_HOSTS),
+                                           ('telegram', 'telegram_handle', 'telegram', TELEGRAM_HOSTS)):
+        coin = {handle(links.get(coin_field), hosts) for links in known} - {''}
+        if handle(token_info.get(field), hosts) in coin:
+            kinds.add(kind)
+    return sorted(kinds)

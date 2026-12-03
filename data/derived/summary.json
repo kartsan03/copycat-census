@@ -410,6 +410,35 @@
       ],
       "statement": "4236 copies; creators: curve 1364, fee_payer 1092, unknown 1780; windows: complete 875, no_trades_seen 0, page_cap 71, open 1670, unavailable 1620; today's search returned 3244, seen earlier but not returned 992 of 2308 first seen on an earlier day, unknown 0; names fully searched 7, page capped 50, other 0.",
       "count": "4236 copy rows; 57 anchor rows"
+    },
+    "H9": {
+      "value": {
+        "lookalike": {
+          "known": 0,
+          "total": 2770,
+          "matched": 0,
+          "website": 0,
+          "x": 0,
+          "telegram": 0,
+          "top_anchors": []
+        },
+        "ticker_share": {
+          "known": 0,
+          "total": 1466,
+          "matched": 0,
+          "website": 0,
+          "x": 0,
+          "telegram": 0,
+          "top_anchors": []
+        }
+      },
+      "definition": "Copies whose CoinGecko token info lists the coin's own website, X account or Telegram as CoinGecko lists them for the coin, per tier. Unknown (blank) when the token info or the coin's links were not read.",
+      "function": "coin_link_copies",
+      "files": [
+        "copies.csv"
+      ],
+      "statement": "lookalike: 0 of 0 copies whose token info was read list the coin's own website, X account or Telegram (website 0, X 0, Telegram 0); ticker_share: 0 of 0 copies whose token info was read list the coin's own website, X account or Telegram (website 0, X 0, Telegram 0).",
+      "count": "lookalike: 0 of 2770 token info read; ticker_share: 0 of 1466 token info read"
     }
   }
 }

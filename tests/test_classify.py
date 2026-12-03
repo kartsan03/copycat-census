@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from census.classify import classify_candidates, listed_mints, load_official, normalize, select_anchors
+from census.classify import classify_candidates, coin_link_match, listed_mints, load_official, normalize, select_anchors
 from fixtures import LAUNCH, pools, trending
 
 
@@ -130,3 +130,38 @@ class ClassificationTests(unittest.TestCase):
         response = pools(('Mint0', 'P0', 'Pool0', LAUNCH, None), ('Mint1', 'P1', 'Pool1', LAUNCH, None))
         rows = select_anchors(trending('S0', 'S1'), response, [], 4)
         self.assertEqual([row['symbol'] for row in rows], ['S0', 'P0', 'S1', 'P1'])
+
+
+class CoinLinkMatchTests(unittest.TestCase):
+    COIN = {'homepage': ['https://www.stellar.org/', 'https://medium.com/stellar-community'],
+            'twitter': 'stellarorg', 'telegram': 'StellarChat'}
+
+    def info(self, **fields):
+        return {'status': 'available', 'coin_id': None, 'source': 'info', 'websites': [],
+                'twitter_handle': None, 'telegram_handle': None, **fields}
+
+    def test_website_host_and_handles_match_after_normalising(self):
+        info = self.info(websites=['https://stellar.org/learn'], twitter_handle='https://x.com/StellarOrg?s=20',
+                         telegram_handle='t.me/stellarchat')
+        self.assertEqual(coin_link_match(info, [self.COIN]), ['telegram', 'website', 'x'])
+        self.assertEqual(coin_link_match(self.info(twitter_handle='@StellarOrg'), [self.COIN]), ['x'])
+        self.assertEqual(coin_link_match(self.info(twitter_handle='StellarOrg/status/1'), [self.COIN]), ['x'])
+
+    def test_shared_hosts_other_hosts_and_empty_values_never_match(self):
+        info = self.info(websites=['https://medium.com/stellar-community', 'https://stellar-coin.xyz',
+                                   'https://foo.medium.com/x', ''],
+                         twitter_handle='https://example.com/stellarorg', telegram_handle='')
+        self.assertEqual(coin_link_match(info, [self.COIN]), [])
+        empty = {'homepage': [], 'twitter': '', 'telegram': None}
+        self.assertEqual(coin_link_match(self.info(twitter_handle='', websites=['']), [empty]), [])
+
+    def test_unknown_without_info_or_coin_links(self):
+        self.assertIsNone(coin_link_match({'status': 'available', 'coin_id': None}, [self.COIN]))
+        self.assertIsNone(coin_link_match(None, [self.COIN]))
+        self.assertIsNone(coin_link_match(self.info(), [None]))
+        self.assertIsNone(coin_link_match(self.info(), []))
+
+    def test_any_of_the_names_coin_ids_counts(self):
+        other = {'homepage': ['https://lumens.example'], 'twitter': None, 'telegram': None}
+        self.assertEqual(coin_link_match(self.info(websites=['http://lumens.example']), [self.COIN, other]),
+                         ['website'])

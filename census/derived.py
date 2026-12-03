@@ -15,6 +15,7 @@ from .metrics import dollars, money
 TIERS = ('lookalike', 'ticker_share')
 COPY_FIELDS = ['snapshot_date', 'anchor', 'anchor_listed_on_coingecko', 'anchor_has_listed_solana_mint', 'mint', 'token_name',
                'tier', 'launch_time', 'first_seen_at', 'returned_today', 'launchpad', 'token_program', 'transfer_fee_bps', 'permanent_delegate',
+               'coin_link_match',
                'creator', 'creator_method', 'launched_via',
                'creation_signature', 'creator_high_volume', 'launched_via_high_volume', 'coverage',
                'buyers', 'buys', 'sells', 'stuck_buyers', 'stuck_buyer_usd', 'stuck_launch_second_buyers',
@@ -62,6 +63,13 @@ def solana_listing(anchor):
     return bool(anchor['official_mints'])
 
 
+def link_cell(kinds):
+    """'website;x' style kinds, 'none' when read with no match, None (blank) when unknown."""
+    if kinds is None:
+        return None
+    return ';'.join(sorted(kinds)) or 'none'
+
+
 def copy_rows(snapshot):
     """One derived row per anchor/mint classified as a copy; no candidate payloads."""
     rates = {}
@@ -96,6 +104,7 @@ def copy_rows(snapshot):
                          'token_program': (copy.get('mint_facts') or {}).get('token_program'),
                          'transfer_fee_bps': (copy.get('mint_facts') or {}).get('transfer_fee_bps'),
                          'permanent_delegate': boolean((copy.get('mint_facts') or {}).get('permanent_delegate')),
+                         'coin_link_match': link_cell(copy.get('coin_link_match')),
                          'creator': creator, 'creator_method': copy.get('creator_method', 'unknown'),
                          'launched_via': via, 'creation_signature': copy.get('creation_signature'),
                          'creator_high_volume': boolean(rates.get(creator)),
@@ -304,6 +313,21 @@ def coverage(copies, anchors=(), pairs=()):
                       'other': len(anchors) - searches['exhausted'] - searches['search_page_cap']}}
 
 
+def coin_link_copies(copies, anchors=(), pairs=()):
+    """Copies whose CoinGecko token info lists the coin's own website, X account or Telegram as CoinGecko lists them for the coin, per tier. Unknown (blank) when the token info or the coin's links were not read."""
+    result = {}
+    for tier in TIERS:
+        rows = [row for row in copies if row['tier'] == tier]
+        known = [row for row in rows if row.get('coin_link_match')]
+        kinds = [set(row['coin_link_match'].split(';')) - {'none'} for row in known]
+        matched = Counter(row['anchor'] for row, kind in zip(known, kinds) if kind)
+        result[tier] = {'known': len(known), 'total': len(rows), 'matched': sum(matched.values()),
+                        **{kind: sum(kind in found for found in kinds) for kind in ('website', 'x', 'telegram')},
+                        'top_anchors': [{'anchor': anchor, 'matched': count} for anchor, count in
+                                        sorted(matched.items(), key=lambda item: (-item[1], item[0]))[:3]]}
+    return result
+
+
 HEADLINES = [
     ('H1', other_chain_lookalikes, ('copies.csv',)),
     ('H2', repeat_creators, ('copies.csv',)),
@@ -313,6 +337,7 @@ HEADLINES = [
     ('H6', no_sells_seen, ('copies.csv',)),
     ('H7', tier_precision_recall, ('copies.csv', 'labels/pairs.csv')),
     ('H8', coverage, ('copies.csv', 'anchors.csv')),
+    ('H9', coin_link_copies, ('copies.csv',)),
 ]
 
 
@@ -371,6 +396,16 @@ def claim_text(claim_id, value):
         return (f"{precisions}; either-tier recall {percent(value['recall'])} ({value['found']}/{value['labelled_copies']}).",
                 f"{value['labelled']} scored of {value['total_pairs']} pairs; {value['unsure']} unsure, "
                 f"{value['derivative']} derivative, {value['blank']} blank; {value['absent_pairs']} absent predict negative")
+    if claim_id == 'H9':
+        statements = []
+        for tier in TIERS:
+            row = value[tier]
+            top = ', '.join(f"{item['anchor']} ({item['matched']})" for item in row['top_anchors'])
+            statements.append(f"{tier}: {row['matched']} of {row['known']} copies whose token info was read list the "
+                              f"coin's own website, X account or Telegram (website {row['website']}, X {row['x']}, "
+                              f"Telegram {row['telegram']})" + (f"; top: {top}" if top else ''))
+        return ('; '.join(statements) + '.',
+                '; '.join(f"{tier}: {value[tier]['known']} of {value[tier]['total']} token info read" for tier in TIERS))
     creators, windows, names = value['creators'], value['windows'], value['names']
     return (f"{value['copies']} copies; creators: " + ', '.join(f'{key} {count}' for key, count in creators.items())
             + '; windows: ' + ', '.join(f'{key} {count}' for key, count in windows.items())
