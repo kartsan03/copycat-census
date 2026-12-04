@@ -205,11 +205,8 @@ class DerivedTests(TemporaryTests):
         # ALFA has 12 h after t0 and ZETA 6 h watched before: too few hours for a daily rate, so not measured.
         self.assertEqual((value['bursts'], value['measured_anchors'], value['eligible_anchors']), (1, 2, 5))
         self.assertEqual([row['anchor'] for row in value['anchors'] if row['burst']], ['EPSILON'])
-        text, count = derived.claim_text('H4', value)
-        self.assertEqual(text, '1 of 2 measured names have more lookalikes per day after t0 than before, counting '
-                               'copies a search saw within 26 h of launch. '
-                               'EPSILON: 1.0/day in the 48 h before, 3.0/day in the 30 h after.')
-        self.assertEqual(count, '2 of 5 eligible names have at least 24 h watched before and 24 h observed after t0')
+        # Trend bursts stay in anchors.csv and the method page; they are not a headline claim (3 of 11 is no pattern).
+        self.assertNotIn('H4', [claim for claim, _, _ in derived.HEADLINES])
         self.assertEqual(value['anchors'][0]['before_hours'], 168)
         self.assertIsNone(next(row for row in value['anchors'] if row['anchor'] == 'GAMMA')['before_per_day'])
 
@@ -221,7 +218,7 @@ class DerivedTests(TemporaryTests):
                 copy_row(mint='MintE', tier='ticker_share', coverage='complete', stuck_buyer_usd='0')]
         value = derived.usd_kept_lookalike(rows)
         self.assertEqual(value['lookalike'], {'usd_kept': .3, 'measured': 2, 'total': 4, 'no_trades_seen': 1,
-                                              'launch_second_usd': None, 'split_known': 0})
+                                              'launch_second_usd': None, 'split_known': 0, 'after_launch_usd': None})
         self.assertEqual(value['ticker_share']['usd_kept'], 0)
         self.assertIsNone(derived.usd_kept_lookalike([copy_row()])['lookalike']['usd_kept'])
 
@@ -235,6 +232,13 @@ class DerivedTests(TemporaryTests):
         text, count = derived.claim_text('H5', value)
         self.assertIn('USD 115.00, of which USD 90.00 by wallets whose first buy came in the launch second', text)
         self.assertIn('3 of 3 lookalike copies measured; launch-second split known for 2 of them', count)
+        # Later buyers are given apart only when every measured copy has the split.
+        self.assertIsNone(value['lookalike']['after_launch_usd'])
+        value = derived.usd_kept_lookalike(rows[:2])
+        self.assertEqual(value['lookalike']['after_launch_usd'], 20)
+        text, _ = derived.claim_text('H5', value)
+        self.assertIn('USD 110.00, of which USD 90.00 by wallets whose first buy came in the launch second and USD 20.00 '
+                      'by wallets that first bought later', text)
 
     def test_h6_known_false_is_in_denominator_blank_is_not(self):
         rows = [copy_row(no_sells_seen_48h='true'), copy_row(mint='MintB', no_sells_seen_48h='false'),
@@ -279,21 +283,42 @@ class DerivedTests(TemporaryTests):
 
     def test_coin_link_column_and_claim_h9(self):
         self.assertEqual([derived.link_cell(value) for value in (['website', 'x'], [], None)], ['website;x', 'none', None])
-        rows = [{'anchor': 'XLM', 'tier': 'lookalike', 'coin_link_match': 'website;x'},
-                {'anchor': 'XLM', 'tier': 'lookalike', 'coin_link_match': 'x'},
+        rows = [{'anchor': 'XLM', 'tier': 'lookalike', 'coin_link_match': 'website;x', 'good_gt_score': 'true'},
+                {'anchor': 'XLM', 'tier': 'lookalike', 'coin_link_match': 'x', 'good_gt_score': 'false'},
                 {'anchor': 'HBAR', 'tier': 'lookalike', 'coin_link_match': 'website'},
                 {'anchor': 'HBAR', 'tier': 'lookalike', 'coin_link_match': 'none'},
                 {'anchor': 'XMR', 'tier': 'lookalike', 'coin_link_match': ''},
                 {'anchor': 'XMR', 'tier': 'ticker_share', 'coin_link_match': 'none'}]
         value = derived.coin_link_copies(rows)
-        self.assertEqual(value['lookalike'], {'known': 4, 'total': 5, 'matched': 3, 'website': 2, 'x': 2, 'telegram': 0,
+        self.assertEqual(value['lookalike'], {'known': 4, 'total': 5, 'matched': 3, 'gt_known': 2, 'gt_good': 1,
+                                              'website': 2, 'x': 2, 'telegram': 0,
                                               'top_anchors': [{'anchor': 'XLM', 'matched': 2},
                                                               {'anchor': 'HBAR', 'matched': 1}], 'top_fixed': []})
         self.assertEqual(value['ticker_share']['known'], 1)
         statement, count = derived.claim_text('H9', value)
         self.assertIn("lookalike: 3 of 4 copies whose token info was read list the coin's own website, X account or "
-                      "Telegram (website 2, X 2, Telegram 0); top: XLM (2), HBAR (1)", statement)
+                      "Telegram (website 2, X 2, Telegram 0); 1 of 2 of them with a GT Score read had 75 or more, the "
+                      "bar of megafilter's good_gt_score check; top: XLM (2), HBAR (1)", statement)
         self.assertEqual(count, 'lookalike: 4 of 5 token info read; ticker_share: 1 of 1 token info read')
+
+    def test_link_list_names_the_matched_links_and_the_gt_score_bar(self):
+        info = {'status': 'available', 'coin_id': None, 'source': 'info', 'websites': ['https://www.stellar.org/x'],
+                'twitter_handle': '@StellarOrg', 'telegram_handle': None, 'gt_score': 75.0}
+        snapshot = {'date': '2026-12-04', 'anchors': [
+            {'symbol': 'XLM', 'coin_ids': ['stellar'],
+             'coin_links': {'stellar': {'homepage': ['https://www.stellar.org/'], 'twitter': 'stellarorg', 'telegram': None}},
+             'candidates': [{'mint': 'MintA', 'name': 'Stellar', 'classification': 'copy', 'tier': 'lookalike',
+                             'launch_time': '2026-12-01T00:00:00Z', 'token_info': info},
+                            {'mint': 'MintB', 'name': 'Stellar', 'classification': 'copy', 'tier': 'lookalike',
+                             'token_info': {**info, 'websites': [], 'twitter_handle': 'other', 'gt_score': 10.0}},
+                            {'mint': 'MintC', 'name': 'Stellar', 'classification': 'official', 'token_info': info}]}]}
+        rows = derived.link_list_rows(snapshot)
+        self.assertEqual(rows, [{'snapshot_date': '2026-12-04', 'anchor': 'XLM', 'coingecko_ids': 'stellar', 'mint': 'MintA',
+                                 'token_name': 'Stellar', 'tier': 'lookalike', 'launch_time': '2026-12-01T00:00:00Z',
+                                 'matched': 'website;x', 'website': 'stellar.org', 'x': 'stellarorg', 'telegram': None,
+                                 'good_gt_score': True}])
+        self.assertEqual([derived.good_score(value) for value in ({'gt_score': 74.9}, {'gt_score': None}, None)],
+                         [False, None, None])
 
     def test_usd_in_copies_with_no_trade_in_24h_claim_h10(self):
         def row(usd, volume, tier='lookalike', coverage='complete'):
@@ -316,7 +341,7 @@ class DerivedTests(TemporaryTests):
 
     def test_empty_claims_have_unknown_rates_and_usd(self):
         summary = derived.summarize([], [], [])
-        self.assertEqual(len(summary['claims']), 10)
+        self.assertEqual(len(summary['claims']), 9)
         self.assertIsNone(summary['claims']['H3']['value']['share'])
         self.assertIsNone(summary['claims']['H5']['value']['lookalike']['usd_kept'])
         self.assertIsNone(summary['claims']['H7']['value']['recall'])
@@ -390,7 +415,7 @@ class RecheckTests(TemporaryTests):
     def test_pass_prints_every_claim(self):
         status, output = self.call(recheck.main, self.files())
         self.assertEqual(status, 0)
-        self.assertEqual(len(output.splitlines()), 10)
+        self.assertEqual(len(output.splitlines()), 9)
         for claim_id, _, _ in derived.HEADLINES:
             self.assertIn('PASS ' + claim_id + ' ', output)
 
@@ -408,12 +433,12 @@ class RecheckTests(TemporaryTests):
         path = self.path / 'summary.json'
         summary = json.loads(path.read_text())
         summary['claims']['H8']['value']['copies'] = 999
-        del summary['claims']['H4']
+        del summary['claims']['H3']
         write_json(path, summary)
         status, output = self.call(recheck.main, args)
         self.assertEqual(status, 1)
         self.assertIn('FAIL H8 expected ', output)
-        self.assertIn('FAIL H4 expected ', output)
+        self.assertIn('FAIL H3 expected ', output)
 
     def test_missing_or_malformed_input_fails(self):
         args = self.files()

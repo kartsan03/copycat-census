@@ -122,28 +122,14 @@ def h9(snapshot, value):
     fixed = row.get('top_fixed') or []
     rows = [(item['anchor'], item['matched']) for item in (fixed or row['top_anchors'])]
     caption = label(LEFT, 300, 'big coins from other chains' if fixed else 'most often', META)
+    score = (label(LEFT, 520, f"GT Score 75 or more, CoinGecko’s good_gt_score bar: {number(row['gt_good'])} of "
+                   f"{number(row['gt_known'])}", META) if row.get('gt_known') else '')
     return card(snapshot, number(row['matched']),
                 f"of {number(row['known'])} lookalikes read list the coin’s own website, X or Telegram",
-                caption + bars(rows, top=322), 'Lookalikes that list the coin’s own links')
+                caption + bars(rows, top=322) + score, 'Lookalikes that list the coin’s own links')
 
 
-def h4(snapshot, value):
-    rows = [row for row in value.get('anchors', []) if row.get('measured')]
-    if not value.get('measured_anchors') or not rows:
-        return None
-    item = ''
-    for index, row in enumerate(sorted(rows, key=lambda row: -row['after_per_day'])[:4]):
-        y = 330 + index * 52
-        rise = row['after_per_day'] > row['before_per_day']
-        item += (label(LEFT, y, row['anchor'], BASE, INK)
-                 + label(300, y, f"{row['before_per_day']:.1f} a day before", BASE, INK2)
-                 + label(700, y, f"{row['after_per_day']:.1f} a day after", BASE, ACCENT if rise else INK))
-    return card(snapshot, number(value['bursts']),
-                f"of {number(value['measured_anchors'])} names measured get more lookalikes a day after they trend",
-                item, 'Lookalikes per day before and after a name trends')
-
-
-CARDS = (('h1', 'H1', h1), ('h2', 'H2', h2), ('h5', 'H5', h5), ('h10', 'H10', h10), ('h8', 'H8', h8), ('h9', 'H9', h9), ('h4', 'H4', h4))
+CARDS = (('h1', 'H1', h1), ('h2', 'H2', h2), ('h5', 'H5', h5), ('h10', 'H10', h10), ('h8', 'H8', h8), ('h9', 'H9', h9))
 
 
 def write_finding_cards(summary, snapshot, out):
@@ -160,4 +146,8 @@ def write_finding_cards(summary, snapshot, out):
             written.append(name)
         else:
             path.unlink(missing_ok=True)
+    # Images of findings no longer drawn (H4 was cut on 2026-12-04) are removed with their PNGs.
+    for path in [*folder.glob('*.svg'), *folder.glob('*.png')]:
+        if path.stem not in written:
+            path.unlink()
     return written

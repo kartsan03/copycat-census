@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from census.classify import classify_candidates, coin_link_match, listed_mints, load_official, normalize, select_anchors
+from census.classify import classify_candidates, coin_link_match, coin_link_values, listed_mints, load_official, normalize, select_anchors
 from fixtures import LAUNCH, pools, trending
 
 
@@ -146,6 +146,11 @@ class CoinLinkMatchTests(unittest.TestCase):
         self.assertEqual(coin_link_match(info, [self.COIN]), ['telegram', 'website', 'x'])
         self.assertEqual(coin_link_match(self.info(twitter_handle='@StellarOrg'), [self.COIN]), ['x'])
         self.assertEqual(coin_link_match(self.info(twitter_handle='StellarOrg/status/1'), [self.COIN]), ['x'])
+        # The matched host and handles, as the downloadable list gives them.
+        self.assertEqual(coin_link_values(info, [self.COIN]), {'website': 'stellar.org', 'x': 'stellarorg',
+                                                               'telegram': 'stellarchat'})
+        self.assertEqual(coin_link_values(self.info(), [self.COIN]), {})
+        self.assertIsNone(coin_link_values(None, [self.COIN]))
 
     def test_shared_hosts_other_hosts_and_empty_values_never_match(self):
         info = self.info(websites=['https://medium.com/stellar-community', 'https://stellar-coin.xyz',

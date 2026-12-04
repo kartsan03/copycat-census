@@ -16,7 +16,7 @@ CATE,Catecoin,false,false,trending pools,2026-12-02,search_page_cap,10,2026-12-0
 CLAUDIA,Claudia,true,true,trending pools,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 CatBoy,CatBoy,false,false,trending pools,2026-12-03,exhausted,4,2026-12-02T14:00:00Z,open,6.260982988822262,0.6922965978109326,34.66722222222222,15.3,0.0,0.0,34.66722222222222,15.3
 DRV,Derive,true,false,trending searches,2026-12-02,search_page_cap,10,2026-12-02T13:00:00Z,open,0.0,0.0,35.66722222222222,28.0,0.0,0.0,35.66722222222222,28.0
-ENA,Ethena,true,true,fixed,2026-12-02,search_page_cap,10,2026-12-02T19:00:00Z,open,0.0,0.0,29.66722222222222,34.0,0.0,0.0,29.66722222222222,34.0
+ENA,Ethena,true,true,fixed; trending searches,2026-12-02,search_page_cap,10,2026-12-02T19:00:00Z,open,0.0,0.0,29.66722222222222,34.0,0.0,0.0,29.66722222222222,34.0
 EUL,Euler,true,false,trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 EVAA,EVAA Protocol,true,false,trending searches,2026-12-02,exhausted,8,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 FIGHT,FIGHT,true,true,trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,

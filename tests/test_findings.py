@@ -64,3 +64,23 @@ class FindingCardTests(unittest.TestCase):
         summary = {'claims': dict(SUMMARY['claims'], H5={'value': {'lookalike': {'usd_kept': None, 'measured': 0}}})}
         self.assertNotIn('h5', write_finding_cards(summary, SNAPSHOT, out))
         self.assertFalse((out / 'findings' / 'h5.svg').exists())
+
+    def test_images_of_cut_findings_are_removed_with_their_pngs(self):
+        out, _ = self.write()
+        for leftover in ('h4.svg', 'h4.png'):
+            (out / 'findings' / leftover).write_text('old')
+        write_finding_cards(SUMMARY, SNAPSHOT, out)
+        self.assertEqual(sorted(path.name for path in (out / 'findings').glob('h4.*')), [])
+        self.assertTrue((out / 'findings' / 'h1.svg').exists())
+
+    def test_h9_image_gives_the_gt_score_bar_count(self):
+        claims = dict(SUMMARY['claims'], H9={'value': {'lookalike': {
+            'known': 3082, 'matched': 759, 'gt_known': 759, 'gt_good': 1,
+            'top_anchors': [{'anchor': 'FIGHT', 'matched': 135}],
+            'top_fixed': [{'anchor': 'XLM', 'matched': 71}, {'anchor': 'HBAR', 'matched': 63}]}}})
+        out, written = self.write({'claims': claims})
+        self.assertIn('h9', written)
+        svg = (out / 'findings' / 'h9.svg').read_text()
+        self.assertIn('>759<', svg)
+        self.assertIn('GT Score 75 or more, CoinGecko’s good_gt_score bar: 1 of 759', svg)
+        self.assertIn('>XLM<', svg)

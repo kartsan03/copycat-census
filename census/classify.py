@@ -207,22 +207,31 @@ def handle(value, hosts):
     return text.lstrip('@').split('/')[0].split('?')[0].strip().lower()
 
 
-def coin_link_match(token_info, coin_links):
-    """Kinds of the coin's own links ('website', 'x', 'telegram') that a copy's token info lists; [] when read with no
-    match; None when the token info (from /info) or every link set of the coin is unknown."""
+def coin_link_values(token_info, coin_links):
+    """The coin's own links a copy's token info lists, by kind: {'website': host, 'x': handle, 'telegram': handle};
+    {} when read with no match; None when the token info (from /info) or every link set of the coin is unknown."""
     if not isinstance(token_info, dict) or token_info.get('source') != 'info':
         return None
     known = [links for links in coin_links or () if isinstance(links, dict)]
     if not known:
         return None
-    kinds = set()
+    found = {}
     homes = {url_host(url) for links in known for url in links.get('homepage') or ()}
     homes = {host for host in homes if host and not shared_host(host)}
-    if any(url_host(url) in homes for url in token_info.get('websites') or ()):
-        kinds.add('website')
+    hosts = sorted({url_host(url) for url in token_info.get('websites') or ()} & homes)
+    if hosts:
+        found['website'] = hosts[0]
     for kind, field, coin_field, hosts in (('x', 'twitter_handle', 'twitter', X_HOSTS),
                                            ('telegram', 'telegram_handle', 'telegram', TELEGRAM_HOSTS)):
         coin = {handle(links.get(coin_field), hosts) for links in known} - {''}
-        if handle(token_info.get(field), hosts) in coin:
-            kinds.add(kind)
-    return sorted(kinds)
+        own = handle(token_info.get(field), hosts)
+        if own in coin:
+            found[kind] = own
+    return found
+
+
+def coin_link_match(token_info, coin_links):
+    """Kinds of the coin's own links ('website', 'x', 'telegram') that a copy's token info lists; [] when read with no
+    match; None when the token info (from /info) or every link set of the coin is unknown."""
+    found = coin_link_values(token_info, coin_links)
+    return None if found is None else sorted(found)

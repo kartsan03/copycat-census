@@ -96,354 +96,6 @@
       "statement": "710 high-volume launcher wallets; 1540 of 6438 copies (23.92%) list one in either role.",
       "count": "3897 of 6438 volume statuses known"
     },
-    "H4": {
-      "value": {
-        "anchors": [
-          {
-            "anchor": "ALGO",
-            "t0": "2026-12-02T21:00:00Z",
-            "status": "open",
-            "before_per_day": null,
-            "after_per_day": 0.8674524607939599,
-            "before_hours": 0.0,
-            "after_hours_observed": 27.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "APE",
-            "t0": "2026-12-02T19:00:00Z",
-            "status": "open",
-            "before_per_day": 1.1803439937704068,
-            "after_per_day": 5.662815303084212,
-            "before_hours": 20.3,
-            "after_hours_observed": 29.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "APT",
-            "t0": "2026-12-02T21:00:00Z",
-            "status": "open",
-            "before_per_day": 0.0,
-            "after_per_day": 0.0,
-            "before_hours": 36.0,
-            "after_hours_observed": 27.66722222222222,
-            "measured": true,
-            "burst": false
-          },
-          {
-            "anchor": "BB84",
-            "t0": "2026-12-03T18:00:00Z",
-            "status": "open",
-            "before_per_day": 1.241414983189172,
-            "after_per_day": 0.0,
-            "before_hours": 19.3,
-            "after_hours_observed": 6.667222222222223,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "BILL",
-            "t0": "2026-12-02T23:00:00Z",
-            "status": "open",
-            "before_per_day": 3.945250516558408,
-            "after_per_day": 8.41540226402026,
-            "before_hours": 24.3,
-            "after_hours_observed": 25.66722222222222,
-            "measured": true,
-            "burst": true
-          },
-          {
-            "anchor": "CAN",
-            "t0": "2026-12-03T00:00:00Z",
-            "status": "open",
-            "before_per_day": 27.473985460366887,
-            "after_per_day": 0.0,
-            "before_hours": 25.3,
-            "after_hours_observed": 24.66722222222222,
-            "measured": true,
-            "burst": false
-          },
-          {
-            "anchor": "CatBoy",
-            "t0": "2026-12-02T14:00:00Z",
-            "status": "open",
-            "before_per_day": 6.260982988822262,
-            "after_per_day": 0.6922965978109326,
-            "before_hours": 15.3,
-            "after_hours_observed": 34.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "DRV",
-            "t0": "2026-12-02T13:00:00Z",
-            "status": "open",
-            "before_per_day": 0.0,
-            "after_per_day": 0.0,
-            "before_hours": 28.0,
-            "after_hours_observed": 35.66722222222222,
-            "measured": true,
-            "burst": false
-          },
-          {
-            "anchor": "ENA",
-            "t0": "2026-12-02T19:00:00Z",
-            "status": "open",
-            "before_per_day": 0.0,
-            "after_per_day": 0.0,
-            "before_hours": 34.0,
-            "after_hours_observed": 29.66722222222222,
-            "measured": true,
-            "burst": false
-          },
-          {
-            "anchor": "FIONA",
-            "t0": "2026-12-03T01:00:00Z",
-            "status": "open",
-            "before_per_day": 10.288163848535365,
-            "after_per_day": 1.0140607028004038,
-            "before_hours": 2.3,
-            "after_hours_observed": 23.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "GRAM",
-            "t0": "2026-12-02T13:00:00Z",
-            "status": "open",
-            "before_per_day": 0.0,
-            "after_per_day": 1.3457734303204,
-            "before_hours": 14.3,
-            "after_hours_observed": 35.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "HBAR",
-            "t0": "2026-12-02T19:00:00Z",
-            "status": "open",
-            "before_per_day": 0.0,
-            "after_per_day": 3.235894458905264,
-            "before_hours": 34.0,
-            "after_hours_observed": 29.66722222222222,
-            "measured": true,
-            "burst": true
-          },
-          {
-            "anchor": "Jellykit",
-            "t0": "2026-12-02T13:00:00Z",
-            "status": "open",
-            "before_per_day": 123.90937808872265,
-            "after_per_day": 53.830937212816,
-            "before_hours": 14.3,
-            "after_hours_observed": 35.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "LIT",
-            "t0": "2026-12-02T11:00:00Z",
-            "status": "open",
-            "before_per_day": 0.0,
-            "after_per_day": 0.0,
-            "before_hours": 12.3,
-            "after_hours_observed": 37.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "PEARL",
-            "t0": "2026-12-02T11:00:00Z",
-            "status": "open",
-            "before_per_day": null,
-            "after_per_day": 0.0,
-            "before_hours": 0.0,
-            "after_hours_observed": 37.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "PEPE",
-            "t0": "2026-12-02T19:00:00Z",
-            "status": "open",
-            "before_per_day": 14.818928763945832,
-            "after_per_day": 8.08973614726316,
-            "before_hours": 34.0,
-            "after_hours_observed": 29.66722222222222,
-            "measured": true,
-            "burst": false
-          },
-          {
-            "anchor": "PONS",
-            "t0": "2026-12-02T17:00:00Z",
-            "status": "open",
-            "before_per_day": null,
-            "after_per_day": 0.0,
-            "before_hours": 0.0,
-            "after_hours_observed": 31.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "PQC",
-            "t0": "2026-12-03T07:00:00Z",
-            "status": "open",
-            "before_per_day": 17.28115207680512,
-            "after_per_day": 40.753435426558916,
-            "before_hours": 8.3,
-            "after_hours_observed": 17.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "QI",
-            "t0": "2026-12-03T09:00:00Z",
-            "status": "open",
-            "before_per_day": 55.74493252325394,
-            "after_per_day": 133.27186979185137,
-            "before_hours": 10.3,
-            "after_hours_observed": 15.667222222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "QNT",
-            "t0": "2026-12-02T19:00:00Z",
-            "status": "open",
-            "before_per_day": null,
-            "after_per_day": 2.426920844178948,
-            "before_hours": 0.0,
-            "after_hours_observed": 29.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "QRL",
-            "t0": "2026-12-03T08:00:00Z",
-            "status": "open",
-            "before_per_day": 5.143163283528781,
-            "after_per_day": 40.31865604479851,
-            "before_hours": 9.3,
-            "after_hours_observed": 16.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "QTC",
-            "t0": "2026-12-03T00:00:00Z",
-            "status": "open",
-            "before_per_day": 0.9473788089781686,
-            "after_per_day": 16.540168014233913,
-            "before_hours": 25.3,
-            "after_hours_observed": 24.66722222222222,
-            "measured": true,
-            "burst": true
-          },
-          {
-            "anchor": "RENDER",
-            "t0": "2026-12-02T15:00:00Z",
-            "status": "open",
-            "before_per_day": null,
-            "after_per_day": 0.0,
-            "before_hours": 0.0,
-            "after_hours_observed": 33.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "RIVER",
-            "t0": "2026-12-02T12:00:00Z",
-            "status": "open",
-            "before_per_day": 3.6000750015625327,
-            "after_per_day": 0.0,
-            "before_hours": 13.3,
-            "after_hours_observed": 36.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "SUI",
-            "t0": "2026-12-02T14:00:00Z",
-            "status": "open",
-            "before_per_day": 0.0,
-            "after_per_day": 0.0,
-            "before_hours": 29.0,
-            "after_hours_observed": 34.66722222222222,
-            "measured": true,
-            "burst": false
-          },
-          {
-            "anchor": "TAC",
-            "t0": "2026-12-03T00:00:00Z",
-            "status": "open",
-            "before_per_day": 0.9473788089781686,
-            "after_per_day": 0.0,
-            "before_hours": 25.3,
-            "after_hours_observed": 24.66722222222222,
-            "measured": true,
-            "burst": false
-          },
-          {
-            "anchor": "TERMINUS",
-            "t0": "2026-12-03T04:00:00Z",
-            "status": "open",
-            "before_per_day": 162.01687675799565,
-            "after_per_day": 65.0305099325287,
-            "before_hours": 5.3,
-            "after_hours_observed": 20.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "VVV",
-            "t0": "2026-12-02T14:00:00Z",
-            "status": "open",
-            "before_per_day": 0.0,
-            "after_per_day": 0.0,
-            "before_hours": 15.3,
-            "after_hours_observed": 34.66722222222222,
-            "measured": false,
-            "burst": false
-          },
-          {
-            "anchor": "XLM",
-            "t0": "2026-12-02T17:00:00Z",
-            "status": "open",
-            "before_per_day": 0.0,
-            "after_per_day": 0.0,
-            "before_hours": 32.0,
-            "after_hours_observed": 31.66722222222222,
-            "measured": true,
-            "burst": false
-          },
-          {
-            "anchor": "q/acc",
-            "t0": "2026-12-03T13:00:00Z",
-            "status": "open",
-            "before_per_day": 155.7269661614791,
-            "after_per_day": 53.483167468215804,
-            "before_hours": 14.3,
-            "after_hours_observed": 11.667222222222222,
-            "measured": false,
-            "burst": false
-          }
-        ],
-        "eligible_anchors": 30,
-        "measured_anchors": 11,
-        "min_after_hours": 24,
-        "min_before_hours": 24,
-        "bursts": 3
-      },
-      "definition": "Open/final anchors: lookalike copies/day before t0 (up to 168 hours, only the hours the name's daily search was watching) versus up to 72 hours after, counting only copies a search saw within 26 hours of launch. An anchor is measured only with at least 24 hours watched before and 24 hours observed after t0 (a few hours would turn one or two copies into a large daily rate); hours are reported.",
-      "function": "trend_bursts",
-      "files": [
-        "anchors.csv"
-      ],
-      "statement": "3 of 11 measured names have more lookalikes per day after t0 than before, counting copies a search saw within 26 h of launch. BILL: 3.9/day in the 24 h before, 8.4/day in the 26 h after; HBAR: 0.0/day in the 34 h before, 3.2/day in the 30 h after; QTC: 0.9/day in the 25 h before, 16.5/day in the 25 h after.",
-      "count": "11 of 30 eligible names have at least 24 h watched before and 24 h observed after t0"
-    },
     "H5": {
       "value": {
         "lookalike": {
@@ -452,7 +104,8 @@
           "total": 4124,
           "no_trades_seen": 0,
           "launch_second_usd": 310494.4,
-          "split_known": 971
+          "split_known": 971,
+          "after_launch_usd": 572184.16
         },
         "ticker_share": {
           "usd_kept": 238595.21,
@@ -460,7 +113,8 @@
           "total": 2314,
           "no_trades_seen": 1,
           "launch_second_usd": 75742.27,
-          "split_known": 723
+          "split_known": 723,
+          "after_launch_usd": 162852.94
         }
       },
       "definition": "Per tier, sum the USD put in by buyers who sold nothing in complete first-48-hour windows, and the part of it put in by wallets whose first buy came in the launch second (the same second as the first pool). Blank USD is excluded; no-trades windows are counted separately, never dollar zeroes. Counts are anchor/mint pairs.",
@@ -468,7 +122,7 @@
       "files": [
         "copies.csv"
       ],
-      "statement": "lookalike: USD put in by buyers who sold nothing USD 882,678.56, of which USD 310,494.40 by wallets whose first buy came in the launch second; 0 had no trades seen; ticker_share: USD put in by buyers who sold nothing USD 238,595.21, of which USD 75,742.27 by wallets whose first buy came in the launch second; 1 had no trades seen.",
+      "statement": "lookalike: USD put in by buyers who sold nothing USD 882,678.56, of which USD 310,494.40 by wallets whose first buy came in the launch second and USD 572,184.16 by wallets that first bought later; 0 had no trades seen; ticker_share: USD put in by buyers who sold nothing USD 238,595.21, of which USD 75,742.27 by wallets whose first buy came in the launch second and USD 162,852.94 by wallets that first bought later; 1 had no trades seen.",
       "count": "971 of 4124 lookalike copies measured; launch-second split known for 971 of them; 723 of 2314 ticker_share copies measured; launch-second split known for 723 of them"
     },
     "H6": {
@@ -524,7 +178,7 @@
         "copies.csv",
         "labels/pairs.csv"
       ],
-      "statement": "lookalike precision 97.78% (88/90); ticker_share precision 59.55% (53/89); either-tier recall 100.00% (141/141).",
+      "statement": "lookalike precision 97.78% (88/90); ticker_share precision 59.55% (53/89); classification recall among retrieved candidates 100.00% (141/141); discovery is bounded by the 10-page search cap.",
       "count": "209 scored of 220 pairs; 3 unsure, 8 derivative, 0 blank; 41 absent predict negative"
     },
     "H8": {
@@ -570,6 +224,8 @@
           "known": 3082,
           "total": 4124,
           "matched": 759,
+          "gt_known": 759,
+          "gt_good": 1,
           "website": 398,
           "x": 706,
           "telegram": 257,
@@ -606,6 +262,8 @@
           "known": 1783,
           "total": 2314,
           "matched": 55,
+          "gt_known": 55,
+          "gt_good": 0,
           "website": 45,
           "x": 17,
           "telegram": 2,
@@ -639,13 +297,13 @@
           ]
         }
       },
-      "definition": "Copies whose CoinGecko token info lists the coin's own website, X account or Telegram as CoinGecko lists them for the coin, per tier. Unknown (blank) when the token info or the coin's links were not read. Also the top three among the fixed big names (labels/fixed_anchors.csv).",
+      "definition": "Copies whose CoinGecko token info lists the coin's own website, X account or Telegram as CoinGecko lists them for the coin, per tier. Unknown (blank) when the token info or the coin's links were not read. Also the top three among the fixed big names (labels/fixed_anchors.csv), and how many of the matched copies had a GT Score of 75 or more (megafilter's good_gt_score check) when their token info was read.",
       "function": "coin_link_copies",
       "files": [
         "copies.csv",
         "anchors.csv"
       ],
-      "statement": "lookalike: 759 of 3082 copies whose token info was read list the coin's own website, X account or Telegram (website 398, X 706, Telegram 257); top: FIGHT (135), mihao (72), XLM (71); big coins from other chains: XLM (71), HBAR (63), TAO (21); ticker_share: 55 of 1783 copies whose token info was read list the coin's own website, X account or Telegram (website 45, X 17, Telegram 2); top: PQC (21), SI (9), Bonk (3); big coins from other chains: SEI (2), TRUMP (1), ZEC (1).",
+      "statement": "lookalike: 759 of 3082 copies whose token info was read list the coin's own website, X account or Telegram (website 398, X 706, Telegram 257); 1 of 759 of them with a GT Score read had 75 or more, the bar of megafilter's good_gt_score check; top: FIGHT (135), mihao (72), XLM (71); big coins from other chains: XLM (71), HBAR (63), TAO (21); ticker_share: 55 of 1783 copies whose token info was read list the coin's own website, X account or Telegram (website 45, X 17, Telegram 2); 0 of 55 of them with a GT Score read had 75 or more, the bar of megafilter's good_gt_score check; top: PQC (21), SI (9), Bonk (3); big coins from other chains: SEI (2), TRUMP (1), ZEC (1).",
       "count": "lookalike: 3082 of 4124 token info read; ticker_share: 1783 of 2314 token info read"
     },
     "H10": {

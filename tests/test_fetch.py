@@ -281,6 +281,15 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(row['metrics']['creator'], 'Creator')
         self.assertIsNone(row['metrics']['stuck_buyer_usd'])
 
+    def test_token_info_keeps_the_gt_score_as_read(self):
+        from census.fetch import parse_token_info
+        def info(score):
+            return {'data': {'attributes': {'address': 'MintA', 'coingecko_coin_id': None, 'gt_score': score}}}
+        self.assertEqual(parse_token_info(info(40.3), 'MintA')['gt_score'], 40.3)
+        self.assertEqual(parse_token_info(info(75), 'MintA')['gt_score'], 75.0)
+        for odd in (None, '80', True):
+            self.assertIsNone(parse_token_info(info(odd), 'MintA')['gt_score'])
+
     def test_token_info_anchor_identity_removes_false_copy(self):
         opener = Opener([[], trending('MUSE'), pools(), pools(('OwnMint', 'MUSE', 'Pool', LAUNCH, None)), pools(),
                          {'id': 'muse', 'links': {}}, {'data': []},

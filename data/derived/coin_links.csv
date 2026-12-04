@@ -1,0 +1,815 @@
+snapshot_date,anchor,coingecko_ids,mint,token_name,tier,launch_time,matched,website,x,telegram,good_gt_score
+2026-12-04,APT,aptos,4rE5nBF2gH65JR2AMwXbjFSab3afMZhpg5CuPLZyRwwW,Aptos,lookalike,2026-03-22T14:27:29Z,telegram;website;x,aptosfoundation.org,aptos_network,aptostg,false
+2026-12-04,BERA,berachain-bera,EchBJaTPx9qhwpkujHDjDyv5ZeE2xdFHsPY8B21j9h5T,Berachain,lookalike,2026-10-09T23:54:36Z,website;x,berachain.com,berachain,,false
+2026-12-04,BERA,berachain-bera,Gfa1eowUEpF3Ey6ze6RRqULdJ4826n7yyStPkTWpump,Berachain,lookalike,2026-10-20T23:51:09Z,website;x,berachain.com,berachain,,false
+2026-12-04,BLESS,bless-2,3vb1JQU2VNiw9cgBbbzC8H4xbogCtpVsVgANBX3bbjVz,Bless,lookalike,2025-09-22T07:26:55Z,x,,theblessnetwork,,false
+2026-12-04,BLESS,bless-2,FwV5mVPU5Sm5BVdpPZzedb2AP9L1newKD9ZMUxHVpump,bless,lookalike,2025-03-25T03:08:00Z,website;x,bless.network,theblessnetwork,,false
+2026-12-04,BLESS,bless-2,HoK51pUN4GUjjtTxrRSQUw2RzDYaY5oBusqtDwpQYRoz,Bless,lookalike,2025-10-16T05:05:12Z,x,,theblessnetwork,,false
+2026-12-04,Bonk,bonk,3JbkqD2orbmkdxW7m4LMVADu9YXwugPbLkFJCHcUEko1,Bonk,lookalike,2026-12-03T09:29:50Z,website;x,bonkcoin.com,bonk_inu,,false
+2026-12-04,Bonk,bonk,4Cnyn3geN5g2KDne8ttMkYDPVajYavkyF9j6cE4hbonk,Saviour Of Solana,ticker_share,2026-12-02T03:29:38Z,x,,bonk_inu,,false
+2026-12-04,Bonk,bonk,4FB1XjH4StT28ibS4CkYrnZdBDSffTFwFCmzy5Rpdgsz,Bonk,lookalike,2026-12-03T09:33:23Z,website;x,bonkcoin.com,bonk_inu,,false
+2026-12-04,Bonk,bonk,9E4aLFNwJsTV3rLkRaY96Uf3zmMjUQPp1RuEDBiLuoXw,Bonk,lookalike,2026-12-03T09:27:35Z,website;x,bonkcoin.com,bonk_inu,,false
+2026-12-04,Bonk,bonk,E24iRN54gZScAfa5RKyKjw8Tty18CLg1qVzzcWN2pump,"Believe, Onward, Noutorius,King",ticker_share,2026-12-02T04:17:42Z,x,,bonk_inu,,false
+2026-12-04,Bonk,bonk,FnLAspGMiHL9WUYAq7U6krKSN8Fny3R8KbMXprp8bonk,Big Ol' Naughty Knockers,ticker_share,2026-12-02T03:21:08Z,x,,bonk_inu,,false
+2026-12-04,Bonk,bonk,GPpb4CkZaQYa3NaWeDmvGq3qCYSw8Us1u7T4X3Vobonk,Bonk,lookalike,2026-12-02T03:20:49Z,x,,bonk_inu,,false
+2026-12-04,CASHCAT,cash-cat,22deNCri9bBae1GWZxdaDxipMWdwAUQ2ddvxdSmgpump,Cash Cat,lookalike,2026-07-01T23:02:39Z,website;x,cashcattoken.xyz,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,29LM4WHofWJPUztUYHxveJSwFBRuPPArh4MMcE4bDqux,Cash Cat,lookalike,2026-07-08T18:19:53Z,website,cashcattoken.xyz,,,false
+2026-12-04,CASHCAT,cash-cat,2fDghAZu5RfnjCW3idMF4KGrgvWcDkLDA8qvqAK9SE4d,Cash Cat,lookalike,2026-07-08T05:03:50Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,2vuuKrPra67kJXsjjkCCyEjoXar9BynECNeCBoNHpump,Cash Cat,lookalike,2026-11-30T07:34:31Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,39QzPr42EpZRNUobDe5nZssXzocVRja3T4fekQkapump,Cash Cat,lookalike,2026-11-30T07:33:08Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,3h29xwGUCN4AniDRvqwV2DLJKk5uMGkgA3vwpzFKPQBD,CASHCAT,lookalike,2026-09-01T11:09:35Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,4BVuDMUQLenCrg2TubcwnBn1xyyaF8cjZQURiSd3pump,Cash Cat,lookalike,2026-11-30T09:42:13Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,4pVcpeEFHziKwcU6NSve6Eb8VmeDoWH1oZocngwVpump,Cash Cat,lookalike,2026-11-30T07:36:45Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,4roX6Jk1a5xfDUjcBFxspkJ4pNavF4vNdR2LjZosUDss,Cash Cat,lookalike,2026-07-08T19:26:31Z,telegram;website;x,cashcattoken.xyz,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,4vFZYiaJ3bwhtcbr1mdCoCmYmX8M44BN9q74gaqNZLRN,Cash Cat,lookalike,2026-11-30T13:57:30Z,telegram;x,,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,57GCkZjf7dJTRv3HuffgZWakzGWD7DMyV3JG5ms6BufQ,CASHCAT,lookalike,2026-09-01T08:42:37Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,5yHHtS7SnBqvEf3ADLDXWUEQL4o5CJJHH7sLxvfXkuzP,Cash Cat,lookalike,2026-07-08T17:05:16Z,website;x,cashcattoken.xyz,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,6CsD6gCivFveUuUdGjtVjcGd7b5H5ox4bu3x3o5rpump,Cash Cat,lookalike,2026-11-30T07:39:44Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,6JDogw1MbjEd3byTtPjHYhyMdAfBczpKnuUaSbEjpump,Cash Cat,lookalike,2026-11-30T07:38:50Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,6SfpNC8KMji873S4QutoEskpLAtznoejr2XBG4QgCcno,Cash Cat,lookalike,2026-07-08T21:19:48Z,telegram;website;x,cashcattoken.xyz,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,6TMyWMtvhTRQdYWfCRybJY8FX5Pg2XDyUFxmM8fypump,Cash Cat,lookalike,2026-11-30T07:38:13Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,6TpP7uLPFoGb9xNajeWrqyhDkCfPU1dLwhSXSef2stnc,Cash Cat,lookalike,2026-11-30T15:05:43Z,telegram;x,,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,6eQQAdEPSQhjXGrWVh9QgUtBVW9tHvXmPDL39cLoE3Ey,Cash Cat,lookalike,2026-07-09T03:42:53Z,website;x,cashcattoken.xyz,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,6jLrStRJ5HgoojCSu8JKwwXevy2ZAzysmiAAtPFCpump,Cash Cat,lookalike,2026-11-30T07:35:32Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,6yBKEPFUDuCdFY7a3w7NNrTNNU8SvR6EaF17QvabEi9H,Cash Cat,lookalike,2026-07-08T23:26:28Z,website,cashcattoken.xyz,,,false
+2026-12-04,CASHCAT,cash-cat,7JGkocqSDK2tUahcSxfhaLMHYAtG5C2xiMoF6kLWgHyd,CASHCAT,lookalike,2026-09-01T09:26:06Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,8Uff3L23ACzzUPTrwFvWWRCM5za4CqtbKALw3q32y8qb,CASHCAT,lookalike,2026-09-01T09:46:51Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,8VLY7XRwohL4q2bykJJf2L7E8MHJUXS8udrAbSnZSskj,Cash Cat,lookalike,2026-07-08T10:00:30Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,945Ncnxfb9kL5gri9AjmKdLXyd7pzWDk3xkQuyUkXsAx,Cash Cat,lookalike,2026-07-08T16:52:14Z,telegram;website;x,cashcattoken.xyz,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,98xiqjJyGy9LkW3XfBp7GUvNGQvRLhaBD36QKprapump,Cash Cat,lookalike,2026-11-30T07:40:30Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,9RKUdeXtv4qv844UdryGEHb9UuiLGCRndjy9s64HvC2R,Cash Cat,lookalike,2026-07-21T03:54:41Z,telegram;x,,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,9ShwBfGDAAgNiKTD8KXdpqhsRxLqdJwiCrxn9t4zfQk1,Cash Cat,lookalike,2026-07-08T11:12:57Z,telegram;website;x,cashcattoken.xyz,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,9a3s2aQwyMYXR9Jr67wogZSMyJnysbnPWiFAntQopump,Cash Cat,lookalike,2026-11-30T07:32:08Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,9gxjAwRCPRTZ2fJinCRxe1VwuJCwZNQwogjK4g5gpump,Cash Cat,lookalike,2026-11-30T07:41:25Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,9k3kQ4bH5Y4Eqy8YicYYURb7Xi5S79e32t6aVu3CS3Ji,Cash Cat,lookalike,2026-07-08T18:24:46Z,website,cashcattoken.xyz,,,false
+2026-12-04,CASHCAT,cash-cat,9pMooZ2GJP9R5d293xkjrXdVqUZEtueQwmHgq59h3G2h,Cash Cat,lookalike,2026-07-21T03:58:46Z,telegram;x,,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,A3f3CrYeNTbf8ctgbh7iVdkYNuAqj3qgvqGbSw49pump,Cash Cat,lookalike,2026-11-30T07:32:36Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,BJ5yjbd2Z7vdXr5DZCXf452rCj8MNLed8awEMkeUdHGX,Cash Cat,lookalike,2026-08-06T15:08:50Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,BJZHHSDxF3aMYymGikpdFPf6EwnoP8awzP9oMGQYX9AL,CASHCAT,lookalike,2026-09-01T08:46:43Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,Bftx1bF1xR2x4wQs2M7wdY4qLG5yMKtZZ1ddtfFxeT5P,CASHCAT,lookalike,2026-09-01T09:19:55Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,BjfEj6wJZD39rxaEsAb2sa9gFX8fXr2ry6mXurQ15bfB,Cash Cat,lookalike,2026-08-06T16:25:02Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,CR4UxqcCXL4iDyjGGYpnMmQMwWkcwtYe1e4DqHbTcdo,Cash Cat,lookalike,2026-11-30T15:28:43Z,telegram;x,,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,CashcatZMRn4Jv8sPQZUSsbTLi2PcPe1ssqbHcnaJqSS,Cash Cat,lookalike,2026-07-11T00:09:48Z,telegram;website;x,cashcattoken.xyz,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,ETSeNPytwzwP7QWwVhwWWrcSctpWn4TwUrgb25EPqPq2,CASHCAT,lookalike,2026-07-09T20:52:30Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,EWHy4xMSsU5Xtwwq8XiQeyT2fjHXFAyi7km7F62iYohk,Cash Cat,lookalike,2026-07-08T22:54:59Z,telegram;website;x,cashcattoken.xyz,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,EXhzBHHRoFRXfx2E9qPxT5Jbk9zrYwGxaizEqqhNEShK,Cash Cat,lookalike,2026-11-04T11:18:38Z,telegram;x,,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,EjbkxtELG381PpqsXLaSfutNhoaLoHKwMAMouSAbpump,CASHCAT,lookalike,2026-06-28T11:44:51Z,website;x,cashcattoken.xyz,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,Evk1AscpaiemyLdSzwH6yjXUptwEZhD8RSdcUnxnbb7b,Cash Cat,lookalike,2026-07-08T05:42:33Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,EycdjGgHF3g8wvEk2wB2SC3HsViwsz4RSuuN2PUsbfqV,CASHCAT,lookalike,2026-09-01T12:51:19Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,FWksKX7PpsRQoFDgJRkqehGiZWpSSNUHAdNttc6PUjaS,CASHCAT,lookalike,2026-09-01T09:44:30Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,FinDtCwURtm4Xz6AegffJX5FXGeB31jBQpZpy3CCjeS4,CASHCAT,lookalike,2026-09-01T09:47:49Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,FxNfDb4oseTdos8hT3yBjD3wqNyK2gSLPTQqyhS7kc5M,Cash Cat,lookalike,2026-07-15T07:00:55Z,website;x,cashcattoken.xyz,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,G9eAJexfqxz6KY5fKRaZ1yk7sb1iCb8Q6gZF4wy52Bnj,Cash Cat,lookalike,2026-07-08T14:54:40Z,telegram;website;x,cashcattoken.xyz,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,GKsBSMrwcNBbp8zFqZHb6xNePRKc1xZezKuqceMmpump,Cash Cat,lookalike,2026-11-30T10:40:37Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,GNyQa91cJy4YTGoyov1QGcosdX2489riMtrbBqL7Lemk,Cash Cat,lookalike,2026-07-08T04:44:31Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,H5L16bpJf1xGpmmaXN9NvP24gATNgx9EvGGSMyLmhiBU,Cash Cat,lookalike,2026-07-08T22:34:24Z,website,cashcattoken.xyz,,,false
+2026-12-04,CASHCAT,cash-cat,H9M39LZpu4owiubNtXnnLCpM5iiWBnKtZf4pKXxLbAdn,Cash Cat,lookalike,2026-07-08T18:00:01Z,website;x,cashcattoken.xyz,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,HFZ1v2hCsz8wjTnpzvHSTYxHQHg5wdv9WgHADuskbBuu,Cash Cat,lookalike,2026-11-30T15:31:08Z,telegram;x,,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,HFbDxCrJ3Emm4fVfwHFRQstvkmZAck5PuyPhRRnGZU6i,Cash Cat,lookalike,2026-07-08T11:02:48Z,telegram;website;x,cashcattoken.xyz,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,HPWPd6Gpmgai6rXKEHNcQ36EDFCeosrN5QWmY3HsjS1x,Cash Cat,lookalike,2026-08-06T13:15:02Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,JDi8tXufucUbSza4ADCe1Xkf7DyDtAzvuwgH8Kknpump,Cash Cat,lookalike,2026-11-30T07:35:54Z,x,,cashcat_token,,false
+2026-12-04,CASHCAT,cash-cat,K2NfBaHfNqX27HbJC9FA7rU52ssSs7TXQyJdqAGpArF,Cash Cat,lookalike,2026-11-30T13:36:56Z,telegram;x,,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,L82X7m4PM6KJkzkraRHmNp2GifSLR9Qrzy6S98UXnps,Cash Cat,lookalike,2026-11-30T14:55:53Z,telegram;x,,cashcat_token,cashcat_robinhood,false
+2026-12-04,CASHCAT,cash-cat,MZACJDfLBDLXdoiWDJ6FDgnfBdK1DCuF8svvNUfzznm,Cash Cat,lookalike,2026-11-30T13:46:33Z,telegram;x,,cashcat_token,cashcat_robinhood,false
+2026-12-04,CLAUDIA,claudia-2,31fbBufLsfgyJUDFmcMMXApue1h5cogqC4qaTDBYR4v6,Claudia,lookalike,2026-12-02T02:06:56Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,3VbmhAbgRYskVGYb95RCNL8oeJDvpYznjUWJYT3hASCy,Claudia,lookalike,2026-11-30T01:16:56Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,4E9i8yKjVMumRv76zeZxvhurbqr3AzFFGsGwkthBxooT,Tweet,ticker_share,2026-11-26T06:36:26Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,4QwynNCPPba6nmA64p7nZGE5joHdZF5tXLS9PiL6pump,Claudia,lookalike,2026-12-01T18:25:56Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,5PsLbcxj4ofTRoNb1k7YYVpkpFado5BE1PwbHuBdpump,Claudia,lookalike,2026-12-01T18:26:10Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,5WK8M5QNGi6E8DoaYigQqZuA6bJaD9UKoMo7JLBztGBp,Claudia,lookalike,2026-12-01T18:23:01Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,6Qv61LX6yyBx3bJ2eLDhFr1MFZ3JSLNFNrg1dX4EvsP6,Claudia,lookalike,2026-12-02T06:11:37Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,8ovmuDkGtN1YRfYEsRP1MCdJVneT8mcZzbj5r35AwTg6,Claudia,lookalike,2026-12-02T10:25:00Z,x,,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,9Tq89XWbk3DZc2XjfH8xuCs5DPAcFm4kCG4Cd5i7BAGS,Clausia,ticker_share,2026-12-01T18:48:57Z,website,claudia.gallery,,,false
+2026-12-04,CLAUDIA,claudia-2,AVRTjBcsgnYgLDoJbuuViQtKTvdT33NrzK662szpRASH,Claudia,lookalike,2026-11-29T06:24:38Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,AhYki8kBZDEUyCfkocH2gs1Ti97iSrSGPEsKA1uA9hk1,Claudia,lookalike,2026-12-02T05:23:25Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,AuqMCWXp7qM8esFtKymPm1okKHicgXsJNf73oLajBAGS,claudia,lookalike,2026-11-07T20:00:16Z,website,claudia.gallery,,,false
+2026-12-04,CLAUDIA,claudia-2,BhQN6AA3XqC8khLtnAbpjUGd48CniLn3ToP4sB7Zpump,Claudia,lookalike,2026-12-01T18:14:06Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,BpTrBjWiQ7eYpHfrE9MtFQynwrsd8xmxt8xcRGE5zyRv,Claudia,lookalike,2026-12-02T06:29:47Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,CXARPTWojZyz7mNht2PC1ufW9gFW65k6HKuFSx7zmZQc,Claudia,lookalike,2026-12-02T10:56:02Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,DiHuCvGSweoQ8B8UbyQKMuQZCYacj8defVEvoUeMpump,Claudia,lookalike,2026-12-01T18:14:25Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,EZzKDYPpT4Kd4WGar5WiFddwKy2yRaHcG8fv8sXoQBFR,Claudia,lookalike,2026-12-02T02:23:24Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,FCw4Eze4XJTc62ubWU6J8H4goYGJxpbTXQ5itWYSDV5r,Claudia,lookalike,2026-12-01T20:10:56Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,G8gzfc2ZAz3qQAKpVAgfdH5WKvbfMZHgBcPVcf1wcSrY,Claudia,lookalike,2026-12-02T08:25:34Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,GTwqyq1AGiBUKgE6NyGv1R6p2XGQmEDNsNdia1ci121Y,Claudia,lookalike,2026-11-24T12:44:03Z,website,claudia.gallery,,,false
+2026-12-04,CLAUDIA,claudia-2,GW33m3iBvBJ1x8x9CYoA46bG5eURc82LCrAQGEhN1eAE,Claudia,lookalike,2026-12-02T02:51:36Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,GeRRye5exgCh3h8LBYScRtd2B3FFpMiGpPMnNkBAum5o,Claudia,lookalike,2026-11-24T12:47:10Z,website,claudia.gallery,,,false
+2026-12-04,CLAUDIA,claudia-2,HXokE6c5gGjngy31HPNuuGkXnjCkNUD2D2oCiSRCcshf,Claudia,lookalike,2026-11-30T05:53:44Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,Hb3brrg18bQQC3GDEUR7VKSdUjHdQyeCawqS5i1Dszag,Claudia,lookalike,2026-12-01T20:01:11Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,CLAUDIA,claudia-2,HpBAM55PQCb2enjFJ3EdcqVVmddqrgfu25FAa7dppump,Post Quantum Claudia,ticker_share,2026-12-03T06:13:54Z,website,claudia.gallery,,,false
+2026-12-04,CLAUDIA,claudia-2,MXsRC9N5S9xvNAzEwpuK2LpGopBQeEBQnfY5vR42vtb,Claudia,lookalike,2026-12-02T10:56:17Z,website;x,claudia.gallery,solclaudia_,,false
+2026-12-04,EUL,euler,3GwDJYcnM3kxaWWrLs4AfLAeihMd8SpaNppBc59p5bXe,EUL.,lookalike,2025-10-13T13:35:26Z,website;x,euler.finance,eulerfinance,,false
+2026-12-04,EUL,euler,8aa2C5TMbe57vHd5HHAZKWkJ3wiU1PuzkYkoWdSJpump,EULER,lookalike,2026-12-01T15:29:13Z,website,euler.finance,,,false
+2026-12-04,EUL,euler,9FowWkJNqJtMHMgYvoHeGUvFrdCiCyibV8bcSe2Cg3fR,EUL,lookalike,2025-10-13T17:47:15Z,website;x,euler.finance,eulerfinance,,false
+2026-12-04,EUL,euler,Bt4fryJZXgbbir9ZWQpCNVZsbC9oFvdF3pdz2HXBVgAy,EUL.,lookalike,2025-10-13T13:10:10Z,website;x,euler.finance,eulerfinance,,false
+2026-12-04,EVAA,evaa-protocol,2WmC6rbEpGA8SKGaeAk7EqEjV8DbQYYzusAhwzFCT73h,EVAA,lookalike,2026-07-14T19:42:41Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,2sQnCqABBw8mUybDviEcpZVVYkUhPszuXDz312YuM7SF,EVAA,lookalike,2025-10-25T00:47:21Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,36hzuug2EigjdHRmroFmXM3M5wtjzfcpHoAmCPqbLqVZ,EVAA,lookalike,2026-07-13T13:49:28Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,39CNYy9hoaqw7CPjXWjPvTpVnDpQ83p7K6oRBSWJQAEM,EVAA,lookalike,2026-07-14T19:45:35Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,3uCcHDbgAcdqtW7MVYzJR7XwvW2YKJfRDD7eFr24SJgJ,EVAA,lookalike,2026-07-13T15:00:38Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,3y2AtLpqJ5NfPZZWdJMauKgdo3r7bjqCgvxPahgnLdN4,EVAA,lookalike,2026-10-28T00:48:25Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,4FiuvPxQa1ZRy4YYc1L63swCPLCHaWPVrwKRe8Yfzmn3,EVAA,lookalike,2026-07-14T19:36:43Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,4nCh4u2hNtSnw8gUuAr8KN5hGnPt3stRkhMmiDociDbu,EVAA,lookalike,2025-10-25T01:07:54Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,5XcRqsMiN7ymgiuEemTL1D7B7BcTNWgoEh3Py3jRKhvf,EVAA,lookalike,2026-07-14T14:24:03Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,6EDF2XK5PEUt8uZwVhbn18yx6fsKJF8ugMGStp9j2ZHk,EVAA,lookalike,2025-10-18T00:56:57Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,7kCXtw1Wpc26SD3ea3RzapU1Vbme99mPvbHUVMKjpump,EVAA PROTOCOL,lookalike,2026-11-30T14:29:28Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,7kSvRwZUVMAstTiUETE2e5mYrLQKv2dLiDb6a3JYEvAa,EVAA Protocol,lookalike,2026-11-29T14:30:22Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,7ztT8rohRXhY5haeC7Swxpe8gFDcqP5oKjLauCYcdyTS,EVAA,lookalike,2025-10-25T01:38:17Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,849qT7RFEkwcJMCpGamGofEfZjz5qzLx49hJxKHapump,EVAA,lookalike,2026-11-30T13:45:49Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,8TMaP8jbp76Csoq4DuQsJFvixX6ZwSeQY7DHq9pSpump,EVAA,lookalike,2026-11-15T17:03:05Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,8ddgAg1FiD4aeZ6EPYLfEGsb3nbJa1LaELJ2VnqZEup8,EVAA,lookalike,2026-07-14T13:29:31Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,98f1Fe16mHhbmN6jFGt3XQXrg7E5AWNryoetNDWRfctA,EVAA,lookalike,2026-07-13T14:55:12Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,9EHcJAFW3dkGsaDFQbmkp9GhtBg7dSCuWZXWpDNd8PsE,EVAA,lookalike,2025-10-17T13:13:42Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,9cDKrarbuZmV2mzBm6EGuSK6V82Z7iDwSeHY8iNru6XL,EVAA,lookalike,2026-07-14T14:26:51Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,9sLZUrZbxNdoVr2xVD3NWLnfErQAM2wX1y5wrkznwbpG,EVAA,lookalike,2025-10-17T09:28:57Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,CH9DKBJxuKtyvemzhgiwXg8WefLXg2xqffpXeWzntvoJ,EVAA,lookalike,2026-07-14T23:58:20Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,DY2dZS4ECnH1TiiUaddMVW29XchLr6C3hrLAHsozofEk,EVAA,lookalike,2025-10-25T00:57:08Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,Drm83xNvkTVYFTNizo5rU8MmBrd4kiqFjCj36ZJc5Use,EVAA,lookalike,2026-07-14T13:20:01Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,E9aqnWqV3PXvgLybavnLPfDPYTVdjckXMzhJyHj786xY,EVAA,lookalike,2026-07-13T14:58:03Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,EZiWH699aUeKYvSEAqbiAKov2Y9GSMb7oJ7eJy4DuoTs,EVAA,lookalike,2026-07-14T14:33:42Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,EoAuN9hVTw1EUW6JQPP6ZpRsp1zoRBSeT1xubX9DtmEJ,EVAA💦,lookalike,2025-12-22T19:21:34Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,ExnhgfbYN9BNQknckC5E84uwNjAK1NefE7vmJc3VhU8,EVAA Protocol,lookalike,2026-11-29T14:43:41Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,FZXBPsoZQAfdAqJN1zbA3XGJwdf6LDtxLAFThBQZWMt9,EVAA,lookalike,2026-07-13T21:18:46Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,H5DXxT7CXon5SnnZ7Vf8HPsAVqQaZbdw1uVjqE4uSGvk,EVAA,lookalike,2026-07-14T14:30:51Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,HoNp7fRCSvp4pw6bBHZfzQJuDVbsCkvn6tmUZrCoRML,EVAA,lookalike,2026-11-30T12:06:55Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,KXYTsq83T85nqZ6Dh79RA9mtZdMJtqfuqvYvsgRRXeX,EVAA,lookalike,2026-11-30T13:32:53Z,x,,evaaprotocol,,false
+2026-12-04,EVAA,evaa-protocol,fp1W6T8M3uQmXvvwd7sooe1b2eKwNDc18AXBg593r3m,EVAA,lookalike,2026-07-13T22:32:10Z,x,,evaaprotocol,,false
+2026-12-04,FIGHT,fight-2,131MjpHMqjwny2gCQn5RuP7DzFsCnL1HMUPEnETMpump,FIGHT,lookalike,2026-12-03T13:44:44Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,23iLoAbbntiV4EqJeu8onB2QNYbago4riAtzMUyopump,FIGHT,lookalike,2026-11-30T11:30:48Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,28REy8HDuBxUMvjBktQZQh6pF2ATUAEBNb48W5Nqpump,FIGHT,lookalike,2026-12-03T16:50:33Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,28RFVftHBGbxvEfMzDxWAJnoeZRARC3tmbzNPAmtpump,FIGHT,lookalike,2026-12-03T16:51:01Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,28RFWiDe6iiAVReMHnq6Xg55EEH1b3fjbcYqmauWpump,FIGHT,lookalike,2026-12-03T16:51:37Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,28RGMDRB4uqdGLicWbsTDZoumosXJvtgyKb3FFUWpump,FIGHT,lookalike,2026-12-03T16:51:59Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,28RGUNdTsSExXVVL5GbbB36Vfu2vsj3LZD6HAz4Spump,FIGHT,lookalike,2026-12-03T16:52:13Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,2QDYiN77cMg8ViZr96PppMt1Sxq5ZrbS8F9dcLxipump,Fight,lookalike,2026-12-01T11:58:20Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,2XZNYQWHJmPvCFTxJ2K2drFY6jU9mrUEJXqdUibHpump,FIGHT,lookalike,2026-11-30T11:38:26Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,2t3CXAZK9XPgcFickzpCd1iWhJxe2abySWtZyyFtpump,FIGHT,lookalike,2026-12-04T00:10:13Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,36SLn6GyvMi2cEiKHS6MCAUi9Va1okL8k9LmfPVWpump,FIGHT,lookalike,2026-12-03T00:34:50Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,3G5u8j6Kgc5HFhE23gUrXrrS8aHJima11jHcMETmpump,FIGHT,lookalike,2026-12-02T23:35:06Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,3Qrq7HZayPrpZEJyhbJwLSHrvTvNBPyAeZpEujUkpump,FIGHT,lookalike,2026-12-02T23:06:12Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,3TLgHCg19vXHTZmgorZHmFGhoe4tJRxdHEWeRuDapump,FIGHT,lookalike,2026-12-03T12:15:32Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,3c6rceRS7v8cEGbpmwcBkgEF8VHnetf3L7s8VTRdpump,FIGHT,lookalike,2026-12-03T23:23:23Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,3d9nJ89UgEUujXrb5c112bHeRSovBhHHJNKU5kHkpump,FIGHT,lookalike,2026-12-03T16:01:02Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,3gqbfLgneFeYXQ4nF4k815zLNFs44jF5ivDntnXMpump,FIGHT,lookalike,2026-12-01T03:52:03Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,3wgrRmdghX9m7w8wsKYh73PJV6whUZuFvjSKywrWpump,FIGHT,lookalike,2026-12-02T13:01:28Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,47fpNVdsvSWL83nzUQuNABfyWs5sWDqhiKtfCsxVpump,FIGHT,lookalike,2026-12-03T14:52:25Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,4BzV72nzNNVv8bQfCDQdH2T4FhkzpkKHxcvRqe4Epump,FIGHT,lookalike,2026-12-03T22:30:00Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,4HUJ7UgMM5TmXqoRWztSBiZj3q7ySGB2Hy3Aunbxpump,FIGHT,lookalike,2026-12-02T12:41:28Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,4PCAp7jPhNx6eP48ysqLAkhh3kGQGMW1Wb9e8mUVpump,FIGHT,lookalike,2026-12-02T15:06:48Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,4QD1fg1zV7C1vrij72PyWapgYYQE2A9WEPecwvTspump,FIGHT,lookalike,2026-11-30T10:53:06Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,4WubENiJHbRCQgggAPmvA6NgpsJW4PnWqSzkbJHhpump,FIGHT,lookalike,2026-12-02T12:51:44Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,4bVMQkvZsK5RCqtNMwMs4Cv4VnYXxRFbXNjWfZZtpump,FIGHT,lookalike,2026-12-03T14:04:03Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,4mFaBCNN6jWaJdbUmPEZSVs4tcuW7ZFWY6scWKcKpump,FIGHT,lookalike,2026-12-01T07:37:21Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,4qoaeW854QjhiU58v74UEG7FGSoeH9otCaBYRX7HBKgS,$FIGHT,lookalike,2025-10-26T17:58:32Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,4sp9mzXVVrd8duzYUkY9ckDdVRRJLUMpv4LE2EUTpump,FIGHT,lookalike,2026-12-02T22:53:11Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,4tTmZ27vrVXfW8S48hSzVqh2aossVmtKwDhfMwwypump,FIGHT,lookalike,2026-12-01T11:53:14Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,54uregAw6ZwSheScJop65uEz6wHrmH3h8qENxYr1pump,FIGHT,lookalike,2026-12-03T15:53:12Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,587ZvrjtJYVx5gXbGopwqqfv6Gv6F66eAzNisCVdpump,FIGHT,lookalike,2026-12-03T16:44:24Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,5AX5C8vjihzut5eNMawZeZifrLcJCBydPp6BYJbupump,FIGHT,lookalike,2026-12-03T13:29:47Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,5ChvFCZdL5VWvpMBEih4scALTLTgNvRumg9aN5yEpump,FIGHT,lookalike,2026-12-02T13:09:06Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,5LimQ6TtLVxC9sZCRpydMDXvJ1FMGzqXtL6jGKYH1dkd,FIGHT,lookalike,2026-12-03T15:41:44Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,5YxxxMhDXFPDh6jNQjRWuCHafADW7rZZsH4FAUsUpump,FIGHT,lookalike,2026-12-02T13:14:55Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,5ZzVpECLUhAsitHqShmjj35K6ECatJLEqyVXAR5Rpump,FIGHT,lookalike,2026-12-01T12:04:29Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,5g9DyD9eNtEnrnaF8L1NvH968vfHS99EoJmHd2F9pump,FIGHT,lookalike,2026-12-03T15:28:52Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,5hsyCA96qhUBAWFHNRcq2EApXUabyEmyndXdYKJTpump,FIGHT,lookalike,2026-11-30T11:40:56Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,6KNtQiMF9CF32MXDXUsACs2aLg8s7GNXYERmjDSypump,FIGHT,lookalike,2026-12-03T13:08:34Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,6Ljk4iZY1qkSq75qnmkVsreQSYRW6uggDrRjLSrhpump,FIGHT,lookalike,2026-12-03T16:47:08Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,6NiCRhkZHbBKs8Gy4FEykeADCadbWyLXGnJkCVtpump,FIGHT,lookalike,2026-11-30T10:53:55Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,6PStKniVzzGCbFqwv1CbiBM2NeZ3yUrpiSQ6fcNFpump,FIGHT,lookalike,2026-11-30T10:57:11Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,6PYaabku4cpLGr7t11A6EfsU2PsE24zWXdvGqsVtpump,FIGHT,lookalike,2026-12-03T23:18:10Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,6UAdeGGAFKqreBUqPtss46ENUBdgdJUr1tjjyy1Ypump,FIGHT,lookalike,2026-12-03T14:20:30Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,6dJ6E9vyTpQg2N7Wg8GK3uRTirsWPg6f27Jd5JkTpump,FIGHT,lookalike,2026-12-03T13:09:04Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,6dKfYyRwUjKFiZz33ecJEm6thTsRqf6evd1szB2Ypump,FIGHT,lookalike,2026-12-02T14:53:32Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,6yFVnXgWnJ3T12nYDCNRwPZQWdrn3ai6uWtATo9Npump,FIGHT,lookalike,2026-11-30T10:39:35Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,78CmNSGNuE4hLEMizJxY3uJD8wNeLy8GpxAZPGDmzMPj,FIGHT,lookalike,2026-11-30T13:17:19Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,78tkDjSjj3AHhZ66UT2TGKKvH6WbQnXDM29K2Lj9pump,FIGHT,lookalike,2026-12-03T15:56:09Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,7Hc3aJU1owDdteiDDZL54stSYSZjZZhyXvR9ho1qpump,FIGHT,lookalike,2026-12-01T12:15:52Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,7R1n31RYC5AHDgEgmwUrDz7S5FF1qxXL3wT1KM1upump,FIGHT,lookalike,2026-12-03T22:33:46Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,7T3iUNDquexXKAbBYM2MF1UbEBruiUC6hPFTZ61gpump,FIGHT,lookalike,2026-11-30T12:51:20Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,7cpAtyeYCbtSNSBnEffTvigbWnSPXipr1SxzA2M8pump,FIGHT,lookalike,2026-12-01T12:54:32Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,7ybmVYvDSwNkwi6yixNdJzjKdpXwYbmHtqzBDH2Mpump,FIGHT,lookalike,2026-12-03T23:19:06Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,7zfkPiwUVDhJLPa6oGanr3doZgZzuhQjpsfogLNJBpsZ,FIGHT,lookalike,2026-12-01T12:22:41Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,84Z3WgyH5PcQkTyCdcv3LB5kQywPWiiUyr6nQ6FApump,FIGHT,lookalike,2026-11-30T10:52:21Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,8A8aPSbQTTbke9BaYutLi6A4W3jE8xj879z9w9W5pump,FIGHT,lookalike,2026-12-02T23:30:24Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,8WZU5kiu9NXfkiD8oA8RTYgzrNc2vyBKeg7o9W52pump,FIGHT,lookalike,2026-12-01T12:14:00Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,8cafoLwkkkdzwkE7KSaNstgLqpqhDnW8wEHVJ9ezpump,FIGHT,lookalike,2026-11-30T07:45:58Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,8dZT41KKpjfPjheHNN3rRR7NvyiQGaQqDwac9b8ypump,FIGHT,lookalike,2026-12-03T23:22:35Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,8gVr8EbPrY6HQWPHkPeQ3YEi8bmo5SVc8a5z8gntpump,FIGHT,lookalike,2026-12-03T16:51:46Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,8q59DxuooGaS41iLntdEB363Uy2W6jfK7GUmzEd4pump,FIGHT,lookalike,2026-12-03T15:55:19Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,95Dj6jN74HtJJHYGBVNoM3GiTFsw2hBEhUWJcDcdpump,FIGHT,lookalike,2026-12-01T11:09:23Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,9BXsGt7XHfUU1zn2skUbDi4fZcSZDnfuRBjJyjys2htg,FIGHT,lookalike,2026-11-30T11:19:38Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,9F9wUj2gpUAtbBiKkEc6Z7KhK4DEvT8oVQAaXn6BhmDs,FIGHT,lookalike,2026-11-30T18:18:29Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,9Phqciim2RVJoruwjxC9RYtfhMNPJXUxBwt2h2Wapump,FIGHT,lookalike,2026-12-03T12:31:24Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,9V3H57JJEtV1DkiZ3QFH2GKT8n3YL7FhfX6WypYXpump,FIGHT,lookalike,2026-12-02T23:07:02Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,9iTfQhNJcLZ8JJ56uU9emyqQJRhkkCPGHRmABW9Npump,FIGHT,lookalike,2026-12-03T23:26:34Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,9nQr4hRvCMeua7RyYbC3ax39TP25UC7jnPhJH2M1pump,FIGHT,lookalike,2026-12-03T14:32:29Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,A5brvhKnQknsC18K6pnuN91haLRy5gkkrLRPC6Jgpump,FIGHT,lookalike,2026-12-02T12:55:05Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,AGBNpSSvSNscVxaPhZg2iw8ryDBQK2BfoarY2fMYpump,FIGHT,lookalike,2026-11-30T10:54:34Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,AJxHs8VWfohRPZxm6e9jGwf57rnv2SN2zvQ8NKaZpump,FIGHT,lookalike,2026-12-03T18:01:33Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,ANqsbcuMQkAbvuxZTJyJYhrT4m5kXfFUdFdGADEwpump,FIGHT,lookalike,2026-12-02T14:45:42Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,Ao7ziYvdAT9FmnnKTicKBKKnxwFu5A22RRwpF6A2pump,FIGHT,lookalike,2026-12-03T23:21:17Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,AvLU5m7MXjhSUG7qgXBC9wEM379AQ6SssXSyftJzpump,FIGHT,lookalike,2026-12-02T23:31:28Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,AykftU2TeRTaLQTGyBNcV4MgYu9KrxTC6EeWJUfdpump,FIGHT,lookalike,2026-12-01T06:12:27Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,BHZxTheV8m5ZaHPrTyo4Y3m6wMpNias47Qpa1ViEpump,FIGHT,lookalike,2026-11-30T11:07:41Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,BMTKUExJYnUZirAYqpSFJKCXVdgnCh1zRZvRTPZdpump,FIGHT,lookalike,2026-12-03T13:17:45Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,BNVLNqpfbWSidEfBQGybMKPgSrPyNCLdZf9PkUbQpump,FIGHT,lookalike,2026-12-01T10:39:17Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,BY4VD3KxLqpzgxc5cXgPtGEkYgtuMtZa9i6WKQCspump,FIGHT,lookalike,2026-12-03T12:22:33Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,BeBBN5AC3huij1oFbTsgqDDEkSX7T2yHLaJ2EGn7xibU,FIGHT,lookalike,2026-12-01T11:30:03Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,Bgqp6YqQ2LzWzWg9By8q1e6XM1x4ggR3aZmkAThspump,FIGHT,lookalike,2026-12-03T17:01:42Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,BhtEEEAabAvYb6YKLL9hBpPmNfHHi3qF7qorwHwTpump,FIGHT,lookalike,2026-12-02T23:42:30Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,BoveEeddwidgWnvVvYDqFWjLbujvdHm783vxAd2wpump,FIGHT,lookalike,2026-12-02T13:07:25Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,ByMhSHczxyvUspBqjZ36N3g9J1F4L5xr8Da2tJBnpump,FIGHT,lookalike,2026-12-01T05:04:59Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,CCoCWfJoWqFPUy9chEgzBjWmrbU6os8Br6QRdfwrpump,FIGHT,lookalike,2026-12-02T23:04:13Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,CHxfCqXDQjzvFrMFX1L9dT5geF19TqkLh3ffGcPrpump,FIGHT,lookalike,2026-11-30T10:37:04Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,CJ5WM1vZuYbd4tEWvXCzAKwKP49LSyM27Xw5Ajnjpump,FIGHT,lookalike,2026-12-03T15:56:50Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,CKSd1JnoUJuPH6ZgKuxQEE9KMmPQSGZggKRgx9bypump,FIGHT,lookalike,2026-12-03T13:26:17Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,CPAkeEkmceiWwj6Y168dRbhfCcBWX3QL6yo4PZzKpump,FIGHT,lookalike,2026-12-01T11:41:56Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,CQ37doGFvKzoZfqtaWD4e2VvrCuVJZ5ZmFnb4oSKpump,FIGHT,lookalike,2026-12-02T12:20:25Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,Co59EVXw1xL9L6ssWGMZTVgBG2pKs7KLb7PY2mVzpump,FIGHT,lookalike,2026-12-02T12:41:03Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,D45vnumHm431tPTwLSd3dLbACwKUZFb1nJKMuSCSpump,FIGHT,lookalike,2026-12-03T14:18:14Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,DMZCw8BaXhb9byCwqhJUTLrRASs4R6mBB8fKGs5hpump,FIGHT,lookalike,2026-11-30T12:53:14Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,DMw9d67NPfqvDGrjXJ6RuGYCRykKXy72zpfuqPtSpump,FIGHT,lookalike,2026-11-30T12:52:09Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,DQacuWb3LerqfqdCNVC9TarELrZ5eA8GUYoc1XVbpump,FIGHT,lookalike,2026-12-03T23:24:41Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,DYaHnUnH1tCPbto9wL46ZDxZu3dhMUhgPJrzx4ZPpump,FIGHT,lookalike,2026-12-01T08:33:13Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,DdToXY2gmNHYnFNFFbLM29mzDDPqamEtdrWS9Bp1pump,FIGHT,lookalike,2026-12-04T00:15:06Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,DqPWpiAVJvYHvomqF11z1H9womS6pHtgRkT1As8Gpump,FIGHT,lookalike,2026-12-03T14:10:55Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,EDWAE8TWQ5MN11gTpwJTUG3qYx4NDoLMztPX9aMupump,FIGHT,lookalike,2026-12-02T22:55:38Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,EEYxZhbW96ACFCAU2QPpqFbwYdPjGM9FDdPhw4Wupump,FIGHT,lookalike,2026-12-03T01:01:49Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,EWBs2cXQWavfJbCfpJwpEX2SL7FMR1FQMwaCdxqwpump,FIGHT,lookalike,2026-11-30T12:52:23Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,EbCpW6SxTnAbwNpG3CYSpcUJ9R428dGBySK2EyakWopN,FIGHT,lookalike,2026-12-01T03:53:09Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,EcvhDDiQSR2ARd4w7oc1KzSGx23ZFkvy73CzsBF8pump,FIGHT,lookalike,2026-12-01T11:13:57Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,EhXQ21bd46QPgwhoDY44ERbyq1C3bFdCLP7ALcLMpump,FIGHT,lookalike,2026-12-04T00:12:30Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,F3BnPPyAtUAm7Hy2mEL7Ri5vvkX8Lx2Gpd1C6ZaPpump,FIGHT,lookalike,2026-12-02T23:39:43Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,F4E1UNMtHGxoDjgo28N6TG4o3xAsw34V3Tw4pMbYpump,FIGHT,lookalike,2026-12-01T11:01:53Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,F6fNSdvyMrjLZ793yDMjVLnijCSp5Jmp6RuWMHRVpump,FIGHT,lookalike,2026-12-03T12:13:13Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,F7FVN3gnTf6X2K2ALpY2prETrDnfAxhGat7RzyXDpump,FIGHT,lookalike,2026-12-03T23:20:34Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,FQdjFSatU9e72tUwardufQcV68XHvYdK46kqVYapump,FIGHT,lookalike,2026-12-02T23:43:41Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,FZw8uAonyQ2k2GBVkurTLZMYNdGheJr5sQpNDuJHVBSP,FIGHT,lookalike,2026-12-03T23:57:19Z,x,,joinfightid,,false
+2026-12-04,FIGHT,fight-2,FdFJH9MX5AYH3HVis8yijGnRGvXhovRszUNFFezjpump,FIGHT,lookalike,2026-11-30T10:58:03Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,Fgt84pbtLod74CLunYkDuLcfnaw9czgf84mA3NrCpump,FIGHT,lookalike,2026-12-03T23:30:42Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,FockB1g2U683PdkqTKT9ABoiNhWNKz87ScGX2bagpump,FIGHT,lookalike,2026-12-02T13:30:20Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,GEpRUSCbBckwLJHSnBxnbUxFiUS91FSJv8mGaYvTpump,FIGHT,lookalike,2026-11-30T10:58:55Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,GHPQNyJf8ATbyN22gZ3Pjqep7zfrLCYZ7saFedwNpump,FIGHT,lookalike,2026-11-30T10:56:36Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,GKT6ugf4Hvj8VgvawJMuf59gSni45NRf3dML21a2pump,FIGHT,lookalike,2026-11-30T10:31:14Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,GT6qek65tyK5joHTKYsjNcnV1ZJRVQnn2V897vpApump,FIGHT,lookalike,2026-12-01T11:52:54Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,GfePYZ9wy22UdZCGTRKxXRCfuTmQfyQ5wHUt8mcDpump,FIGHT,lookalike,2026-12-03T13:08:49Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,H26Gzmvy5TJyQznLKeax24mUSKwN7HqYyUqd6bS9pump,FIGHT,lookalike,2026-12-04T00:08:45Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,HE55tEHaBgb2T5kWtu3MGJy8sWwYP9B3SvsQCbu6pump,FIGHT,lookalike,2026-12-02T01:52:42Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,HHA5QGWHe7GjKmGCcBqvcQH9rsT6u87sAd4PqyQNpump,FIGHT,lookalike,2026-12-03T23:19:52Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,HK2uAJz4USTjrTXeHZ3UJWdqUYiCSFTnmDS4Q8Uhpump,FIGHT,lookalike,2026-12-02T22:54:21Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,HTKNZhmb283gwDRaZmgHcvyG2o4t27q7oxjD2YhWpump,FIGHT,lookalike,2026-12-03T23:25:31Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,HXFhwtNyn8RrDdpKzpsCUc6T4K4szUVW2A2QTyopump,FIGHT,lookalike,2026-12-02T23:44:07Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,Ho4chyvybeXJ4QTupMU2EAm4LMxZWSG3AmfG8pCjpump,FIGHT,lookalike,2026-12-02T12:54:18Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,Hvt2LvujUkDPCMkaypVp1j6hrjqyUat2jQqExFsLpump,FIGHT,lookalike,2026-12-03T15:49:12Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,J7NN2tmpcmVitGTKRfWwZf5sNWJee2hPTNq3m33tpump,FIGHT,lookalike,2026-12-02T14:39:45Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,MDdM8G9AFLx9sseA2fXyp8QvTgJ1pH6YNYkWvRMpump,FIGHT,lookalike,2026-12-02T14:52:20Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,VDZJmGnFkNem6s1ydSgaU1qXbgLDDtrRkhZKQBBpump,FIGHT,lookalike,2026-12-01T10:42:07Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,VmULGSczH8qNu6LkP9U9nPsVRQDhs9CqLFS2bEmpump,FIGHT,lookalike,2026-12-02T13:01:04Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,bGZmoS49yMYjRXe92ncMpisY2FFfQA3Qu16ueA6pump,FIGHT,lookalike,2026-11-30T11:01:01Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,crZoa58YEnj8eE44PUWsKsy5BtooG35Vh2tnAuepump,FIGHT,lookalike,2026-11-30T10:43:05Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,fbGYLCwoD3uQk9qQoRDyiadmUWeZsUum44ArjKvpump,FIGHT,lookalike,2026-12-03T23:17:15Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIGHT,fight-2,oPrtfZWeq2iTUuhGAigDiYBLsrBCewXJUNw97zjpump,FIGHT,lookalike,2026-12-03T13:16:09Z,telegram;x,,joinfightid,fightfiofficial,false
+2026-12-04,FIONA,fiona-the-hippo,28BrygbSzpk4HaJTeVZ19gdoYcabnbmvhZqqzSnFpump,Fiona the Hippo,lookalike,2026-11-26T01:49:02Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,4XUZtLcHZgeYBoakd5JUHf3biqVXHJKaZQKMqSQ7B727,Fiona the Hippo,lookalike,2026-11-28T22:55:43Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,4ZaUkyEphsNcZU293PniPHHd8up8i1UhMCkqCB82qgTb,Fiona the Hippo,lookalike,2026-11-27T10:16:32Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,4uH3rQAc1vLgw5LjCbuDUewqxYRfwuk3wBGxAAW6pump,Fiona the Hippo,lookalike,2026-11-27T10:47:57Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,55zrXvqzV4UejTw9jyNoRsDsxTYcaUDuPtmFjgQnpepd,Fiona the Hippo,lookalike,2026-11-28T09:18:19Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,5mAWwy4QrsGE1Wm9d99jPyzQyrTHmEXmsTasFmHx87BD,Fiona the Hippo,lookalike,2026-11-27T21:33:43Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,6dEfsGkJ4rpeQZKgfFCRTNaiXzhJay1LRvhjTksDpump,Fiona the Hippo,lookalike,2026-11-28T20:11:05Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,7Tm2afecp9zzRNMXdwWzv3zYejFdz5D3AtFPF21bGgbn,Fiona the Hippo,lookalike,2026-11-27T22:02:33Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,8D5rMgWw61iwbJ4hRpRuEGjzyqTAf1N6mNnywvpf5izB,Fiona the Hippo,lookalike,2026-11-28T01:28:28Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,9WRLEiZf6c5Q3sWAQNEgx7w81TwEkbx2oEJXP4b5cSkM,Fiona the Hippo,lookalike,2026-11-28T01:07:41Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,B472bK4hpfnw5E5YYFAH6kgYaVVpYiWyaogSX9FyzHqC,Fiona the Hippo,lookalike,2026-11-27T21:56:59Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,DdUJwrfuhhqVhEFXmknh24pdbgi9BUQfFdKWCumyH5e,Fiona the Hippo,lookalike,2026-11-28T01:51:08Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,GU9S27eZAtMyfpNiqYS5dWdHPVgfQzjYGMytA427T7tk,Fiona the Hippo,lookalike,2026-11-28T00:52:55Z,x,,fionahippoog,,false
+2026-12-04,FIONA,fiona-the-hippo,J2egYmVLkrDGVeTeVLAJo3cxAViz3kLvsgPsoYAQwDt4,Fiona the Hippo,lookalike,2026-11-28T11:36:04Z,x,,fionahippoog,,false
+2026-12-04,GRAM,the-open-network,375J6e43u8rb4pQ1BYPdUEHzDBQBcsoPHTJziKVmKn7H,GRAM,lookalike,2026-06-17T08:13:15Z,website;x,ton.org,ton_blockchain,,false
+2026-12-04,GRAM,the-open-network,7SRt2fRVns5nJMrHwCFMgKjntDkUURnumznFSqG5pump,Gram coin,lookalike,2026-06-01T19:40:13Z,website,ton.org,,,false
+2026-12-04,GRAM,the-open-network,Aio3vjsCdyrmYj7faaanELAnHDQadXqDvcTz11pwBDGK,Gram,lookalike,2026-12-03T11:43:46Z,website;x,ton.org,ton_blockchain,,false
+2026-12-04,GRAM,the-open-network,AyZR53e9RHsWfnwwBP5LWDJzKo9dYyxGJhRwUnH3gram,Gram,lookalike,2026-12-03T11:42:01Z,website;x,ton.org,ton_blockchain,,false
+2026-12-04,GRAM,the-open-network,FLoBAdgdSNnoQtHBJyP437FT6SS6px2RksqUQcaUaJq8,GRAM,lookalike,2026-06-17T08:17:22Z,website;x,ton.org,ton_blockchain,,false
+2026-12-04,HBAR,hedera-hashgraph,2ZZvtKxGmFQSrVMRrm2hrpdLSfQog1eiGHgVWmTnoYVu,Hedera,lookalike,2026-07-06T15:13:58Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,2cs7z2oHye4XKe92DgLRpm4UgMvkuaRMjfTjDvhCi3CN,Hedera,lookalike,2026-09-20T22:30:29Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,2dJoVoLTxXR6bvVTDYBQ94tXgqQuHc9qTQzTYPgnmpVa,Hedera,lookalike,2026-10-04T13:51:27Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,2otgsD7Z44Sz3Q84HFi72pfmiJjGBJkqGfJBnmQNyXiE,Hedera,lookalike,2026-08-21T04:54:10Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,37jcqmh1QmWnLQaCxq4KTDHNwQYp35XNURPJKBqfN2QJ,Hedera,lookalike,2026-09-12T05:45:47Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,3Bh2wXJyZrmLPJrRrNad2twbkB2Gk66d2dBUnV7Gi5Hp,Hedera,lookalike,2026-09-12T06:19:27Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,3SB8Ab27rjJRnSszP27daz7CyX8XmV4JZHnL6faEpump,Hedera,lookalike,2026-09-29T20:54:51Z,x,,hedera,,false
+2026-12-04,HBAR,hedera-hashgraph,4dkWPZZiUbwZKheZKH4qhrnbhMpnC6BGexMYtj3et4MJ,Hedera,lookalike,2026-05-30T09:04:10Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,4nui9AFp6hYcxwWh3GnqfVwmnUojUcMvjXMWFUvg5Vdq,Hedera,lookalike,2026-09-15T05:24:11Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,5Je4UyAXC7jsST5gLNJhwunJZjEqq8ayiUSmTHUfTztQ,Hedera,lookalike,2026-08-11T05:59:58Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,5Y1iNyu7tWyuv3eyAvSRsNZYwAYCL3uSwAZFWAFmHGzk,Hedera,lookalike,2026-08-07T16:18:50Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,5dy4Ywym2Pp8ygeAMMbejqYYL7eXSFqZLDW291CdDd8J,Hedera,lookalike,2026-09-19T04:15:26Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,5gPfYxjxCaER3NrmE7iTxMAAfwqUKUBoKRUPDpdj8Zxe,Hedera,lookalike,2026-05-29T04:46:55Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,7TruTKzNTyEPGrDSgfc1hz17FrpZspoDhHQzGxNLziq5,Hedera,lookalike,2026-09-09T15:19:00Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,7pkzj5kVcZZemGrHSyg3dPsoTfMNdHHtyToQAPFWZCgS,Hedera,lookalike,2026-04-06T07:13:35Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,85KRneT2cEzeJupHD4jACZr7XyRDUQfsBGH6q1N8eMB9,Hedera,lookalike,2026-09-30T20:15:26Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,8MYbsgBpUB6mDqyHqixB5FwSkGSyTmxGbNXJqkH9mwS4,HBAR,lookalike,2026-02-05T15:53:53Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,8XB2GLqNgpezJ2JDCP6Pc7PaQfU9BdJtaM7W3BNxvbEk,Hedera,lookalike,2026-09-14T18:08:18Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,8gQui1Xt7YX1rW5tf8Vrw1hsoM8WcGcptnrzgZRLeh8s,Hedera,lookalike,2026-09-19T18:46:15Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,8us3NcNkF1z6JQPgKzy8WJr6ZF9maqWuU8mZRagkgcP4,HBAR,lookalike,2026-03-04T00:51:21Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,9HF6DSLHFGksBsn1Zh14oMwczHCNYdsriTVGTjvrVcA6,Hedera,lookalike,2026-07-09T14:27:56Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,9WqFtNDADEMeZhu9iAWHxZ7M6uTSC2vypQkH5iuMRd3Q,HBAR,lookalike,2026-02-04T15:37:53Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,9Xc2A9qFq8EVhoWKbmLSYuD86opTQ3VGnT8rzywxDFwu,Hedera,lookalike,2026-08-01T04:31:10Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,9bTGMNPhLw4sDY1a7XeAUhLR24WUMr2H7zcmWLVg9dM9,Hedera,lookalike,2026-08-10T04:30:41Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,9keWG7m1MQU1xpNtkWd9VY1E6xsYHosoPSkjjPLN1EFb,Hedera,lookalike,2026-04-10T11:11:55Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,9yVdRzL6F5btzpfR49AFgGuuZkhgCV6HeeKnNuQTcquf,Hedera,lookalike,2026-09-28T17:20:47Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,9z7eW9sR5KXfwNPaW3PpeLgc544ypW8wbGyVAVX5Rd8g,Hedera,lookalike,2026-09-12T05:40:31Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,AYWQzvxnge7o5VEaoX7Pha5g9gUwP213y9TBAYi4s478,Hedera,lookalike,2026-09-08T05:42:00Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,AaQeaHpDTGv3ZyutdAnwwAx7Y2DKyyvdPKJSKnZuRhH3,Hedera,lookalike,2026-10-03T05:53:13Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,AczdkRrJq37kCL4JRj8pR3eLNT3ZNv2mUE2p4xqktwjk,Hedera,lookalike,2026-03-27T12:07:42Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,B4Eb1cAzpdD7MYsexxLxNhdHMK1DLeJSuSnW4Axz8yzQ,Hedera,lookalike,2026-08-10T04:34:43Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,B9GGEtBx8jnWfercqm7TQ2qoFp5HmLew3mCaXrwZVMzu,Hedera,lookalike,2026-06-30T03:52:17Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,BBXXUUYKkTPKyRh6mLi8TMAppwSm8u214YL9mAZbZ3yo,Hedera,lookalike,2026-09-19T04:43:55Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,BNyE1MDV9Lwqmv5vhgDrT7KnnciZgtWWmhR9XEsBEr9F,Hedera,lookalike,2026-09-30T20:25:58Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,BSknigpJLByaYBTSPWQyNhZcKF9F9KGibcUR2oo9pump,Hedera,lookalike,2026-09-29T22:11:35Z,x,,hedera,,false
+2026-12-04,HBAR,hedera-hashgraph,BbAAqPhBbYreP35dNnjiWVVyFAoDnfnZhmqAzTnge6nU,HBAR,lookalike,2026-02-20T12:57:15Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,BitdXbSPRUkEH8FNnVHRkbmv8yXG1pJWe1FiC517WTJT,Hedera,lookalike,2026-08-16T21:34:00Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,BqN3ANVtgxyXk9Hn4TVCU9zNAJUCArNEbVyo7wPFd2be,Hedera,lookalike,2026-04-13T12:37:47Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,CpmkTyGDSFrVK7C5j6HYQdo7hWFi1jiZqSVS6BW2dGi9,Hedera,lookalike,2026-07-23T05:19:44Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,Cr69VgNS9L56ZjybdhrRaigbDKWtjU1mzfK5CzkR5Xpb,HBAR,lookalike,2026-02-15T12:19:26Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,EYHAPjkpwUrWMa8R8SGhYuLtGsZUwyCEsfFeR5s6mUij,Hedera,lookalike,2026-11-05T08:15:15Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,FU16YtqVoZVv3Sg3yGFZbkFspaEmNfSnGLZ5YmXNkfSR,Hedera,lookalike,2026-08-19T14:21:22Z,website;x,hedera.com,hedera,,false
+2026-12-04,HBAR,hedera-hashgraph,FXm4cSEHxZTYzXFZ3a3nyvXUt3dnPM9PffLrXicLcLTs,Hedera,lookalike,2026-07-05T03:03:27Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,Fhrcnr5cH4ETgYSeLt8V9YMwhpqpoLKszitH8aKocX9T,HBAR,lookalike,2026-02-17T04:53:33Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,FxtsSwTCHRjbBNrLhxumt8EcAAkfnQjkFATsjQF5A7eA,Hedera,lookalike,2026-09-15T14:41:19Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,FyrFsLhc2n8YjYiDgimzvwcYmVqayQt6VGfMv3mvz1bs,HBAR,lookalike,2026-03-12T13:32:01Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,GLsDQGaiT16UatCJoyTBwMfFyuB1GTtwQaKyLtrKGM15,HBAR,lookalike,2026-02-06T16:29:10Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,GVGMhQWPQhGExcMY4hGdLfbs8j3saaQEdsTSnp3T2miu,Hedera,lookalike,2026-07-07T14:57:09Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,GewwXUbF923MovTRRN11UDP35FPQFVb7Y3GV362PDLUp,Hedera,lookalike,2026-08-09T05:03:03Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,GnzEPBz8uUgtNyDQhZtKZP6amPhWeztSDg1msaBZB7ek,Hedera,lookalike,2026-09-19T04:03:47Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,GtiwGr5YFNtaHDDMKMf2gbidtH6QoQT8kRQTcMiq11cu,Hedera,lookalike,2026-07-19T05:00:14Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,GxpE9cB6gRxxCMn92jLpfEMwH6DX2AgoCkJu7uHZibMF,Hedera,lookalike,2026-07-10T15:30:59Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,H1rYbJAQP7gjj9z2KGS2NuCaMb1xA89voMhRHYhfPZd1,Hedera,lookalike,2026-04-04T17:09:46Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,HADT6frvm22oKCrsgFQBw5DiSQ2G6TuHmX74W9Fvpump,Hedera,lookalike,2026-09-29T23:41:14Z,x,,hedera,,false
+2026-12-04,HBAR,hedera-hashgraph,HBARGSGFwxWMq33JtcTGme74U94kReg2GJFpVdUWWeMA,HBAR,lookalike,2026-02-26T21:53:58Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,HVL4MCsJbqNbpBzU8ZqyKFpPHGNqEmkEYkU9VUSi4WuV,HBAR,lookalike,2026-02-19T12:52:53Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,HaKGFJpFErUVZQyT6Ue9Au5RRokGzMoB7dTkuynchje4,Hedera,lookalike,2026-09-21T16:30:41Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,HfPR29xtq3LU2oSYHDmwukYxb8umyx1Z9RmZwgfM2W5S,Hedera,lookalike,2026-07-01T14:06:00Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,JDCGeQRE4vycP5vczqbgpMJqxgefzv9G8S8tgMqkVWSW,HBAR,lookalike,2026-02-04T23:56:06Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,QfFKVLzYUyn5f3ub8Q6sXLekLoq11eRshNWdAoycRmd,HBAR,lookalike,2026-02-18T21:03:57Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,fqD5Vcik2tjUMvK7rGWdxiZo5eqaTjtsm7ai4f9xR9w,Hedera,lookalike,2026-10-03T05:49:19Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,nRCEjzJ4Gm8zE69mAptoSxVE2cnf59s2TCbj132x2qw,Hedera,lookalike,2026-08-04T19:06:47Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,HBAR,hedera-hashgraph,wRsYczpp6QDqMBWLD4NA9KHNnvru1KNQ4iyWBJqkcAo,HBAR,lookalike,2026-02-07T11:15:34Z,telegram;website;x,hedera.com,hedera,hederahashgraph,false
+2026-12-04,INJ,injective-protocol,533jXcWgL33NHE4m5q2V9gTjxPcZT8pTbsbtm6Kspump,Injective Ninjas,ticker_share,2026-09-13T19:57:33Z,x,,injective,,false
+2026-12-04,INJ,injective-protocol,5ZNH464y6V5WgocfmKFPiM9twKuwUoPJqYrncVG91foJ,Injective,lookalike,2026-09-27T13:48:17Z,x,,injective,,false
+2026-12-04,INJ,injective-protocol,5pzbzj91HQEXx13e8yB7EGFH5vEhoeojGP2TEipbv2F2,Injective,lookalike,2026-07-17T07:36:21Z,x,,injective,,false
+2026-12-04,INJ,injective-protocol,6SQcyBGy7ToiHbGdhEHMTU7wgwHh3G8Awisipbk5abeZ,Injective,lookalike,2026-07-16T23:04:32Z,x,,injective,,false
+2026-12-04,INJ,injective-protocol,6foGKWbWFMZ4GnWvonqpK288iKDeNi99cSvWkiL8pump,Injective,lookalike,2026-09-06T20:20:13Z,website;x,injective.com,injective,,false
+2026-12-04,INJ,injective-protocol,A5H81QsL7efEHs4j3TfMpKDMn5mXA7327JZrHnhCBAGS,Injective,lookalike,2026-10-01T00:53:07Z,website,injective.com,,,false
+2026-12-04,INJ,injective-protocol,AFsAaFMzEBzQGdT569erLnT2HtXDabV62KxmVCoEpump,INJECTIVE,lookalike,2026-09-18T06:15:02Z,x,,injective,,false
+2026-12-04,INJ,injective-protocol,BjwRb43UAExhERPTwNmDbw5QVQncdEJieLepmKMrpump,Injective,lookalike,2026-09-19T20:42:36Z,website;x,injective.com,injective,,false
+2026-12-04,INJ,injective-protocol,E6WSB9iwwc8QF3mA3gTPbCJkfRyUprAx57PRDZvSFLa6,Injective,lookalike,2026-10-10T04:34:29Z,website;x,injective.com,injective,,false
+2026-12-04,INJ,injective-protocol,EJBJLEMw9kmJQEoaqRveNBpnV75Xg5nuYUib3yvMKwpV,Injective,lookalike,2026-10-10T04:36:03Z,website;x,injective.com,injective,,false
+2026-12-04,JOB,dogwifjob,4FkBem6JF8AytFqxfXc6oj9iwAQDfxPLwo2P1fUb2BXv,DogWifJob,lookalike,2026-12-02T20:08:05Z,x,,dogwifjob_sol,,false
+2026-12-04,JOB,dogwifjob,56uqf9nus42SjAT4BcJuYRbxz9iTxoLQoUZrsFBM8Qwp,DogWifJob,lookalike,2026-11-28T16:45:18Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,5944yrwe262SC2dQWWDWvpwVW59Yy9R6uyBxY9Napump,DogWifJob,lookalike,2026-12-02T17:41:29Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,68mHge9zoBVpdGN3b9g46tvLSKVH44THLaUntqwJpump,DogWifJob,lookalike,2026-12-02T16:31:13Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,6HTmp1BDUsoMaXXoRCVZ918SoFMHBX4jN4Cfncr9szaH,DogWifJob,lookalike,2026-12-02T19:38:16Z,x,,dogwifjob_sol,,false
+2026-12-04,JOB,dogwifjob,6rKDVoqCi7zXjXWifh8rv8otunz2VoU1Eb4ADXbyjWsN,DogWifJob,lookalike,2026-12-02T06:10:03Z,x,,dogwifjob_sol,,false
+2026-12-04,JOB,dogwifjob,7Z4ZbYZV3zjegLsoT2fMbNFccgbyasVWqRa7iGz4Msnt,DogWifJob,lookalike,2026-12-02T23:39:13Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,7sjPGuRcmPWKRepWQAZY8f8AfFXZe5UiaasYMDogpump,DogWifJob,lookalike,2026-12-02T16:44:29Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,8rwwnXLqKt8NyuZn3hMipTdm8KSMKXYYFkvyjLppHUcb,DogWifJob,lookalike,2026-12-02T09:13:10Z,website;x,dogwifjob.com,dogwifjob_sol,,false
+2026-12-04,JOB,dogwifjob,9DNoSHVe93oeXsNgMbpmDqpeDe886AXVwyFf1k7Hpump,DogWifJob,lookalike,2026-12-02T16:45:30Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,9HJhmyERZHmuc92Sg3N35NYrbVEJB5NW8MWquoMFZX2a,DogWifJob,lookalike,2026-12-02T19:45:00Z,x,,dogwifjob_sol,,false
+2026-12-04,JOB,dogwifjob,9taQEjEoDsELHy8kiRXBdF6NSn3uAYvj98fY1DKbn8nf,DogWifJob,lookalike,2026-12-02T05:59:08Z,x,,dogwifjob_sol,,false
+2026-12-04,JOB,dogwifjob,A6H7xyMa4Lsr7kvS6QgVxrRoDXUM6xu6peLmKaJzpump,DogWifJob,lookalike,2026-12-02T17:48:25Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,BtA94MyzGgA1KHBqw6GCRukL53eSDyxLgZ5h9A7Lpump,DogWifJob,lookalike,2026-12-02T16:49:16Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,CLuL5fpfQds1RrREz5ZVDoM1frETjj5pfeVc55xupump,DogWifJob,lookalike,2026-12-02T18:28:57Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,CeWkuzj1FBQhHKtmXTri2wi4nmoPAC8V4nFr9wWupump,DogWifJob,lookalike,2026-12-02T18:21:17Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,CuVotWexFhPVgSU3TqWsffWjNednUpAsPnVvnm3Ypump,DogWifJob,lookalike,2026-12-02T16:33:45Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,D4beHzvU6bgtKcP1bAwwjed1czQyMhQTuT31mEHah2Tf,DogWifJob,lookalike,2026-12-02T19:56:26Z,x,,dogwifjob_sol,,false
+2026-12-04,JOB,dogwifjob,DJKfABLpx6WYm37B9vf854mjXreQabD8mBv1UYimpump,DogWifJob,lookalike,2026-12-02T18:22:04Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,DtogYnbU88invRnyshZLa1h3J5RYHExmxQuvgPfapump,DogWifJob,lookalike,2026-12-02T16:56:12Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,DuLUbWX2NT75MBVi1a57oGnkH9fpLKy5VDKubSjTpump,DogWifJob,lookalike,2026-12-02T17:59:55Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,ETPSdFG23tCsHXpwxnEUshuhGghF8aCom6PNx4jcpump,DogWifJob,lookalike,2026-12-02T18:19:47Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,EbLFToh1z88qjdMzHyEVxPY3YHdf9vuVf4hD3JaSpump,DogWifJob,lookalike,2026-12-02T19:10:20Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,FGAVWqmRoW85YpixFFy1NB2xvC19N3t8MBtaFv5jpump,DogWifJob,lookalike,2026-12-02T18:20:30Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,FHE8kc9qLgys7agySVGTYtiHML9ikHqGDL16VRBm8SGH,DogWifJob,lookalike,2026-12-03T19:25:02Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,FdNd3C9jXZmesRRvRTpyf6GAbWuf6Xs8Pm4d86C8pump,DogWifJob,lookalike,2026-12-02T16:23:01Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,FnauKjz4CjdFNKJVKf8r5NqJGhhNUmeZwNxsikXepump,DogWifJob,lookalike,2026-12-02T16:18:40Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,GGzabx4F7xiaaEfJA4DKGLD7qbrhqHSGjQzLcx9TtQ6K,DogWifJob,lookalike,2026-12-02T08:58:55Z,website;x,dogwifjob.com,dogwifjob_sol,,false
+2026-12-04,JOB,dogwifjob,GK9DaNSZtAmHyUcENxZqNpa6ECMKjibwpoQSuFoWpump,DogWifJob,lookalike,2026-12-02T16:27:23Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,Gk4adomgFvBqAv1inotyfQSX5R6WJyaPixHCCggpYFFj,DogWifJob,lookalike,2026-12-02T19:39:33Z,x,,dogwifjob_sol,,false
+2026-12-04,JOB,dogwifjob,HLe93vG6GfkuhH4efm2pmZxaXKubCMXSABBK78mWpump,DogWifJob,lookalike,2026-12-02T17:57:19Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,Huvw9j4K6Mr6hR7jenhBA3Br377aW7inWWzeMv2zJu1X,DogWifJob,lookalike,2026-12-02T06:02:43Z,x,,dogwifjob_sol,,false
+2026-12-04,JOB,dogwifjob,Pj5TpSCtAhaZr5MjF8g78N6Ldtn45HuKXdN6hfXpump,DogWifJob,lookalike,2026-12-02T16:39:23Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,JOB,dogwifjob,wSoLfXzdcoqX715SGWvssw1Xmc9esoTeaNpRQhU6iEu,DogWifJob,lookalike,2026-11-30T16:27:37Z,telegram;website;x,dogwifjob.com,dogwifjob_sol,dogwifjob,false
+2026-12-04,KNTQ,kinetiq,4BdsoGJ3uFyob8nWSxBxdoBiD6su1yZGanJad2SNz4jZ,KNTQ,lookalike,2026-12-02T03:24:06Z,website;x,kinetiq.xyz,kinetiq_xyz,,false
+2026-12-04,KNTQ,kinetiq,8x2mXt8vYYbjBUcjZ17F17ZASibeFKG1CGhzvnQWpump,Kinetiq Governance Token,ticker_share,2026-12-01T12:17:23Z,telegram;website;x,kinetiq.xyz,kinetiq_xyz,kinetiq_announcements,false
+2026-12-04,KNTQ,kinetiq,9mwbyCifBd7yL9etmBMJ93AmkuNV7NR1Hr4qRw2vtfV5,Kinetiq,lookalike,2026-05-23T05:31:09Z,x,,kinetiq_xyz,,false
+2026-12-04,KNTQ,kinetiq,DEErDtMXNBQxvkZsQND9kC89WZjGWUohEQvUwU12kntQ,KNTQ,lookalike,2026-12-02T02:19:36Z,website;x,kinetiq.xyz,kinetiq_xyz,,false
+2026-12-04,KNTQ,kinetiq,F2Brf8FDcfygJjXehxBqJmsUd9cAf1TfnWX23vPX2yQy,Kinetiq,lookalike,2026-05-22T15:49:30Z,website;x,kinetiq.xyz,kinetiq_xyz,,false
+2026-12-04,KNTQ,kinetiq,GBFp6cW3HFUaBDBHn8tfQ8b5P4kJCoiRUfMM5VSfF3CJ,kinetiq,lookalike,2026-05-27T12:17:40Z,x,,kinetiq_xyz,,false
+2026-12-04,MONTRA,montra,12JXgjx6ufgyT5ao5xZm6PdwRDyc5G4DgvjH2qbHCbup,Montra,lookalike,2026-11-10T08:05:26Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,13xyco3dQ17MUGr2ZXnJEx7pdWNcHFkh12hJV63RYiLh,Montra,lookalike,2026-11-10T07:56:39Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,143oWreyZZGvfE5rf1Vqp8aEse2yLXR1zZ9CkjjLyLbd,Montra,lookalike,2026-11-10T08:19:19Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,2ZFxkBYUtPL1UJbwEtj3HvRKg4o2du36HT4mtWZCDJ1Y,Montra,lookalike,2026-11-10T09:16:49Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,2a7CqMUWg3xSTU1CsZ6jrtZkWxVQWFgE5Dy1NUrGCeVW,Montra,lookalike,2026-11-11T13:04:43Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,2ux98rqs2N5YjF8JFDGppxBoDcEdAKdSDYdYz39Npump,Montra,lookalike,2026-11-10T01:02:01Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,3Pdq2Ch3xTi82R9prwgg88piTFUD5XUQ7NPT3JWspump,Montra,lookalike,2026-11-10T13:44:37Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,3YpRmquE9DLex2Rxq8Fi9wAKD169sVng1JCxGxf6RS59,Montra,lookalike,2026-11-29T09:12:07Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,3buhRcQsMchqQQxxEtQzg3nJECyACGGcfueNUfoBVnib,Montra,lookalike,2026-11-29T10:00:56Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,3jEW5pn3AS7wjjwAgcor1QabXrecV7sQwfCxB2gvpump,Montra,lookalike,2026-11-10T04:30:01Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,3ncZtMT76vFWitmPcm6iFQQkPbo2wb32YHN8eZw2Z2Cr,Montra,lookalike,2026-11-12T13:31:49Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,49QD5cbWBmRQHVNBM4ct56csUYbU9xtCQmsf7ifapump,Montra,lookalike,2026-11-10T02:19:13Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,4k1Pj8N8svwp16DQ3e9mGqwodrG4BB9pexWnbjuDFDFV,Montra,lookalike,2026-11-26T22:29:48Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,4u9pJQYjMpLGNJKqAyhGLgF9tVs1LRN9q3mG6WwCJMNQ,Montra,lookalike,2026-11-29T10:40:04Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,5QF4GoDndoT6FWZCLtRFdRzFx5XLMYqa564ZqPpU3ts,Montra,lookalike,2026-11-10T11:33:20Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,5azr9C4xrEJAjnwnXYwufUwNJBrtgYjRCvH8CFFhpump,Montra,lookalike,2026-11-10T04:28:36Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,5nPkGEBwnDaAcFsk9nbMe9JekgdeD8Mrqi2ebAeW5rt,Montra,lookalike,2026-11-10T10:03:12Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,68UMHGxB7JmANdHKxEv5LcVMyV4vjrE3DVkZMNVspump,Montra,lookalike,2026-11-10T02:32:37Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,6GhPE6N2PPGffaVbfPxUXHxLZhhz56B8h52HQU39tVe,Montra,lookalike,2026-11-10T07:54:44Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,6a9iBkovqZVikchSfazP41yitfhey8GpwGKa1vRHy18,Montra,lookalike,2026-11-11T09:39:49Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,72etaNTxzJR9dfaFsuytG94kwxPW49nFo5JP3aUzpump,MONTRA,lookalike,2026-11-21T14:20:39Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,7xLForM6NE7S3sU9P9wBgEZm6fVsrzJEDdouUcyopump,Montra,lookalike,2026-11-10T13:11:17Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,89BRLsJLLq7oNg97w7sTTjR7YoCj12UDoe2HvVpapump,Montra,lookalike,2026-12-01T13:53:53Z,website,montramarkets.xyz,,,false
+2026-12-04,MONTRA,montra,8EZBvACojCt5XBWtjqaqUUeASJrBcMY8ZvoPnD5NFPfQ,Montra,lookalike,2026-11-28T17:41:31Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,8jvNf7Y5edonEVf2Xfo7KNVS2jy6Hv1GH7MgnxSWpump,Montra,lookalike,2026-11-10T04:27:32Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,8of5AWqw8wwDdz42W4TYn5JPtKsA1nowVgbU5j4Cpump,Montra,lookalike,2026-11-10T02:16:46Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,8yJB49AMBHhSq9K8cUxqaS8ogRSuQ35KWcaYmUSC1GL,Montra,lookalike,2026-11-29T08:46:44Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,8zktSu97YMtKtCYmBaN34ucxMyxqoEYRNEXXk8Tcpump,Montra,lookalike,2026-12-01T20:59:52Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,9Mw88PLNq3Ai3FW9DLmSctubDxpJtrqexQrX8smxpump,Montra,lookalike,2026-11-10T13:15:42Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,9dd2ycL5vBG1qmcW342qc4iWry3JB9F9gZFfEV4fpump,Montra,lookalike,2026-12-02T16:27:23Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,A1gu4FJtiZCUzSzMiS4dcqSRwXdn7YsKXidCXEsRHdnx,Montra,lookalike,2026-11-12T13:03:31Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,A5XynqHJ2bVh1pmEea4TeYrDYEURHbBo4yZNtEJZk8eH,Montra,lookalike,2026-11-29T11:28:52Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,ABfVHQU1m7KfbhM4vb7tiCXyH8iK4VYqwPBkjVSpump,Montra,lookalike,2026-11-10T13:10:49Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,An7c836eisa5xHJqzRwh5MDr6yLJybXhT97HgQUSdm2H,Montra,lookalike,2026-11-29T10:51:55Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,BnZ1fWKNER56fwLDuzLHydURCfTtBNkGr54zgbaAjuz,Montra,lookalike,2026-12-01T16:01:34Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,Bq7ixQg86q7wfJkR2CrRBNeTAUmWwC9Vh1R7D2tTpump,Montra,lookalike,2026-11-11T04:40:23Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,Br6CaKtCmnV19Ecsfm4MP3DbA24UXAuDqfSBN1Y9dM4X,Montra,lookalike,2026-11-10T08:59:37Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,Bz5dZyy5UmnCCqSArZwUtKzBnQbzXc1GqaixmXK4rTP,Montra,lookalike,2026-11-10T16:20:31Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,C25Lnj9Bz85Me6znA1P2q1vYt5kscJPXn12pSqoMpump,Montra,lookalike,2026-11-10T13:15:03Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,C5HQgNmd1bMcLc4sxTY9ixhP6bYLejVH9SHwbCtS8MVs,Montra,lookalike,2026-11-29T10:17:59Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,CNMeCBkWe5FRcaAh1wwVHreewF5p795HDCcutvs9cyiu,Montra,lookalike,2026-11-11T13:03:44Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,CWM12ogUkaR8RcoGggkEWEbLZpMTNqqei2y66gsppump,Montra,lookalike,2026-11-10T04:25:19Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,CdPBdxhgmivYU9tmsvFusUDZRS3EtHU7X4Nujzvjg9Gn,Montra,lookalike,2026-11-29T09:00:25Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,DERhu1yoCWdCHL9SrzWx2XtJViv373mqgqCyfmtJpump,Montra,lookalike,2026-11-10T04:29:03Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,DQFXjx92Rq9bua6JYRuvbFE8a13153hp2NA5Cwxgpump,Montra,lookalike,2026-11-10T13:21:58Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,E8o1qonmiCXWrWa2CzUoUcjzMcNJkjiN2Wej18RsfNRq,Montra,lookalike,2026-11-29T08:53:07Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,G5zdMWiNXx66XshZAVNxkuJfSzuXdH4bVqeRZh5kpump,Montra,lookalike,2026-11-10T06:05:42Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,GVEZ9mvbMSbuv7BU64actyjNbVusmNZgyYTqSVDHpump,Montra,lookalike,2026-11-11T03:23:08Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,HLDXU2Gu7Ugbsni53MbFoM3cvW4ZDBysWx3kVbyrKVMh,Montra,lookalike,2026-11-29T10:36:34Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,HeyxuNsXMmMaEwrJJdwCW82jxbjRzwYMQBWgzyWxpump,Montra,lookalike,2026-11-10T02:17:14Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,M5Yuac1T3aMffFDdQjeWijZ1aahuR7EcPFpNQ97mPAS,Montra,lookalike,2026-11-11T00:41:48Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,NRdAJxfpk9RC2j56VvpusE7ZQpxAU12SKdzWRkxpump,Montra,lookalike,2026-11-10T02:32:11Z,x,,montraxyz,,false
+2026-12-04,MONTRA,montra,Nm2mzdj1D41m2ndqzJBHVw4VuKTZfoM5CQ39ZQpdVZJ,Montra,lookalike,2026-11-10T12:22:16Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,P5jGZkPVPvVhY4ejxxLdTHu9AbYosTrz2SxMikbBiGr,Montra,lookalike,2026-11-11T05:39:21Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,QGkJox7Lkhyjmkm4m6FFCUX8gX9MbXVZK2AqKDoJrDx,Montra,lookalike,2026-11-26T21:47:38Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,QnpQkZdx9NnWKvcpyB7Q8ub2CR5rLSFf2tT9fBgoqQx,Montra,lookalike,2026-11-11T05:57:18Z,website;x,montramarkets.xyz,montraxyz,,false
+2026-12-04,MONTRA,montra,tXmyqqQVPm57NZaY4q62zQjV5rttVMznnUdXoYbpump,Montra,lookalike,2026-11-30T23:57:48Z,website,montramarkets.xyz,,,false
+2026-12-04,NEAR,near,CRnt9bai7KjRV9rv2VikiGUYH4p3F4eCnFCLiodBepyf,NEAR,lookalike,2026-05-22T17:06:29Z,x,,nearprotocol,,false
+2026-12-04,NEAR,near,Corr8kb8u3vyjkYvNRLjy9DLR1iY6moUCNXYEZSZ2kyk,NEAR Protocol,lookalike,2026-05-26T06:40:56Z,x,,nearprotocol,,false
+2026-12-04,NEAR,near,GPcNTJmAz3yGzForb3s3M3nfTYxYmWTP55HN3ihJVKAG,NEAR Protocol,lookalike,2025-10-29T09:14:08Z,x,,nearprotocol,,false
+2026-12-04,PEARL,pearl-2,GYszoa8powqwknABthXgpiCkjPZtnNibJyyr8efKzahd,Pearl (pearlresearch.ai),ticker_share,2026-10-25T05:41:42Z,website;x,pearlresearch.ai,prlnet,,false
+2026-12-04,PENGU,pudgy-penguins,27ngcRkrmTmi94pjEV6DpkeBjxrsZZ7FvqrZybkRx5Fh,Pudgy Penguins,lookalike,2025-07-22T09:13:20Z,x,,pudgypenguins,,false
+2026-12-04,PENGU,pudgy-penguins,9jbJzt1QUUJwebA2sU9PRcjfBGstWTTViwFVQoPbpump,Pudgy Penguins,lookalike,2026-12-03T20:23:14Z,website;x,pengu.pudgypenguins.com,pudgypenguins,,false
+2026-12-04,PONS,pons,3FNfdrspXtUbnRVA2mGkcXUNJdSPQ6jCuBrT19W5BZMc,Pons,lookalike,2026-08-25T04:37:22Z,website;x,ponsfamily.com,ponsdotfamily,,false
+2026-12-04,PONS,pons,9pbmwqUqPQjTP2CuhNrPwj5Mh9K71musx86heV4KVKnu,ponsdotfamily,ticker_share,2026-08-27T21:15:35Z,x,,ponsdotfamily,,false
+2026-12-04,PONS,pons,AbwhLnVx7ts7L1jFwRd3AhZNHFKuKZazkyKSFTZQ89hg,Pons,lookalike,2026-07-25T01:02:29Z,x,,ponsdotfamily,,false
+2026-12-04,PONS,pons,BPTXGRCj9Liqb76wUu8tokb76N8QCq9otuKtSh6zP199,Pons,lookalike,2026-07-30T16:44:50Z,x,,ponsdotfamily,,false
+2026-12-04,PONS,pons,C5rRup8qbm16KX7S2hmTDx1fPjoMrnujUH8dvqX6ddUu,Pons,lookalike,2026-11-04T09:58:42Z,website;x,ponsfamily.com,ponsdotfamily,,false
+2026-12-04,PONS,pons,E9esZxyDKJpvwFFuyePaDQau2nCXJ4Z3f87YkykhXTPf,Pons,lookalike,2026-07-18T20:37:32Z,x,,ponsdotfamily,,false
+2026-12-04,PONS,pons,Gb8b38BZZS2288DDiwNBbWyqVvRbiKbYcZisuv9HfVi9,Pons,lookalike,2026-07-15T07:47:28Z,x,,ponsdotfamily,,false
+2026-12-04,PONS,pons,dvQMivhdeUyMtV4E7HQt8C4mZj2phEUa9pgfL3Spump,Ponscoin,ticker_share,2026-08-29T13:37:40Z,website,ponsfamily.com,,,false
+2026-12-04,PONS,pons,s5y69pXvm7xKz2eDmgEMx7nWpWdtqyrnqUrZr3Epump,Pons | Launch Official Team,ticker_share,2026-10-18T19:01:03Z,website;x,ponsfamily.com,ponsdotfamily,,false
+2026-12-04,PQC,pqc-market,24EioFLefwhwX6B7RJcmndTe6DsGfVCHbhfd464DRBWG,Post Quantum Callout,ticker_share,2026-12-03T14:27:13Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,2fRKVpF8cepj64LpRHumJwbY1FZSmebuFG75VyaN4Ah5,Post Quantum Coin,ticker_share,2026-12-03T16:33:31Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,2qcLwKXGjUaNdCtBvNLphuBhcK4BTB4R2sx9qJAeK4Cm,pqc.market,lookalike,2026-12-03T16:09:51Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,2xaXf3p6snHEkkXi1fdVuUX7GEo4uDx5P4vDo6py2opp,pqc.market,lookalike,2026-12-03T06:21:28Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,3TLPiW6bt4FUQgKKWKh9eCkudwKHRDeD3q1c3PaSaDFH,pqc.market,lookalike,2026-12-03T06:07:11Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,3ZwW1DmGH9qfLM23c2ZVmtVP1PBPrC1Tgc14v4YRTC91,Post Quantum Cat,ticker_share,2026-10-09T09:47:42Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,3v4GK9dwwCBYMxR7X2UrQJw5Zcfo41pTnpYXPfw8rEzG,pqc.market,lookalike,2026-12-03T19:22:08Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,4LhZnHZt6jZ6SWoShrDL81XgPZpC2W31YsXr78P1utwQ,pqc.market,lookalike,2026-12-03T20:22:27Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,4Qg1NoTHovWhPSZVCkwuz8NV7bpS89zLphzdPKo7vuVx,Post Quantum Cockroach,ticker_share,2026-10-08T16:07:06Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,4ZKxbtKDv9MF34Mc3AfF1qf7qqquBgwuxV87SAeNDvvj,Post-Quantum Cat,ticker_share,2026-12-03T04:27:28Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,53HLjHkh3Tjp3dPfw9AMbjf5wdkktfyQkFRgZvTZWu4s,pqc.market,lookalike,2026-12-03T17:24:12Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,5Cq8QFgt9jWgVr7n9UMavKAdr4Fyj51eQYSb4fGAdvS5,Post Quantum Cockroach,ticker_share,2026-12-03T04:36:40Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,5qJWxWE56DcvnNEQm3Be6HrKNDcAy7hudeKQNxF1JAJU,pqc.market,lookalike,2026-12-03T22:34:10Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,65jXUQGcbYMYZEizLD8qaJsEwdLCYphCELAqUZbCXVLp,pqc.market,lookalike,2026-12-03T15:43:08Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,7b7jMBPaED1z1Fg99WG3VUE6bqkGcye8Mv6Q4EJ9EF9E,Post Quantum Coin,ticker_share,2026-10-09T11:07:32Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,7fB8Wxgr7MGc4mQ7wxewHcLhFtLoj4a1Yj272NVMqqVP,pqc.market,lookalike,2026-12-03T17:54:34Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,87Zjrn66moR17fEbDWhK6x7qF3UCrUGGPBgEbQU66iHH,pqc.market,lookalike,2026-12-03T06:25:10Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,8FXS5kShGsMpzQgSYrz2yGYe3Ch1HKCsnkpSipnAXhC6,Post Quantum Cat,ticker_share,2026-12-03T15:19:05Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,9BaawhopH6ALjCe5TesxzBQ32uSWwa57xBzZWwEfM5pN,Post Quantum Cat,ticker_share,2026-12-03T08:11:31Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,9CBzWPMhWMyMJbJaU9ZyUf4SEwYDoYQ7neLbjaKqwUSY,Post Quantum Cleavage,ticker_share,2026-12-03T05:10:52Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,9KXuUyLtnHo4hn4FZqtiKRC6ngrmtqwwrBD5Y1BPpump,Post Quantum Coin,ticker_share,2026-12-03T16:34:32Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,9PJz9qriWNAF7aFYCJNuqZmcQyF8M9R3m9STWRtXx2TF,pqc.market,lookalike,2026-12-03T11:18:24Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,AGxszWzeo9UzyonGXqH9bk8x2usyuJaa2g57ACJuWJbJ,pqc.market,lookalike,2026-12-04T00:37:46Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,AXLTL4dv8B2361jgbdy3LQ8YXLmdpMZDpjhUbiTebZye,pqc.market,lookalike,2026-12-03T15:43:38Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,AYDbu4oEVpw4m4anwHaK4ybdzC9cnb9tznsKiZkN23QU,Post-Quantum Coin,ticker_share,2026-11-30T17:44:49Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,AdrTMjq8cwjsQ7oP33jQVueM3hwz65n4DHPVRMUbsFBS,pqc.market,lookalike,2026-12-03T16:41:37Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,BAStJdfwbjzHytjVcMv6NVTQmZESHHaRFq7XUe88R1VH,pqc.market,lookalike,2026-12-03T06:02:32Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,BGqRhj14mDLHiz8tSX8qAfmrnPG4dzkNwaCYABXw3Xng,PQC,lookalike,2026-12-03T17:53:04Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,BcpctSva9sa2yVUKN6ETogPj6id6GcWh8HMxh3aPQCPm,Post Quantum Coin,ticker_share,2026-12-03T16:33:01Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,BidNGkDPyoB8Pf6TKRQGNAgaFi3qWBe7ynoyGLKGzkCj,Post-Quantum Cat,ticker_share,2026-12-03T17:01:24Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,ByvesSp37iQzi2zWnjtrqAaSETwq8RtmZg79jPCADdCq,pqc.market,lookalike,2026-12-03T20:32:15Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,CUUz2ucyDdWmC3VZf1FeFaYdwfwcZwV958RfPDKYDETy,pqc.market,lookalike,2026-12-03T16:58:34Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,D2Xx8jrUyQHaxqako64w1uDvbZKchUUgSrp1tPopTHzK,Post Quantum Cockroach,ticker_share,2026-10-09T04:04:56Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,DQN6912csq6HSGLpe4f9odPNsLAYSs1w5hpyNNMcuyn3,Post-Quantum Cat,ticker_share,2026-12-03T05:14:07Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,DySQoJuVfAjw19Sy25Xof3UBUEDGhvnRV2ZYgzs5pump,pqc.market,lookalike,2026-12-03T15:12:44Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,ETYuRgKStc5sbKJ1G2DeixGSuehRV6M7ffMu8nUPpump,Post Quantum Callout,ticker_share,2026-12-03T14:25:20Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,EWY1tQVBdQpPLVA9SbbfiShQVggbhpzNn5Bi34vvLero,Post Quantum Clit,ticker_share,2026-12-03T06:59:18Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,EaPHPtCdCXVL9THFRh4TyDcRwGFuydKtEA9M3Dvypump,pqc.market,lookalike,2026-12-03T08:20:16Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,EgpNQJLyfKMqMe4f1fXdMNr8dSYjWkfzoRQ71HVstLLf,pqc.market,lookalike,2026-12-03T17:43:10Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,ErYGusM3yCV4HDs8oDaJrfDcjctxzT5SN5EMcqKPesGh,Profitable Quantum Cheeks,ticker_share,2026-12-03T06:15:07Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,EwujfofVFNn93jLtvmZ23ZM7yaeUb2MYXDEqacXiH3sc,pqc.market,lookalike,2026-12-03T18:17:12Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,EztdKo2Ka44F6RbHpueSsXhR7be89D4NePjMVjkFJdLV,Post-Quantum Cockroach,ticker_share,2026-12-03T20:40:10Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,FFMgafvbSeFzdeerxuidsZwNWNnRaiqhy2fm8sKiKAYn,Post-Quantum Cockroach,ticker_share,2026-12-03T07:46:46Z,website,pqc.market,,,false
+2026-12-04,PQC,pqc-market,FMHVeDogcJN9EXfZunu7DRA6EQN2MA8yK8PUJQoMr2c,pqc.market,lookalike,2026-12-04T00:36:40Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,Fe4JXKCQ98P3wPmtg2gwFnKPi3HfVbKxYaSBEVDoo5kp,pqc.market,lookalike,2026-12-03T18:30:07Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,GbV8CAB7jYsmxqsBN78PuN2JSyUvp8xLDysn3JXtoxvZ,pqc.market,lookalike,2026-12-03T20:57:38Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,Ph6UKsVxXuw9iFR4abGJHcyrQUDT5oNcV5566rUq3uX,pqc.market,lookalike,2026-12-03T18:34:52Z,website;x,pqc.market,pqcmarket,,false
+2026-12-04,PQC,pqc-market,qpsK2advGvBefywt1vcLkia2Tae27zMxB9bEuJYpump,pqc.market,lookalike,2026-12-03T06:19:43Z,x,,pqcmarket,,false
+2026-12-04,QNT,quant-network,679Vafqu6oL4JLn4bURvzaFCeRoiwqMXVqi5Ybn19YAa,QNT,lookalike,2026-09-28T04:18:19Z,website,quant.network,,,false
+2026-12-04,QNT,quant-network,A7r1TsXHF29ojvBR6LvpoaudRzhHrHtitEGmFtgkpump,Quant,lookalike,2026-10-10T21:52:16Z,website;x,quant.network,quantnetwork,,false
+2026-12-04,QNT,quant-network,AhRWWgW8H8rcT5ZrdHWosqs3yYYPKMkYEReAa2b3RA1r,QNT,lookalike,2026-09-28T04:00:38Z,website,quant.network,,,false
+2026-12-04,QNT,quant-network,EA2GisVVSGCDuQdxkmoqQpgMq3UGYPgS2PW56tGypump,QNT News Network,ticker_share,2026-10-26T01:29:46Z,website,quant.network,,,false
+2026-12-04,QNT,quant-network,pzex86spUURhwxroF2DixNXrE8Xu3QyUVJ7PRynpNsP,QNT,lookalike,2026-09-28T04:00:16Z,website,quant.network,,,false
+2026-12-04,QRL,quantum-resistant-ledger,2GUUVWLwHK7Yqv9b6wmAgpZpxR5ehhYbCeZ9xoYQpump,Quantum Resistant Ledger,lookalike,2026-07-23T14:20:32Z,website,theqrl.org,,,false
+2026-12-04,QRL,quantum-resistant-ledger,2HUeLAJ27B7aDPxbHTfSE8ZhF2EnXSWD282dBiS9QEMJ,Quantum Resistant Ledger,lookalike,2026-12-03T22:58:19Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,4mRdGwFPWwJgErWRYgWQEu7yiJ544ZdGPqqYDrMLFRuS,Quantum Resistant Ledger,lookalike,2026-12-03T16:20:52Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,5FKU7oAKN59xiypHeeMxbbw4xuRNFsr4Za4Dg5Vc441k,Quantum Resistant Ledger,lookalike,2026-12-04T00:04:30Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,6pGi7pLoMiHDLvQ8YJtUjorHSss8b5WMLJE6rBF1Jcsv,Quantum Resistant Ledger,lookalike,2026-12-03T22:57:28Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,7oSmJwYnY1PjSapMq7YCCxqAimGPT9bWSh9RR7SDgBUH,Quantum Resistant Ledger,lookalike,2026-12-03T19:37:57Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,81eViC5NYtTireUDfbsph6pKVaQNrAfgqzWpqUXGjpvb,Quantum Resistant Ledger,lookalike,2026-12-04T00:14:42Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,8ehhvGzbc7N7eFa5MnrqdYQWBMBe4ttfSVMsK6JNpump,Quantum Resistant Ledger,lookalike,2026-03-07T07:52:01Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,9cgt9Nm9m16htZaxvjidzoLSdiEnKMKMSxSNDuVRpump,Quantum Resistant Ledger,lookalike,2026-11-08T20:08:24Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,9cjRUcMu6eMgY167TS3dksomwWW4vaEjiTqjabmqpump,Quantum Resistant Ledger,lookalike,2026-08-25T02:02:18Z,website,theqrl.org,,,false
+2026-12-04,QRL,quantum-resistant-ledger,A2ChFCREyD9UHCh25vN9gQn75dSUpwNTJjFBbFxUrPEb,Quantum Resistant Ledger,lookalike,2026-12-03T14:30:28Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,B1Ni1WgpoeQZcXPLZS9U9gqPAzXQeFhYYEveebUzzQBh,Quantum Resistant Ledger,lookalike,2026-12-03T14:46:57Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,BKqQqRZgiCjgGcd9exhNykxfNMgz3oYNKyyZEYATpump,Quantum Resistant Ledger,lookalike,2026-12-03T15:48:34Z,website,theqrl.org,,,false
+2026-12-04,QRL,quantum-resistant-ledger,C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump,Quantum Resistant Ledger,lookalike,2026-12-03T15:46:03Z,website,theqrl.org,,,false
+2026-12-04,QRL,quantum-resistant-ledger,Dik43Jv81WaVNrSyeoEaBBwJae2h1TvhSNDqWMqSGdku,Quantum Resistant Ledger,lookalike,2026-12-03T15:40:05Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,FgukSm3im8DPY6wgiAqCPueZtyXJR1ddBug4HxYCS8Hx,Quantum Resistant Ledger,lookalike,2026-12-03T17:28:42Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,G3NrnTXBT7xtjVwDeUTmps3XJN2mmKVGFH27CjgyRac,Quantum Resistant Ledger,lookalike,2026-12-03T16:08:01Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,GxXV8NnkasB7psemDHdFvnND43yw9XG3c6j9EtnYpump,Quantum Resistant Ledger,lookalike,2026-03-31T07:18:34Z,website,theqrl.org,,,false
+2026-12-04,QRL,quantum-resistant-ledger,HCXUT4nEQ9FBCLhf6QNQu2qKirkGFvoYuw8WuQkpump,Quantum Resistant Ledger,lookalike,2026-12-03T12:23:57Z,telegram;website,theqrl.org,,qrledgerofficial,false
+2026-12-04,QRL,quantum-resistant-ledger,MExdcmZzFgJ2RZyzd1j43vhmMpVmx3kdt93nZfKpump,Quantum Resistant Ledger,lookalike,2026-12-03T16:09:25Z,website,theqrl.org,,,false
+2026-12-04,QRL,quantum-resistant-ledger,NDmv3NikXk2kbdBACezpDAwfrZJ5p9Vs2doDVcipump,QRL,lookalike,2026-12-03T19:40:24Z,telegram;website,theqrl.org,,qrledgerofficial,true
+2026-12-04,QTC,quantus,135UPzju7oYcLXGMrSxnY1QCNnKmbdXtvhdCVNFApump,Quantus,lookalike,2026-10-25T16:22:33Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,22HQRQkVpzYy1iQ8MiG43F9zX6aBS4QHWNjj8Hcnk2Ng,Quantus,lookalike,2026-12-03T13:11:31Z,website,quantus.com,,,false
+2026-12-04,QTC,quantus,2jRcpSCyyK7nzEkpiqGzEyTznXzH5GHAWvypRhL78iQq,Quantus,lookalike,2026-12-03T12:22:47Z,website,quantus.com,,,false
+2026-12-04,QTC,quantus,2phANa4m2PquFg4WNsmLharGiJTEwbtQSrzUfMaRJGEy,Quantus,lookalike,2026-10-07T11:54:34Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,4L6WxfWosqHhcS8J7279mqdMLtVDnTLQtngJwzRdpump,Quantus,lookalike,2026-10-08T03:30:58Z,telegram;website;x,quantus.com,quantusnetwork,quantusnetwork,false
+2026-12-04,QTC,quantus,65cx2WPcGo3PMXa5ZhPLMqH4sPJEL8tYY6gSPFDpoxGw,Quantus,lookalike,2026-10-07T10:12:25Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,7Dq2ba7vUmGGrhX3LSH7BQWn79xCviWDBmPK3N4okQ2M,Quantus,lookalike,2026-11-28T08:51:06Z,telegram;x,,quantusnetwork,quantusnetwork,false
+2026-12-04,QTC,quantus,7yg4vBbzyV6dpvb92M7KQADYu5Zu6ZQmXkxKVmx2pump,Quantus,lookalike,2026-10-12T15:15:31Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,8GrFwRudzXyVaySKwtiB8hWe1awyD8LYSiNLGnmikLKV,Quantus,lookalike,2026-12-03T13:10:18Z,website,quantus.com,,,false
+2026-12-04,QTC,quantus,B5izthvCuDkEw267QvcpFArRrEnd4KWgPCJsXgropump,Quantus,lookalike,2026-09-29T12:55:10Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,CMjWehPAGrt6eD8dqfVgnrh7CUPr3rrWBBwMg92TM8EJ,Quantus,lookalike,2026-10-07T09:13:24Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,CPWJDpLnu2SZfffDacbRSkReJk7LUdWxLy5G8ByWpump,Quantus,lookalike,2026-11-12T17:45:52Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,D5YZW8CqRT9KqmrQruoo61Q8uXCzPSws35bMLeP5QaYq,Quantus,lookalike,2026-10-07T06:19:32Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,FZLSybe4cNFVaiwXjBwbVw26u1miJUg8Nv8KohMCfKfY,Quantus,lookalike,2026-12-03T11:59:58Z,website,quantus.com,,,false
+2026-12-04,QTC,quantus,FZxrLi6P8Jc1eTg5s36Ai78aD7C5ky7pZH9osYZupump,Quantus,lookalike,2026-10-20T07:59:22Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,G9wFzt1XqToHN64yrVae5JxFfY9v4K9w7quJ6zXpump,Quantus,lookalike,2026-10-20T07:57:56Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,cK96PsrzZKpuD41bczo5Qxn4mdqiCwJGq6CjwBEpump,Quantus,lookalike,2026-10-25T15:28:16Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,iuSTP2oQuTwfxTWj68MnjJSyd63tjCa5exKVo4epump,Quantus,lookalike,2026-10-24T01:46:35Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,nRowzdySXuAjRtTA8jMjdiyYr4LVaexYKiLXFDLYRec,Quantus,lookalike,2026-10-07T08:14:14Z,website;x,quantus.com,quantusnetwork,,false
+2026-12-04,QTC,quantus,pN9hp23yNW5vBG9pvKe8mA2iKbd9gvCDb3STX5Upump,Quantus,lookalike,2026-12-03T11:35:36Z,website,quantus.com,,,false
+2026-12-04,RENDER,render-token,8fXDJFp2zQJ7hFEzR49aCFxiACFGLTftdyk9jVpmzJE5,Render Token,lookalike,2026-09-21T19:03:36Z,website;x,rendernetwork.com,rendernetwork,,false
+2026-12-04,RENDER,render-token,9ctJqjUnamMcqsRoE7GpCRVtyJsBUv3QopYsqMLuoRQn,Render Token,lookalike,2026-07-24T02:21:22Z,website;x,rendernetwork.com,rendernetwork,,false
+2026-12-04,RENDER,render-token,BnpdMbSC3HyGYvDfV7vp9LNUei8VHgNt9yVMDrsTpump,RENDER NETWORK,ticker_share,2026-09-23T00:30:57Z,website;x,rendernetwork.com,rendernetwork,,false
+2026-12-04,RENDER,render-token,Dw34HiSw8QRMmDe8fW9jVhkoEjaxZR6aB19hSmqvYu22,Render Token,lookalike,2025-11-07T12:15:27Z,telegram;website;x,rendernetwork.com,rendernetwork,rendernetwork,false
+2026-12-04,RITUAL,ritual,3526T5JvaaDaXJdXzeWWUGHk5ptbKEqpUQZ3UZzepump,RITUAL,lookalike,2026-09-01T14:19:45Z,x,,ritualnet,,false
+2026-12-04,RIVER,river,4Uu2mgiakfQnqNcmfsqRbV7o5jNxbwYrowGvkv2n7mQp,River,lookalike,2026-12-02T02:27:47Z,x,,riverdotinc,,false
+2026-12-04,RIVER,river,9x9pnygkhkLpxzM3MwTLnScUwbP77UyPfHLKvcaCWDFB,River,lookalike,2026-01-19T06:23:13Z,telegram;x,,riverdotinc,river_inc,false
+2026-12-04,RIVER,river,AZ8AsuxrCh381NgheCLFwcqppHbXmKjhEN23D6jSBfS5,River,lookalike,2025-09-17T05:49:11Z,x,,riverdotinc,,false
+2026-12-04,RIVER,river,CWNdnj9LJZFpZvFhYGtDpiYvRzrYPLpVod7rLvqLfwVx,River,lookalike,2026-12-02T03:45:57Z,x,,riverdotinc,,false
+2026-12-04,RIVER,river,EfLcPn28u3ZTySUZUBL9Z9fahx2Qma8mfgooiCBCd6pr,River,lookalike,2025-10-19T09:21:08Z,x,,riverdotinc,,false
+2026-12-04,RIVER,river,HXcmnxBRqCYbQx2DTT1mfUHg1JU42CGUF2CPBJvkpump,River,lookalike,2025-08-13T10:47:26Z,telegram;website,river.inc,,river_inc,false
+2026-12-04,SEI,sei-network,DDmcCBHifTbmcZRv2GVkKQsEAq3BbVTHR9vCFrouRRkL,Sei,lookalike,2025-11-14T05:04:54Z,telegram;website;x,sei.io,seinetwork,seinetwork,false
+2026-12-04,SEI,sei-network,Dy6bp6tLeSbtZLK8ZgVk7FtQ5B1AR85GRJC8my2Hpump,Sei network,ticker_share,2026-10-17T10:05:27Z,x,,seinetwork,,false
+2026-12-04,SEI,sei-network,F3PKwoccVQ9R7Va6VZV7BJwpndBAaEpRZWfwtsPppump,Sei,lookalike,2026-10-15T03:24:55Z,x,,seinetwork,,false
+2026-12-04,SEI,sei-network,FEzujwygmsM8Y3ze2Xh8uGko668GbYR8rK4EV2Hbm7YR,Sei,lookalike,2026-10-22T07:52:32Z,telegram;website;x,sei.io,seinetwork,seinetwork,false
+2026-12-04,SEI,sei-network,Fb81DP5wSsNALT9uh7mbGdgK3gp4mK2XWjsF5Hgwpump,SEI on Solana,ticker_share,2026-11-01T08:06:24Z,website;x,sei.io,seinetwork,,false
+2026-12-04,SEI,sei-network,GF2Exbq4oA9prPftqQsxUn7KE1nCVz73Txo3aaj9xPN5,Sei Token,lookalike,2026-01-20T13:13:02Z,telegram;website;x,sei.io,seinetwork,seinetwork,false
+2026-12-04,SEI,sei-network,XcZXB6oBMjcZsofWqEMfawcW5DmNfZrqHmWUe5U1Pno,Sei,lookalike,2025-11-14T04:17:24Z,telegram;website;x,sei.io,seinetwork,seinetwork,false
+2026-12-04,SI,super-inu-2,4woPaAMaiGrV1y9LKe79x5YanpVR2HMwzKXQhCVa52BS,Singularity Inu,ticker_share,2026-12-03T22:54:35Z,website,stonkfun.xyz,,,false
+2026-12-04,SI,super-inu-2,8kR8gMU9W9u5GWwkL5KvQx5hNdQJQzQf3DygfvGX1hC2,Stupid Inu,ticker_share,2026-12-01T15:06:47Z,website,stonkfun.xyz,,,false
+2026-12-04,SI,super-inu-2,9LZxusk7LsV24riGQzNNVr7iAtkA2C2zDW8vcJD5e4R8,Stupid Inu,ticker_share,2026-12-01T20:16:41Z,website,stonkfun.xyz,,,false
+2026-12-04,SI,super-inu-2,B8SZjT74aNJ8PKigUzMv9YAGc9NoEAWfKRYbVDBQEvRW,Space Inu,ticker_share,2026-12-01T20:58:26Z,website,stonkfun.xyz,,,false
+2026-12-04,SI,super-inu-2,BZjJVyqRF7nygKLEs65MsQ7FMz5jGF4gSUY34A5pump,Super Inu,lookalike,2026-12-02T21:24:32Z,website,stonkfun.xyz,,,false
+2026-12-04,SI,super-inu-2,CNfYLvSdLL9JSac3euv7RGJfopWqzExVmnRJSqJkYBHT,Stonk Inu,ticker_share,2026-12-01T15:04:34Z,website,stonkfun.xyz,,,false
+2026-12-04,SI,super-inu-2,CXX735A8a73x6hTQELrxWpGrxSUcpaxgQdEXqCfPY9rw,Stupid Inu,ticker_share,2026-12-01T15:58:40Z,website,stonkfun.xyz,,,false
+2026-12-04,SI,super-inu-2,E4f5nhzp8FP8XF24mB16x71gRsytmXLK3QTDtN3FbCH,Stupid Inu,ticker_share,2026-12-01T20:18:19Z,website,stonkfun.xyz,,,false
+2026-12-04,SI,super-inu-2,EbTMVzDtXhtqxEaw4aJ1DdZhYq4ZpNuFDEvEEmJpgVN3,Stupid Inu,ticker_share,2026-12-02T20:44:53Z,website,stonkfun.xyz,,,false
+2026-12-04,SI,super-inu-2,GVsMSAmbg9Rii43sjLZoxeosPe8nCHjZseMfL4hQjzp9,Stupid Inu,ticker_share,2026-12-02T20:44:07Z,website,stonkfun.xyz,,,false
+2026-12-04,STONK,stonk-3,29wVoACa7VCsBBrhhB11BUuYiTe6Eb4HbzwTwqYRVfhz,Super Thick Oversized Natural Knockers,ticker_share,2026-12-01T21:32:55Z,website,stonkfun.xyz,,,false
+2026-12-04,STONK,stonk-3,367vunTZBux9UWLszoY9LUFKPBKgXmT1oMjiEjivRH1P,Super Thick Oversized Natural Knockers,ticker_share,2026-12-01T21:34:08Z,website,stonkfun.xyz,,,false
+2026-12-04,STONK,stonk-3,6mNyiGNer9sdgCcdpMQFb3DtFVqdu1KptufwSwetN4AL,STONK,lookalike,2026-09-08T15:18:07Z,website,stonkfun.xyz,,,false
+2026-12-04,STONK,stonk-3,ARj5E2kv47fTTkPXFdrDgQoSQQmBNXsDz4X1SMsfqAU7,STONK,lookalike,2026-12-02T09:56:14Z,website;x,stonkfun.xyz,launchonsf,,false
+2026-12-04,STONK,stonk-3,DqKybbcaCaB5YR9kBmWKnMA6FaLUHzHpJdmXaL1YUiV8,Super Thick Oversized Natural Knockers,ticker_share,2026-12-01T21:33:22Z,website,stonkfun.xyz,,,false
+2026-12-04,STONK,stonk-3,FcQu1YBems7oVFKk93Wa3zqT2gCmPCcmQMy5odqJ742H,STONK,lookalike,2026-12-01T03:44:55Z,telegram;website;x,stonkfun.xyz,launchonsf,stonkfunxyz,false
+2026-12-04,STONK,stonk-3,M2XT2vnhTjUMctrwHRKxysper6He47gbpWo8sfEadHZ,STONK,lookalike,2026-12-02T21:06:40Z,telegram;website,stonkfun.xyz,,stonkfunxyz,false
+2026-12-04,TAC,tacit-token,B9KuZhLi1EMTYoqJ8VKrKn2wW4ZxLH8Qdcgn71hSVAKm,The Cult of TAC,ticker_share,2026-12-02T19:01:31Z,website,tacit.finance,,,false
+2026-12-04,TAO,bittensor,2M4zQ18aUmZfdKCsT4MvWFkQsFN97J8HoJcEWLHN6GSX,Bittensor,lookalike,2026-04-18T09:57:36Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,34mkPqoF1Jsi8Quuz9EzUXtqFDtHsfKHy1biYbyRaxL9,Bittensor,lookalike,2026-04-10T12:28:00Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,4XVPzfRxjTpT9mFUtN9uDdcgdmjrUsZwVzffC4gmnXLx,Bittensor,lookalike,2026-04-03T13:55:31Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,57C8YFMzRFKMJSKStYSFDhNF9jVgdavpHZyRMsBiWdhi,Bittensor,lookalike,2026-03-24T08:45:32Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,6BvqzG2qo6oJEb28gmCHK8v1Hhc7reR7cWywfa7EUbLN,Bittensor,lookalike,2026-05-05T16:37:11Z,website,bittensor.com,,,false
+2026-12-04,TAO,bittensor,6wWsNyGg5mA8SfZ5QycxUDTry4TaUseqQHW1gb4u9V2c,Bittensor,lookalike,2026-04-04T17:13:58Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,7ddT8QQMh3KXWZqqaCe2ustEw7f299UwUJeU4AFYLpMp,TAO,lookalike,2026-03-16T02:19:37Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,8TALwM6HgYXHLXcYpU5fgDVk6C3TTMqSZTWiWgZLRw42,Bittensor,lookalike,2026-03-29T11:38:47Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,9qoE3evFmCWF9cUhCSZ3FSQAwbWW9KVwyZqC8Ra5XT7V,TAO,lookalike,2026-09-06T16:12:19Z,website,bittensor.com,,,false
+2026-12-04,TAO,bittensor,AcAmkPV1piWjt4MQZGLUSZ8eyfngcUjpMEbGXe4k2zMr,TAO,lookalike,2026-06-18T10:48:00Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,AmtVvhEvGQfZQDek8G3km9pnMHJxic8ngTFrx9Ct2Fy3,Bittensor,lookalike,2025-10-31T20:42:39Z,telegram;website;x,bittensor.com,opentensor,taobittensor,false
+2026-12-04,TAO,bittensor,CYjwXHjBpYU34yD7LSyAcYLdRpypWTHyBUKE6kxUvoLm,TAO,lookalike,2026-07-11T14:13:10Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,CrmAMSdwSKS7aiTmdJvsdQ84TDPTJ2vy7N9j51wai7Pg,Bittensor,lookalike,2026-04-29T10:19:50Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,EAKMCR9XZPungShzyhHWcdANbN2Z8YSdB6F2XK8P6Aq9,Bittensor,lookalike,2026-03-26T11:26:01Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,GNSm3z7fc5BQKc14ghmxjES4QoDKAXqJfAQkymVhQADS,TAO,lookalike,2026-07-29T16:10:03Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,GqGN1JuFboAPXFNV1aiQvpGcXELkgmHABUnmjMSj2zeG,Bittensor,lookalike,2026-03-30T09:10:00Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,TaoJ9yZUozEjBYfhGNwQGspVeXP4JqoPhu4K4gLGj1C,TAO,lookalike,2026-05-04T08:17:06Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,Zj5CxKgL9LZnJnPdJA2W2QgiUbaAaagSdCFnvYAX3Cv,Bittensor,lookalike,2026-03-25T09:47:36Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,taoPSCCXDMV7PGu1XSSDizRNCyxHS2RENcgvGTTkoA3,TAO,lookalike,2026-02-26T22:06:29Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,taomNt9kTKvNgbGnj6tizqUSCTyJAzbUp4FGrzr7oe1,TAO,lookalike,2026-01-18T19:03:49Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TAO,bittensor,tazPLkaAUWZqvQp31abQ1LQiKk5zPGSC4XAaJ8MuWj6,TAO,lookalike,2026-03-24T11:54:13Z,website;x,bittensor.com,opentensor,,false
+2026-12-04,TROLL,troll-2,4Xvmb5fiywei34cCHQ89BQn9Wv6wDygyJ8M8Ffjkpump,TROLL,lookalike,2026-11-29T09:45:09Z,telegram,,,trollsolog,false
+2026-12-04,TROLL,troll-2,6U27aNv2ULmm3D3KnLExGQKZhMNctNP65NY8stKppump,TROLL,lookalike,2026-12-02T23:52:30Z,telegram,,,trollsolog,false
+2026-12-04,TROLL,troll-2,CywvpoGG6oKw2qeboDjF3agKCpRD6BMBmPVe6VbBpump,TROLL,lookalike,2026-11-28T23:45:35Z,x,,troll_,,false
+2026-12-04,TRUMP,official-trump,21WLK7SEKEmq2Z9vhBTZeNbSVaFoLgPtPgUebPRiAwpd,Donald Trump,ticker_share,2026-12-03T16:00:31Z,x,,realdonaldtrump,,false
+2026-12-04,TRUMP,official-trump,25Tx1wthhFHuh4V5BvGT5oD1mNFuYrijBHGmMau4pump,OFFICIAL TRUMP,lookalike,2026-12-02T23:54:50Z,website,gettrumpmemes.com,,,false
+2026-12-04,TRUMP,official-trump,BkJ1NJTX3XW4nRVP2f9z52y3H6tStq5ioH1cuNzopump,TRUMP,lookalike,2026-12-01T07:24:04Z,x,,realdonaldtrump,,false
+2026-12-04,WLFI,world-liberty-financial,2vTh6rDTbhhtnTYpzXUzwb6AWApTbKrrbJff19Hb81hp,WLFI,lookalike,2026-12-01T15:40:04Z,x,,worldlibertyfi,,false
+2026-12-04,WLFI,world-liberty-financial,42iMU7iiWGzXHXiAYwG9awbnn6gVzqUEH2TgGinsBuVy,WLFI,lookalike,2025-05-22T11:21:41Z,telegram;x,,worldlibertyfi,defiant1s,false
+2026-12-04,WLFI,world-liberty-financial,4XaKrYJkeR7T5RupRgHEDxcMsT6QJQemCD3GnPA3pump,wlfi,lookalike,2025-06-04T20:59:03Z,x,,worldlibertyfi,,false
+2026-12-04,WLFI,world-liberty-financial,6VtAozdcJDyMgXGUXhmdgZ91GdTesob6wcVtNsp4euEJ,WLFI,lookalike,2026-06-15T19:41:21Z,website;x,worldlibertyfinancial.com,worldlibertyfi,,false
+2026-12-04,WLFI,world-liberty-financial,AjRoMtBKeZQhnnmWfduTAkgnvcsBn7vFEpGXvQ9Cpump,WLFI is under attack,ticker_share,2026-11-28T17:27:11Z,telegram;website;x,worldlibertyfinancial.com,worldlibertyfi,defiant1s,false
+2026-12-04,WLFI,world-liberty-financial,Cq16t8jRSxtQDcPyANothLYemBDkN6SVKjqSDZ99pump,World Liberty Financial,lookalike,2024-10-15T23:15:29Z,telegram;x,,worldlibertyfi,defiant1s,false
+2026-12-04,WLFI,world-liberty-financial,DtjeNYASwiSJbAF9hyeruZyo7qHwa3dKo6sjH8obEH5G,WLFI,lookalike,2025-05-02T02:48:50Z,telegram;x,,worldlibertyfi,defiant1s,false
+2026-12-04,WLFI,world-liberty-financial,FPgr63NEZsv5aa8Gktv6Ybxj51WdovuZsShXXudYqEZF,WLFI,lookalike,2025-05-02T03:09:26Z,telegram;x,,worldlibertyfi,defiant1s,false
+2026-12-04,XLM,stellar,2GXBDjvnrp6njUF8vHQNwbyDmnxja9kwdVW95Pi42v8j,XLM,lookalike,2026-03-04T00:50:57Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,2njiuYM25GZ1rZztWr9cxFNDiTGNK2FAuCTQJqLeiwEt,XLM,lookalike,2026-05-31T05:57:15Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,2ydwt98Gwfiachs96UTYVwND7Ez1TtXoaoFDWzhauBZp,XLM,lookalike,2026-03-11T18:17:06Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,3pBm4RHyDnNi8bjCRp2JzUwK1N9hJ1QX9FJpzQQNs3s5,XLM,lookalike,2026-02-21T23:42:48Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,45hC86kE14rUnz73MnXv2VTRB2UFq8tkTLVTzdvLwgbw,Stellar,lookalike,2026-09-05T15:37:45Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,4gxDz1ZjWrzLyG8BndhxpVY9eiDviAkVYuUTXiheNfJE,XLM,lookalike,2026-06-12T08:44:59Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,4vsJ8sRGoZKfnn33GE1nsp7zx561WyBcYrrQNfbpqTxU,Stellar,lookalike,2026-09-11T07:48:59Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,5PKWJcHJe3yuc4Zk9Yoysj4vZtAxCqASWau8izzGUhbK,Stellar,lookalike,2026-11-03T09:34:21Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,5YGSFT3Ve2Xd4JrHkeuqy7mekpttSADn4jKVBptpA7Z7,XLM,lookalike,2026-03-08T00:01:16Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,5mowiDNsJZyuFrKGQjStJnLobMe4H5ERj2DLZ38woFzc,Stellar,lookalike,2025-11-24T23:27:27Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,64HWqpw8TEa2jhissxpX45Sm9sgSQc5QQAMvEN3e5zGS,XLM,lookalike,2026-06-02T08:45:09Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,6LM1WBmYARvsfhCBazEVESNMyHk4vUX7sb7Xme2a6rbu,XLM,lookalike,2026-06-21T10:41:09Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,6T8uDxa4JghfCFMvYqAT8mWEgFqiTe14Yoywgn3TpgAL,XLM,lookalike,2026-06-23T07:26:55Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,6YUZm8Sg8cLpXTd5k3aW5EFDHYAzzfbCgCHyzdEjCdxd,XLM,lookalike,2026-05-29T09:31:50Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,6kqw8auqSzVypfN435YfrC1wVhv2no7tWaGosBmmscy1,XLM,lookalike,2026-06-30T03:47:39Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,75XGvQssDnKPgW9mhWpFYKwEjDcHghQRVN5KFxvksag2,XLM,lookalike,2026-07-16T16:11:55Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,7TenU6TFbDN7FmsYogJ1eRiycB7PRgSenWGUTPZ44T2N,XLM,lookalike,2026-05-31T00:57:37Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,7aX4n6UY4tdwZUF5V9K38QMgLxW8ydgMbsfrxqrWpobx,Stellar,lookalike,2026-10-22T05:42:58Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,8CwnPwCmTTezP7hY7q14RQ3mNiaanV1RhnTCM6igZq54,Stellar,lookalike,2026-09-05T15:55:32Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,8GfnKF6tUNbt81apkAhQNCdPKKgMqUbQZFaDWE6oCfi5,Stellar,lookalike,2026-09-11T07:51:39Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,8UbwknC5oFoe2oj4VqKTmMwWguSXjuhcaYwiuW397tdo,XLM,lookalike,2026-06-03T09:54:00Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,8dKTcLmdaEPA1XApk7czELVEhBSAXig8jzCx48qNZHzu,XLM,lookalike,2026-05-23T07:50:04Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,9Lf1dsdJYJzcKuEA1z1V4MBuMtVSEi7iQj9xW7CFjCa4,Stellar,lookalike,2026-09-05T15:42:41Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,9NV9kb6bB6ETJYwe729Gwf2GvBNhxPn2fNhLb5PRa99n,Stellar,lookalike,2026-08-20T05:00:56Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,9UGM1jzoVQ4fe37v7f2PsfVnssbJT1kbxCCYFt7twEAs,XLM,lookalike,2026-02-18T21:04:12Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,9VXmHPw8rJ2M5qtyVL8fz1coVgefQ7ege8gXp7JepctM,Stellar,lookalike,2026-03-25T10:41:55Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,9WepEnDsDMFjkkb9RkPin67doa1M4JBcSmJAPnesoK4t,XLM,lookalike,2026-05-30T21:22:54Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,9frB9Yw7RC8AJjuuT49hfKJd1Td36AF49iCN42hnV6YY,Stellar,lookalike,2025-11-17T10:54:38Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,9hQj9nbU71yHAK1LmffSCtFMFSgDXmVQqDRnPqXrF35m,XLM,lookalike,2026-02-06T16:27:25Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,AE9JdhZ5LZjMBYgkKfbaogd4Ga8t9nA1m3spRDBDaAii,Stellar,lookalike,2025-11-14T12:28:38Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,Ak5ryUUPoGD9vHoMYfZo2kfq5V3Jjhq7UApmLEdK4mp2,XLM,lookalike,2026-05-31T08:42:19Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,Au8NgZ8Mu1v8TZsVtG2xUeR4VaRpccr3mquxM5sdwmLZ,XLM,lookalike,2026-02-07T11:15:19Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,B1pnzpWPnoYpWrHn9YTxTgmETg6U2PbQk7LNsRj1DowP,XLM,lookalike,2026-05-30T20:21:28Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,B31CvEVBUwunAu9y5XfRDPcY1kUC6DYgoSoBhFTV2puf,Stellar,lookalike,2026-04-10T12:37:21Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,BG2tceGszhYR3ATtcXugA9oEUzmrWcHRS5DQgGxn7kmF,XLM,lookalike,2026-02-04T15:39:35Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,BTsXiTJSNNcsJG47BvrWvkyHFTtSwcsELt36wSvxs8u8,XLM,lookalike,2026-06-06T10:26:00Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,BsK91653XzR6s4RPLqvL1ooG3UvgZxVYwt26bFBRvQVK,XLM,lookalike,2026-07-24T15:47:27Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,BuCvZWAWSyKRsvM1Yr2h2NZdyNSRQkjiKNPnCNyBwR8e,XLM,lookalike,2026-02-15T12:19:08Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,BxqNVREL2T99vYeMFTcuypmrUQpn5wBM374d4aEUkQEQ,Stellar,lookalike,2025-12-05T13:06:04Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,CJAkXdTCTYRLVqRbCxGRRedqXhJG4fa2F8cCAmCFD5P9,XLM,lookalike,2026-05-22T10:13:01Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,CU9BcmdtxJV86hUTDxrAxyiuFf5MM68sD67dwC7KGRTZ,Stellar,lookalike,2025-11-30T12:50:42Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,CWrQ9Gd9KNkyUwUFjg6JxGZtCN1RmEbQNL6Q48EyMULh,XLM,lookalike,2026-04-12T10:51:56Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,CZJb2qRHdCrKEY6Df1aHiBAQSTr8n5V4kL1Gq7AV4X5p,Stellar,lookalike,2026-10-23T15:19:25Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,Cqwk6BXXjMRvcLQNjCv1txg6FnGcUkxgqe8fwvDLrY41,XLM,lookalike,2026-02-10T14:18:11Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,D7sTkwxFkUKe2xB2AHeguWEesTgLFxvEiVMCPHQGBoMk,Stellar,lookalike,2026-10-16T23:10:21Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,DCErxQuCaEkFKSu8y3XJQCPWEcGAcQz9F3sdaqjvZ1ME,XLM,lookalike,2026-02-17T04:53:48Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,DRL821CKHGmgjejcY8cAYFcGpsScMnRgTFsndtJCX6RD,Stellar,lookalike,2025-11-16T12:54:53Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,DcXw7H3bCXh8AXEuQa4yHcgUxdWqCDFtwUrcw8p6MNai,XLM,lookalike,2026-02-05T15:54:16Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,DmSWTxwAyxvuBckeuCGkE1swsvaRgYMP75x2x4gJTcRF,XLM,lookalike,2026-05-31T20:10:58Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,E4rDmTNHJAxAKqeL1PKeJVnFdAX37PBhUN54Wa8vKXJX,XLM,lookalike,2026-05-03T13:09:42Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,E5PP2bGYXSMzh2mTVMGqEymD6vDAKSL5gdx8hJtrQad2,Stellar,lookalike,2026-09-05T16:22:12Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,E96YNfEeaMTP6YV1eu1y2TMr7c7KsrQt735DmgiVJszp,XLM,lookalike,2026-06-01T08:51:21Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,EFvrzh7ZkCEWYP3UccUCnsKhzroZpqfTDVk6AJ8iLX81,XLM,lookalike,2026-05-26T09:52:21Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,EgCp7Mnf4jhZpqjVnvYBFXcKQRkrg3KK7MNWmTXcwecg,Stellar,lookalike,2026-09-23T20:13:23Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,FH1TsX5VapbdeCGetfnewwgeYKS6rNikSDdkC33o1bzm,Stellar,lookalike,2026-10-19T14:34:34Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,FSEhy2hYazmqFbyLxAKH5Bky6XMNcZgoWUTaDRmsvSSE,XLM,lookalike,2026-05-28T10:51:29Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,GVmaxuSwdVoF7nXYTVdPwEmLMu1E1CjZrW81hYhZaEXi,XLM,lookalike,2026-03-16T02:44:47Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,GdePBFFj1TGhbszK5GW8bZEYgxVSKYQbn58AGMn2urw8,XLM,lookalike,2026-02-13T14:32:13Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,GtwtrwqNuRDCwJf6kZTdiTZ5HzfG2X6M5FMpEvsohzPC,Stellar,lookalike,2026-11-06T14:19:18Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,H15Ru6yMWd8gcTqwNH64kKoamYPsrDXjJ79hmXGQ3vqF,Stellar,lookalike,2025-11-13T14:15:34Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,H36LnTQDmxCnrrWW2KWUWvusnTNg3sKD65C4zsdeFVj3,XLM,lookalike,2026-03-06T21:44:13Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,HWynFS1CBe41JrJfYitHHZBHrcWsJzVDv8LHuQtiedxU,XLM,lookalike,2026-05-30T18:07:22Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,XLM6DLy3FqHhux9XGaLjgGFWE6p74pihQZvZe6krTMu,XLM,lookalike,2026-02-24T04:11:36Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,XLMKoqUSMP5BkHpqZimiVcYFoXhFPqZGvHggc7S4PQy,XLM,lookalike,2026-03-11T22:23:57Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,XLMXQoVtPUSKAJZu6Mk5xZ5L5wzx1QiTQqbonvD6qZH,XLM,lookalike,2026-03-21T09:43:52Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,XLMsj3G6APVvgddSVPGti6JRHUHgKWRpeTNSkCoEyHm,XLM,lookalike,2026-02-15T03:50:04Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,XLMzAj9VHLBoQ8KDSXZU8ThWgHc3qKx9mDEZW1RVmHf,Stellar,lookalike,2026-01-13T15:23:46Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,XUxY7M6STjF4WGQ1KBkn2UMeCnJU4Qo3umTB8WJk1AJ,XLM,lookalike,2026-05-03T12:57:37Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,ssMB216LrTdC9GP2TGR4Ckz5LukGMQuyck8cuCTJuVr,XLM,lookalike,2026-07-04T04:45:10Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,vTpg6B9QaUZrWVcFDMhfZxcevNZkA3zPKaYGsALiRyk,XLM,lookalike,2026-05-30T21:53:17Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XLM,stellar,zLMKjvAne52KHqsrVwone2D3Grko72X2M82VmpcVabV,Stellar,lookalike,2026-10-04T03:36:49Z,website;x,stellar.org,stellarorg,,false
+2026-12-04,XMR,monero,2GfCK4XmLGQagQ7iXE6EvHvxUKTQjPtbXFyMu1CsbB6d,Monero,lookalike,2026-01-16T18:08:33Z,x,,monero,,false
+2026-12-04,XMR,monero,2MJ7SNtJiASnxjtLPAWN9xKQuQ5tFU2XtxzpLbdLEHmM,Monero,lookalike,2026-01-15T16:23:57Z,x,,monero,,false
+2026-12-04,XMR,monero,6ZsstXsgEaj534JhaHc1tzVyQXSivQN8CixKeyh6wGmb,Monero,lookalike,2026-01-17T07:03:55Z,x,,monero,,false
+2026-12-04,XMR,monero,8j6AVnNoMGFMET1fAyoNCnJ2JfoPYPzKQt5jj1mj1D59,Monero,lookalike,2025-12-23T20:08:29Z,x,,monero,,false
+2026-12-04,XMR,monero,B14N7cRGcp8Zh53dzPudAnQ8QCiyrM5GqXrfETnWyGe6,MONERO,lookalike,2025-11-05T02:03:15Z,website,getmonero.org,,,false
+2026-12-04,XMR,monero,BKtiGvegHZwg8bNGZrmseEm8u5rsMHejBrts23LySLUg,Monero,lookalike,2026-01-01T17:13:46Z,website;x,getmonero.org,monero,,false
+2026-12-04,XMR,monero,CGXa3TxAMnJACtUPTDRPFXLRk5wwS9H8T1bJQUa886vo,XMR,lookalike,2025-12-31T20:28:26Z,website,getmonero.org,,,false
+2026-12-04,XMR,monero,EPSy6zSWgVsrTDBxGP86z8B6HMZsZEgQzNGv3PJnjLza,Monero,lookalike,2025-12-11T23:54:40Z,x,,monero,,false
+2026-12-04,XTEN,extended-2,2bEv4YNutT11cGS4EkkN2TyiCEC1bNBxC5wr2U2vEjSw,Extended,lookalike,2026-12-03T06:32:09Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,2fQ7TSYQ3HoRzQkyV5yVNQWLjARqtkH5fsqtfFNa6G6m,Extended,lookalike,2026-11-29T22:02:20Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,3MnvpVcush15XgEm3h26TQ3NR6C41ogYpiZF2oyUxmhv,Extended,lookalike,2026-11-10T07:37:57Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,6xZ3zNozJfvkpjmzwyPwekZFbbzsMVxryHhyUevoeJPH,Extended,lookalike,2026-11-29T01:59:07Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,7RFz4Pt6wAhCcKa4KNTGbPLF24BUNSjPyi62DPXHBybp,Extended,lookalike,2026-12-01T11:41:10Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,82B14d4Wt3UpA7nFf5weMcUCNHkwDFt1Dhz1SZS95mYp,Extended,lookalike,2026-12-01T10:03:58Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,9PapRL1cYoQ2bjAb6o3f2vbPz3euriyTE715Q3ycw5Ui,Extended,lookalike,2026-11-11T01:43:19Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,BwLmNng2JLWaVAsHXHfVTmdDBo9VuNVrDTJUReoCzanW,Extended,lookalike,2026-11-30T22:44:30Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,DKsHj3a4sJW6TLXugtf5YvMY7REg5tx3QkL5TEWTpump,Extended,lookalike,2026-11-27T21:00:16Z,website;x,extended.exchange,extendedapp,,false
+2026-12-04,XTEN,extended-2,DMvcPrWsThg3eyM96jEFTqFYrVSEV7jVzU5HEggRdTzP,Extended,lookalike,2026-11-09T04:16:13Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,DX2BmBMuctUyq5Ry8MBJoMCuGBnaeQ3imtVE88f79nKj,Extended,lookalike,2026-12-01T07:57:24Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,FfumghS2JKJnV6oMuSPjGFTpmc4iGm3TjUt1LdVTP7jS,Extended,lookalike,2026-12-02T14:35:48Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,GKnFGMpMnNvAaKgEa9Es2Dgc5aStGKBo2FxWAADPshit,Extended,lookalike,2026-11-30T14:33:13Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,GwTzUcDAV9DURpcsjZWdu1MX1Aa6PgqgJ53pLUfBpPhT,Extended,lookalike,2026-11-30T23:31:31Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,HyCMAjsQSt256Fzdu7GnNR1gw3576WqpvwAKLowTD45S,Extended,lookalike,2026-12-02T23:52:09Z,x,,extendedapp,,false
+2026-12-04,XTEN,extended-2,eAdyDV5LrzcUwMvoURUH1Gbc7uHHwRQ4yVvfLs7dDA9,Extended,lookalike,2026-12-02T04:57:56Z,x,,extendedapp,,false
+2026-12-04,ZEC,zcash;omnibridge-bridged-zcash-solana,DABX6Bx9SYADP1D1T8u1sgeDxR2M1sioeUhQSzXUpump,Zerocash,ticker_share,2026-10-13T18:25:20Z,x,,zcash,,false
+2026-12-04,ZRO,layerzero,2NAsSYjB6X9BjKx5yvomG3UhZNa9NFshZh1r3ZDwpump,LayerZero,lookalike,2026-11-28T16:39:29Z,website;x,layerzero.network,layerzero_core,,false
+2026-12-04,ZRO,layerzero,2ibgGG9hbgGcF96892ptEEdjNKN8bJkg8r4hyBGbpump,LayerZero,lookalike,2026-11-28T16:50:53Z,website;x,layerzero.network,layerzero_core,,false
+2026-12-04,ZRO,layerzero,6HMQ5fdP3nd6BUCsAKyh53UyCaV86regQmcqNCVKAWy,LayerZero,lookalike,2026-11-28T23:56:31Z,website;x,layerzero.network,layerzero_core,,false
+2026-12-04,ZRO,layerzero,8Y5HMzXSum15EePqfQ2xaHsQo24qWWP4v2gG2A6nxWBT,LayerZero,lookalike,2026-03-16T18:53:33Z,x,,layerzero_core,,false
+2026-12-04,ZRO,layerzero,8yzVfVr5Noj9br1xX6EpV8cxjF5bVSPCDZDrWxKrpump,LayerZero,lookalike,2026-11-28T17:01:42Z,website;x,layerzero.network,layerzero_core,,false
+2026-12-04,ZRO,layerzero,H9nV2nUeE71ohwgkyNZb2N84rnAZrN4xB1cNFXeXpump,LayerZero,lookalike,2026-11-28T16:56:38Z,website;x,layerzero.network,layerzero_core,,false
+2026-12-04,mihao,ni-hao-cat-2,1ih22JjqynnfeGhshRevqRkYKdM462oeKFBmsRb8a92,ni hao cat,lookalike,2026-11-27T06:16:22Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,2NrKroTV5nJND86iWer8ojfJniUMvAAvPNaYo6Dwdnrk,ni hao cat,lookalike,2026-11-27T07:19:22Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,2xmxAzZUR2ctaFcKN2ntGXzUVLPGVkmEgKJ3YvVjNHrt,ni hao cat,lookalike,2026-11-26T21:01:01Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,3BfLKRdJv24o8F1fiGq3Na2LViyvSFAYhuJ4QgVD7wVo,ni hao cat,lookalike,2026-11-25T18:44:42Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,3X6DF2YukhH1bPkUBxtzq5qHGtWhdjra8UuDs3jGR48k,ni hao cat,lookalike,2026-11-26T10:36:16Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,3YPiH5hqEQbkBDY9iTkH6gHAdUBC1fmXBryf9cfg5wp3,ni hao cat,lookalike,2026-12-01T13:24:39Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,4L8YnV2zCzfoWc8HppxspzHvwShpuCCxdkXo7BBrHby9,ni hao cat,lookalike,2026-12-01T13:37:24Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,4dBKshQC4v2n9vBUyzSQ67Bv6FCxGndWVFvCwycNZjsX,ni hao cat,lookalike,2026-11-27T07:35:33Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,55EZD4JXCUXnaB7xj2xEwXcmpoCV3VAwKD8h2a1Kpump,ni hao cat,lookalike,2026-12-02T15:24:48Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,578zmVQ4QDcycb3BhAwhY3kaCRBPS2aZuAXVLziLa2bg,ni hao cat,lookalike,2026-11-26T22:57:52Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,5JdVAC8M2PAeqwe95qzynxmZBc4aj3WVTcN8re4Npump,ni hao cat,lookalike,2026-11-27T10:47:55Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,5usGhawp6NzF3et4cQpafNdD9x7oYicgLcJoTmFZpump,ni hao cat,lookalike,2026-12-01T18:27:46Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,5vqsD4vuTYFLRTbP7xxNQWQUc2LQ5fPRFsaDeRREpump,ni hao cat,lookalike,2026-11-27T10:49:06Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,6FkuMqxV3VkdLYekWgYjncQd86mx4bRZqdGYip3rJEyn,ni hao cat,lookalike,2026-11-27T19:42:41Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,6HVG4yLo8ep2YXpJPMkwhEaouvuWsG875Nwpoeempump,ni hao cat,lookalike,2026-11-26T12:08:28Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,6MC2m5kzkfdxYGTXhBxen9imv1r9GzuqdSx3NwN4UoZB,ni hao cat,lookalike,2026-11-25T19:42:18Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,6c9RPWqnm45wpgW2AhYWxsWazhMDKR4JxLmCGa1pbNKo,ni hao cat,lookalike,2026-11-27T19:27:47Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,6kjkZXnvjzw5x6n2MuVEVcWkiLz6Djz5J7Qs9Mqn57yL,ni hao cat,lookalike,2026-11-28T00:13:31Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,6pXp9hMVkTvVqVVUrgtppHLCKFuT9L1VJPCrdLyuoJrv,ni hao cat,lookalike,2026-12-03T08:20:30Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,6xJNkQ3kxRxc4Zswj4Q5Y5wbwwR9mqTwGKzPnBitpump,ni hao cat,lookalike,2026-11-28T12:07:36Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,75XfwDPKurmKXviBqK8uy1k7MYVpMtCvGtCYMiXUpump,ni hao cat,lookalike,2026-11-27T00:50:58Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,7CUkJQHn5JVXdAys7kXKykK4pw7YnTVQz6bmu1TSMYmV,ni hao cat,lookalike,2026-11-25T19:13:19Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,7DdoyvbGLLBNPm5sRm7zJgfGgv2wWfsgNBp9wLLMpump,ni hao cat,lookalike,2026-11-27T15:16:52Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,7KYDKTo5qtZ2dZLNSPPqD6i8taKjiWRkDaysN4GVnnU1,ni hao cat,lookalike,2026-11-26T23:07:40Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,7c7AMw2UFFE9KiFvSwE9MX97X8EUJkmwdwtVkLipump,ni hao cat,lookalike,2026-11-14T19:03:25Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,7oneo269fQmeQGkNRCtE7SZLjBoWAUnbopxrCgmYiRPk,ni hao cat,lookalike,2026-11-26T10:34:01Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,9C3RxTQxBw55mE5Yo7Weo2ohggV4cnpMbMjpmbTSpump,ni hao cat,lookalike,2026-12-01T18:55:32Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,9YBsjdQnPkR2yffED7GggYhnG7F2HvQGdn7hEd12Fhsy,ni hao cat,lookalike,2026-11-28T00:15:16Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,9wKmSmQ1g3dFcVsNF6nnRRDQoaEPkF9nHnxZyyMaKMaP,ni hao cat,lookalike,2026-11-27T06:22:31Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,9xFW7upHuz6UmZUYTm1NWyoXGwYS5f1m2Eq4rJjW8VtP,ni hao cat,lookalike,2026-11-26T10:28:18Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,AKCxmK64oCVc8dcFgRT1dHhPdJ6ZCp8AduQRSZWdpump,ni hao cat,lookalike,2026-11-27T11:22:08Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,AZegohWsfnsZE5LWBZL4PFJHy33DFKZSCuPNNk8Ppump,ni hao cat,lookalike,2026-11-26T21:12:39Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,AsYjPREKxLJEXkTNL2wfo5LpdrXxfNQh5i4ETMsRnhz,ni hao cat,lookalike,2026-11-26T01:56:28Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,AtCQgbWiUW75Jt2PACyxKfBw4gNdtMLZSSToynRURdbL,ni hao cat,lookalike,2026-11-26T21:46:43Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,AzcJFeTJWoj6kp8UTyaVoDqyaq5J7MMcTi4o8rCw5cNj,ni hao cat,lookalike,2026-11-27T07:05:55Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,B1UVKCj379obEuLzXqMaBqqpxX3AET59NVFFJRvtpfS9,ni hao cat,lookalike,2026-11-26T23:13:16Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,BEhvaWXaVQhwzVV382P6pCYY6rUDE869r4A7aWSypump,ni hao cat,lookalike,2026-12-02T17:45:40Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,BXwZW4RRjMAo9YUg8xTnjt9fQVCWydfdQVvzAHvPcF9e,ni hao cat,lookalike,2026-11-27T19:32:36Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,BeV9uDihpVbsPoHWB3gPCfGGyotx5F4vS3653sZmG9kg,ni hao cat,lookalike,2026-11-27T19:58:48Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,C2DCLDarfkobyNuB7FxmCgTUzWeYbbzGQgN4eEPJpump,ni hao cat,lookalike,2026-12-01T21:03:26Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,CD1TBQDmaEBQaccGFeHGDVk5iX8PNW2TTSG1ZZhpzxJm,ni hao cat,lookalike,2026-11-27T17:39:56Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,CPvi6RuChBetM45B1ZLHvg2uAWpP9nQEFtu5uaoRpump,ni hao cat,lookalike,2026-11-27T10:52:53Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,CqMC2rCZC4hZ5y5fiHBsTvUxjJeez56ziTYn6JVUQwbd,ni hao cat,lookalike,2026-11-28T05:38:03Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,D1ZTUbH7rBfjWXFo9wPvHWq27EPuh2f9HP18nU9yMSvQ,ni hao cat,lookalike,2026-11-27T06:18:48Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,D3FoXkVMNMfhhdgynByGt69NxUW6SoAV3kwvUQUHjpYN,ni hao cat,lookalike,2026-11-28T00:23:51Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,DByfNA7S6TK7MxRTXLau9F7BjYrPv69VdEDCydQapump,ni hao cat,lookalike,2026-12-01T18:09:51Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,DGiFp7HoHFxUWAFGfcSFRwhyAk3VrEegoY8pDHaBds1i,ni hao cat,lookalike,2026-11-25T19:27:43Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,DVFb5oCgY4RiEBzhtRa8ry3WeaPeU6zEC9w5s6Tspump,ni hao cat,lookalike,2026-11-17T22:13:17Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,Dv8HNFS2P31KG3po9FuHbZaBm2PJePwErcVYkGE4pump,ni hao cat,lookalike,2026-11-16T09:04:00Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,DzEun2xJtV9mcdJPMWQNYY41AT4txbQP23FX8nb9umwC,ni hao cat,lookalike,2026-11-27T16:13:48Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,E3pTtuSe1se7uUAhJNyDRjrM9YbGJux6f7KPryj1ayDo,ni hao cat,lookalike,2026-11-18T13:16:02Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,EF9ggnBdUeSFEvxPA5xDEJ13QmW7tevhR5DSv1EKpump,ni hao cat,lookalike,2026-11-30T02:28:31Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,EZV1e37RHfxooo4uPKHSGGdo69cTs6o6kqSxRX4dpump,ni hao cat,lookalike,2026-12-01T16:20:14Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,EhabmNrrLYHz27qXbtXLDHAx46KXKw8DdyU84RLLtTJx,ni hao cat,lookalike,2026-12-03T08:18:39Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,F9LAs1Emxg3qtHBKZsWpvfwbwyk5JSDMncVDQo1gYT17,ni hao cat,lookalike,2026-11-27T19:23:54Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,FJUAvqk9mDxKmNcPAgHzaZ8qyDWQTawphM4Hxe1hf4mB,ni hao cat,lookalike,2026-11-27T07:58:11Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,FLDEWdMgUNpVzY4ZkbumbTeRhSaXsqADPpjf2j1SHt7k,ni hao cat,lookalike,2026-11-27T21:14:58Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,FbyMbBJU9Bg7iuGw1USFG5DrwR896NizbX9mfvUCrRTM,ni hao cat,lookalike,2026-11-27T17:40:39Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,Fjzdk5q4iR5UxVWkfRwZNqULM7DtpVzAdavfcXzWnuia,ni hao cat,lookalike,2026-12-01T13:27:00Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,FoyKqgFzMgosgi9kREKvUPik8pBfdqitMvvsw9f8aup2,ni hao cat,lookalike,2026-11-28T21:52:42Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,FuUeebrXKtX2dpnN9KMfcf1def7QaTi2tCMmMigGD9Sk,ni hao cat,lookalike,2026-11-25T17:19:03Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,GPf4HKrFr5Q7JxG1YXDWdwinzMSRib9xyZXJocZMvx6T,ni hao cat,lookalike,2026-11-17T11:49:47Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,GRNefpknywG7tRKMR26dVQcuefKSRU2dtCH4gsC1hmUq,ni hao cat,lookalike,2026-11-27T07:53:24Z,website;x,mihao.fun,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,GYBBxvKgYDbh5iN3mr1cFc7ffVSyyqZCgGH8QKgZpump,ni hao cat,lookalike,2026-12-01T17:24:05Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,GjyU8SY3TjHBjVwysiY2p7LzpZEA3LGDwcy2f3iSrNua,ni hao cat,lookalike,2026-11-28T00:18:12Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,HCNeqqkZBifNWw3phqHMYcEPHte1BwbX8DmQv8Djpump,ni hao cat,lookalike,2026-12-01T18:57:53Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,HNpsANoAVEFnP2Z13JtyihT1DD3VdBR9juwwEVv5G7L1,ni hao cat,lookalike,2026-11-28T00:17:00Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,HmpBJMhMP7G5AWewpXQEqij5eGduJXiGS1fG69ftpump,ni hao cat,lookalike,2026-11-27T10:11:03Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,HmtrSw6c4QmCNJDb9HCuXg6ZByPaPtQ3gsJ66SESSaeP,ni hao cat,lookalike,2026-11-27T19:33:21Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,HsegddwjCpKdPuNDCzGJ4P85Zaj6mUqpQuECNpmAHMgv,ni hao cat,lookalike,2026-11-28T00:20:47Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,LwCzs2FkCG2mpCSb75NeRLVASsHzHgBnuU7yma7pump,ni hao cat alice huang,ticker_share,2026-12-01T21:25:19Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,NfbENnurN7pJfH2j47qwK7tPGveGjhEP2oMyatLqEtL,ni hao cat,lookalike,2026-11-27T06:47:51Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,rxGZpC4wza7bFjbudLwAgFuGfbzWL4EXMYC7vzSS2To,ni hao cat,lookalike,2026-12-02T18:22:09Z,x,,iamnihaocat,,false
+2026-12-04,mihao,ni-hao-cat-2,zq8e6anAzYFSeEE8S6jGHBckzgDCjFVYvwzu4tepump,ni hao bat,ticker_share,2026-11-28T03:00:51Z,x,,iamnihaocat,,false

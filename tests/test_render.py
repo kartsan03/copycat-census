@@ -46,6 +46,26 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn('no trade in 24 h', kpi([], {}, name='XLM', outcome=outcome))
         self.assertNotIn('no trade in 24 h', kpi([], {}, outcome={'quiet_usd': None, 'usd_kept': 10.0}))
 
+    def test_home_leads_with_copies_that_list_the_coins_links_and_offers_the_list(self):
+        rows = [{'mint': 'A', 'classification': 'copy', 'tier': 'lookalike', 'coin_link_match': ['website']},
+                {'mint': 'B', 'classification': 'copy', 'tier': 'lookalike', 'coin_link_match': []},
+                {'mint': 'C', 'classification': 'copy', 'tier': 'lookalike', 'coin_link_match': None}]
+        tiers = {'lookalike': {'copies': 3, 'measured_copies': 0, 'stuck_buyer_usd': None}, 'ticker_share': {'copies': 0}}
+        snapshot = {'anchors': [{'symbol': 'XLM', 'coin_ids': ['stellar'], 'official_mints': [], 'unlisted_coin_ids': [],
+                                 'search_status': 'complete', 'search_pages': 1, 'summary': {'tiers': tiers},
+                                 'candidates': rows}], 'repeat_creators': []}
+        home = kpi(snapshot['anchors'], snapshot, link_list=True)
+        primary = home.split('class="pri">')[1].split('</div>')[0]
+        self.assertEqual(primary, '1')
+        self.assertIn('of 2 Solana lookalikes read list the real coin’s own website, X account or Telegram', home)
+        self.assertIn('href="data/coin_links.csv" download', home)
+        self.assertIn('lookalikes of 1 coins CoinGecko lists with no Solana token', home)
+        self.assertNotIn('coin_links.csv', kpi(snapshot['anchors'], snapshot))
+        # Before any token info is read, the home page still leads with claim H1.
+        for row in rows:
+            row['coin_link_match'] = None
+        self.assertIn('Solana lookalikes of 1 coins CoinGecko lists with no Solana token</div>', kpi(snapshot['anchors'], snapshot))
+
     def test_no_sells_field_and_text(self):
         snapshot = demo_snapshot()
         self.assertTrue(snapshot['anchors'][0]['candidates'][0]['metrics']['no_sells_seen_48h'])
@@ -84,9 +104,15 @@ class RenderTests(unittest.TestCase):
             render(snapshot, out, derived)
             self.assertEqual((out / 'data/copies.csv').read_text(), (derived / 'copies.csv').read_text())
             self.assertIn('href="data/copies.csv" download', (out / 'method.html').read_text())
+            self.assertFalse((out / 'data/coin_links.csv').exists())
+            (derived / 'coin_links.csv').write_text('snapshot_date,mint\n')
+            (derived / 'coin_links.json').write_text('{}\n')
+            render(snapshot, out, derived)
+            self.assertIn('href="data/coin_links.csv" download', (out / 'method.html').read_text())
             (derived / 'copies.csv').write_text('snapshot_date,mint\n1999-01-01,M1\n')
             render(snapshot, out, derived)
             self.assertFalse((out / 'data/copies.csv').exists())
+            self.assertFalse((out / 'data/coin_links.csv').exists())
             self.assertNotIn('Open data', (out / 'method.html').read_text())
 
     def test_mint_facts_reach_the_copy_table_and_name_flags(self):

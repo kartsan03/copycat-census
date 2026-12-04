@@ -289,10 +289,13 @@ def parse_token_info(response, mint):
     if not isinstance(attr, dict) or attr.get('address') != mint:
         return None
     websites = attr.get('websites') if isinstance(attr.get('websites'), list) else []
+    score = attr.get('gt_score')
     return {'status': 'available', 'coin_id': attr.get('coingecko_coin_id'), 'source': 'info',
             'websites': [url for url in websites if isinstance(url, str) and url],
             'twitter_handle': attr.get('twitter_handle') or None,
-            'telegram_handle': attr.get('telegram_handle') or None}
+            'telegram_handle': attr.get('telegram_handle') or None,
+            # GeckoTerminal score on the day the info was read; megafilter's good_gt_score check keeps 75 and up.
+            'gt_score': float(score) if isinstance(score, (int, float)) and not isinstance(score, bool) else None}
 
 
 def fetch_token_info(client, mint):

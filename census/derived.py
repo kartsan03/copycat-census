@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
 
-from .classify import normalize
+from .classify import coin_link_values, normalize
 from .common import write_json
 from .labels import evaluate, read_pairs
 from .metrics import dollars, money
@@ -15,7 +15,7 @@ from .metrics import dollars, money
 TIERS = ('lookalike', 'ticker_share')
 COPY_FIELDS = ['snapshot_date', 'anchor', 'anchor_listed_on_coingecko', 'anchor_has_listed_solana_mint', 'mint', 'token_name',
                'tier', 'launch_time', 'first_seen_at', 'returned_today', 'launchpad', 'token_program', 'transfer_fee_bps', 'permanent_delegate',
-               'coin_link_match', 'volume_24h_usd',
+               'coin_link_match', 'good_gt_score', 'volume_24h_usd',
                'creator', 'creator_method', 'launched_via',
                'creation_signature', 'creator_high_volume', 'launched_via_high_volume', 'coverage',
                'buyers', 'buys', 'sells', 'stuck_buyers', 'stuck_buyer_usd', 'stuck_launch_second_buyers',
@@ -24,6 +24,9 @@ ANCHOR_FIELDS = ['symbol', 'name', 'listed_on_coingecko', 'has_listed_solana_min
                  'search_status', 'search_pages', 'trend_t0', 'trend_status'] + [
     tier + '_' + field for tier in TIERS
     for field in ('before_per_day', 'after_per_day', 'after_hours_observed', 'before_hours_watched')]
+LINK_LIST_FIELDS = ['snapshot_date', 'anchor', 'coingecko_ids', 'mint', 'token_name', 'tier', 'launch_time', 'matched',
+                    'website', 'x', 'telegram', 'good_gt_score']
+GOOD_GT_SCORE = 75
 UNOBSERVED = {'', 'not_fetched', 'missing_launch', 'trades_unavailable', 'window_open',
               'window_not_started', 'unavailable', 'no_trades_seen', 'invalid_trades',
               'repeated_cursor', 'incomplete'}
@@ -61,6 +64,12 @@ def solana_listing(anchor):
     if 'official_mints' not in anchor or anchor.get('unlisted_coin_ids'):
         return None
     return bool(anchor['official_mints'])
+
+
+def good_score(token_info):
+    """True when the GT Score read with the token info reaches 75 (megafilter's good_gt_score check); None unknown."""
+    score = (token_info or {}).get('gt_score') if isinstance(token_info, dict) else None
+    return None if score is None else score >= GOOD_GT_SCORE
 
 
 def link_cell(kinds):
@@ -105,11 +114,34 @@ def copy_rows(snapshot):
                          'transfer_fee_bps': (copy.get('mint_facts') or {}).get('transfer_fee_bps'),
                          'permanent_delegate': boolean((copy.get('mint_facts') or {}).get('permanent_delegate')),
                          'coin_link_match': link_cell(copy.get('coin_link_match')),
+                         'good_gt_score': good_score(copy.get('token_info')),
                          'volume_24h_usd': copy.get('volume_24h_usd'),
                          'creator': creator, 'creator_method': copy.get('creator_method', 'unknown'),
                          'launched_via': via, 'creation_signature': copy.get('creation_signature'),
                          'creator_high_volume': boolean(rates.get(creator)),
                          'launched_via_high_volume': boolean(rates.get(via)), **metric_cells(metric)})
+    return sorted(rows, key=lambda row: (row['anchor'], row['mint']))
+
+
+def link_list_rows(snapshot):
+    """Copies whose token info lists the coin's own website, X account or Telegram, with the matched host or handle:
+    a list a wallet or indexer can load. Derived values only."""
+    rows, seen = [], set()
+    for anchor in snapshot['anchors']:
+        links = list((anchor.get('coin_links') or {}).values())
+        for copy in anchor.get('candidates', []):
+            key = (normalize(anchor['symbol']), copy['mint'])
+            if copy['classification'] != 'copy' or key in seen:
+                continue
+            seen.add(key)
+            found = coin_link_values(copy.get('token_info'), links)
+            if not found:
+                continue
+            rows.append({'snapshot_date': snapshot['date'], 'anchor': anchor['symbol'],
+                         'coingecko_ids': ';'.join(anchor.get('coin_ids') or []), 'mint': copy['mint'],
+                         'token_name': copy.get('name'), 'tier': copy.get('tier'), 'launch_time': copy.get('launch_time'),
+                         'matched': ';'.join(sorted(found)), 'website': found.get('website'), 'x': found.get('x'),
+                         'telegram': found.get('telegram'), 'good_gt_score': good_score(copy.get('token_info'))})
     return sorted(rows, key=lambda row: (row['anchor'], row['mint']))
 
 
@@ -250,7 +282,10 @@ def usd_kept_lookalike(copies, anchors=(), pairs=()):
                         'measured': len(amounts), 'total': len(rows),
                         'no_trades_seen': sum(row.get('coverage') == 'no_trades_seen' for row in rows),
                         'launch_second_usd': money(sum(split, Decimal(0))) if split else None,
-                        'split_known': len(split)}
+                        'split_known': len(split),
+                        # Buyers whose first buy came after the launch second; only when every measured copy has the split.
+                        'after_launch_usd': (money(sum(amounts, Decimal(0)) - sum(split, Decimal(0)))
+                                             if amounts and len(split) == len(measured) else None)}
     return result
 
 
@@ -318,7 +353,7 @@ def coverage(copies, anchors=(), pairs=()):
 
 
 def coin_link_copies(copies, anchors=(), pairs=()):
-    """Copies whose CoinGecko token info lists the coin's own website, X account or Telegram as CoinGecko lists them for the coin, per tier. Unknown (blank) when the token info or the coin's links were not read. Also the top three among the fixed big names (labels/fixed_anchors.csv)."""
+    """Copies whose CoinGecko token info lists the coin's own website, X account or Telegram as CoinGecko lists them for the coin, per tier. Unknown (blank) when the token info or the coin's links were not read. Also the top three among the fixed big names (labels/fixed_anchors.csv), and how many of the matched copies had a GT Score of 75 or more (megafilter's good_gt_score check) when their token info was read."""
     fixed = {row['symbol'] for row in anchors if 'fixed' in (row.get('sources') or '').split('; ')}
     result = {}
     for tier in TIERS:
@@ -327,7 +362,9 @@ def coin_link_copies(copies, anchors=(), pairs=()):
         kinds = [set(row['coin_link_match'].split(';')) - {'none'} for row in known]
         matched = Counter(row['anchor'] for row, kind in zip(known, kinds) if kind)
         ranked = sorted(matched.items(), key=lambda item: (-item[1], item[0]))
+        scores = [boolean(row.get('good_gt_score')) for row, kind in zip(known, kinds) if kind]
         result[tier] = {'known': len(known), 'total': len(rows), 'matched': sum(matched.values()),
+                        'gt_known': sum(score is not None for score in scores), 'gt_good': sum(score is True for score in scores),
                         **{kind: sum(kind in found for found in kinds) for kind in ('website', 'x', 'telegram')},
                         'top_anchors': [{'anchor': anchor, 'matched': count} for anchor, count in ranked[:3]],
                         'top_fixed': [{'anchor': anchor, 'matched': count} for anchor, count in ranked if anchor in fixed][:3]}
@@ -357,7 +394,6 @@ HEADLINES = [
     ('H1', other_chain_lookalikes, ('copies.csv', 'anchors.csv')),
     ('H2', repeat_creators, ('copies.csv',)),
     ('H3', high_volume_launchers, ('copies.csv',)),
-    ('H4', trend_bursts, ('anchors.csv',)),
     ('H5', usd_kept_lookalike, ('copies.csv',)),
     ('H6', no_sells_seen, ('copies.csv',)),
     ('H7', tier_precision_recall, ('copies.csv', 'labels/pairs.csv')),
@@ -392,16 +428,6 @@ def claim_text(claim_id, value):
         return (f"{value['wallets']} high-volume launcher wallets; {value['copies']} of {value['total_copies']} copies "
                 f"({percent(value['share'])}) list one in either role.",
                 f"{value['total_copies'] - value['volume_unknown_copies']} of {value['total_copies']} volume statuses known")
-    if claim_id == 'H4':
-        detail = '; '.join(f"{row['anchor']}: {row['before_per_day']:.1f}/day in the {row['before_hours']:.0f} h "
-                           f"before, {row['after_per_day']:.1f}/day in the {row['after_hours_observed']:.0f} h after"
-                           for row in value['anchors'] if row.get('burst'))
-        return (f"{value['bursts']} of {value['measured_anchors']} measured names have more lookalikes per day after "
-                f"t0 than before, counting copies a search saw within 26 h of launch."
-                + (' ' + detail + '.' if detail else ''),
-                f"{value['measured_anchors']} of {value['eligible_anchors']} eligible names have at least "
-                f"{value.get('min_before_hours', MIN_BEFORE_HOURS)} h watched before and "
-                f"{value.get('min_after_hours', MIN_AFTER_HOURS)} h observed after t0")
     if claim_id == 'H5':
         statements, counts = [], []
         for tier in TIERS:
@@ -410,6 +436,8 @@ def claim_text(claim_id, value):
             early = row.get('launch_second_usd')
             if early is not None and row['usd_kept'] is not None:
                 amount += f", of which USD {early:,.2f} by wallets whose first buy came in the launch second"
+                if row.get('after_launch_usd') is not None:
+                    amount += f" and USD {row['after_launch_usd']:,.2f} by wallets that first bought later"
             statements.append(f"{tier}: USD put in by buyers who sold nothing {amount}; {row['no_trades_seen']} had no trades seen")
             counts.append(f"{row['measured']} of {row['total']} {tier} copies measured; "
                           f"launch-second split known for {row.get('split_known', 0)} of them")
@@ -421,7 +449,8 @@ def claim_text(claim_id, value):
     if claim_id == 'H7':
         precisions = '; '.join(f"{tier} precision {percent(value['precision'][tier]['value'])} "
                                f"({value['precision'][tier]['copy']}/{value['precision'][tier]['scored']})" for tier in TIERS)
-        return (f"{precisions}; either-tier recall {percent(value['recall'])} ({value['found']}/{value['labelled_copies']}).",
+        return (f"{precisions}; classification recall among retrieved candidates {percent(value['recall'])} "
+                f"({value['found']}/{value['labelled_copies']}); discovery is bounded by the 10-page search cap.",
                 f"{value['labelled']} scored of {value['total_pairs']} pairs; {value['unsure']} unsure, "
                 f"{value['derivative']} derivative, {value['blank']} blank; {value['absent_pairs']} absent predict negative")
     if claim_id == 'H10':
@@ -448,7 +477,10 @@ def claim_text(claim_id, value):
             big = ', '.join(f"{item['anchor']} ({item['matched']})" for item in row.get('top_fixed', []))
             statements.append(f"{tier}: {row['matched']} of {row['known']} copies whose token info was read list the "
                               f"coin's own website, X account or Telegram (website {row['website']}, X {row['x']}, "
-                              f"Telegram {row['telegram']})" + (f"; top: {top}" if top else '')
+                              f"Telegram {row['telegram']})"
+                              + (f"; {row['gt_good']} of {row['gt_known']} of them with a GT Score read had 75 or more, "
+                                 f"the bar of megafilter's good_gt_score check" if row.get('gt_known') else '')
+                              + (f"; top: {top}" if top else '')
                               + (f"; big coins from other chains: {big}" if big else ''))
         return ('; '.join(statements) + '.',
                 '; '.join(f"{tier}: {value[tier]['known']} of {value[tier]['total']} token info read" for tier in TIERS))
@@ -505,6 +537,10 @@ def main(argv=None):
             snapshot = json.loads(source.read_text(encoding='utf-8'))
             write_csv(args.out / 'copies.csv', COPY_FIELDS, copy_rows(snapshot))
             write_csv(args.out / 'anchors.csv', ANCHOR_FIELDS, anchor_rows(snapshot))
+            listed = link_list_rows(snapshot)
+            write_csv(args.out / 'coin_links.csv', LINK_LIST_FIELDS, listed)
+            write_json(args.out / 'coin_links.json', {'snapshot_date': snapshot['date'], 'fields': LINK_LIST_FIELDS,
+                                                      'rows': listed})
         # Headline values are always computed by reading the CSVs, never snapshot summaries.
         copies = read_csv(args.out / 'copies.csv', COPY_FIELDS)
         anchors = read_csv(args.out / 'anchors.csv', ANCHOR_FIELDS)

@@ -210,7 +210,7 @@ def coin_links_listed(anchors):
 LINK_KINDS = {'website': 'website', 'x': 'X account', 'telegram': 'Telegram'}
 
 
-def kpi(anchors, snapshot, name=None, prefix='', outcome=None):
+def kpi(anchors, snapshot, name=None, prefix='', outcome=None, link_list=False):
     count = total(anchors, 'copies')
     measured = total(anchors, 'measured_copies')
     unknown_scope = bool(anchors) and all(unsearched(anchor) for anchor in anchors)
@@ -227,8 +227,23 @@ def kpi(anchors, snapshot, name=None, prefix='', outcome=None):
                             prefix + 'method.html#windows',
                             'CoinGecko /onchain/networks/solana/tokens/{mint}/trades/range · /tokens/multi')
     flagship = other_chain(anchors) if name is None else []
+    if flagship and total(flagship, 'copies') and listed:
+        # The home page leads with copies that list the real coin's own links (claim H9), then the coins with no Solana
+        # token (claim H1); the list behind the first number is a download.
+        fetch = (' · <a href="data/coin_links.csv" download>list · CSV</a> · <a href="data/coin_links.json" download>JSON</a>'
+                 if link_list else '')
+        return ('<section class="kpi" aria-label="Observed counts"><div><div class="pri">' + quiet(esc(number(listed)))
+                + '</div><div class="scope">' + esc(f'of {number(read)} Solana lookalikes read list the real coin’s own website, X account or Telegram')
+                + '</div><div class="meta source">CoinGecko /onchain/networks/solana/tokens/{mint}/info · /coins/{id}' + fetch
+                + '</div></div><div class="secondaries">'
+                + metric(number(total(flagship, 'copies')), f'lookalikes of {len(flagship)} coins CoinGecko lists with no Solana token',
+                         '#names', 'CoinGecko /coins/list · /onchain/search/pools')
+                + metric(number(count), f'lookalikes of all {len(anchors)} names', '#names', 'CoinGecko /onchain/search/pools')
+                + metric(DASH if unknown_scope else number(len(snapshot.get('repeat_creators', []))), 'repeat creators', prefix + 'creators.html',
+                         'Solana RPC: pump.fun curve account or first fee payer')
+                + usd_metric + '</div></section>')
     if flagship and total(flagship, 'copies'):
-        # The home page leads with the one finding only CoinGecko's listing can show (claim H1).
+        # Before coin links are read, the home page leads with the one finding only CoinGecko's listing can show (claim H1).
         return ('<section class="kpi" aria-label="Observed counts"><div><div class="pri">' + quiet(esc(number(total(flagship, 'copies'))))
                 + '</div><div class="scope">' + esc(f'Solana lookalikes of {len(flagship)} coins CoinGecko lists with no Solana token')
                 + '</div><div class="meta source">CoinGecko /coins/list · /onchain/search/pools</div></div><div class="secondaries">'
@@ -280,7 +295,7 @@ def drawer(ident, title, body):
     return f'<dialog class="drawer" id="{esc(ident)}" aria-labelledby="{esc(ident)}-title"><button type="button" data-close-drawer>Close</button><h2 id="{esc(ident)}-title">{esc(title)}</h2>{body}</dialog>'
 
 
-def ranking(snapshot, outcome=None):
+def ranking(snapshot, outcome=None, link_list=False):
     anchors = sorted(snapshot.get('anchors', []), key=lambda a: (unsearched(a), -(tier_summary(a).get('copies') or 0), slug(a)))
     rows = []
     for anchor in anchors:
@@ -301,7 +316,7 @@ def ranking(snapshot, outcome=None):
     for column, title in enumerate(['Name', 'Lookalikes', 'Ticker shares', 'Copies 7 d', None, 'Measured USD · lookalikes']):
         if title:
             names = names.replace('<th scope="col">' + title + '</th>', f'<th scope="col" aria-sort="' + ('descending' if column == 1 else 'none') + f'"><button type="button" class="sort" data-sort="{column}">{title}</button></th>')
-    return kpi(anchors, snapshot, outcome=outcome) + launch_strips(anchors, snapshot) + search + names + drawer(
+    return kpi(anchors, snapshot, outcome=outcome, link_list=link_list) + launch_strips(anchors, snapshot) + search + names + drawer(
         'name-detail', 'Name observations', '<div data-name-evidence></div>')
 
 
@@ -411,6 +426,8 @@ def coverage_table(snapshot):
 
 
 DOWNLOADS = ('copies.csv', 'anchors.csv', 'summary.json')
+# The coin-link list is written by the same derived run; offered when present.
+LINK_LISTS = ('coin_links.csv', 'coin_links.json')
 
 
 def copy_downloads(snapshot, derived, out):
@@ -420,10 +437,10 @@ def copy_downloads(snapshot, derived, out):
         with (Path(derived) / 'copies.csv').open(encoding='utf-8', newline='') as handle:
             first = next(csv.DictReader(handle), None)
         if first and first.get('snapshot_date') == snapshot.get('date'):
-            for name in DOWNLOADS:
+            copied = list(DOWNLOADS) + [name for name in LINK_LISTS if (Path(derived) / name).exists()]
+            for name in copied:
                 shutil.copyfile(Path(derived) / name, out / 'data' / name)
-            copied = list(DOWNLOADS)
-    for name in set(DOWNLOADS) - set(copied):
+    for name in set(DOWNLOADS + LINK_LISTS) - set(copied):
         (out / 'data' / name).unlink(missing_ok=True)
     return copied
 
@@ -434,7 +451,9 @@ def open_data(downloads):
     links = ' · '.join(f'<a href="data/{name}" download>{name}</a>' for name in downloads)
     return ('<h2>Open data</h2><p>' + links + '</p><p>One derived row per copy and per name, and every headline with the '
             'function that computes it. No prices and no trade rows. <span class="code">python3 -m census.recheck</span> '
-            'recomputes every headline from these files.</p>')
+            'recomputes every headline from these files.</p><p id="coin-link-list">coin_links.csv and coin_links.json list every '
+            'copy whose token info lists the coin’s own website, X account or Telegram: its mint, the coin it copies, the '
+            'matched host or handle, and whether its GT Score reached 75. A wallet or indexer can load it as it is.</p>')
 
 
 def method_page(snapshot, downloads=()):
@@ -465,6 +484,9 @@ def method_page(snapshot, downloads=()):
     'A copy lists the coin’s own website when one of its websites has the same host as one of the coin’s homepages; hosts many projects share, such as medium.com, github.com or pump.fun, never count. '
     'It lists the coin’s own X account or Telegram when the handle is the same, ignoring case and a leading @. Copies whose token info was not read yet are unknown, not “no”. '
     'This describes what the token info lists on the day it was read; it says nothing about who set it or why.</p>'
+    '<p>The same token info carries GeckoTerminal’s GT Score. CoinGecko’s pool filter (megafilter, check good_gt_score) keeps '
+    'tokens scoring 75 or more; a copy’s score is the one read with its token info. How many copies that list the coin’s links '
+    'reach 75 is part of claim H9.</p>'
     '<p>Each copy’s 24-hour volume is read at the daily run from /tokens/multi, 30 copies a call. “No trade in 24 h” means that volume was zero: nobody traded the copy that day. It does not mean its pool is closed or that a sale is impossible.</p>' + (
         '<h2>Selection and coverage</h2><p>Names combine fixed anchors, previously discovered names and new trending-search or trending-pool selections. '
         'Majors and stablecoins are excluded: <code>' + esc(', '.join(sorted(SKIP_SYMBOLS))) + '</code>. '
@@ -478,6 +500,8 @@ def method_page(snapshot, downloads=()):
         '<p>Buyer counts use trade wallet addresses in the first 48 hours after the launch proxy. The resolved creator and a distinct launch service are excluded. '
         'Any sell, even a partial sell, removes a wallet from the no-sell set. “USD in, not sold” sums reported buy volumes for buyers with no sell in that window. '
         'It is buy-side exposure, not economic loss or a current balance. Transfers, later sells, bots, linked wallets and other venues can change the interpretation.</p>'
+        '<p>A sample checked on 4 December 2026: of 100 random buyers who put $100 or more into a lookalike after the launch second and sold nothing in 48 hours, 96 held none of it that day. '
+        'For 27 of 30 of them the copy’s later trades show no sale by that wallet, and CoinGecko’s wallet transfers show the tokens leaving by transfer for 9 of 10 checked.</p>'
         '<p>Only mature, fully paginated windows with valid timestamps, wallets and directions contribute to measured USD. '
         'Only buys paid in SOL, USDC, USDT or USD1 carry a USD amount; a buy paid in another token counts as a buy with no amount, so a thinly traded quote token cannot inflate the sum. '
         'The part put in by wallets whose first buy came in the launch second, the same second as the first pool, is also reported apart in copies.csv and the claims. '
@@ -593,7 +617,7 @@ def render(snapshot, out, derived=None):
     for filename in ('rank-stuck.html', 'rank-creators.html', 'assets/copies.js'):
         (out / filename).unlink(missing_ok=True)
     outcome = ((summary or {}).get('claims', {}).get('H10') or {}).get('value', {}).get('lookalike')
-    (out / 'index.html').write_text(page('Names', ranking(snapshot, outcome), snapshot), encoding='utf-8')
+    (out / 'index.html').write_text(page('Names', ranking(snapshot, outcome, 'coin_links.csv' in downloads), snapshot), encoding='utf-8')
     for title, filename, content in [('Creators', 'creators.html', creators_page(snapshot)), ('Method', 'method.html', method_page(snapshot, downloads)), ('Check', 'check.html', check_page(snapshot))]:
         (out / filename).write_text(page(title, content, snapshot, script='check.js' if filename == 'check.html' else None,
                                          path=filename), encoding='utf-8')
