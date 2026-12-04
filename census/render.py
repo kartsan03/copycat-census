@@ -55,6 +55,10 @@ def usd(value):
     return DASH if value is None else '${:,.2f}'.format(value)
 
 
+def whole_usd(value):
+    return DASH if value is None else '${:,.0f}'.format(value)
+
+
 def money_cell(value):
     return quiet(DASH) if value is None else '<span class="num">' + esc(usd(value)) + '</span>'
 
@@ -206,16 +210,22 @@ def coin_links_listed(anchors):
 LINK_KINDS = {'website': 'website', 'x': 'X account', 'telegram': 'Telegram'}
 
 
-def kpi(anchors, snapshot, name=None, prefix=''):
+def kpi(anchors, snapshot, name=None, prefix='', outcome=None):
     count = total(anchors, 'copies')
     measured = total(anchors, 'measured_copies')
     unknown_scope = bool(anchors) and all(unsearched(anchor) for anchor in anchors)
     scope = f'lookalikes of {len(anchors)} names' if name is None else f'lookalikes of ${name}'
     listed, read = coin_links_listed(anchors)
-    links = (metric(number(listed), f'lookalikes list the coin’s own website, X or Telegram · {number(read)} read',
+    links = (metric(number(listed), f'lookalikes list the coin’s own links · of {number(read)} read',
                     prefix + 'method.html#coin-links', 'CoinGecko /onchain/networks/solana/tokens/{mint}/info and /coins/{id}') if read else '')
-    usd_metric = metric(usd(measured_usd(anchors)), f'USD in, not sold · {number(measured)} lookalikes measured, first 48 h',
+    usd_metric = metric(whole_usd(measured_usd(anchors)), f'USD in, not sold · {number(measured)} lookalikes measured, first 48 h',
                         prefix + 'method.html#windows', 'CoinGecko /onchain/networks/solana/tokens/{mint}/trades/range')
+    if name is None and outcome and outcome.get('quiet_usd') is not None and outcome.get('usd_kept'):
+        # Claim H10 from the derived summary: the same value as CLAIMS.md and the h10 image.
+        usd_metric = metric(whole_usd(outcome['quiet_usd']),
+                            f"of {whole_usd(outcome['usd_kept'])} in, not sold · lookalikes with no trade in 24 h",
+                            prefix + 'method.html#windows',
+                            'CoinGecko /onchain/networks/solana/tokens/{mint}/trades/range · /tokens/multi')
     flagship = other_chain(anchors) if name is None else []
     if flagship and total(flagship, 'copies'):
         # The home page leads with the one finding only CoinGecko's listing can show (claim H1).
@@ -270,7 +280,7 @@ def drawer(ident, title, body):
     return f'<dialog class="drawer" id="{esc(ident)}" aria-labelledby="{esc(ident)}-title"><button type="button" data-close-drawer>Close</button><h2 id="{esc(ident)}-title">{esc(title)}</h2>{body}</dialog>'
 
 
-def ranking(snapshot):
+def ranking(snapshot, outcome=None):
     anchors = sorted(snapshot.get('anchors', []), key=lambda a: (unsearched(a), -(tier_summary(a).get('copies') or 0), slug(a)))
     rows = []
     for anchor in anchors:
@@ -291,7 +301,7 @@ def ranking(snapshot):
     for column, title in enumerate(['Name', 'Lookalikes', 'Ticker shares', 'Copies 7 d', None, 'Measured USD · lookalikes']):
         if title:
             names = names.replace('<th scope="col">' + title + '</th>', f'<th scope="col" aria-sort="' + ('descending' if column == 1 else 'none') + f'"><button type="button" class="sort" data-sort="{column}">{title}</button></th>')
-    return kpi(anchors, snapshot) + launch_strips(anchors, snapshot) + search + names + drawer(
+    return kpi(anchors, snapshot, outcome=outcome) + launch_strips(anchors, snapshot) + search + names + drawer(
         'name-detail', 'Name observations', '<div data-name-evidence></div>')
 
 
@@ -582,7 +592,8 @@ def render(snapshot, out, derived=None):
     # Remove obsolete generated entry points and the eager index script on rerender.
     for filename in ('rank-stuck.html', 'rank-creators.html', 'assets/copies.js'):
         (out / filename).unlink(missing_ok=True)
-    (out / 'index.html').write_text(page('Names', ranking(snapshot), snapshot), encoding='utf-8')
+    outcome = ((summary or {}).get('claims', {}).get('H10') or {}).get('value', {}).get('lookalike')
+    (out / 'index.html').write_text(page('Names', ranking(snapshot, outcome), snapshot), encoding='utf-8')
     for title, filename, content in [('Creators', 'creators.html', creators_page(snapshot)), ('Method', 'method.html', method_page(snapshot, downloads)), ('Check', 'check.html', check_page(snapshot))]:
         (out / filename).write_text(page(title, content, snapshot, script='check.js' if filename == 'check.html' else None,
                                          path=filename), encoding='utf-8')

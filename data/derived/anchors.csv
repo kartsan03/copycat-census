@@ -1,58 +1,70 @@
 symbol,name,listed_on_coingecko,has_listed_solana_mint,sources,first_selected,search_status,search_pages,trend_t0,trend_status,lookalike_before_per_day,lookalike_after_per_day,lookalike_after_hours_observed,lookalike_before_hours_watched,ticker_share_before_per_day,ticker_share_after_per_day,ticker_share_after_hours_observed,ticker_share_before_hours_watched
+ALGO,Algorand,true,false,trending searches,2026-12-04,search_page_cap,10,2026-12-02T21:00:00Z,open,,0.8674524607939599,27.66722222222222,0,,0.0,27.66722222222222,0
 ANSEM,The Black Bull,true,true,trending pools,2026-12-03,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-APE,ApeCoin,true,true,trending searches,2026-12-03,search_page_cap,10,2026-12-02T19:00:00Z,open,1.1803439937704068,8.470173030733788,5.666944444444445,20.3,3.54103198131122,4.235086515366894,5.666944444444445,20.3
-APT,Aptos,true,false,fixed; trending searches,2026-12-02,search_page_cap,10,2026-12-02T21:00:00Z,open,0.0,0.0,3.6669444444444443,36.0,0.0,0.0,3.6669444444444443,36.0
+APE,ApeCoin,true,true,trending searches,2026-12-03,search_page_cap,10,2026-12-02T19:00:00Z,open,1.1803439937704068,5.662815303084212,29.66722222222222,20.3,3.54103198131122,7.280762532536844,29.66722222222222,20.3
+APT,Aptos,true,false,fixed; trending searches,2026-12-02,search_page_cap,10,2026-12-02T21:00:00Z,open,0.0,0.0,27.66722222222222,36.0,0.0,0.0,27.66722222222222,36.0
+BB84,BB84,true,true,trending pools,2026-12-04,exhausted,3,2026-12-03T18:00:00Z,open,1.241414983189172,0.0,6.667222222222223,19.3,2.482829966378344,0.0,6.667222222222223,19.3
 BERA,Berachain,true,false,trending searches,2026-12-02,exhausted,8,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-BILL,Billions Network,true,true,trending searches,2026-12-03,search_page_cap,10,2026-12-02T23:00:00Z,open,3.945250516558408,0.0,1.6669444444444443,24.3,18.73993995365244,0.0,1.6669444444444443,24.3
+BILL,Billions Network,true,true,trending searches,2026-12-03,search_page_cap,10,2026-12-02T23:00:00Z,open,3.945250516558408,8.41540226402026,25.66722222222222,24.3,18.73993995365244,0.9350446960022512,25.66722222222222,24.3
 BLESS,Bless,true,true,trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 BRK.Bx,Berkshire Hathaway xStock,true,true,trending pools,2026-12-03,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 BUFFETT,BuffettCoin,false,false,trending pools,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 Bonk,Bonk,true,true,trending pools,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-CAN,This Can Run,false,false,trending pools,2026-12-03,search_page_cap,10,2026-12-03T00:00:00Z,open,27.473985460366887,0.0,0.6669444444444445,25.3,1.8947576179563372,0.0,0.6669444444444445,25.3
+CAN,This Can Run,false,false,trending pools,2026-12-03,search_page_cap,10,2026-12-03T00:00:00Z,open,27.473985460366887,0.0,24.66722222222222,25.3,1.8947576179563372,0.0,24.66722222222222,25.3
 CASHCAT,Cash Cat,true,false,trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 CATE,Catecoin,false,false,trending pools,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 CLAUDIA,Claudia,true,true,trending pools,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-CatBoy,CatBoy,false,false,trending pools,2026-12-03,exhausted,4,2026-12-02T14:00:00Z,open,6.260982988822262,2.249941407775839,10.666944444444445,15.3,0.0,0.0,10.666944444444445,15.3
-DRV,Derive,true,false,trending searches,2026-12-02,search_page_cap,10,2026-12-02T13:00:00Z,open,0.0,0.0,11.666944444444445,28.0,0.0,0.0,11.666944444444445,28.0
-ENA,Ethena,true,true,fixed,2026-12-02,search_page_cap,10,2026-12-02T19:00:00Z,open,0.0,0.0,5.666944444444445,34.0,0.0,0.0,5.666944444444445,34.0
+CatBoy,CatBoy,false,false,trending pools,2026-12-03,exhausted,4,2026-12-02T14:00:00Z,open,6.260982988822262,0.6922965978109326,34.66722222222222,15.3,0.0,0.0,34.66722222222222,15.3
+DRV,Derive,true,false,trending searches,2026-12-02,search_page_cap,10,2026-12-02T13:00:00Z,open,0.0,0.0,35.66722222222222,28.0,0.0,0.0,35.66722222222222,28.0
+ENA,Ethena,true,true,fixed,2026-12-02,search_page_cap,10,2026-12-02T19:00:00Z,open,0.0,0.0,29.66722222222222,34.0,0.0,0.0,29.66722222222222,34.0
 EUL,Euler,true,false,trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 EVAA,EVAA Protocol,true,false,trending searches,2026-12-02,exhausted,8,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 FIGHT,FIGHT,true,true,trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-GRAM,Gram (prev. Toncoin),true,false,trending searches,2026-12-03,search_page_cap,10,2026-12-02T13:00:00Z,open,0.0,0.0,11.666944444444445,14.3,0.0,0.0,11.666944444444445,14.3
-HBAR,Hedera,true,false,fixed,2026-12-02,search_page_cap,10,2026-12-02T19:00:00Z,open,0.0,0.0,5.666944444444445,34.0,0.7056632744736111,0.0,5.666944444444445,34.0
+FIONA,Fiona the Hippo,true,true,trending pools,2026-12-04,search_page_cap,10,2026-12-03T01:00:00Z,open,10.288163848535365,1.0140607028004038,23.66722222222222,2.3,0.0,2.0281214056008077,23.66722222222222,2.3
+GRAM,Gram (prev. Toncoin),true,false,trending searches,2026-12-03,search_page_cap,10,2026-12-02T13:00:00Z,open,0.0,1.3457734303204,35.66722222222222,14.3,0.0,0.6728867151602,35.66722222222222,14.3
+HBAR,Hedera,true,false,fixed,2026-12-02,search_page_cap,10,2026-12-02T19:00:00Z,open,0.0,3.235894458905264,29.66722222222222,34.0,0.7056632744736111,1.617947229452632,29.66722222222222,34.0
 HYPE,Hyperliquid,true,false,trending searches; fixed,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 INFINITE,FORTNITE INFINITE,false,false,trending pools,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 INJ,Injective,true,true,trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 JOB,DogWifJob,true,true,trending pools,2026-12-03,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 JUP,Jupiter,true,true,trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-Jellykit,Jellykit,true,,trending pools,2026-12-03,search_page_cap,10,2026-12-02T13:00:00Z,open,125.58382914397565,111.08306945072736,11.666944444444445,14.3,10.046706331518052,4.114187757434347,11.666944444444445,14.3
+Jellykit,Jellykit,true,true,trending pools,2026-12-03,search_page_cap,10,2026-12-02T13:00:00Z,open,123.90937808872265,53.830937212816,35.66722222222222,14.3,10.046706331518052,2.6915468606408,35.66722222222222,14.3
 KNTQ,Kinetiq,true,false,trending searches,2026-12-02,exhausted,3,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-LIT,Lighter,true,false,trending searches,2026-12-03,search_page_cap,10,2026-12-02T11:00:00Z,open,0.0,0.0,13.666944444444445,12.3,1.9459897745444719,0.0,13.666944444444445,12.3
+LIT,Lighter,true,false,trending searches,2026-12-03,search_page_cap,10,2026-12-02T11:00:00Z,open,0.0,0.0,37.66722222222222,12.3,1.9459897745444719,0.0,37.66722222222222,12.3
 MEME,Memecoin,true,false,trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 MON,Monad,true,false,trending searches; fixed,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 MONTRA,Montra,true,false,trending searches,2026-12-02,exhausted,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 NEAR,NEAR Protocol,true,false,trending searches; fixed,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
+PEARL,Pearl,true,false,trending searches,2026-12-04,search_page_cap,10,2026-12-02T11:00:00Z,open,,0.0,37.66722222222222,0,,0.0,37.66722222222222,0
 PENGU,Pudgy Penguins,true,true,trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-PEPE,Pepe,true,false,fixed,2026-12-02,search_page_cap,10,2026-12-02T19:00:00Z,open,14.818928763945832,25.410519092201362,5.666944444444445,34.0,6.3509694702625,12.705259546100681,5.666944444444445,34.0
-QTC,Quantus,true,true,trending searches,2026-12-03,search_page_cap,10,2026-12-03T00:00:00Z,open,0.9473788089781686,0.0,0.6669444444444445,25.3,0.9473788089781686,0.0,0.6669444444444445,25.3
+PEPE,Pepe,true,false,fixed,2026-12-02,search_page_cap,10,2026-12-02T19:00:00Z,open,14.818928763945832,8.08973614726316,29.66722222222222,34.0,6.3509694702625,4.04486807363158,29.66722222222222,34.0
+PONS,Pons,true,false,trending searches,2026-12-04,search_page_cap,10,2026-12-02T17:00:00Z,open,,0.0,31.66722222222222,0,,0.0,31.66722222222222,0
+PQC,pqc.market,true,true,trending pools,2026-12-04,search_page_cap,10,2026-12-03T07:00:00Z,open,17.28115207680512,40.753435426558916,17.66722222222222,8.3,106.56710447363157,57.054809597182484,17.66722222222222,8.3
+QI,Quantum Inu,true,true,trending pools,2026-12-04,search_page_cap,10,2026-12-03T09:00:00Z,open,55.74493252325394,133.27186979185137,15.667222222222222,10.3,118.4579816119146,16.850466295521436,15.667222222222222,10.3
+QNT,Quant,true,false,trending searches,2026-12-04,search_page_cap,10,2026-12-02T19:00:00Z,open,,2.426920844178948,29.66722222222222,0,,0.808973614726316,29.66722222222222,0
+QRL,Quantum Resistant Ledger,true,false,trending searches,2026-12-04,exhausted,6,2026-12-03T08:00:00Z,open,5.143163283528781,40.31865604479851,16.66722222222222,9.3,0.0,1.4399520015999467,16.66722222222222,9.3
+QTC,Quantus,true,true,trending searches; trending pools,2026-12-03,search_page_cap,10,2026-12-03T00:00:00Z,open,0.9473788089781686,16.540168014233913,24.66722222222222,25.3,0.9473788089781686,82.70084007116957,24.66722222222222,25.3
+RENDER,Render,true,true,trending searches,2026-12-04,search_page_cap,10,2026-12-02T15:00:00Z,open,,0.0,33.66722222222222,0,,0.0,33.66722222222222,0
 RITUAL,Ritual,true,false,trending searches,2026-12-02,exhausted,4,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-RIVER,River,true,false,trending searches,2026-12-03,search_page_cap,10,2026-12-02T12:00:00Z,open,3.6000750015625327,0.0,12.666944444444445,13.3,0.0,0.0,12.666944444444445,13.3
+RIVER,River,true,false,trending searches,2026-12-03,search_page_cap,10,2026-12-02T12:00:00Z,open,3.6000750015625327,0.0,36.66722222222222,13.3,0.0,0.6545355373403433,36.66722222222222,13.3
 SEI,Sei,true,false,fixed,2026-12-02,search_page_cap,10,,not_trending,,,,,,,,
 SI,Super Inu,true,true,trending pools,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 STONK,STONK,true,true,trending searches; trending pools,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-STRK,Starknet,true,true,trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-SUI,Sui,true,false,trending searches; fixed,2026-12-02,search_page_cap,10,2026-12-02T14:00:00Z,open,0.0,0.0,10.666944444444445,29.0,1.65457017560658,0.0,10.666944444444445,29.0
-TAC,Tacit Token,true,false,trending searches,2026-12-03,search_page_cap,10,2026-12-03T00:00:00Z,open,0.9473788089781686,0.0,0.6669444444444445,25.3,1.8947576179563372,0.0,0.6669444444444445,25.3
+STRK,Starknet,true,true,trending searches; trending pools,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
+SUI,Sui,true,false,trending searches; fixed,2026-12-02,search_page_cap,10,2026-12-02T14:00:00Z,open,0.0,0.0,34.66722222222222,29.0,1.65457017560658,2.0768897934327977,34.66722222222222,29.0
+TAC,Tacit Token,true,false,trending searches,2026-12-03,search_page_cap,10,2026-12-03T00:00:00Z,open,0.9473788089781686,0.0,24.66722222222222,25.3,1.8947576179563372,0.9729510596608184,24.66722222222222,25.3
 TAO,Bittensor,true,false,fixed; trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
+TERMINUS,TERMINUSCOIN,false,false,trending pools,2026-12-04,search_page_cap,10,2026-12-03T04:00:00Z,open,162.01687675799565,65.0305099325287,20.66722222222222,5.3,4.500468798833213,0.0,20.66722222222222,5.3
 TROLL,TROLL,true,true,trending pools,2026-12-03,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 TRUMP,Official Trump,true,true,fixed; trending pools; trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 USELESS,USELESS COIN,true,true,trending pools,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-VVV,Venice Token,true,false,trending searches,2026-12-03,search_page_cap,10,2026-12-02T14:00:00Z,open,0.0,0.0,10.666944444444445,15.3,0.0,0.0,10.666944444444445,15.3
+VVV,Venice Token,true,false,trending searches,2026-12-03,search_page_cap,10,2026-12-02T14:00:00Z,open,0.0,0.0,34.66722222222222,15.3,0.0,0.0,34.66722222222222,15.3
 WLFI,World Liberty Financial,true,true,trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 Warren,Warren Currency,false,false,trending pools,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
-XLM,Stellar,true,false,fixed; trending searches,2026-12-02,search_page_cap,10,2026-12-02T17:00:00Z,open,0.0,0.0,7.666944444444445,32.0,0.0,0.0,7.666944444444445,32.0
+XLM,Stellar,true,false,fixed; trending searches,2026-12-02,search_page_cap,10,2026-12-02T17:00:00Z,open,0.0,0.0,31.66722222222222,32.0,0.0,0.0,31.66722222222222,32.0
 XMR,Monero,true,false,fixed; trending searches,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 XTEN,Extended,true,false,trending searches,2026-12-02,exhausted,5,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 ZEC,Zcash,true,true,trending searches; trending pools; fixed,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 ZRO,LayerZero,true,false,trending searches,2026-12-03,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
 mihao,ni hao cat,true,true,trending pools,2026-12-02,search_page_cap,10,2026-12-02T10:00:00Z,trending_at_record_start,,,,,,,,
+q/acc,Quantum Accelerationism,false,false,trending pools,2026-12-04,search_page_cap,10,2026-12-03T13:00:00Z,open,155.7269661614791,53.483167468215804,11.667222222222222,14.3,1.6744835071126787,0.0,11.667222222222222,14.3

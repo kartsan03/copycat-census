@@ -1,42 +1,49 @@
 # Copycat Census
 
-**On 3 December 2026, Solana had 1,242 lookalike tokens of 27 coins that CoinGecko lists with no Solana token at all,
-among them 173 of Stellar (XLM) and 123 of Monero (XMR).**
+**On 4 December 2026, Solana had 1,465 lookalike tokens of 32 coins that CoinGecko lists with no Solana token at all,
+among them 173 of Stellar (XLM) and 126 of Monero (XMR).**
 
 A daily count of lookalike Solana tokens of well-known coins, who launches them, and how much their first buyers put in and never sold.
 
-## What I found (snapshot of 3 December 2026)
+## What I found (snapshot of 4 December 2026)
 
-1. **Coins that are not on Solana are copied there.** CoinGecko lists 27 of the names with no Solana address, so no
-   Solana token with their ticker is the coin. Solana had 1,242 lookalikes of them; among the big coins from other
-   chains, XLM had 173, XMR 123 and HBAR 122. [H1 · `/coins/list`, `/onchain/search/pools`]
+1. **Coins that are not on Solana are copied there.** CoinGecko lists 32 of the names with no Solana address, so no
+   Solana token with their ticker is the coin. Solana had 1,465 lookalikes of them; among the big coins from other
+   chains, XLM had 173, HBAR 126 and XMR 126. [H1 · `/coins/list`, `/onchain/search/pools`]
 
-   ![1,242 Solana lookalikes of 27 coins CoinGecko lists with no Solana token](docs/findings/h1.png)
+   ![1,465 Solana lookalikes of 32 coins CoinGecko lists with no Solana token](docs/findings/h1.png)
 
-2. **The same wallets come back.** 70 wallets launched copies of two or more names; one,
-   [BZWL…ywwS](https://solscan.io/account/BZWLSFPHXmMPCcEJJdRtGS6vaUf4omVLf9AKFHBEywwS), launched copies of 8
-   (EUL, EVAA, FIGHT, HBAR, HYPE, MEME, NEAR, RITUAL). [H2 · creator from Solana RPC]
+2. **The same wallets come back.** 134 wallets launched copies of two or more names; one,
+   [AGpW…ZorH](https://solscan.io/account/AGpW9UdK4S7BaU5j5G9pTUCjbWtW9uuYDDdvN7Z9ZorH), launched 25 copies of 14
+   names in four days. [H2 · creator from the pump.fun curve account, Solana RPC]
 
-   ![70 wallets launched copies of 2 or more names](docs/findings/h2.png)
+   ![134 wallets launched copies of 2 or more names](docs/findings/h2.png)
 
-3. **First buyers put money in and did not sell.** In the 411 lookalikes measured over their first 48 hours, buyers
-   who sold nothing put in $620,062. $283,886 of it came in the launch second, together with the launch; later
-   buyers put in $336,176. [H5 · `/onchain/networks/solana/tokens/{mint}/trades/range`]
+3. **Most of what first buyers kept sits in copies nobody traded that day.** In the 971 lookalikes measured over
+   their first 48 hours, buyers who sold nothing put in $882,679 ($310,494 of it in the launch second, together with
+   the launch). On 4 December, $712,257 of that sat in 855 lookalikes with no trade at all in the previous 24 hours.
+   [H5, H10 · `/onchain/networks/solana/tokens/{mint}/trades/range`, `/tokens/multi`]
 
-   ![$620,062 put in by first buyers who sold nothing](docs/findings/h5.png)
+   ![$712,257 of $882,679 put in and not sold, in lookalikes with no trade in 24 h](docs/findings/h10.png)
+
+4. **Many copies list the coin's own links.** Of 3,082 lookalikes whose CoinGecko token info was read, 759 list the
+   coin's own website, X account or Telegram: 71 XLM lookalikes list Stellar's, 63 HBAR lookalikes Hedera's.
+   [H9 · `/onchain/networks/solana/tokens/{mint}/info`, `/coins/{id}`]
+
+   ![759 of 3,082 lookalikes list the coin's own website, X or Telegram](docs/findings/h9.png)
 
 Every number above is recomputed by one command from the committed table (see "Check it yourself"). Search does not
-return the same pools every day: of 2,308 copies first seen on an earlier day, 992 were missing from the next
-search, so every copy is followed by its address once found [H8].
+return the same pools every day: of 4,236 copies first seen on an earlier day, the 4 December search did not
+return 2,152, so every copy is followed by its address once found [H8].
 
 ## See it live
 
 The site is rebuilt from each day's snapshot. Home, one name, the creators and the wallet check on a phone
-(3 December 2026):
+(4 December 2026):
 
 | | |
 |---|---|
-| ![Home: 1,242 lookalikes of coins with no Solana token](docs/screenshots/home_1440.png) | ![XLM: every copy, measured first](docs/screenshots/xlm_1440.png) |
+| ![Home: 1,465 lookalikes of coins with no Solana token](docs/screenshots/home_1440.png) | ![XLM: every copy, measured first](docs/screenshots/xlm_1440.png) |
 | ![Creators: wallets that launched copies of several names](docs/screenshots/creators_1440.png) | ![Check a wallet on a phone](docs/screenshots/check_375.png) |
 
 ## Check it yourself
@@ -83,7 +90,8 @@ are read after that window has closed, often days later, with trades within a ti
 A ledger counts every request per UTC day. The daily run stops at 5,900, so the hourly recorder (about 48 calls)
 always fits under 6,000 a day. A copy's closed window and its
 known creator are stored and never fetched again, so each day's calls go to new copies and newly closed windows.
-Calls per day so far: 6,022 on 2 December (the first full run) and 5,937 on 3 December.
+Calls per day so far: 6,022 on 2 December (the first full run), 5,937 on 3 December, and 10,200 on 4 December (5,900
+in the daily run plus a one-off read of token info for the copies found before `/info` was added).
 
 ## How Solana is used
 

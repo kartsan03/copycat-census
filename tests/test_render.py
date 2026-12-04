@@ -15,7 +15,7 @@ from urllib.parse import unquote, urlparse
 from census.demo import demo_snapshot
 from census.fetch import main as fetch_main
 from census.labels import main as labels_main
-from census.render import CSS, badge, derived_index, format_time, launch_strips, main as render_main, page, ranking, render
+from census.render import CSS, badge, derived_index, format_time, kpi, launch_strips, main as render_main, page, ranking, render
 
 
 class Links(HTMLParser):
@@ -37,6 +37,14 @@ class Links(HTMLParser):
 class RenderTests(unittest.TestCase):
     def setUp(self):
         Path('/tmp/ptB').mkdir(exist_ok=True)
+
+    def test_home_money_figure_is_claim_h10_in_whole_dollars_only_on_home(self):
+        outcome = {'quiet_usd': 712257.39, 'usd_kept': 882678.56}
+        home = kpi([], {}, outcome=outcome)
+        self.assertIn('$712,257', home)
+        self.assertIn('of $882,679 in, not sold · lookalikes with no trade in 24 h', home)
+        self.assertNotIn('no trade in 24 h', kpi([], {}, name='XLM', outcome=outcome))
+        self.assertNotIn('no trade in 24 h', kpi([], {}, outcome={'quiet_usd': None, 'usd_kept': 10.0}))
 
     def test_no_sells_field_and_text(self):
         snapshot = demo_snapshot()

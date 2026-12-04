@@ -288,7 +288,7 @@ class DerivedTests(TemporaryTests):
         value = derived.coin_link_copies(rows)
         self.assertEqual(value['lookalike'], {'known': 4, 'total': 5, 'matched': 3, 'website': 2, 'x': 2, 'telegram': 0,
                                               'top_anchors': [{'anchor': 'XLM', 'matched': 2},
-                                                              {'anchor': 'HBAR', 'matched': 1}]})
+                                                              {'anchor': 'HBAR', 'matched': 1}], 'top_fixed': []})
         self.assertEqual(value['ticker_share']['known'], 1)
         statement, count = derived.claim_text('H9', value)
         self.assertIn("lookalike: 3 of 4 copies whose token info was read list the coin's own website, X account or "
@@ -468,6 +468,15 @@ class RecheckTests(TemporaryTests):
         self.assertEqual(value['top_fixed'], [{'anchor': 'XLM', 'copies': 2}, {'anchor': 'HBAR', 'copies': 1}])
         self.assertIn('; big coins from other chains: XLM (2), HBAR (1).', derived.claim_text('H1', value)[0])
         self.assertEqual(derived.other_chain_lookalikes(rows)['top_fixed'], [])
+
+    def test_coin_link_copies_name_the_fixed_big_coins_most_often_matched(self):
+        rows = [dict(copy_row('MEME', mint='M1'), coin_link_match='x'), dict(copy_row('MEME', mint='M2'), coin_link_match='x'),
+                dict(copy_row('XLM', mint='X1'), coin_link_match='website;x'), dict(copy_row('XLM', mint='X2'), coin_link_match='none')]
+        anchors = [{'symbol': 'MEME', 'sources': 'trending pools'}, {'symbol': 'XLM', 'sources': 'fixed'}]
+        value = derived.coin_link_copies(rows, anchors)['lookalike']
+        self.assertEqual(value['top_anchors'][0], {'anchor': 'MEME', 'matched': 2})
+        self.assertEqual(value['top_fixed'], [{'anchor': 'XLM', 'matched': 1}])
+        self.assertIn('; big coins from other chains: XLM (1)', derived.claim_text('H9', derived.coin_link_copies(rows, anchors))[0])
 
     def test_live_samples_only_measured_windows(self):
         client = FakeClient()

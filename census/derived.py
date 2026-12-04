@@ -318,17 +318,19 @@ def coverage(copies, anchors=(), pairs=()):
 
 
 def coin_link_copies(copies, anchors=(), pairs=()):
-    """Copies whose CoinGecko token info lists the coin's own website, X account or Telegram as CoinGecko lists them for the coin, per tier. Unknown (blank) when the token info or the coin's links were not read."""
+    """Copies whose CoinGecko token info lists the coin's own website, X account or Telegram as CoinGecko lists them for the coin, per tier. Unknown (blank) when the token info or the coin's links were not read. Also the top three among the fixed big names (labels/fixed_anchors.csv)."""
+    fixed = {row['symbol'] for row in anchors if 'fixed' in (row.get('sources') or '').split('; ')}
     result = {}
     for tier in TIERS:
         rows = [row for row in copies if row['tier'] == tier]
         known = [row for row in rows if row.get('coin_link_match')]
         kinds = [set(row['coin_link_match'].split(';')) - {'none'} for row in known]
         matched = Counter(row['anchor'] for row, kind in zip(known, kinds) if kind)
+        ranked = sorted(matched.items(), key=lambda item: (-item[1], item[0]))
         result[tier] = {'known': len(known), 'total': len(rows), 'matched': sum(matched.values()),
                         **{kind: sum(kind in found for found in kinds) for kind in ('website', 'x', 'telegram')},
-                        'top_anchors': [{'anchor': anchor, 'matched': count} for anchor, count in
-                                        sorted(matched.items(), key=lambda item: (-item[1], item[0]))[:3]]}
+                        'top_anchors': [{'anchor': anchor, 'matched': count} for anchor, count in ranked[:3]],
+                        'top_fixed': [{'anchor': anchor, 'matched': count} for anchor, count in ranked if anchor in fixed][:3]}
     return result
 
 
@@ -360,7 +362,7 @@ HEADLINES = [
     ('H6', no_sells_seen, ('copies.csv',)),
     ('H7', tier_precision_recall, ('copies.csv', 'labels/pairs.csv')),
     ('H8', coverage, ('copies.csv', 'anchors.csv')),
-    ('H9', coin_link_copies, ('copies.csv',)),
+    ('H9', coin_link_copies, ('copies.csv', 'anchors.csv')),
     ('H10', usd_in_quiet_copies, ('copies.csv',)),
 ]
 
@@ -443,9 +445,11 @@ def claim_text(claim_id, value):
         for tier in TIERS:
             row = value[tier]
             top = ', '.join(f"{item['anchor']} ({item['matched']})" for item in row['top_anchors'])
+            big = ', '.join(f"{item['anchor']} ({item['matched']})" for item in row.get('top_fixed', []))
             statements.append(f"{tier}: {row['matched']} of {row['known']} copies whose token info was read list the "
                               f"coin's own website, X account or Telegram (website {row['website']}, X {row['x']}, "
-                              f"Telegram {row['telegram']})" + (f"; top: {top}" if top else ''))
+                              f"Telegram {row['telegram']})" + (f"; top: {top}" if top else '')
+                              + (f"; big coins from other chains: {big}" if big else ''))
         return ('; '.join(statements) + '.',
                 '; '.join(f"{tier}: {value[tier]['known']} of {value[tier]['total']} token info read" for tier in TIERS))
     creators, windows, names = value['creators'], value['windows'], value['names']

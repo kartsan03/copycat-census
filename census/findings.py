@@ -119,10 +119,12 @@ def h9(snapshot, value):
     row = value['lookalike']
     if not row.get('known'):
         return None
-    rows = [(item['anchor'], item['matched']) for item in row['top_anchors']]
+    fixed = row.get('top_fixed') or []
+    rows = [(item['anchor'], item['matched']) for item in (fixed or row['top_anchors'])]
+    caption = label(LEFT, 300, 'big coins from other chains' if fixed else 'most often', META)
     return card(snapshot, number(row['matched']),
                 f"of {number(row['known'])} lookalikes read list the coin’s own website, X or Telegram",
-                bars(rows), 'Lookalikes that list the coin’s own links')
+                caption + bars(rows, top=322), 'Lookalikes that list the coin’s own links')
 
 
 def h4(snapshot, value):

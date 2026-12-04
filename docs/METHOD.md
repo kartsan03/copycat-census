@@ -5,8 +5,8 @@ table for the current snapshot.
 
 - **Launch time** is the earliest pool creation found. The mint can be older.
 - **Counts are floors.** Search returns at most 10 pages per name, and most big names hit that limit. It also does
-  not return the same pools every day: of the 2,308 copies first seen on 2 December, the same search no longer
-  returned 992 on 3 December [H8]. So every copy is followed by its address once a search has found it, and stays
+  not return the same pools every day: of the 4,236 copies first seen before 4 December, the 4 December search did
+  not return 2,152 [H8]. So every copy is followed by its address once a search has found it, and stays
   counted; copies.csv says when it was first seen and whether that day's search still returned it. Copies that
   dropped out before a name was first searched are missed.
 - **Trend** counts only copies a search saw within 26 hours of launch, so copies launched before and after a name
