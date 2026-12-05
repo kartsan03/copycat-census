@@ -210,6 +210,24 @@ test('one name-page drawer retains full identifiers, source rule and creation li
   assert.equal(check.href, '../check.html?mint=FullMint');
 });
 
+test('a name page opened at #mint-<address> shows that copy\'s evidence at once', async () => {
+  const row = new Element('tr'), dialog = new Element('dialog'), evidence = new Element(), other = new Element('tr');
+  const headers = [new Element('th')]; headers[0].textContent = 'Mint';
+  for (const [r, id] of [[row, 'mint-Wanted'], [other, 'mint-Other']]) {
+    r.id = id; r.dataset = {drawer: 'copy-detail', mint: id.slice(5), tier: 'lookalike'}; r.cells = [new Element('td')];
+    r.closest = selector => selector === 'table' ? {querySelectorAll: () => headers} : null;
+  }
+  let opened = 0; dialog.querySelector = () => evidence; dialog.showModal = () => { opened++; };
+  const root = new Element(), document = {documentElement: root, baseURI: 'https://census.test/names/xlm.html',
+    getElementById: id => id === 'copy-detail' ? dialog : null, createElement: tag => new Element(tag), addEventListener() {},
+    querySelectorAll: selector => selector === '[data-drawer]' ? [row, other] : [], querySelector: () => null};
+  vm.runInNewContext(fs.readFileSync(`${__dirname}/../census/static/site.js`, 'utf8'), {
+    document, window: {location: {hash: '#mint-Wanted'}}, fetch: async () => assert.fail('Unexpected fetch'), URL,
+    localStorage: {getItem() {}, setItem() {}}});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(opened, 1); assert.match(evidence.textContent, /Verify on Solana/);
+  assert.equal(descendants(evidence).find(node => node.tagName === 'a' && node.textContent === 'Verify on Solana').href, '../check.html?mint=Wanted');
+});
 test('deferred index reads keep submitted mint results and wallet addresses separate', async () => {
   let release, scanned;
   const pending = new Promise(resolve => { release = resolve; });

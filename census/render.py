@@ -287,7 +287,27 @@ def launch_strips(anchors, snapshot, large=False, prefix='names/'):
                      f'<use class="repeat-outline" href="#{ident}"/><use class="launch-dot repeat" href="#{ident}"/>')
         rows.append(f'<div class="strip-row"><a class="strip-name" data-name="{esc(anchor.get("name", anchor["symbol"]))}" data-anchor="{esc(anchor["symbol"])}" href="{prefix}{slug(anchor)}.html">${esc(anchor["symbol"])}</a>'
                     f'<svg class="launch-strip" viewBox="0 0 1000 40" preserveAspectRatio="none" role="img" aria-label="${esc(anchor["symbol"])} launches in 90 days; {missing_dates} dates not measured"><path class="strip-line" d="M6 20H994"/>{dots}</svg></div>')
-    return '<div class="strip-scroll' + (' large' if large else '') + '"><div class="strips">' + ''.join(rows) + '</div><div class="axis meta"><span>' + format_time(start, 'date') + '</span><span>' + format_time(end, 'date') + '</span></div></div><div class="legend meta"><span><i class="dot" aria-hidden="true"></i> Copy launch</span><span><i class="dot repeat" aria-hidden="true"></i> Repeat creator</span><span>90 days · all copy tiers</span></div>'
+    # Legend and dated axis come before the strips, so the first strip on screen can be read without scrolling.
+    axis = ('<div class="axis meta">' + ''.join(f'<span>{format_time(start + (end - start) * part / 2, "date")}</span>' for part in range(3)) + '</div>')
+    example = example_copy(anchors, prefix) if not large else ''
+    legend = ('<div class="legend meta"><span>Copy launches · 90 days · all copy tiers</span><span><i class="dot" aria-hidden="true"></i> Copy launch</span>'
+              '<span><i class="dot repeat" aria-hidden="true"></i> Repeat creator</span>' + example + '</div>')
+    return legend + '<div class="strip-scroll' + (' large' if large else '') + '">' + axis + '<div class="strips">' + ''.join(rows) + '</div>' + axis + '</div>'
+
+
+def example_copy(anchors, prefix):
+    """One copy to inspect from the home page: the XLM lookalike that lists Stellar's own links with the most money put
+    in (else the name with the most such copies); its name-page row opens its evidence."""
+    def linked(anchor):
+        return [row for row in copies(anchor) if row.get('coin_link_match') and row.get('tier') == 'lookalike']
+    pool = [a for a in anchors if a['symbol'] == 'XLM' and linked(a)] or sorted(
+        (a for a in anchors if linked(a)), key=lambda a: (-len(linked(a)), slug(a)))
+    if not pool:
+        return ''
+    anchor = pool[0]
+    row = sorted(linked(anchor), key=lambda r: (-(r.get('metrics', {}).get('stuck_buyer_usd') or 0), r['mint']))[0]
+    return (f'<a class="inspect" href="{prefix}{slug(anchor)}.html#mint-{esc(row["mint"])}">Inspect one copy · '
+            f'${esc(anchor["symbol"])} lookalike {esc(short(row["mint"]))}</a>')
 
 
 def drawer(ident, title, body):
@@ -525,9 +545,8 @@ def method_page(snapshot, downloads=()):
 def check_page(snapshot):
     count = len({row['mint'] for _, row in all_copies(snapshot)})
     return f'''<h1>Check a token or wallet</h1><section class="kpi"><div><div class="pri">{number(count)}</div><div class="scope">copy mints in the index · all tiers</div></div></section>
-<label for="rpc">Solana RPC URL</label><input id="rpc" type="url" value="https://solana-rpc.publicnode.com" spellcheck="false" autocomplete="off">
 <section class="check-section"><h2>Is this token a copy?</h2><form id="mint-form"><div class="form-line"><label class="grow" for="mint">Token mint<input id="mint" class="code" required autocomplete="off" spellcheck="false"></label><button type="submit">Look up mint</button></div></form><div id="mint-result" class="result" aria-live="polite"></div><div id="verify-result" class="result" aria-live="polite"></div></section>
-<section class="check-section" data-as-of="{esc(format_time(snapshot.get('as_of'), 'header'))}" id="wallet-section"><h2>Copies in my wallet</h2><form id="wallet-form"><div class="form-line"><label class="grow" for="wallet">Wallet address<input id="wallet" class="code" required autocomplete="off" spellcheck="false"></label><button id="scan" type="submit">Check balances</button></div></form><div class="form-line"><button type="button" data-connect="phantom">Connect Phantom</button><button type="button" data-connect="solflare">Connect Solflare</button></div><div class="muted">Current non-zero balances only; sold or closed positions are not seen; public key only.</div><div id="wallet-result" class="result" aria-live="polite"></div></section><noscript>Browser checks require JavaScript.</noscript>'''
+<section class="check-section" data-as-of="{esc(format_time(snapshot.get('as_of'), 'header'))}" id="wallet-section"><h2>Copies in my wallet</h2><form id="wallet-form"><div class="form-line"><label class="grow" for="wallet">Wallet address<input id="wallet" class="code" required autocomplete="off" spellcheck="false"></label><button id="scan" type="submit">Check balances</button></div></form><div class="form-line"><button type="button" data-connect="phantom">Connect Phantom</button><button type="button" data-connect="solflare">Connect Solflare</button></div><div class="muted">Current non-zero balances only; sold or closed positions are not seen; public key only.</div><div id="wallet-result" class="result" aria-live="polite"></div></section><details class="advanced"><summary>Advanced · Solana RPC</summary><label for="rpc">Solana RPC URL</label><input id="rpc" type="url" value="https://solana-rpc.publicnode.com" spellcheck="false" autocomplete="off"><div class="muted">The default reads balances through this site and the creator through a public node; any RPC URL works.</div></details><noscript>Browser checks require JavaScript.</noscript>'''
 
 
 @lru_cache(maxsize=None)

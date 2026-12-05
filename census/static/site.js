@@ -101,6 +101,9 @@
       panel.append(dl); dialog.querySelector('[data-copy-evidence]').replaceChildren(panel); dialog.showModal();
     }
     row.addEventListener('click', open); row.addEventListener('keydown', open);
+    // names/<name>.html#mint-<address>, the home page's "Inspect one copy" link, opens that copy's evidence at once.
+    if (row.dataset.drawer === 'copy-detail' && row.id && window.location?.hash === `#${row.id}`)
+      open({type: 'click', target: {closest: () => null}, preventDefault() {}});
   });
   document.querySelectorAll('[data-close-drawer]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
   document.querySelectorAll('#names [data-sort]').forEach(button => button.addEventListener('click', () => {

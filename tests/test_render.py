@@ -382,6 +382,20 @@ class RenderTests(unittest.TestCase):
             self.assertNotIn('>unavailable<', content)
             self.assertGreaterEqual(content.count('<td><span class="muted">–</span></td>'), 7)
 
+    def test_strips_put_legend_and_dated_axis_first_and_offer_one_copy_to_inspect(self):
+        def copy(mint, links, usd, day):
+            return {'mint': mint, 'classification': 'copy', 'tier': 'lookalike', 'coin_link_match': links,
+                    'launch_time': f'2026-12-0{day}T00:00:00Z', 'metrics': {'stuck_buyer_usd': usd}}
+        rows = [copy('LinkedSmall', ['website'], 50.0, 1), copy('LinkedBig', ['x'], 900.0, 2), copy('Plain', [], 5000.0, 3)]
+        snapshot = {'as_of': '2026-12-05T00:40:00Z', 'repeat_creators': [],
+                    'anchors': [{'symbol': 'XLM', 'candidates': rows}, {'symbol': 'HBAR', 'candidates': [copy('Other', ['x'], 1e6, 1)]}]}
+        content = launch_strips(snapshot['anchors'], snapshot)
+        self.assertLess(content.index('class="legend'), content.index('class="strips"'))
+        self.assertLess(content.index('class="axis'), content.index('class="strips"'))
+        self.assertEqual(content.split('class="axis meta">')[1].split('</div>')[0].count('<span>'), 3)
+        self.assertIn('href="names/xlm.html#mint-LinkedBig">Inspect one copy', content)
+        self.assertNotIn('Inspect one copy', launch_strips(snapshot['anchors'][:1], snapshot, True, ''))
+
     def test_mobile_strip_contract_and_compact_dot_geometry(self):
         mobile = CSS.split('@media(max-width:600px){', 1)[1].split('\n', 1)[0]
         for rule in ('.strip-scroll{overflow-x:visible}', '.strips,.axis{min-width:0}',
