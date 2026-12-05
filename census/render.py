@@ -292,7 +292,8 @@ def launch_strips(anchors, snapshot, large=False, prefix='names/'):
     example = example_copy(anchors, prefix) if not large else ''
     legend = ('<div class="legend meta"><span>Copy launches · 90 days · all copy tiers</span><span><i class="dot" aria-hidden="true"></i> Copy launch</span>'
               '<span><i class="dot repeat" aria-hidden="true"></i> Repeat creator</span>' + example + '</div>')
-    return legend + '<div class="strip-scroll' + (' large' if large else '') + '">' + axis + '<div class="strips">' + ''.join(rows) + '</div>' + axis + '</div>'
+    # A long list repeats the axis below it; a single name page strip needs it once.
+    return legend + '<div class="strip-scroll' + (' large' if large else '') + '">' + axis + '<div class="strips">' + ''.join(rows) + '</div>' + ('' if large else axis) + '</div>'
 
 
 def example_copy(anchors, prefix):
