@@ -7,8 +7,10 @@ CoinGecko's `good_gt_score` filter.**
 ![The site in 12 seconds: the home page, one copy's evidence, and its creator read live on Solana](docs/loop.gif)
 
 A daily count of lookalike Solana tokens of well-known coins: which of them list the real coin's links, who launches
-them, and how much their first buyers put in. The copies that list a coin's own links are a daily list
-([CSV](data/derived/coin_links.csv), [JSON](data/derived/coin_links.json)) that a wallet or an indexer can load as it is.
+them, and how much their first buyers put in. Every copy is in a versioned daily feed
+([docs/FEED.md](docs/FEED.md): one row per mint with its evidence, daily added/removed/changed lists, corrections, and
+each day's file hash chained to the day before) that a wallet or an indexer can load as it is; the copies that list
+a coin's own links are also a short list ([CSV](data/derived/coin_links.csv), [JSON](data/derived/coin_links.json)).
 
 A ticker match shows that a name is reused. This census also finds the copies that carry the real coin's own links,
 counts them across all 3,492 lookalikes read, and follows the buyers' money: what they put in, where the tokens went,
@@ -162,6 +164,11 @@ In the browser (the check page):
   it holds no key. The page matches the mints against the copy index and can draw a share card (PNG) of the result
   in the browser; nothing is uploaded.
 
+As a Solana Action (`/api/actions/is-copy`, listed in `actions.json`): "Is this mint a copy?" takes a mint and
+answers from the day's feed: lookalike or same ticker, which of the coin's own links it lists, launch and first-seen
+dates, creator, and the name-page link; a mint not in the census gets "absence is not a clearance". It is read-only:
+it never builds a transaction or asks to sign.
+
 ## Method in short
 
 - **Names.** Each day, up to 10 trending searches and 10 trending Solana pools, plus 14 fixed big names from other
@@ -207,7 +214,9 @@ their first 48 hours had no trade in the previous 24 hours.
 - **Coin links** are what a copy's token info lists on the day it was read, matched by website host or handle;
   hosts many projects share never count. It does not say who set them.
 - **Labels are mine:** tier, coverage, roles and flags are computed from CoinGecko and Solana data, not CoinGecko
-  fields. Nothing here says why anyone launched a token.
+  fields. Nothing here says why anyone launched a token. A blind second review of 85 seeded cases (10 of them the
+  coins' own tokens, as negatives) by a person who did not build this is set up and not done yet
+  ([docs/AUDIT.md](docs/AUDIT.md)); its corrections will go into the feed.
 
 The full notes are in [docs/METHOD.md](docs/METHOD.md) and on the site's method page.
 
