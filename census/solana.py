@@ -6,6 +6,7 @@ import hashlib
 
 B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'
 PUMP = '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P'
+ATA_PROGRAM = 'ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL'
 P = 2 ** 255 - 19
 D = -121665 * pow(121666, P - 2, P) % P
 
@@ -45,6 +46,16 @@ def bonding_curve(mint):
                                 b58decode(PUMP) + b'ProgramDerivedAddress').digest()
         if not on_curve(digest):
             return b58encode(digest), bump
+    raise ValueError('No off-curve address found.')
+
+
+def ata(owner, mint, token_program):
+    """The owner's associated token account for a mint under a token program (classic or Token-2022)."""
+    seeds = b58decode(owner) + b58decode(token_program) + b58decode(mint)
+    for bump in range(255, -1, -1):
+        digest = hashlib.sha256(seeds + bytes([bump]) + b58decode(ATA_PROGRAM) + b'ProgramDerivedAddress').digest()
+        if not on_curve(digest):
+            return b58encode(digest)
     raise ValueError('No off-curve address found.')
 
 
