@@ -337,7 +337,7 @@ def name_page(anchor, snapshot):
         flag_text = (' '.join(f'<span class="flag">{item}</span>' for item in flags) if flags
                      else 'none' if flag is False else DASH)
         evidence = ' '.join(f'data-{key}="{esc(value or "")}"' for key, value in [
-            ('tier', row.get('tier')), ('method', row.get('creator_method')),
+            ('mint', row['mint']), ('tier', row.get('tier')), ('method', row.get('creator_method')),
             ('coverage', observed.get('coverage')), ('signature', row.get('creation_signature'))])
         rows.append((f' id="mint-{esc(row["mint"])}" data-drawer="copy-detail" {evidence} tabindex="0" aria-label="Inspect {esc(short(row["mint"]))}"', [
             explorer('token', row['mint'], short(row['mint'])), '<span class="token-name">' + (esc(row['name']) if row.get('name') is not None else quiet(DASH)) + '</span>',

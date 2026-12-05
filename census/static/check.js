@@ -123,8 +123,7 @@
     } catch (error) { paragraph(output, error.message); }
     finally { button.disabled = false; }
   }
-  el('mint-form').addEventListener('submit', async event => {
-    event.preventDefault();
+  async function lookup(autoVerify) {
     const mint = el('mint').value.trim();
     const output = document.createElement('div'); el('mint-result').replaceChildren(output); el('verify-result').replaceChildren();
     let rows;
@@ -140,7 +139,12 @@
     for (const row of matches) copyDetails(output, row);
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Verify creator';
     button.addEventListener('click', () => verify(matches[0], button)); output.append(button);
-  });
+    if (autoVerify) await verify(matches[0], button);
+  }
+  el('mint-form').addEventListener('submit', event => { event.preventDefault(); return lookup(false); });
+  // check.html?mint=<address>, linked from each copy on a name page: look it up and read Solana at once.
+  const query = window.location?.search, asked = query ? new URLSearchParams(query).get('mint') : null;
+  if (asked) { el('mint').value = asked; window.CensusCheckReady = lookup(true); }
   let scanning = false;
   async function scan() {
     if (scanning) return;

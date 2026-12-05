@@ -91,6 +91,12 @@
         const dd = element('dd'), link = element('a', 'Solscan transaction');
         link.href = `https://solscan.io/tx/${encodeURIComponent(row.dataset.signature)}`; dd.append(link); dl.append(dd);
       } else entry(dl, 'Creation transaction', null);
+      if (row.dataset.mint) {
+        // One click from the copy to a live read: the check page reads the creator on Solana as the page opens.
+        dl.append(element('dt', 'On-chain check'));
+        const dd = element('dd'), link = element('a', 'Verify on Solana');
+        link.href = `../check.html?mint=${encodeURIComponent(row.dataset.mint)}`; dd.append(link); dl.append(dd);
+      }
       entry(dl, 'Confirmation', 'Automated classification · human review: –');
       panel.append(dl); dialog.querySelector('[data-copy-evidence]').replaceChildren(panel); dialog.showModal();
     }

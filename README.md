@@ -8,6 +8,11 @@ A daily count of lookalike Solana tokens of well-known coins: which of them list
 them, and how much their first buyers put in. The copies that list a coin's own links are a daily list
 ([CSV](data/derived/coin_links.csv), [JSON](data/derived/coin_links.json)) that a wallet or an indexer can load as it is.
 
+A ticker match shows that a name is reused. This census also finds the copies that carry the real coin's own links,
+counts them across all 3,492 lookalikes read, and follows the buyers' money: what they put in, where the tokens went,
+and, for the largest cases, who funded the buyers. Each copy on a name page links to a live check of its creator on
+Solana.
+
 ## What I found (snapshot of 5 December 2026)
 
 1. **Copies list the real coin's own links, and CoinGecko's GT Score rates them low.** Of 3,492 lookalikes whose
@@ -125,7 +130,8 @@ In the daily run, over public Solana RPC with no key:
 In the browser (the check page):
 
 - **Verify a creator.** The page derives the bonding-curve address itself, reads the account from a public RPC node
-  and shows its creator next to mine, with the creation transaction on Solscan.
+  and shows its creator next to mine, with the creation transaction on Solscan. Each copy's evidence on its name
+  page opens this check in one click (`check.html?mint=<address>`), and the read starts as the page opens.
 - **Copies in my wallet.** Paste an address, or connect Phantom or Solflare for the public key only (nothing to
   sign). A read-only function, `site/api/holdings.js`, lists the wallet's token accounts under both token programs;
   it holds no key. The page matches the mints against the copy index and can draw a share card (PNG) of the result

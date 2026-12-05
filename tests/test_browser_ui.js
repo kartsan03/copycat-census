@@ -24,7 +24,7 @@ class Element {
 }
 function descendants(element) { return element.children.filter(c => typeof c !== 'string').flatMap(c => [c, ...descendants(c)]); }
 const source = fs.readFileSync(`${__dirname}/../census/static/check.js`, 'utf8');
-function setup({row = {}, rpc = async () => ({value: null}), walletAccounts = async () => [], provider} = {}) {
+function setup({row = {}, rpc = async () => ({value: null}), walletAccounts = async () => [], provider, search} = {}) {
   const ids = ['rpc', 'mint', 'mint-form', 'mint-result', 'verify-result', 'wallet', 'wallet-form', 'wallet-result', 'scan'];
   const elements = Object.fromEntries(ids.map(id => [id, new Element()]));
   elements.rpc.value = 'https://solana-rpc.publicnode.com';
@@ -32,8 +32,9 @@ function setup({row = {}, rpc = async () => ({value: null}), walletAccounts = as
   const document = {getElementById: id => elements[id], createElement: tag => new Element(tag), querySelectorAll: () => connections};
   const copy = {mint: vectors.match_166.mint, anchor: 'MUSE', tier: 'lookalike', creator: vectors.match_166.oldest_tx_fee_payer,
     launched_via: 'unknown', creation_signature: 'creationSig', launch_time: '2026-11-29 12:00', ...row};
-  const window = {CensusData: {loadCopies: async () => [copy]}, CensusSolana: {...real, rpcClient: () => rpc, walletAccounts}, phantom: {solana: provider}};
-  vm.runInNewContext(source, {window, document});
+  const window = {CensusData: {loadCopies: async () => [copy]}, CensusSolana: {...real, rpcClient: () => rpc, walletAccounts}, phantom: {solana: provider},
+    location: {search: search || ''}};
+  vm.runInNewContext(source, {window, document, URLSearchParams});
   return {elements, copy, connections, window};
 }
 test('mint lookup exposes the creation link and curve comparison survives archival null', async () => {
@@ -51,6 +52,21 @@ test('mint lookup exposes the creation link and curve comparison survives archiv
   assert.equal(calls[1].method, 'getTransaction');
   assert.equal(calls[1].params[1].maxSupportedTransactionVersion, 1);
   assert.equal(button.disabled, false);
+});
+test('a copy linked from its name page is looked up and read on Solana as the check page opens', async () => {
+  const calls = [];
+  const {elements: e, window} = setup({search: `?mint=${vectors.match_166.mint}`, rpc: async method => {
+    calls.push(method); return method === 'getAccountInfo' ? {value: vectors.match_166.getAccountInfo_result_value} : null;
+  }});
+  await window.CensusCheckReady;
+  assert.equal(e.mint.value, vectors.match_166.mint);
+  assert.ok(descendants(e['mint-result']).some(node => node.href === 'https://solscan.io/tx/creationSig'));
+  assert.match(e['verify-result'].textContent, /Match · current curve and snapshot/);
+  assert.deepEqual(calls, ['getAccountInfo', 'getTransaction']);
+});
+test('a plain check page visit reads nothing until a mint is submitted', async () => {
+  const {window} = setup({rpc: async () => assert.fail('Unexpected read')});
+  assert.equal(window.CensusCheckReady, undefined);
 });
 test('curve differences are explicit and a failed supplementary transaction does not hide them', async () => {
   const {elements: e, copy} = setup({row: {creator: 'DifferentSnapshotWallet'}, rpc: async method => {
@@ -178,7 +194,7 @@ test('home drawer opens immediately and loads only its anchor rows on demand', a
 test('one name-page drawer retains full identifiers, source rule and creation link without fetching', async () => {
   const row = new Element('tr'), dialog = new Element('dialog'), evidence = new Element();
   const headers = ['Mint', 'Tier', 'Creator'].map(title => { const th = new Element('th'); th.textContent = title; return th; });
-  row.dataset = {drawer: 'copy-detail', tier: 'lookalike', method: 'bonding_curve', coverage: 'complete', signature: 'creationSig'};
+  row.dataset = {drawer: 'copy-detail', mint: 'FullMint', tier: 'lookalike', method: 'bonding_curve', coverage: 'complete', signature: 'creationSig'};
   row.cells = headers.map(() => new Element('td'));
   const mint = new Element('a'); mint.className = 'code'; mint.href = 'https://solscan.io/token/FullMint'; mint.textContent = 'Full…Mint'; row.cells[0].append(mint);
   row.cells[1].textContent = 'Lookalike';
@@ -190,6 +206,8 @@ test('one name-page drawer retains full identifiers, source rule and creation li
   assert.equal(dialog.open, true); assert.match(evidence.textContent, /FullMint/); assert.match(evidence.textContent, /FullWallet/);
   assert.match(evidence.textContent, /token name = anchor name or ticker/); assert.match(evidence.textContent, /bonding curve/);
   assert.ok(descendants(evidence).some(node => node.href === 'https://solscan.io/tx/creationSig'));
+  const check = descendants(evidence).find(node => node.tagName === 'a' && node.textContent === 'Verify on Solana');
+  assert.equal(check.href, '../check.html?mint=FullMint');
 });
 
 test('deferred index reads keep submitted mint results and wallet addresses separate', async () => {
