@@ -296,16 +296,15 @@ def launch_strips(anchors, snapshot, large=False, prefix='names/'):
 
 
 def example_copy(anchors, prefix):
-    """One copy to inspect from the home page: the XLM lookalike that lists Stellar's own links with the most money put
-    in (else the name with the most such copies); its name-page row opens its evidence."""
-    def linked(anchor):
-        return [row for row in copies(anchor) if row.get('coin_link_match') and row.get('tier') == 'lookalike']
-    pool = [a for a in anchors if a['symbol'] == 'XLM' and linked(a)] or sorted(
-        (a for a in anchors if linked(a)), key=lambda a: (-len(linked(a)), slug(a)))
-    if not pool:
+    """One copy to inspect from the home page: a lookalike that lists the coin's own links and whose creator the check
+    page can read live (a pump.fun mint: its curve account keeps the creator), XLM first, then the most money put in;
+    its name-page row opens its evidence."""
+    linked = [(anchor, row) for anchor in anchors for row in copies(anchor)
+              if row.get('coin_link_match') and row.get('tier') == 'lookalike']
+    if not linked:
         return ''
-    anchor = pool[0]
-    row = sorted(linked(anchor), key=lambda r: (-(r.get('metrics', {}).get('stuck_buyer_usd') or 0), r['mint']))[0]
+    anchor, row = min(linked, key=lambda pair: (not pair[1]['mint'].endswith('pump'), pair[0]['symbol'] != 'XLM',
+                                                -(pair[1].get('metrics', {}).get('stuck_buyer_usd') or 0), pair[1]['mint']))
     return (f'<a class="inspect" href="{prefix}{slug(anchor)}.html#mint-{esc(row["mint"])}">Inspect one copy · '
             f'${esc(anchor["symbol"])} lookalike {esc(short(row["mint"]))}</a>')
 

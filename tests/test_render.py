@@ -395,6 +395,9 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(content.split('class="axis meta">')[1].split('</div>')[0].count('<span>'), 3)
         self.assertIn('href="names/xlm.html#mint-LinkedBig">Inspect one copy', content)
         self.assertNotIn('Inspect one copy', launch_strips(snapshot['anchors'][:1], snapshot, True, ''))
+        # A copy whose creator the check page can read live (a pump.fun curve) comes first, whatever its name.
+        snapshot['anchors'][1]['candidates'].append(copy('SmallCurvepump', ['website'], 5.0, 4))
+        self.assertIn('href="names/hbar.html#mint-SmallCurvepump"', launch_strips(snapshot['anchors'], snapshot))
 
     def test_mobile_strip_contract_and_compact_dot_geometry(self):
         mobile = CSS.split('@media(max-width:600px){', 1)[1].split('\n', 1)[0]

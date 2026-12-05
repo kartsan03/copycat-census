@@ -4,6 +4,8 @@
 them 71 copies of Stellar (XLM) and 63 of Hedera (HBAR). Only two of the 914 had a GT Score of 75, the bar of
 CoinGecko's `good_gt_score` filter.**
 
+![The site in 12 seconds: the home page, one copy's evidence, and its creator read live on Solana](docs/loop.gif)
+
 A daily count of lookalike Solana tokens of well-known coins: which of them list the real coin's links, who launches
 them, and how much their first buyers put in. The copies that list a coin's own links are a daily list
 ([CSV](data/derived/coin_links.csv), [JSON](data/derived/coin_links.json)) that a wallet or an indexer can load as it is.

@@ -115,8 +115,10 @@
           if (tx === null) paragraph(output, 'The public node does not keep transactions that old. Use the creation transaction link on Solscan.');
           else if (tx.meta && tx.meta.err) paragraph(output, 'Creation transaction returned a failed status.');
           else {
-            const first = tx.transaction?.message?.accountKeys?.[0];
-            paragraph(output, `Oldest available transaction fee payer · ${typeof first === 'string' ? first : first?.pubkey || 'unknown'}`, 'code');
+            const first = tx.transaction?.message?.accountKeys?.[0], payer = typeof first === 'string' ? first : first?.pubkey || 'unknown';
+            paragraph(output, `Creation transaction fee payer · ${payer}`, 'code');
+            if (!row.mint.endsWith('pump') && row.creator !== 'unknown' && payer !== 'unknown')
+              paragraph(output, payer === row.creator ? 'Match · creation transaction fee payer and snapshot creator' : 'Differs · creation transaction fee payer and snapshot creator');
           }
         } catch (error) { paragraph(output, `Extra transaction read unavailable · ${error.message}`); }
       } else paragraph(output, 'Creation transaction unknown in this snapshot.');
@@ -135,11 +137,10 @@
       catch (error) { paragraph(output, error.message); return; }
       paragraph(output, 'No match in this snapshot. Absence from the index does not establish affiliation or safety.'); return;
     }
-    paragraph(output, '– not measured yet', 'muted');
     for (const row of matches) copyDetails(output, row);
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Verify creator';
     button.addEventListener('click', () => verify(matches[0], button)); output.append(button);
-    if (autoVerify) await verify(matches[0], button);
+    if (autoVerify) { await verify(matches[0], button); el('verify-result').scrollIntoView?.({block: 'center'}); }
   }
   el('mint-form').addEventListener('submit', event => { event.preventDefault(); return lookup(false); });
   // check.html?mint=<address>, linked from each copy on a name page: look it up and read Solana at once.

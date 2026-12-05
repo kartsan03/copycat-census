@@ -64,6 +64,17 @@ test('a copy linked from its name page is looked up and read on Solana as the ch
   assert.match(e['verify-result'].textContent, /Match · current curve and snapshot/);
   assert.deepEqual(calls, ['getAccountInfo', 'getTransaction']);
 });
+test('a copy that is not a pump.fun mint is checked against its creation transaction fee payer', async () => {
+  const creator = 'AB91u8YNjx1yPikuP9Fj5ReT1q1qqiat2SxH3mxvPwCD', mint = 'D7sTkwxFkUKe2xB2AHeguWEesTgLFxvEiVMCPHQGBoMk';
+  for (const [payer, verdict] of [[creator, /Match · creation transaction fee payer and snapshot creator/],
+    ['9nPHAGfH4DRaDutgAxnBDiYRicUiG8fGLSom2hNW4mzs', /Differs · creation transaction fee payer/]]) {
+    const {elements: e, window} = setup({search: `?mint=${mint}`, row: {mint, creator},
+      rpc: async method => method === 'getTransaction' ? {meta: {err: null}, transaction: {message: {accountKeys: [{pubkey: payer}]}}} : null});
+    await window.CensusCheckReady;
+    assert.match(e['verify-result'].textContent, verdict);
+    assert.doesNotMatch(e['mint-result'].textContent, /not measured yet/);
+  }
+});
 test('a plain check page visit reads nothing until a mint is submitted', async () => {
   const {window} = setup({rpc: async () => assert.fail('Unexpected read')});
   assert.equal(window.CensusCheckReady, undefined);
