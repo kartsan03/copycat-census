@@ -57,56 +57,111 @@ def draw(derived, store, seed, per_stratum=10):
     return sample, len(pairs)
 
 
-def balances(tx, owner, mint):
-    """Change in the copy and in SOL (native plus wrapped and the listed stablecoins, at face value) for one owner."""
+STABLES = QUOTES - {'So11111111111111111111111111111111111111112'}
+TOKEN_PROGRAMS = set(PROGRAMS.values())
+
+
+def instructions(tx):
+    found = list(tx['transaction']['message'].get('instructions') or [])
+    for inner in (tx.get('meta') or {}).get('innerInstructions') or []:
+        found += inner.get('instructions') or []
+    return found
+
+
+def raw_amount(info):
+    return int((info.get('tokenAmount') or {}).get('amount') or info.get('amount') or 0)
+
+
+def flows(tx, accounts, wallet):
+    """Gross copy tokens into, out of and burned from the wallet's token accounts for the copy, from the token
+    instructions (a buy and a burn in one transaction cancel out in the balances), and what the wallet paid or got:
+    SOL (native plus wrapped) and dollar stablecoins, kept apart."""
+    copy_in = copy_out = burned = 0
+    for ix in instructions(tx):
+        p = ix.get('parsed') if isinstance(ix.get('parsed'), dict) else None
+        if not p or ix.get('programId') not in TOKEN_PROGRAMS:
+            continue
+        kind, info = p.get('type'), p.get('info') or {}
+        if kind in ('transfer', 'transferChecked'):
+            copy_in += raw_amount(info) if info.get('destination') in accounts else 0
+            copy_out += raw_amount(info) if info.get('source') in accounts else 0
+        elif kind in ('mintTo', 'mintToChecked') and info.get('account') in accounts:
+            copy_in += raw_amount(info)
+        elif kind in ('burn', 'burnChecked') and info.get('account') in accounts:
+            burned += raw_amount(info)
     meta, keys = tx['meta'], [k['pubkey'] for k in tx['transaction']['message']['accountKeys']]
-    copy, quote = Decimal(0), Decimal(0)
+    sol = Decimal(meta['postBalances'][keys.index(wallet)] - meta['preBalances'][keys.index(wallet)]) / Decimal(10 ** 9) if wallet in keys else Decimal(0)
+    stable = Decimal(0)
     for side, sign in (('preTokenBalances', -1), ('postTokenBalances', 1)):
         for b in meta.get(side) or []:
-            if b.get('owner') != owner:
-                continue
-            amount = Decimal(b['uiTokenAmount'].get('uiAmountString') or '0')
-            if b['mint'] == mint:
-                copy += sign * amount
-            elif b['mint'] in QUOTES:
-                quote += sign * amount
-    sol = Decimal(0)
-    if owner in keys:
-        i = keys.index(owner)
-        sol = Decimal(meta['postBalances'][i] - meta['preBalances'][i]) / Decimal(10 ** 9)
-    return copy, sol + quote
+            if b.get('owner') == wallet and b['mint'] in QUOTES:
+                value = sign * Decimal(b['uiTokenAmount'].get('uiAmountString') or '0')
+                if b['mint'] in STABLES:
+                    stable += value
+                else:
+                    sol += value
+    return copy_in, copy_out, burned, sol, stable
 
 
-def classify(copy, value):
-    if copy > 0:
-        return 'buy' if value < -RENT else 'received'
-    if copy < 0:
-        return 'sale' if value > RENT else 'sent or burned'
-    return None
+def kind_of(copy_in, copy_out, burned, sol, stable):
+    paid, got = sol < -RENT or stable < 0, sol > RENT or stable > 0
+    if copy_in and burned:
+        return 'bought and burned in one transaction' if paid else 'received and burned'
+    if copy_in:
+        return 'buy' if paid else 'received'
+    if copy_out:
+        return 'sale' if got else 'sent'
+    return 'burned' if burned else None
+
+
+def wallet_accounts(tx, wallet, mint):
+    keys = [k['pubkey'] for k in tx['transaction']['message']['accountKeys']]
+    return {keys[b['accountIndex']] for side in ('preTokenBalances', 'postTokenBalances') for b in (tx.get('meta') or {}).get(side) or []
+            if b.get('owner') == wallet and b.get('mint') == mint}
 
 
 def check_pair(client, pair):
-    account = ata(pair['wallet'], pair['mint'], PROGRAMS[pair['token_program']])
-    start, end = parse_time(pair['window_start']), parse_time(pair['window_end'])
-    history = client.rpc('getSignaturesForAddress', [account, {'limit': 1000, 'commitment': 'confirmed'}])
-    inside = [s for s in history if not s.get('err') and s.get('blockTime')
-              and start.timestamp() <= s['blockTime'] < end.timestamp()]
-    events, spent, first_buy = Counter(), Decimal(0), None
+    start, end = parse_time(pair['window_start']).timestamp(), parse_time(pair['window_end']).timestamp()
+    read_tx = lambda sig: client.rpc('getTransaction', [sig, {'encoding': 'jsonParsed', 'maxSupportedTransactionVersion': 1,
+                                                              'commitment': 'confirmed'}])
+    def window(address):
+        history = client.rpc('getSignaturesForAddress', [address, {'limit': 1000, 'commitment': 'confirmed'}])
+        return [s for s in history if not s.get('err') and s.get('blockTime') and start <= s['blockTime'] < end], len(history) < 1000
+    # The associated account under the copy's token program, then the other program, then the wallet's own history.
+    programs = [PROGRAMS[pair['token_program']]] + [p for p in PROGRAMS.values() if p != PROGRAMS[pair['token_program']]]
+    source, inside, complete, known = None, [], True, set()
+    for program in programs:
+        account = ata(pair['wallet'], pair['mint'], program)
+        inside, complete = window(account)
+        if inside:
+            # An account opened and closed inside one transaction is in neither balance list: name it directly.
+            source, known = 'associated token account', {account}
+            break
+    if not inside:
+        inside, complete = window(pair['wallet'])
+        source = ("wallet's own history" if inside else 'nothing in the window' if complete
+                  else 'not read: the wallet has over 1,000 later transactions')
+    events, sol, stable, first_buy = Counter(), Decimal(0), Decimal(0), None
     for s in reversed(inside):
-        tx = client.rpc('getTransaction', [s['signature'], {'encoding': 'jsonParsed', 'maxSupportedTransactionVersion': 1,
-                                                            'commitment': 'confirmed'}])
+        tx = read_tx(s['signature'])
         if not tx or not tx.get('meta'):
             continue
-        copy, value = balances(tx, pair['wallet'], pair['mint'])
-        kind = classify(copy, value)
-        if kind:
-            events[kind] += 1
-        if kind == 'buy':
-            spent -= value
+        accounts = known | wallet_accounts(tx, pair['wallet'], pair['mint'])
+        if not accounts:
+            continue
+        copy_in, copy_out, burned, paid_sol, paid_stable = flows(tx, accounts, pair['wallet'])
+        kind = kind_of(copy_in, copy_out, burned, paid_sol, paid_stable)
+        if not kind:
+            continue
+        events[kind] += 1
+        if kind in ('buy', 'bought and burned in one transaction'):
+            sol -= paid_sol
+            stable -= paid_stable
             first_buy = first_buy or s['signature']
-    return {'account': account, 'transactions': len(inside), 'complete': len(history) < 1000, 'events': dict(events),
-            'quote_spent': float(round(spent, 6)), 'first_buy_tx': first_buy,
-            'no_sale_on_chain': events['sale'] == 0, 'buys_on_chain': events['buy']}
+    return {'source': source, 'transactions': len(inside), 'complete': complete, 'events': dict(events),
+            'sol_paid': float(round(sol, 6)), 'stablecoins_paid': float(round(stable, 2)), 'first_buy_tx': first_buy,
+            'no_sale_on_chain': events['sale'] == 0,
+            'buy_transactions': events['buy'] + events['bought and burned in one transaction']}
 
 
 def check(sample_path=SAMPLE, out=RESULT, cache=None):
@@ -119,18 +174,55 @@ def check(sample_path=SAMPLE, out=RESULT, cache=None):
         except FetchError:
             found = {'error': 'rpc'}
         results.append({**pair, **found})
-    read = [r for r in results if 'error' not in r]
+    read = [r for r in results if 'error' not in r and not r['source'].startswith('not read')]
+    meta = Path(sample_path).with_suffix('.meta.json')
     summary = {
         'pairs': len(results), 'read': len(read),
+        'population': json.loads(meta.read_text())['population'] if meta.exists() else None,
         'no_sale_on_chain': sum(r['no_sale_on_chain'] for r in read),
-        'buys_match': sum(r['buys_on_chain'] == int(r['buys']) for r in read),
-        'tokens_sent_or_burned': sum(bool(r['events'].get('sent or burned')) for r in read),
+        'sold_on_chain_usd': round(sum(float(r['buy_usd']) for r in read if not r['no_sale_on_chain']), 2),
+        'paid_on_chain': sum(r['buy_transactions'] > 0 for r in read),
+        'received_without_paying': sum(r['buy_transactions'] == 0 and bool(r['events'].get('received') or r['events'].get('received and burned')) for r in read),
+        'bought_and_burned_in_one_transaction': sum(bool(r['events'].get('bought and burned in one transaction')) for r in read),
+        'sent_out': sum(bool(r['events'].get('sent')) for r in read),
+        'not_read': sum('error' in r or r['source'].startswith('not read') for r in results),
+        'no_copy_moved_in_its_accounts': sum(r['source'] == "wallet's own history" and not r['events'] for r in read),
         'by_stratum': {s: sum(1 for r in read if r['stratum'] == s and r['no_sale_on_chain']) for s in sorted({r['stratum'] for r in read})},
         'rpc_calls': client.calls['rpc'],
     }
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     json.dump({'summary': summary, 'pairs': results}, open(out, 'w', encoding='utf-8'), indent=1)
     return summary
+
+
+def report(result):
+    """docs/audit/MONEY.md from the check's JSON: the summary and one row per pair with its first buy on Solscan."""
+    s, rows = result['summary'], result['pairs']
+    def money(value):
+        return f'${float(value):,.2f}'
+    lines = ['# Money audit: "put in, not sold", rechecked on Solana', '',
+             f"A fixed sample of {s['pairs']} buyer-copy pairs (seed 1205) from the {s['population']:,} that the census counts as",
+             'putting money into a lookalike and selling nothing in its first 48 hours (CoinGecko trades). For each pair I read',
+             "the buyer's own token account for the copy over the same 48 hours on public Solana RPC, with no key, and sort every",
+             'transaction by what moved. Rerun: `python3 -m census.audit_money check`.', '',
+             '| Result | Pairs |', '| --- | --- |',
+             f"| No sale on chain in the window | {s['no_sale_on_chain']} of {s['read']} |",
+             f"| Paid for the copy on chain (SOL or dollar stablecoins) | {s['paid_on_chain']} |",
+             f"| Bought and burned the copy in one transaction | {s['bought_and_burned_in_one_transaction']} |",
+             f"| Sent the copy out of the account (not a sale) | {s['sent_out']} |",
+             f"| Received the copy without paying (CoinGecko shows a buy of about $0) | {s['received_without_paying']} |",
+             f"| No copy moved in the wallet's own accounts (the trade row names the fee payer) | {s.get('no_copy_moved_in_its_accounts', 0)} |",
+             f"| Not read: the wallet has over 1,000 later transactions | {s.get('not_read', 0)} |", '',
+             '| Stratum | Wallet | Copy | CoinGecko USD | On chain | SOL paid | Stablecoins paid | First buy |',
+             '| --- | --- | --- | --- | --- | --- | --- | --- |']
+    for r in rows:
+        events = ', '.join(f'{kind} {count}' for kind, count in sorted(r.get('events', {}).items())) or r.get('source', '')
+        first = f"[tx](https://solscan.io/tx/{r['first_buy_tx']})" if r.get('first_buy_tx') else '–'
+        lines.append(f"| {r['stratum']} | `{r['wallet'][:4]}…{r['wallet'][-4:]}` | [{r['anchor']}](https://solscan.io/token/{r['mint']}) | "
+                     f"{money(r['buy_usd'])} | {events} | {r.get('sol_paid', 0):,.4f} | {r.get('stablecoins_paid', 0):,.2f} | {first} |")
+    lines += ['', 'Buy counts differ from CoinGecko\'s because a trade row is one swap leg and a transaction can hold several.',
+              'Nothing here says why anyone bought or moved a token.', '']
+    return '\n'.join(lines)
 
 
 def main(argv=None):
@@ -154,7 +246,9 @@ def main(argv=None):
             writer.writerows(sample)
         print(f'{len(sample)} pairs drawn from {population} buyers who put money in and sold nothing (seed {args.seed})')
         return 0
-    print(json.dumps(check(args.sample, args.out, args.cache), indent=1))
+    summary = check(args.sample, args.out, args.cache)
+    Path(args.out).with_name('MONEY.md').write_text(report(json.load(open(args.out, encoding='utf-8'))), encoding='utf-8')
+    print(json.dumps(summary, indent=1))
     return 0
 
 

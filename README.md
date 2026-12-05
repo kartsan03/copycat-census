@@ -44,7 +44,10 @@ Solana.
    SOL from 9xkt…kZyg, all within 51 seconds on 2 December, and all 22 of the others I traced bought each copy and
    burned it in the same transaction. Without these two creators' copies, buyers who sold nothing put in $919,932. It is money put in,
    not money still held: of 90 random buyers who put in $100 or more after the launch second and sold nothing, 84
-   held none of the copy on 5 December. [H5 · Solana `getTransaction`, `getSignaturesForAddress`]
+   held none of the copy on 5 December. On the chain, 27 of 28 sampled buyers indeed sold nothing in those 48 hours,
+   and the three largest (the Warren copy, a QTC copy and a CATE copy, $507,525 together) each bought once and then
+   moved the copy out of their own account in 655 to 669 transfers ([money audit](docs/audit/MONEY.md)).
+   [H5 · Solana `getTransaction`, `getSignaturesForAddress`]
 
    ![$1,291,648 of $1,455,180 put in and not sold, in lookalikes with no trade in 24 h](docs/findings/h10.png)
 
@@ -92,6 +95,14 @@ accounts; 11 checks, each `PASS` or `FAIL`:
 
 ```sh
 python3 -m census.case docs/cases/warren_kEDx.json
+```
+
+The money behind finding 2, from the chain alone (about 5 minutes): 30 buyers the census counts as putting money in
+and selling nothing, each reread from its own token account over the same 48 hours, sorted into buys, sales,
+transfers and burns ([result](docs/audit/MONEY.md)):
+
+```sh
+python3 -m census.audit_money check
 ```
 
 With a CoinGecko key in the environment, `recheck` also re-pulls a seeded random sample of measured copies (trades of

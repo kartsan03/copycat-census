@@ -53,6 +53,17 @@ table for the current snapshot.
   27; for 10 of those 27, CoinGecko's wallet transfers (`/onchain/networks/solana/wallets/{address}/transfers`,
   filtered by the copy) show a transfer out for 9. So most of this money left the buyers' wallets after 48 hours by
   transfer, not by a sale in the copy's own pools.
+- **Money audit (5 December 2026)** A second fixed sample (seed 1205) of 30 of the 111,047 buyer-copy pairs that count
+  as money put in and not sold: the 10 largest by USD, 10 random launch-second buyers and 10 random later buyers of
+  $100 or more. Each buyer's own token account for the copy (the associated account under the copy's token program,
+  then the other program, then the wallet's own history) was reread over the same 48 hours, and every transaction was
+  sorted by its token instructions, so a buy and a burn in one transaction still show. Of the 28 read (2 wallets have
+  over 1,000 later transactions), 27 sold nothing on chain; the one sale was $77. All 10 largest paid on chain; the
+  four paid in dollar stablecoins match CoinGecko's USD within 0.1%. The three largest each bought once and then sent
+  the copy out of the account in 668, 669 and 655 transfers. Four later buyers bought and burned in one transaction
+  (all on 9xkt…kZyg copies); five launch-second "buys" of about $0 were tokens received without paying; for two, no
+  copy moved in the wallet's own accounts, because CoinGecko's trade row names the fee payer. Table and rerun:
+  [docs/audit/MONEY.md](audit/MONEY.md), `python3 -m census.audit_money check`.
 - **Where did it go? (trace, 5 December 2026)** A fresh draw (seed 1205) of 90 buyer-copy pairs from the 1,095 where
   the buyer put in $100 or more after the launch second and sold nothing in 48 hours: 84 held none of the copy. For
   the first 50 of those 84, every token instruction on the buyer's own token account for the copy was read over

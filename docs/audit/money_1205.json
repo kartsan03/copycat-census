@@ -1,16 +1,22 @@
 {
  "summary": {
   "pairs": 30,
-  "read": 30,
-  "no_sale_on_chain": 28,
-  "buys_match": 12,
-  "tokens_sent_or_burned": 8,
+  "read": 28,
+  "population": 111047,
+  "no_sale_on_chain": 27,
+  "sold_on_chain_usd": 77.01,
+  "paid_on_chain": 21,
+  "received_without_paying": 5,
+  "bought_and_burned_in_one_transaction": 4,
+  "sent_out": 7,
+  "not_read": 2,
+  "no_copy_moved_in_its_accounts": 2,
   "by_stratum": {
    "largest": 10,
-   "later, $100 or more": 10,
+   "later, $100 or more": 9,
    "launch second": 8
   },
-  "rpc_calls": 2237
+  "rpc_calls": 0
  },
  "pairs": [
   {
@@ -23,17 +29,18 @@
    "window_end": "2026-12-04T23:18:37Z",
    "buys": "2",
    "buy_usd": "355665.84",
-   "account": "Djf7Rxk4m8qyNynCfhd2MNbhrxakEku9xJC8B1PurYaF",
+   "source": "associated token account",
    "transactions": 671,
    "complete": true,
    "events": {
     "buy": 1,
-    "sent or burned": 668
+    "sent": 668
    },
-   "quote_spent": 5048.324579,
+   "sol_paid": 5048.324579,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "3ukEJ7sKtBZ876FgvnUQr8Ex1eTwoWnsnnERmArXKCLojagcPkJA9hELy9X2dGuEo4R2rgGeVrttjeXrffaUCnEw",
    "no_sale_on_chain": true,
-   "buys_on_chain": 1
+   "buy_transactions": 1
   },
   {
    "stratum": "largest",
@@ -45,17 +52,18 @@
    "window_end": "2026-10-27T15:28:16Z",
    "buys": "2",
    "buy_usd": "91547.81",
-   "account": "FyJDDCUCqagWdb5dmZXcY21L2EjM4mNEWDwHraRsdMwf",
+   "source": "associated token account",
    "transactions": 672,
    "complete": true,
    "events": {
     "buy": 1,
-    "sent or burned": 669
+    "sent": 669
    },
-   "quote_spent": 914.59641,
+   "sol_paid": 914.59641,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "5qXBBp9QvNz8V9FFV2q3EYj7rhx4B71zsTdn2MW3VMoWCAuU7RUzKSi7jBJQVbVJFnpvvM1p8RNNXDAvkrFrmEbC",
    "no_sale_on_chain": true,
-   "buys_on_chain": 1
+   "buy_transactions": 1
   },
   {
    "stratum": "largest",
@@ -67,17 +75,18 @@
    "window_end": "2026-11-25T00:54:47Z",
    "buys": "2",
    "buy_usd": "60310.91",
-   "account": "8etbs3z3SMSgGHJ8NCThLZzAG2vti6xqGVcAuKd9vn2S",
+   "source": "associated token account",
    "transactions": 658,
    "complete": true,
    "events": {
     "buy": 1,
-    "sent or burned": 655
+    "sent": 655
    },
-   "quote_spent": 862.641478,
+   "sol_paid": 862.641478,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "3kFiHPeAQi2jhUuEoDtTQuuXGpD7JA6V6aqQspbKuQfpb96CyLceFCbWsvMG8bUkz934KbHY98CCeMqMX557BsCG",
    "no_sale_on_chain": true,
-   "buys_on_chain": 1
+   "buy_transactions": 1
   },
   {
    "stratum": "largest",
@@ -89,16 +98,17 @@
    "window_end": "2026-11-12T05:55:41Z",
    "buys": "3",
    "buy_usd": "60303.88",
-   "account": "3FL92Z3k2hvG7S7fVPxMPEHHpGXD3CrH8P3LGLuYAuHr",
+   "source": "associated token account",
    "transactions": 3,
    "complete": true,
    "events": {
     "buy": 3
    },
-   "quote_spent": 700.000045,
+   "sol_paid": 700.000045,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "5swtqYTHrxesiksHpP7xJvTZx9TR4b7TABptipAZF4Y4wH2Mj7ugyigMX1TYcQ9XgqJS7wciKHvaWwDKEzYzckSd",
    "no_sale_on_chain": true,
-   "buys_on_chain": 3
+   "buy_transactions": 3
   },
   {
    "stratum": "largest",
@@ -110,16 +120,17 @@
    "window_end": "2026-11-13T15:45:45Z",
    "buys": "8",
    "buy_usd": "50027.52",
-   "account": "7oVcgC7JQ8i4tGXHgCVcCX7FTbqD6nMfj1WvrqRBcrz1",
+   "source": "associated token account",
    "transactions": 8,
    "complete": true,
    "events": {
     "buy": 8
    },
-   "quote_spent": 50025.00012,
+   "sol_paid": 0.00012,
+   "stablecoins_paid": 50025.0,
    "first_buy_tx": "3LDMdPX6nZJCEQuhs4vYafEFN7L9YPbpRqkQh7Qmwrrhu1yeoLdrH4Km5VF7DTRzGRxQoK4HZpRgYgEyhmcwCVAR",
    "no_sale_on_chain": true,
-   "buys_on_chain": 8
+   "buy_transactions": 8
   },
   {
    "stratum": "largest",
@@ -131,16 +142,17 @@
    "window_end": "2026-11-10T05:25:43Z",
    "buys": "5",
    "buy_usd": "19993.66",
-   "account": "HhBEmPNQMwFt4BGVqqMV8MxfmrGst2Hv2BLsYJ4gjvqR",
+   "source": "associated token account",
    "transactions": 5,
    "complete": true,
    "events": {
     "buy": 5
    },
-   "quote_spent": 20010.000075,
+   "sol_paid": 7.5e-05,
+   "stablecoins_paid": 20010.0,
    "first_buy_tx": "4xJospxvzWnc1AaLpXJzxLaVpsynsEdTkaPeBjaLQc77Er3R9ctBq58YE2t1ydV2zMq3FjJvdAmtBo5vY88hA8Lw",
    "no_sale_on_chain": true,
-   "buys_on_chain": 5
+   "buy_transactions": 5
   },
   {
    "stratum": "largest",
@@ -152,16 +164,17 @@
    "window_end": "2026-11-08T07:38:11Z",
    "buys": "1",
    "buy_usd": "17951.86",
-   "account": "FbDwiWAxEgkUkmguhkuufTss5ZguKfaCuV8FJrRMrAS4",
+   "source": "associated token account",
    "transactions": 1,
    "complete": true,
    "events": {
     "buy": 1
    },
-   "quote_spent": 200.001503,
+   "sol_paid": 200.001503,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "g8KZMYu9Fe5GAv31tbPHgm3sevtCcaryXpPo3rgDHvLS1EJwrwADcKbH7jdxhA6fcVjjbZ23NGA9bRswnwHYwVz",
    "no_sale_on_chain": true,
-   "buys_on_chain": 1
+   "buy_transactions": 1
   },
   {
    "stratum": "largest",
@@ -173,16 +186,17 @@
    "window_end": "2026-10-19T06:26:38Z",
    "buys": "33",
    "buy_usd": "11328.01",
-   "account": "GAgt62nJrk2phnjiXzfL1X4zdii6MyBTzD1ocwMY6Kq7",
+   "source": "associated token account",
    "transactions": 5,
    "complete": true,
    "events": {
     "buy": 5
    },
-   "quote_spent": 11332.112075,
+   "sol_paid": 7.5e-05,
+   "stablecoins_paid": 11332.11,
    "first_buy_tx": "2NZ7Qw6vrdA98mS2KbcokJ2tAexLGwN8EyFAn2uU6bxjQBBkMWKi1GuWEQXf9CPw2S9Set12JWZop8tkswV3LqEy",
    "no_sale_on_chain": true,
-   "buys_on_chain": 5
+   "buy_transactions": 5
   },
   {
    "stratum": "largest",
@@ -194,16 +208,17 @@
    "window_end": "2026-11-25T15:51:36Z",
    "buys": "3",
    "buy_usd": "11309.29",
-   "account": "7h8bszVBhQLgBAxQL1RcR9FjwdJoR7k3xnNcVav5HDjk",
+   "source": "associated token account",
    "transactions": 3,
    "complete": true,
    "events": {
     "buy": 3
    },
-   "quote_spent": 150.001533,
+   "sol_paid": 150.001533,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "3M7riHVdihC7AaVPYcZzdB27xWkijmmRvpavpYGoPUFEzEDT1AzP541pz8WQ46mLidC3sYZmEx9poo8itP4N67rP",
    "no_sale_on_chain": true,
-   "buys_on_chain": 3
+   "buy_transactions": 3
   },
   {
    "stratum": "largest",
@@ -215,16 +230,17 @@
    "window_end": "2026-11-07T13:09:59Z",
    "buys": "74",
    "buy_usd": "9995.67",
-   "account": "FR1MZ86JSbE1VEW1s1TbJtbmVpYEY1u8y4r9Ymr3gj8U",
+   "source": "associated token account",
    "transactions": 4,
    "complete": true,
    "events": {
     "buy": 4
    },
-   "quote_spent": 10000.01506,
+   "sol_paid": 6e-05,
+   "stablecoins_paid": 10000.02,
    "first_buy_tx": "27gjDeb7CChHT1Cv2FakKfQTRJg7jkenJiHNdxpEp5xgbo869xq7QKE2Vd1ghQ24L9k8xcXJgbLj7Pc2iCkQL7Cg",
    "no_sale_on_chain": true,
-   "buys_on_chain": 4
+   "buy_transactions": 4
   },
   {
    "stratum": "launch second",
@@ -236,14 +252,15 @@
    "window_end": "2026-11-29T19:51:17Z",
    "buys": "1",
    "buy_usd": "0.00",
-   "account": "757DRqs37YUhBeVDss276P8TWk74qGT41dLL9tA9vayh",
+   "source": "not read: the wallet has over 1,000 later transactions",
    "transactions": 0,
-   "complete": true,
+   "complete": false,
    "events": {},
-   "quote_spent": 0.0,
+   "sol_paid": 0.0,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": null,
    "no_sale_on_chain": true,
-   "buys_on_chain": 0
+   "buy_transactions": 0
   },
   {
    "stratum": "launch second",
@@ -255,17 +272,18 @@
    "window_end": "2026-12-04T21:06:45Z",
    "buys": "1",
    "buy_usd": "0.00",
-   "account": "6LEeXXcr58Ug5HcF1aTbgx7WFpcsqZMY5qPdmWFTgeNu",
+   "source": "associated token account",
    "transactions": 2,
    "complete": true,
    "events": {
     "received": 1,
-    "sale": 1
+    "burned": 1
    },
-   "quote_spent": 0.0,
+   "sol_paid": 0.0,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": null,
-   "no_sale_on_chain": false,
-   "buys_on_chain": 0
+   "no_sale_on_chain": true,
+   "buy_transactions": 0
   },
   {
    "stratum": "launch second",
@@ -277,17 +295,18 @@
    "window_end": "2026-10-22T15:53:45Z",
    "buys": "1",
    "buy_usd": "77.01",
-   "account": "6GJ4KYkLSR8q4CVUH5zTYTbTFrUV8NqKYF9o6X7DnCQb",
+   "source": "associated token account",
    "transactions": 3,
    "complete": true,
    "events": {
     "buy": 1,
     "sale": 1
    },
-   "quote_spent": 0.744058,
+   "sol_paid": 0.744058,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "db9xmcVV1YXr53rp28kH2bsqmSfPX4fujE51ifMeBdb6xEutSzYQzwRYXGSsGZNw7EBtB8tV5Hvea4usoP1E18m",
    "no_sale_on_chain": false,
-   "buys_on_chain": 1
+   "buy_transactions": 1
   },
   {
    "stratum": "launch second",
@@ -299,16 +318,17 @@
    "window_end": "2026-12-04T22:27:41Z",
    "buys": "2",
    "buy_usd": "0.01",
-   "account": "5z2Mw7Dw2LCgUYWRkYWfJrbf75CYeXCZ6tyd8JNacuXG",
+   "source": "associated token account",
    "transactions": 2,
    "complete": true,
    "events": {
     "received": 2
    },
-   "quote_spent": 0.0,
+   "sol_paid": 0.0,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": null,
    "no_sale_on_chain": true,
-   "buys_on_chain": 0
+   "buy_transactions": 0
   },
   {
    "stratum": "launch second",
@@ -320,17 +340,18 @@
    "window_end": "2026-12-04T10:40:06Z",
    "buys": "1",
    "buy_usd": "0.00",
-   "account": "9Bd1Uwve12mBPydmmB8Hi1m4tVLv2BvigPGV3PjREUTz",
+   "source": "associated token account",
    "transactions": 2,
    "complete": true,
    "events": {
     "buy": 1,
-    "sent or burned": 1
+    "burned": 1
    },
-   "quote_spent": 0.006106,
+   "sol_paid": 0.006106,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "bNqhcknwWn6TzHgqtecokV62AzYMkJ2TdFiTuQQDKH9H25kAB8AuY4b4TvkUudrXSgcGLsq67t3NLgftEskQ5dB",
    "no_sale_on_chain": true,
-   "buys_on_chain": 1
+   "buy_transactions": 1
   },
   {
    "stratum": "launch second",
@@ -342,14 +363,15 @@
    "window_end": "2026-12-04T23:07:20Z",
    "buys": "1",
    "buy_usd": "0.38",
-   "account": "4xV4Apv6fcyxizMS1zLL4AVQgdNn48v6KW6MHaRyRdsh",
-   "transactions": 0,
+   "source": "wallet's own history",
+   "transactions": 116,
    "complete": true,
    "events": {},
-   "quote_spent": 0.0,
+   "sol_paid": 0.0,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": null,
    "no_sale_on_chain": true,
-   "buys_on_chain": 0
+   "buy_transactions": 0
   },
   {
    "stratum": "launch second",
@@ -361,16 +383,17 @@
    "window_end": "2026-11-29T19:33:21Z",
    "buys": "1",
    "buy_usd": "0.00",
-   "account": "2W1QV6sCg9KmmNa2Cf7U1QcrJiDw8BfZ8iD6yGEdqxjm",
+   "source": "associated token account",
    "transactions": 1,
    "complete": true,
    "events": {
     "received": 1
    },
-   "quote_spent": 0.0,
+   "sol_paid": 0.0,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": null,
    "no_sale_on_chain": true,
-   "buys_on_chain": 0
+   "buy_transactions": 0
   },
   {
    "stratum": "launch second",
@@ -382,16 +405,17 @@
    "window_end": "2026-12-04T15:23:21Z",
    "buys": "1",
    "buy_usd": "0.00",
-   "account": "7p2VT1YXTGuztVM7uCYUAD9n1CHsVLp6S4DFDtPsb1bN",
+   "source": "associated token account",
    "transactions": 1,
    "complete": true,
    "events": {
     "received": 1
    },
-   "quote_spent": 0.0,
+   "sol_paid": 0.0,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": null,
    "no_sale_on_chain": true,
-   "buys_on_chain": 0
+   "buy_transactions": 0
   },
   {
    "stratum": "launch second",
@@ -403,16 +427,17 @@
    "window_end": "2026-12-04T20:08:05Z",
    "buys": "2",
    "buy_usd": "0.01",
-   "account": "6R73opnvsug4xawx7dvH6D6SpLRwSNvWKXvUN9THDK3j",
+   "source": "associated token account",
    "transactions": 2,
    "complete": true,
    "events": {
     "received": 2
    },
-   "quote_spent": 0.0,
+   "sol_paid": 0.0,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": null,
    "no_sale_on_chain": true,
-   "buys_on_chain": 0
+   "buy_transactions": 0
   },
   {
    "stratum": "launch second",
@@ -424,14 +449,15 @@
    "window_end": "2026-12-04T22:14:20Z",
    "buys": "1",
    "buy_usd": "0.56",
-   "account": "EDmTLgbYYB5cRUgwyKgxs2AE6MMFUX4Luc8fj41qk3FX",
-   "transactions": 0,
+   "source": "wallet's own history",
+   "transactions": 161,
    "complete": true,
    "events": {},
-   "quote_spent": 0.0,
+   "sol_paid": 0.0,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": null,
    "no_sale_on_chain": true,
-   "buys_on_chain": 0
+   "buy_transactions": 0
   },
   {
    "stratum": "later, $100 or more",
@@ -443,17 +469,18 @@
    "window_end": "2026-12-02T01:16:56Z",
    "buys": "1",
    "buy_usd": "110.78",
-   "account": "CSKQg2SWCyJ9RYtkULLAEoXaVagN9WoYkkyRe5K9UhuN",
+   "source": "associated token account",
    "transactions": 3,
    "complete": true,
    "events": {
     "buy": 1,
-    "sent or burned": 1
+    "sent": 1
    },
-   "quote_spent": 1.538698,
+   "sol_paid": 1.538698,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "55s6nmGsUT9WeeymmNjdKUtzbuBzXJ34VNKgdCpwrBSgJaFKzGw241nwJaWD7EnosP3bQ2DfQThoHCwFYfVNnRSZ",
    "no_sale_on_chain": true,
-   "buys_on_chain": 1
+   "buy_transactions": 1
   },
   {
    "stratum": "later, $100 or more",
@@ -465,14 +492,17 @@
    "window_end": "2026-12-04T20:06:26Z",
    "buys": "15",
    "buy_usd": "268.44",
-   "account": "G6zwetn9BabfyX3qqbv6KqZeKV9c9FEVifTsweVrrbJV",
+   "source": "associated token account",
    "transactions": 15,
    "complete": true,
-   "events": {},
-   "quote_spent": 0.0,
-   "first_buy_tx": null,
+   "events": {
+    "bought and burned in one transaction": 15
+   },
+   "sol_paid": 3.755001,
+   "stablecoins_paid": 0.0,
+   "first_buy_tx": "3irVuG6HmncjHfNfTY2eewyvxS24eHf2HRmhxNRngWJFqPazbdTmifmRNkwr7dfUYciXgX8E1VzSUmPZ3eyLSN4G",
    "no_sale_on_chain": true,
-   "buys_on_chain": 0
+   "buy_transactions": 15
   },
   {
    "stratum": "later, $100 or more",
@@ -484,17 +514,18 @@
    "window_end": "2026-12-03T23:14:58Z",
    "buys": "1",
    "buy_usd": "215.07",
-   "account": "BUENFtH93CjLRCBepExs9DNaZ3Qo3ysKLwAAcSX21yXG",
+   "source": "associated token account",
    "transactions": 4,
    "complete": true,
    "events": {
     "buy": 1,
-    "sent or burned": 2
+    "sent": 2
    },
-   "quote_spent": 3.034684,
+   "sol_paid": 3.034684,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "4CxYhnRMXJseH2BSStvSNQVJDANXSMaHqHzfzFfkdMUomxc3bx3GLfVMSTFg1LU8UePQS6q1Nq4bCDGogW4arHR1",
    "no_sale_on_chain": true,
-   "buys_on_chain": 1
+   "buy_transactions": 1
   },
   {
    "stratum": "later, $100 or more",
@@ -506,14 +537,17 @@
    "window_end": "2026-12-03T17:28:23Z",
    "buys": "15",
    "buy_usd": "359.69",
-   "account": "HDYe1LZrbGmpWs1cJkMjSYwCnZmHJDJYqock2e8Aa9Pb",
+   "source": "associated token account",
    "transactions": 15,
    "complete": true,
-   "events": {},
-   "quote_spent": 0.0,
-   "first_buy_tx": null,
+   "events": {
+    "bought and burned in one transaction": 15
+   },
+   "sol_paid": 4.969001,
+   "stablecoins_paid": 0.0,
+   "first_buy_tx": "2UkEfX2otNGbiGu9D1gnoZ1nq476wM9YbjfuSsqyMmWVQM89B7okA2ohpUQyCeYWh2frMidK54u5Kw2srh4bdbPe",
    "no_sale_on_chain": true,
-   "buys_on_chain": 0
+   "buy_transactions": 15
   },
   {
    "stratum": "later, $100 or more",
@@ -525,17 +559,18 @@
    "window_end": "2026-12-01T17:52:05Z",
    "buys": "1",
    "buy_usd": "172.03",
-   "account": "Bxfdf9zYL3pMiVex2JeGnAsR74F9Dq4gCXqq3HKhezUC",
+   "source": "associated token account",
    "transactions": 3,
    "complete": true,
    "events": {
     "buy": 1,
-    "sent or burned": 1
+    "sent": 1
    },
-   "quote_spent": 2.446436,
+   "sol_paid": 2.446436,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "2P2UuLN9NiY26LR4xA137UGYJac4F1UB2fvrdkWSSFs2FECHx2LGX69DBDMwtmvo38R95A3dUKtFuafSxBzzN36n",
    "no_sale_on_chain": true,
-   "buys_on_chain": 1
+   "buy_transactions": 1
   },
   {
    "stratum": "later, $100 or more",
@@ -547,14 +582,17 @@
    "window_end": "2026-12-04T09:36:52Z",
    "buys": "15",
    "buy_usd": "347.53",
-   "account": "9e2op6wqKH73coFcf51yFrFEbv7gLW7hBm8mWquca3xG",
+   "source": "associated token account",
    "transactions": 15,
    "complete": true,
-   "events": {},
-   "quote_spent": 0.0,
-   "first_buy_tx": null,
+   "events": {
+    "bought and burned in one transaction": 15
+   },
+   "sol_paid": 4.862002,
+   "stablecoins_paid": 0.0,
+   "first_buy_tx": "3uTGr4beYHPE3HG632wkkaszxHX28tzaGpibQ39KhUPWbGteZmXkVesaF8D6XfMEeg8WuHL2WCqiRKT66DQbtuHb",
    "no_sale_on_chain": true,
-   "buys_on_chain": 0
+   "buy_transactions": 15
   },
   {
    "stratum": "later, $100 or more",
@@ -566,14 +604,15 @@
    "window_end": "2026-11-22T05:48:28Z",
    "buys": "1",
    "buy_usd": "186.31",
-   "account": "6TDhSebi6vPcFKdZwMbCyRtFUg9abGNAHQJUJhU5L1r6",
+   "source": "not read: the wallet has over 1,000 later transactions",
    "transactions": 0,
-   "complete": true,
+   "complete": false,
    "events": {},
-   "quote_spent": 0.0,
+   "sol_paid": 0.0,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": null,
    "no_sale_on_chain": true,
-   "buys_on_chain": 0
+   "buy_transactions": 0
   },
   {
    "stratum": "later, $100 or more",
@@ -585,16 +624,17 @@
    "window_end": "2026-12-02T21:19:32Z",
    "buys": "1",
    "buy_usd": "104.40",
-   "account": "DFWYx2DnwcAKReoW6L3sjvgsmtiZK2VihieCc8qk14Pd",
+   "source": "associated token account",
    "transactions": 1,
    "complete": true,
    "events": {
     "buy": 1
    },
-   "quote_spent": 1.428111,
+   "sol_paid": 1.428111,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "CWaC3gVQY1rCWWj8Jxk8hLpBXau3VvTSTyJzHcPoJBBVVuNduz1ftaU7XptoNJGtHiVhYKuvny436W7YkYFY8ji",
    "no_sale_on_chain": true,
-   "buys_on_chain": 1
+   "buy_transactions": 1
   },
   {
    "stratum": "later, $100 or more",
@@ -606,14 +646,17 @@
    "window_end": "2026-12-03T13:11:53Z",
    "buys": "15",
    "buy_usd": "256.40",
-   "account": "Gjx6nArwzcScDwuez6JHoSC781MreygtFJNMytSq4ruQ",
+   "source": "associated token account",
    "transactions": 15,
    "complete": true,
-   "events": {},
-   "quote_spent": 0.0,
-   "first_buy_tx": null,
+   "events": {
+    "bought and burned in one transaction": 15
+   },
+   "sol_paid": 3.549001,
+   "stablecoins_paid": 0.0,
+   "first_buy_tx": "5D8xFuJi17CK8QTeiuSQbjps93gbYet8nKvVtg8uNB1BJiHiLhEBZtaMWWRXmEStQnRJ21SqRSj491Pq1aVL8Cx3",
    "no_sale_on_chain": true,
-   "buys_on_chain": 0
+   "buy_transactions": 15
   },
   {
    "stratum": "later, $100 or more",
@@ -625,17 +668,18 @@
    "window_end": "2026-12-02T01:16:56Z",
    "buys": "1",
    "buy_usd": "115.98",
-   "account": "AZJSovnNU7v39PaGLbt6pCgCf4s72FNT3WSvDy8duNX",
+   "source": "associated token account",
    "transactions": 3,
    "complete": true,
    "events": {
     "buy": 1,
-    "sent or burned": 1
+    "sent": 1
    },
-   "quote_spent": 1.634959,
+   "sol_paid": 1.634959,
+   "stablecoins_paid": 0.0,
    "first_buy_tx": "foHRmsUZTTofMDvzUazfsKuuK8uw8VhydNj8E9trZfTSKPFLkotexntW6JTbf9YF1FZTwMipGDqbNFkVaTNuXXP",
    "no_sale_on_chain": true,
-   "buys_on_chain": 1
+   "buy_transactions": 1
   }
  ]
 }
