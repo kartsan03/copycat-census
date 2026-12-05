@@ -25,14 +25,15 @@ them, and how much their first buyers put in. The copies that list a coin's own 
    no trade at all in the previous 24 hours, and $1,291,648 of the money had gone into them. [H5, H10 ·
    `/onchain/networks/solana/tokens/{mint}/trades/range`, `/tokens/multi`]
 
-   It is money put in, not money still held. I traced 50 random buyers who put $100 or more into a lookalike after
-   the launch second, sold nothing in 48 hours and held none of it on 5 December (43 could be read). 27 bought the
-   copy and burned it in the same transaction. All 27 were copies launched by one wallet,
-   [9xkt…kZyg](https://solscan.io/account/9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg), on FluxBeam pools where each of the 324 buys I read also minted pool
-   tokens to a fee account that wallet owns. Buyers who sold nothing put $179,581 of the $1,455,180 into its 27
-   measured copies. Of the other 16 traced buyers, 6 burned the copy later, 9 sent it to another wallet, and for 1 I
-   found no exit.
-   [Solana `getTransaction`, `getAccountInfo`]
+   Two creators' copies hold more than a third of it. In the launch second of one Warren copy
+   ([kEDx…pump](https://solscan.io/token/kEDxUFqsj8sfk7NYBG3iQQPycupjLyRvw8jRzGzpump)), one wallet paid 4,998 SOL, $355,666, for almost all of the
+   pool; 48 minutes later, 100 wallets that had never bought it sold in the same second and took out 4,919 SOL.
+   Another $179,581 went into 27 copies launched by [9xkt…kZyg](https://solscan.io/account/9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg) on FluxBeam pools
+   whose fee account it owns, from 123 wallets that bought no other creator's copies in the census: 40 got their first
+   SOL from 9xkt…kZyg, all within 51 seconds on 2 December, and all 22 of the others I traced bought each copy and
+   burned it in the same transaction. Without these two creators' copies, buyers who sold nothing put in $919,932. It is money put in,
+   not money still held: of 90 random buyers who put in $100 or more after the launch second and sold nothing, 84
+   held none of the copy on 5 December. [H5 · Solana `getTransaction`, `getSignaturesForAddress`]
 
    ![$1,291,648 of $1,455,180 put in and not sold, in lookalikes with no trade in 24 h](docs/findings/h10.png)
 

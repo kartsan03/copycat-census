@@ -70,6 +70,21 @@ table for the current snapshot.
   - For 1, no exit was found in the transactions read.
   Pool programs of H5's money (each copy's earliest pool, `getMultipleAccounts` owner): PumpSwap 46%, Raydium CLMM
   25.5%, FluxBeam 12.3%, pump.fun bonding curve 6.8%, Meteora 8.9%, others under 1%.
+- **Who funds the buyers of 9xkt…kZyg's copies? (5 December 2026)** All 123 wallets that bought and sold nothing in
+  its 27 measured copies ($179,581). For each, the oldest successful transaction was read (up to 40,000 signatures
+  back) and the SOL that paid it: 40 wallets ($12,629) got their first SOL by a direct transfer from 9xkt…kZyg, all
+  between 22:04:42 and 22:05:33 UTC on 2 December; 3 ($18) show no link; 80 ($166,934) have more than 40,000
+  transactions each, so their first funder was not reached (9xkt…kZyg itself has more than 60,000). None of the 123
+  bought any other creator's copy among the 8,717 in the census; the 80 bought 8 of its copies each (median).
+  Exchange-like funders, whose history runs past the read limit, are never counted as links.
+- **Concentration of H5 (5 December 2026)** H5 lists the three creators whose copies hold the most of it: one Warren
+  copy by 5MQ8…obM2, $355,668; 27 copies by 9xkt…kZyg, $179,581; one QTC copy by 7tHG…, $91,774. Without the first
+  two, $919,932. The Warren copy: in its launch second (23:18:37 UTC, 2 December) the creator bought the whole bonding
+  curve for 85 SOL, the copy moved to a PumpSwap pool holding 67 SOL, and one wallet paid 4,998 SOL ($355,666) for
+  203 million of its 207 million tokens (checked in the transaction: the wallet's balance fell 5,048 SOL, the pool's
+  rose 5,047). At 00:07:00 UTC, 100 wallets that had not bought the copy sold into the pool in that one second and
+  took out 4,919 SOL; the 12 largest got their tokens by transfer from 12 other wallets. In its first 48 hours the copy
+  took in 5,086 SOL of buys and paid out 5,074 SOL of sells.
 - **Creator side (checked, not claimed)**. CoinGecko's wallet PnL (`/onchain/wallets/{address}/pnl`) was read for
   the top 20 repeat creators: for the three whose whole token list came back (2 to 6 tokens), none of their 28 copies
   is in it; two came back empty, and the other 15 lists run from 138 to 186,035 tokens. In the first 48-hour trades,

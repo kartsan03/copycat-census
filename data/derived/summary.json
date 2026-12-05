@@ -108,7 +108,24 @@
           "no_trades_seen": 0,
           "launch_second_usd": 722929.16,
           "split_known": 1596,
-          "after_launch_usd": 732251.27
+          "after_launch_usd": 732251.27,
+          "top_creators": [
+            {
+              "creator": "5MQ8xxsd5V5w4eT1Veu8rVqGeCyG3NEJYrpX8UDNobM2",
+              "copies": 1,
+              "usd": 355667.7
+            },
+            {
+              "creator": "9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg",
+              "copies": 27,
+              "usd": 179581.15
+            },
+            {
+              "creator": "7tHGVfHGxnsqyCC9tYjPUTVudzCcRZg3tz9NREyrKfLF",
+              "copies": 1,
+              "usd": 91774.01
+            }
+          ]
         },
         "ticker_share": {
           "usd_kept": 258514.45,
@@ -117,7 +134,24 @@
           "no_trades_seen": 1,
           "launch_second_usd": 77497.27,
           "split_known": 920,
-          "after_launch_usd": 181017.18
+          "after_launch_usd": 181017.18,
+          "top_creators": [
+            {
+              "creator": "DerSB2r2GnnkQgxweaj24A7A5RWM7ZFNgz8MS4aNN5E9",
+              "copies": 1,
+              "usd": 42125.18
+            },
+            {
+              "creator": "9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg",
+              "copies": 4,
+              "usd": 25796.67
+            },
+            {
+              "creator": "2yGtpDDE7U9JsVMv4VPCM2R2DxnYyTAmcVobSbzwmA8E",
+              "copies": 1,
+              "usd": 12976.03
+            }
+          ]
         }
       },
       "definition": "Per tier, sum the USD put in by buyers who sold nothing in complete first-48-hour windows, and the part of it put in by wallets whose first buy came in the launch second (the same second as the first pool). Blank USD is excluded; no-trades windows are counted separately, never dollar zeroes. Counts are anchor/mint pairs.",
@@ -125,7 +159,7 @@
       "files": [
         "copies.csv"
       ],
-      "statement": "lookalike: USD put in by buyers who sold nothing USD 1,455,180.43, of which USD 722,929.16 by wallets whose first buy came in the launch second and USD 732,251.27 by wallets that first bought later; 0 had no trades seen; ticker_share: USD put in by buyers who sold nothing USD 258,514.45, of which USD 77,497.27 by wallets whose first buy came in the launch second and USD 181,017.18 by wallets that first bought later; 1 had no trades seen.",
+      "statement": "lookalike: USD put in by buyers who sold nothing USD 1,455,180.43, of which USD 722,929.16 by wallets whose first buy came in the launch second and USD 732,251.27 by wallets that first bought later; the most by one creator's copies: USD 355,667.70 in 1 copies of 5MQ8xxsd5V5w4eT1Veu8rVqGeCyG3NEJYrpX8UDNobM2, USD 179,581.15 in 27 copies of 9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg, USD 91,774.01 in 1 copies of 7tHGVfHGxnsqyCC9tYjPUTVudzCcRZg3tz9NREyrKfLF; 0 had no trades seen; ticker_share: USD put in by buyers who sold nothing USD 258,514.45, of which USD 77,497.27 by wallets whose first buy came in the launch second and USD 181,017.18 by wallets that first bought later; the most by one creator's copies: USD 42,125.18 in 1 copies of DerSB2r2GnnkQgxweaj24A7A5RWM7ZFNgz8MS4aNN5E9, USD 25,796.67 in 4 copies of 9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg, USD 12,976.03 in 1 copies of 2yGtpDDE7U9JsVMv4VPCM2R2DxnYyTAmcVobSbzwmA8E; 1 had no trades seen.",
       "count": "1596 of 5649 lookalike copies measured; launch-second split known for 1596 of them; 920 of 3068 ticker_share copies measured; launch-second split known for 920 of them"
     },
     "H6": {

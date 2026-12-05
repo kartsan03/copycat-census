@@ -219,9 +219,24 @@ class DerivedTests(TemporaryTests):
                 copy_row(mint='MintE', tier='ticker_share', coverage='complete', stuck_buyer_usd='0')]
         value = derived.usd_kept_lookalike(rows)
         self.assertEqual(value['lookalike'], {'usd_kept': .3, 'measured': 2, 'total': 4, 'no_trades_seen': 1,
-                                              'launch_second_usd': None, 'split_known': 0, 'after_launch_usd': None})
+                                              'launch_second_usd': None, 'split_known': 0, 'after_launch_usd': None,
+                                              'top_creators': [{'creator': 'Creator', 'copies': 2, 'usd': .3}]})
         self.assertEqual(value['ticker_share']['usd_kept'], 0)
         self.assertIsNone(derived.usd_kept_lookalike([copy_row()])['lookalike']['usd_kept'])
+
+    def test_h5_names_the_creator_whose_copies_hold_the_most(self):
+        rows = [copy_row(coverage='complete', stuck_buyer_usd='100', creator='Big'),
+                copy_row(mint='MintB', coverage='complete', stuck_buyer_usd='60', creator='Big'),
+                copy_row(mint='MintC', coverage='complete', stuck_buyer_usd='150', creator='Other'),
+                copy_row(mint='MintD', coverage='complete', stuck_buyer_usd='500', creator='unknown'),
+                copy_row(mint='MintE', coverage='window_open', stuck_buyer_usd='900', creator='Other')]
+        value = derived.usd_kept_lookalike(rows)
+        self.assertEqual(value['lookalike']['top_creators'], [{'creator': 'Big', 'copies': 2, 'usd': 160},
+                                                             {'creator': 'Other', 'copies': 1, 'usd': 150}])
+        self.assertIn("the most by one creator's copies: USD 160.00 in 2 copies of Big, USD 150.00 in 1 copies of Other",
+                      derived.claim_text('H5', value)[0])
+        self.assertEqual(derived.usd_kept_lookalike([copy_row(coverage='complete', stuck_buyer_usd='5', creator='unknown')])
+                         ['lookalike']['top_creators'], [])
 
     def test_h5_launch_second_part_is_reported_with_its_count(self):
         rows = [copy_row(coverage='complete', stuck_buyer_usd='100', stuck_launch_second_usd='90'),

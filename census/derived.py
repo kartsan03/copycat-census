@@ -288,8 +288,21 @@ def usd_kept_lookalike(copies, anchors=(), pairs=()):
                         'split_known': len(split),
                         # Buyers whose first buy came after the launch second; only when every measured copy has the split.
                         'after_launch_usd': (money(sum(amounts, Decimal(0)) - sum(split, Decimal(0)))
-                                             if amounts and len(split) == len(measured) else None)}
+                                             if amounts and len(split) == len(measured) else None),
+                        'top_creators': top_creators(measured)}
     return result
+
+
+def top_creators(measured, limit=3):
+    """The creators whose copies hold the most of this money (known creators only), largest first, so a reader can see
+    how much of the total a few wallets' copies carry; [] when no measured copy has a known creator."""
+    by = defaultdict(lambda: [Decimal(0), 0])
+    for row in measured:
+        if row.get('creator') and row['creator'] != 'unknown':
+            by[row['creator']][0] += dollars(row['stuck_buyer_usd'])
+            by[row['creator']][1] += 1
+    ranked = sorted(by.items(), key=lambda item: (-item[1][0], item[0]))[:limit]
+    return [{'creator': creator, 'copies': copies, 'usd': money(usd)} for creator, (usd, copies) in ranked]
 
 
 def no_sells_seen(copies, anchors=(), pairs=()):
@@ -445,6 +458,10 @@ def claim_text(claim_id, value):
                 amount += f", of which USD {early:,.2f} by wallets whose first buy came in the launch second"
                 if row.get('after_launch_usd') is not None:
                     amount += f" and USD {row['after_launch_usd']:,.2f} by wallets that first bought later"
+            top = row.get('top_creators') or []
+            if top and row['usd_kept'] is not None:
+                amount += "; the most by one creator's copies: " + ', '.join(
+                    f"USD {item['usd']:,.2f} in {item['copies']} copies of {item['creator']}" for item in top)
             statements.append(f"{tier}: USD put in by buyers who sold nothing {amount}; {row['no_trades_seen']} had no trades seen")
             counts.append(f"{row['measured']} of {row['total']} {tier} copies measured; "
                           f"launch-second split known for {row.get('split_known', 0)} of them")
