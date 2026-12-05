@@ -25,10 +25,14 @@ them, and how much their first buyers put in. The copies that list a coin's own 
    no trade at all in the previous 24 hours, and $1,291,648 of the money had gone into them. [H5, H10 ·
    `/onchain/networks/solana/tokens/{mint}/trades/range`, `/tokens/multi`]
 
-   It is money put in, not money still held. Of 100 random buyers who put $100 or more into a lookalike after the
-   launch second and sold nothing in 48 hours, 96 held none of it on 4 December. For 27 of 30 of them, the copy's
-   later trades show no sale by that wallet, and CoinGecko's wallet transfers show the tokens leaving by transfer for
-   9 of 10 checked. [Solana `getTokenAccountsByOwner`, `/onchain/networks/solana/wallets/{address}/transfers`]
+   It is money put in, not money still held. I traced 50 random buyers who put $100 or more into a lookalike after
+   the launch second, sold nothing in 48 hours and held none of it on 5 December (43 could be read). 27 bought the
+   copy and burned it in the same transaction. All 27 were copies launched by one wallet,
+   [9xkt…kZyg](https://solscan.io/account/9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg), on FluxBeam pools where each of the 324 buys I read also minted pool
+   tokens to a fee account that wallet owns. Buyers who sold nothing put $179,581 of the $1,455,180 into its 27
+   measured copies. Of the other 16 traced buyers, 6 burned the copy later, 9 sent it to another wallet, and for 1 I
+   found no exit.
+   [Solana `getTransaction`, `getAccountInfo`]
 
    ![$1,291,648 of $1,455,180 put in and not sold, in lookalikes with no trade in 24 h](docs/findings/h10.png)
 
@@ -161,8 +165,8 @@ their first 48 hours had no trade in the previous 24 hours.
 - **Counts are floors.** Search stops at 10 pages and does not return the same pools every day; once seen, a copy is
   followed by its address.
 - **USD in, not sold** is money put in and not taken out within 48 hours: not a loss and not a current balance. In a
-  sample, 96 of 100 such buyers held none of the copy on 4 December, mostly after a transfer out, not a sale. Buys
-  placed in the launch second are reported apart.
+  sample, 84 of 90 such buyers held none of the copy on 5 December; of 43 traced, 27 had bought and burned it in the
+  same transaction and 9 had sent it to another wallet. Buys placed in the launch second are reported apart.
 - **Creator profit** is not claimed. For the three top-20 creators whose full token list CoinGecko's wallet PnL
   returned, it lists none of their 28 copies, and creators' own wallets bought about as much of their copies as they
   sold in the first 48 hours.

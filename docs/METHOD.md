@@ -52,7 +52,24 @@ table for the current snapshot.
   copy's trades after its first 48 hours (`trades/range`, read in full) show a sale by the wallet for 3 and none for
   27; for 10 of those 27, CoinGecko's wallet transfers (`/onchain/networks/solana/wallets/{address}/transfers`,
   filtered by the copy) show a transfer out for 9. So most of this money left the buyers' wallets after 48 hours by
-  transfer, not by a sale in the copy's own pools; where it went is not followed here.
+  transfer, not by a sale in the copy's own pools.
+- **Where did it go? (trace, 5 December 2026)** A fresh draw (seed 1205) of 90 buyer-copy pairs from the 1,095 where
+  the buyer put in $100 or more after the launch second and sold nothing in 48 hours: 84 held none of the copy. For
+  the first 50 of those 84, every token instruction on the buyer's own token account for the copy was read over
+  Solana RPC (`getSignaturesForAddress`, `getTransaction`; 7 could not be read). Balance changes alone miss this,
+  because a token account opened and closed inside one transaction has no balance before or after it.
+  - 27 bought the copy and burned all of it in the same transaction, then closed the account: 23 wallets, 18 copies,
+    all launched by one wallet (9xkt…kZyg, 75 copies of 36 names since 16 October, all on FluxBeam pools). For each of
+    its 27 measured copies, the pool account (SPL token-swap layout, `getAccountInfo`) names a fee account that this
+    wallet owns, and each of the 324 buy transactions read minted pool tokens to that fee account. Its copies carry
+    513 of the 1,095 pairs and $171,332 of their $440,611; in all of H5, $179,581 of $1,455,180.
+  - 6 burned the copy in a later transaction.
+  - 9 sent it to another wallet. For 4 (one CASHCAT copy), a third address moved the tokens without the buyer's
+    signature, to one wallet first active about 12 minutes earlier, which sold. One SUI buyer received 960 USDC in the
+    same transaction as a transfer out, outside the copy's pools.
+  - For 1, no exit was found in the transactions read.
+  Pool programs of H5's money (each copy's earliest pool, `getMultipleAccounts` owner): PumpSwap 46%, Raydium CLMM
+  25.5%, FluxBeam 12.3%, pump.fun bonding curve 6.8%, Meteora 8.9%, others under 1%.
 - **Creator side (checked, not claimed)**. CoinGecko's wallet PnL (`/onchain/wallets/{address}/pnl`) was read for
   the top 20 repeat creators: for the three whose whole token list came back (2 to 6 tokens), none of their 28 copies
   is in it; two came back empty, and the other 15 lists run from 138 to 186,035 tokens. In the first 48-hour trades,
