@@ -31,8 +31,12 @@ Solana.
    `/onchain/networks/solana/tokens/{mint}/trades/range`, `/tokens/multi`]
 
    Two creators' copies hold more than a third of it. In the launch second of one Warren copy
-   ([kEDx…pump](https://solscan.io/token/kEDxUFqsj8sfk7NYBG3iQQPycupjLyRvw8jRzGzpump)), one wallet paid 4,998 SOL, $355,666, for almost all of the
-   pool; 48 minutes later, 100 wallets that had never bought it sold in the same second and took out 4,919 SOL.
+   ([kEDx…pump](https://solscan.io/token/kEDxUFqsj8sfk7NYBG3iQQPycupjLyRvw8jRzGzpump)), one wallet,
+   [9nPH…4mzs](https://solscan.io/account/9nPHAGfH4DRaDutgAxnBDiYRicUiG8fGLSom2hNW4mzs), put 5,047 SOL into the pool
+   ($355,666 by the trade record) for almost all of its tokens. 48 minutes later, 200 wallets sold every token they
+   held in the same second and took 4,929 SOL out of the pool; the token account of each of the 200 had been opened in
+   a transaction paid for by 9nPH…4mzs. `python3 -m census.case docs/cases/warren_kEDx.json` rereads all 101
+   transactions and the 200 accounts from Solana, with no key.
    Another $179,581 went into 27 copies launched by [9xkt…kZyg](https://solscan.io/account/9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg) on FluxBeam pools
    whose fee account it owns, from 123 wallets that bought no other creator's copies in the census: 40 got their first
    SOL from 9xkt…kZyg, all within 51 seconds on 2 December, and all 22 of the others I traced bought each copy and

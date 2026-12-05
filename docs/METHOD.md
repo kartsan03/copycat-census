@@ -82,9 +82,13 @@ table for the current snapshot.
   two, $919,932. The Warren copy: in its launch second (23:18:37 UTC, 2 December) the creator bought the whole bonding
   curve for 85 SOL, the copy moved to a PumpSwap pool holding 67 SOL, and one wallet paid 4,998 SOL ($355,666) for
   203 million of its 207 million tokens (checked in the transaction: the wallet's balance fell 5,048 SOL, the pool's
-  rose 5,047). At 00:07:00 UTC, 100 wallets that had not bought the copy sold into the pool in that one second and
-  took out 4,919 SOL; the 12 largest got their tokens by transfer from 12 other wallets. In its first 48 hours the copy
-  took in 5,086 SOL of buys and paid out 5,074 SOL of sells.
+  rose 5,047). At 00:07:00 UTC, 100 transactions, each signed by two wallets, sold into the pool in that one second:
+  200 wallets, each holding exactly 498,267 tokens, sold all of them, and 4,929 SOL left the pool (CoinGecko's trade
+  rows name one wallet per transaction, the fee payer, so they show 100 wallets and 4,919 SOL). None of the 200 bought
+  the copy in its first 48 hours; each got its tokens by transfer, and the oldest transaction on each of their 200
+  token accounts was paid for by 9nPH…4mzs, the wallet that made the launch-second buy. In its first 48 hours the copy
+  took in 5,086 SOL of buys and paid out 5,074 SOL of sells (trade records). Recheck from the chain alone:
+  `python3 -m census.case docs/cases/warren_kEDx.json` (101 transactions, 200 token accounts, public RPC, no key).
 - **Creator side (checked, not claimed)**. CoinGecko's wallet PnL (`/onchain/wallets/{address}/pnl`) was read for
   the top 20 repeat creators: for the three whose whole token list came back (2 to 6 tokens), none of their 28 copies
   is in it; two came back empty, and the other 15 lists run from 138 to 186,035 tokens. In the first 48-hour trades,
