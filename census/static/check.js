@@ -22,6 +22,9 @@
     link(p, `${row.anchor} · ${row.tier.replaceAll('_', ' ')}`, `names/${slug}.html#mint-${encodeURIComponent(row.mint)}`);
     link(paragraph(parent, 'Mint · '), row.mint, `https://solscan.io/token/${encodeURIComponent(row.mint)}`, true);
     value(parent, 'Launch · ', row.launch_time);
+    if ('first_seen_at' in row) value(parent, 'First seen · ', row.first_seen_at);
+    if ('lists_coin_links' in row) value(parent, "Lists the coin's own links · ", row.lists_coin_links === null ? null :
+      row.lists_coin_links.length ? row.lists_coin_links.join(', ') : 'none');
     const creator = paragraph(parent, 'Snapshot creator · ');
     if (row.creator !== 'unknown') link(creator, row.creator, `creators.html#${encodeURIComponent(row.creator)}`, true);
     else { const span = document.createElement('span'); span.textContent = '–'; span.className = 'muted'; creator.append(span); }

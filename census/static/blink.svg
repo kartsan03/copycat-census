@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title">
+<title id="title">Copycat Census: check a Solana mint</title>
+<rect width="1200" height="1200" fill="#000000"/>
+<g fill="none" stroke="#ffffff" stroke-width="2"><path d="M80 200H1120M80 1000H1120"/><rect x="80" y="300" width="400" height="400"/><rect x="240" y="460" width="400" height="400"/></g>
+<g fill="#ffffff" font-family="sans-serif"><text x="80" y="140" font-size="64">Copycat Census</text><text x="720" y="560" font-size="40">Check</text><text x="720" y="620" font-size="40">a Solana mint</text><text x="80" y="1080" font-size="32">Facts only. Counts are floors.</text></g>
+</svg>

@@ -10,3 +10,6 @@ site/
 data/snapshots/
 data/trending/
 data/store/
+
+# Our labels for a blind review stay out of the repository until the review is scored (kept in runs/audit_*/).
+labels/audit_*/key.csv

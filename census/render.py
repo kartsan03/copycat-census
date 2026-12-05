@@ -541,8 +541,9 @@ def method_page(snapshot, downloads=()):
         'Unsure labels and pairs not retrieved are counted separately. This audit measures classification on retrieved labelled pairs, not discovery recall over Solana, and is not claimed to be held out from official-token overrides.</p>' + open_data(downloads) + '</div>'))
 
 
-def check_page(snapshot):
-    count = len({row['mint'] for _, row in all_copies(snapshot)})
+def check_page(snapshot, count=None):
+    if count is None:
+        count = len({row['mint'] for _, row in all_copies(snapshot)})
     return f'''<h1>Check a token or wallet</h1><section class="kpi"><div><div class="pri">{number(count)}</div><div class="scope">copy mints in the index · all tiers</div></div></section>
 <section class="check-section"><h2>Is this token a copy?</h2><form id="mint-form"><div class="form-line"><label class="grow" for="mint">Token mint<input id="mint" class="code" required autocomplete="off" spellcheck="false"></label><button type="submit">Look up mint</button></div></form><div id="mint-result" class="result" aria-live="polite"></div><div id="verify-result" class="result" aria-live="polite"></div></section>
 <section class="check-section" data-as-of="{esc(format_time(snapshot.get('as_of'), 'header'))}" id="wallet-section"><h2>Copies in my wallet</h2><form id="wallet-form"><div class="form-line"><label class="grow" for="wallet">Wallet address<input id="wallet" class="code" required autocomplete="off" spellcheck="false"></label><button id="scan" type="submit">Check balances</button></div></form><div class="form-line"><button type="button" data-connect="phantom">Connect Phantom</button><button type="button" data-connect="solflare">Connect Solflare</button></div><div class="muted">Current non-zero balances only; sold or closed positions are not seen; public key only.</div><div id="wallet-result" class="result" aria-live="polite"></div></section><details class="advanced"><summary>Advanced · Solana RPC</summary><label for="rpc">Solana RPC URL</label><input id="rpc" type="url" value="https://solana-rpc.publicnode.com" spellcheck="false" autocomplete="off"><div class="muted">The default reads balances through this site and the creator through a public node; any RPC URL works.</div></details><noscript>Browser checks require JavaScript.</noscript>'''
@@ -612,7 +613,33 @@ def traded_24h(volume):
         return None
 
 
-def render(snapshot, out, derived=None):
+def publish_feed(snapshot, out):
+    from . import feed
+    from .derived import anchor_rows, copy_rows, link_list_rows
+    anchors = anchor_rows(snapshot)
+    copies, links = copy_rows(snapshot), link_list_rows(snapshot)
+    corrections = feed.LABELS / 'corrections.csv'
+    current, _, _ = feed.correct(feed.rows(copies, anchors, links), corrections)
+    target, saved = out / 'data/feed/v1', Path('data/feed/v1')
+    if snapshot.get('demo'):
+        shutil.rmtree(target, ignore_errors=True)
+    # Older committed rows seed the chain; same-day rows must match before reuse.
+    elif not (target / 'latest.json').exists() and (saved / 'full.json').is_file() and (saved / 'latest.json').is_file():
+        latest = json.loads((saved / 'latest.json').read_text())
+        if latest.get('snapshot_date', '') < snapshot['date'] or (
+                latest.get('snapshot_date') == snapshot['date'] and (saved / 'full.json').read_bytes() == feed.encoded(current)):
+            shutil.copytree(saved, target, dirs_exist_ok=True)
+    current, latest = feed.publish(copies, anchors, links, snapshot['date'], snapshot.get('as_of'), target, corrections)
+    names = {a['symbol']: a.get('name') for a in snapshot['anchors']}
+    compact = {'snapshot_date': latest['snapshot_date'], 'mints': {
+        r['mint']: [r['anchor'], r['tier'], r['lists_coin_links'], r['launch_time'], r['first_seen_at'],
+                    r['creator'], next(iter(r['coingecko_ids']), None), names.get(r['anchor'])]
+        for r in current}}
+    (out / 'api/_feed_index.json').write_bytes(feed.encoded(compact))
+    return current
+
+
+def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/cases.csv')):
     out = Path(out)
     for folder in ('names', 'cards', 'badges', 'data'):
         (out / folder).mkdir(parents=True, exist_ok=True)
@@ -621,21 +648,37 @@ def render(snapshot, out, derived=None):
         for path in (out / folder).glob('*' + suffix):
             if path.name not in expected:
                 path.unlink()
-    shutil.copytree(STATIC, out / 'assets', dirs_exist_ok=True, ignore=shutil.ignore_patterns('api'))
+    shutil.copytree(STATIC, out / 'assets', dirs_exist_ok=True, ignore=shutil.ignore_patterns('api', 'actions.json', 'vercel.json'))
     shutil.copytree(STATIC / 'api', out / 'api', dirs_exist_ok=True)
+    for filename in ('actions.json', 'vercel.json'):
+        shutil.copyfile(STATIC / filename, out / filename)
+        (out / 'assets' / filename).unlink(missing_ok=True)
+    feed_rows = {row['mint']: row for row in publish_feed(snapshot, out)}
+    from .audit import read_cases, review_page
+    if not snapshot.get('demo') and audit_cases and Path(audit_cases).is_file():
+        cases = read_cases(audit_cases)
+        (out / 'data/audit_cases.json').write_text(json.dumps(cases, ensure_ascii=True) + '\n', encoding='utf-8')
+        (out / 'audit.html').write_text(review_page(cases), encoding='utf-8')
+    else:
+        (out / 'audit.html').unlink(missing_ok=True)
+        (out / 'data/audit_cases.json').unlink(missing_ok=True)
     downloads = copy_downloads(snapshot, derived, out)
     from .findings import write_finding_cards
     summary = (json.loads((out / 'data' / 'summary.json').read_text(encoding='utf-8'))
                if 'summary.json' in downloads else None)
     write_finding_cards(summary, snapshot, out)
-    index = derived_index(snapshot)
+    # The browser index carries the corrected feed's membership and its two extra facts, so the check page reads the
+    # feed without downloading it whole.
+    index = [dict(row, first_seen_at=feed_rows[row['mint']]['first_seen_at'], lists_coin_links=feed_rows[row['mint']]['lists_coin_links'],
+                  tier=feed_rows[row['mint']]['tier'] or row['tier'])
+             for row in derived_index(snapshot) if row['mint'] in feed_rows]
     (out / 'data/copies.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     # Remove obsolete generated entry points and the eager index script on rerender.
     for filename in ('rank-stuck.html', 'rank-creators.html', 'assets/copies.js'):
         (out / filename).unlink(missing_ok=True)
     outcome = ((summary or {}).get('claims', {}).get('H10') or {}).get('value', {}).get('lookalike')
     (out / 'index.html').write_text(page('Names', ranking(snapshot, outcome, 'coin_links.csv' in downloads), snapshot), encoding='utf-8')
-    for title, filename, content in [('Creators', 'creators.html', creators_page(snapshot)), ('Method', 'method.html', method_page(snapshot, downloads)), ('Check', 'check.html', check_page(snapshot))]:
+    for title, filename, content in [('Creators', 'creators.html', creators_page(snapshot)), ('Method', 'method.html', method_page(snapshot, downloads)), ('Check', 'check.html', check_page(snapshot, len(feed_rows)))]:
         (out / filename).write_text(page(title, content, snapshot, script='check.js' if filename == 'check.html' else None,
                                          path=filename), encoding='utf-8')
     for anchor in snapshot.get('anchors', []):

@@ -167,6 +167,14 @@ test('index fetch is lazy, shared across calls, and retries after a failed read'
   const [a, b] = await Promise.all([window.CensusData.loadCopies(), window.CensusData.loadCopies()]);
   assert.equal(calls, 2); assert.equal(a, b); assert.equal(a[0].mint, 'one');
 });
+test('the check page reads one index file, which carries the feed facts', async () => {
+  const calls = [];
+  const {window} = siteSetup({fetch: async url => { calls.push(url);
+    return {ok: true, json: async () => [{mint: 'kept', tier: 'lookalike', first_seen_at: '2026-12-05T00:40:01Z', lists_coin_links: ['x']}]}; }});
+  const rows = await window.CensusData.loadCopies();
+  assert.deepEqual(calls, ['data/copies.json']);
+  assert.deepEqual(rows[0].lists_coin_links, ['x']);
+});
 test('home table sorts numbers with separators and keeps unmeasured values last', async () => {
   const buttons = [0, 1, 5].map(column => {
     const button = new Element('button'), th = new Element('th');

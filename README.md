@@ -86,8 +86,16 @@ It reads `data/derived/copies.csv` (one derived row per copy), `data/derived/anc
 recomputes every headline with the functions named in [CLAIMS.md](CLAIMS.md), and prints `PASS <id> <value>` per
 claim, or `FAIL` with the expected and actual value (exit code 1). CI runs it on every push.
 
-With a CoinGecko key in the environment, it also re-pulls a seeded random sample of measured copies (trades of the
-48-hour window and, for pump.fun mints, the creator from the chain) and lists every difference:
+One case, from the Solana chain alone (public RPC, no key, about 3 minutes): the Warren copy in finding 2, its
+launch-second buy and the 200 wallets that sold in one second, read from all 101 transactions and the 200 token
+accounts; 11 checks, each `PASS` or `FAIL`:
+
+```sh
+python3 -m census.case docs/cases/warren_kEDx.json
+```
+
+With a CoinGecko key in the environment, `recheck` also re-pulls a seeded random sample of measured copies (trades of
+the 48-hour window and, for pump.fun mints, the creator from the chain) and lists every difference:
 
 ```sh
 python3 -m census.recheck --live 5 --seed 0

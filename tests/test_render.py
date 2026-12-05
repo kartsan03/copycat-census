@@ -297,7 +297,10 @@ class RenderTests(unittest.TestCase):
                     self.assertNotIn(banned, content)
             self.assertFalse((out / 'assets/copies.js').exists())
             self.assertNotIn('CENSUS_COPIES', (out / 'index.html').read_text())
-            self.assertEqual(json.loads((out / 'data/copies.json').read_text()), index)
+            written = json.loads((out / 'data/copies.json').read_text())
+            # The browser index adds the feed's two public facts and nothing else.
+            self.assertTrue(all(set(row) == expected | {'first_seen_at', 'lists_coin_links'} for row in written))
+            self.assertEqual([{k: v for k, v in row.items() if k in expected} for row in written], index)
 
     def test_missing_new_fields_are_unknown_not_reclassified(self):
         snapshot = demo_snapshot()

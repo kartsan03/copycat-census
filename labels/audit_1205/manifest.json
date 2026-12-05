@@ -1,0 +1,22 @@
+{
+  "seed": 1205,
+  "snapshot_date": "2026-12-05",
+  "n": 85,
+  "strata": {
+    "lookalike": 20,
+    "ticker_share": 20,
+    "coin_links": 15,
+    "older_30d": 10,
+    "largest_usd": 10,
+    "official": 10
+  },
+  "requested": {
+    "lookalike": 20,
+    "ticker_share": 20,
+    "coin_links": 15,
+    "older_30d": 10,
+    "largest_usd": 10,
+    "official": 10
+  },
+  "link_evidence": "Only matched hosts and handles are retained in derived tables; blanks are unknown."
+}
