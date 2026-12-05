@@ -290,6 +290,27 @@ class FetchTests(unittest.TestCase):
         for odd in (None, '80', True):
             self.assertIsNone(parse_token_info(info(odd), 'MintA')['gt_score'])
 
+    def test_real_token_gt_score_is_read_once_a_week(self):
+        from census.fetch import real_token_scores
+        from census.store import Store
+        class Info:
+            calls = 0
+            def cg(self, path):
+                self.calls += 1
+                mint = path.split('/tokens/')[1].split('/')[0]
+                return {'data': {'attributes': {'address': mint, 'gt_score': 89.6 if mint == 'J1' else 'x'}}}
+        with tempfile.TemporaryDirectory() as folder:
+            store, client, anchor = Store(Path(folder)), Info(), {'official_mints': ['J1', 'J2']}
+            self.assertEqual(real_token_scores(client, store, anchor, NOW), {'J1': 89.6, 'J2': None})
+            self.assertEqual(real_token_scores(client, store, anchor, NOW + timedelta(days=6)), {'J1': 89.6, 'J2': None})
+            self.assertEqual(client.calls, 2)
+            self.assertEqual(real_token_scores(client, store, anchor, NOW + timedelta(days=8), refresh=False),
+                             {'J1': 89.6, 'J2': None})
+            self.assertEqual(client.calls, 2)
+            real_token_scores(client, store, anchor, NOW + timedelta(days=8))
+            self.assertEqual(client.calls, 4)
+            self.assertEqual(real_token_scores(Info(), store, {}, NOW), {})
+
     def test_token_info_anchor_identity_removes_false_copy(self):
         opener = Opener([[], trending('MUSE'), pools(), pools(('OwnMint', 'MUSE', 'Pool', LAUNCH, None)), pools(),
                          {'id': 'muse', 'links': {}}, {'data': []},

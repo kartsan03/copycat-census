@@ -174,9 +174,8 @@ def preview_tags(title, path, image=None):
 
 def page(title, body, snapshot, prefix='', script=None, path='', image=None):
     notices = '<div class="notice">Synthetic demo · invented observations</div>' if snapshot.get('demo') else ''
-    # Full warning sentences are kept in tooltips; the screen stays wordless.
-    if snapshot.get('warnings'):
-        notices += f'<div class="notice muted" title="{esc(" ".join(snapshot["warnings"]))}">counts are floors · <a href="{prefix}method.html">how they are counted</a></div>'
+    # Limits are said once, in the footer, never above the numbers; the full warning sentences are its tooltip.
+    limits = f' title="{esc(" ".join(snapshot["warnings"]))}"' if snapshot.get('warnings') else ''
     scripts = f'<script src="{prefix}assets/site.js" defer></script>'
     if script:
         scripts += f'<script src="{prefix}assets/solana.js" defer></script><script src="{prefix}assets/{script}" defer></script>'
@@ -187,7 +186,7 @@ def page(title, body, snapshot, prefix='', script=None, path='', image=None):
 <body><header class="meta"><a class="brand" href="{prefix}index.html">Copycat Census</a>
 <nav aria-label="Main"><a href="{prefix}index.html">Names</a><a href="{prefix}creators.html">Creators</a><a href="{prefix}check.html">Check</a><a href="{prefix}method.html">Method</a></nav>
 <div class="header-data"><time datetime="{esc(snapshot.get('as_of', ''))}">as of {esc(format_time(snapshot.get('as_of'), 'header'))}</time><button class="theme" type="button" data-theme-toggle aria-label="Toggle light theme (t)">Light / dark · t</button></div></header>
-<main>{notices}{body}</main><footer>{attribution(prefix)}<a class="meta footer-note" href="{prefix}method.html">Counts are floors · method &amp; limits</a></footer></body></html>'''
+<main>{notices}{body}</main><footer>{attribution(prefix)}<a class="meta footer-note" href="{prefix}method.html"{limits}>Counts are floors · method &amp; limits</a></footer></body></html>'''
 
 
 def metric(value, label, href, source=''):
@@ -233,7 +232,7 @@ def kpi(anchors, snapshot, name=None, prefix='', outcome=None, link_list=False):
         fetch = (' · <a href="data/coin_links.csv" download>list · CSV</a> · <a href="data/coin_links.json" download>JSON</a>'
                  if link_list else '')
         return ('<section class="kpi" aria-label="Observed counts"><div><div class="pri">' + quiet(esc(number(listed)))
-                + '</div><div class="scope">' + esc(f'of {number(read)} Solana lookalikes read list the real coin’s own website, X account or Telegram')
+                + '</div><div class="scope">' + esc(f'Solana lookalikes list the real coin’s own website, X account or Telegram, of {number(read)} checked')
                 + '</div><div class="meta source">CoinGecko /onchain/networks/solana/tokens/{mint}/info · /coins/{id}' + fetch
                 + '</div></div><div class="secondaries">'
                 + metric(number(total(flagship, 'copies')), f'lookalikes of {len(flagship)} coins CoinGecko lists with no Solana token',
@@ -486,7 +485,7 @@ def method_page(snapshot, downloads=()):
     'This describes what the token info lists on the day it was read; it says nothing about who set it or why.</p>'
     '<p>The same token info carries GeckoTerminal’s GT Score. CoinGecko’s pool filter (megafilter, check good_gt_score) keeps '
     'tokens scoring 75 or more; a copy’s score is the one read with its token info. How many copies that list the coin’s links '
-    'reach 75 is part of claim H9.</p>'
+    'reach 75 is part of claim H9, next to how many of the real Solana tokens of the same names do (each read once a week).</p>'
     '<p>Each copy’s 24-hour volume is read at the daily run from /tokens/multi, 30 copies a call. “No trade in 24 h” means that volume was zero: nobody traded the copy that day. It does not mean its pool is closed or that a sale is impossible.</p>' + (
         '<h2>Selection and coverage</h2><p>Names combine fixed anchors, previously discovered names and new trending-search or trending-pool selections. '
         'Majors and stablecoins are excluded: <code>' + esc(', '.join(sorted(SKIP_SYMBOLS))) + '</code>. '

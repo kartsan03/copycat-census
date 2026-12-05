@@ -23,7 +23,7 @@ COPY_FIELDS = ['snapshot_date', 'anchor', 'anchor_listed_on_coingecko', 'anchor_
 ANCHOR_FIELDS = ['symbol', 'name', 'listed_on_coingecko', 'has_listed_solana_mint', 'sources', 'first_selected',
                  'search_status', 'search_pages', 'trend_t0', 'trend_status'] + [
     tier + '_' + field for tier in TIERS
-    for field in ('before_per_day', 'after_per_day', 'after_hours_observed', 'before_hours_watched')]
+    for field in ('before_per_day', 'after_per_day', 'after_hours_observed', 'before_hours_watched')] + ['real_token_gt_score']
 LINK_LIST_FIELDS = ['snapshot_date', 'anchor', 'coingecko_ids', 'mint', 'token_name', 'tier', 'launch_time', 'matched',
                     'website', 'x', 'telegram', 'good_gt_score']
 GOOD_GT_SCORE = 75
@@ -158,6 +158,9 @@ def anchor_rows(snapshot):
         for tier in TIERS:
             for field in ('before_per_day', 'after_per_day', 'after_hours_observed', 'before_hours_watched'):
                 row[tier + '_' + field] = trend.get('tiers', {}).get(tier, {}).get(field)
+        # The GT Score of the Solana token CoinGecko lists for the name (the higher one if it lists two); blank unread.
+        scores = [score for score in (anchor.get('real_gt_scores') or {}).values() if isinstance(score, (int, float))]
+        row['real_token_gt_score'] = max(scores) if scores else None
         rows.append(row)
     return sorted(rows, key=lambda row: row['symbol'])
 
@@ -353,7 +356,7 @@ def coverage(copies, anchors=(), pairs=()):
 
 
 def coin_link_copies(copies, anchors=(), pairs=()):
-    """Copies whose CoinGecko token info lists the coin's own website, X account or Telegram as CoinGecko lists them for the coin, per tier. Unknown (blank) when the token info or the coin's links were not read. Also the top three among the fixed big names (labels/fixed_anchors.csv), and how many of the matched copies had a GT Score of 75 or more (megafilter's good_gt_score check) when their token info was read."""
+    """Copies whose CoinGecko token info lists the coin's own website, X account or Telegram as CoinGecko lists them for the coin, per tier. Unknown (blank) when the token info or the coin's links were not read. Also how many names have at least one such copy, the top three among the fixed big names (labels/fixed_anchors.csv), and how many of the matched copies had a GT Score of 75 or more (megafilter's good_gt_score check) when their token info was read."""
     fixed = {row['symbol'] for row in anchors if 'fixed' in (row.get('sources') or '').split('; ')}
     result = {}
     for tier in TIERS:
@@ -363,11 +366,15 @@ def coin_link_copies(copies, anchors=(), pairs=()):
         matched = Counter(row['anchor'] for row, kind in zip(known, kinds) if kind)
         ranked = sorted(matched.items(), key=lambda item: (-item[1], item[0]))
         scores = [boolean(row.get('good_gt_score')) for row, kind in zip(known, kinds) if kind]
-        result[tier] = {'known': len(known), 'total': len(rows), 'matched': sum(matched.values()),
+        result[tier] = {'known': len(known), 'total': len(rows), 'matched': sum(matched.values()), 'names': len(matched),
                         'gt_known': sum(score is not None for score in scores), 'gt_good': sum(score is True for score in scores),
                         **{kind: sum(kind in found for found in kinds) for kind in ('website', 'x', 'telegram')},
                         'top_anchors': [{'anchor': anchor, 'matched': count} for anchor, count in ranked[:3]],
                         'top_fixed': [{'anchor': anchor, 'matched': count} for anchor, count in ranked if anchor in fixed][:3]}
+    # The bar the copies are held to, applied to the real thing: names with a Solana token CoinGecko lists.
+    real = [number(row.get('real_token_gt_score')) for row in anchors if boolean(row.get('has_listed_solana_mint'))]
+    known = [score for score in real if score is not None]
+    result['real_tokens'] = {'names': len(real), 'known': len(known), 'good': sum(score >= GOOD_GT_SCORE for score in known)}
     return result
 
 
@@ -482,8 +489,13 @@ def claim_text(claim_id, value):
                                  f"the bar of megafilter's good_gt_score check" if row.get('gt_known') else '')
                               + (f"; top: {top}" if top else '')
                               + (f"; big coins from other chains: {big}" if big else ''))
+        real = value.get('real_tokens') or {}
+        if real.get('known'):
+            statements.append(f"real tokens: {real['good']} of {real['known']} Solana tokens CoinGecko lists for these "
+                              f"names with a GT Score read had 75 or more")
         return ('; '.join(statements) + '.',
-                '; '.join(f"{tier}: {value[tier]['known']} of {value[tier]['total']} token info read" for tier in TIERS))
+                '; '.join(f"{tier}: {value[tier]['known']} of {value[tier]['total']} token info read" for tier in TIERS)
+                + (f"; real tokens: {real['known']} of {real['names']} GT Scores read" if real.get('names') else ''))
     creators, windows, names = value['creators'], value['windows'], value['names']
     return (f"{value['copies']} copies; creators: " + ', '.join(f'{key} {count}' for key, count in creators.items())
             + '; windows: ' + ', '.join(f'{key} {count}' for key, count in windows.items())

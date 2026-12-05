@@ -1,28 +1,28 @@
 # Copycat Census
 
-**On 4 December 2026, 759 lookalike tokens on Solana listed the real coin's own website, X account or Telegram, among
-them 71 copies of Stellar (XLM) and 63 of Hedera (HBAR). Only one of the 759 had a GT Score of 75, the bar of
+**On 5 December 2026, 914 lookalike tokens on Solana listed the real coin's own website, X account or Telegram, among
+them 71 copies of Stellar (XLM) and 63 of Hedera (HBAR). Only two of the 914 had a GT Score of 75, the bar of
 CoinGecko's `good_gt_score` filter.**
 
 A daily count of lookalike Solana tokens of well-known coins: which of them list the real coin's links, who launches
 them, and how much their first buyers put in. The copies that list a coin's own links are a daily list
 ([CSV](data/derived/coin_links.csv), [JSON](data/derived/coin_links.json)) that a wallet or an indexer can load as it is.
 
-## What I found (snapshot of 4 December 2026)
+## What I found (snapshot of 5 December 2026)
 
-1. **Copies list the real coin's own links, and CoinGecko's GT Score rates them low.** Of 3,082 lookalikes whose
-   CoinGecko token info was read, 759 list the coin's own website, X account or Telegram: 71 XLM lookalikes list
-   Stellar's, 63 HBAR lookalikes Hedera's. Only 1 of the 759 had a GT Score of 75 or more, the bar of megafilter's
-   `good_gt_score` check, so a wallet that filters on that score drops the other 758. A check that only asks whether
-   a token lists the coin's own links passes all 759. [H9 · `/onchain/networks/solana/tokens/{mint}/info`,
+1. **Copies list the real coin's own links, and CoinGecko's GT Score rates them low.** Of 3,492 lookalikes whose
+   CoinGecko token info was read, 914 list the coin's own website, X account or Telegram: 71 XLM lookalikes list
+   Stellar's, 63 HBAR lookalikes Hedera's. Only 2 of the 914 had a GT Score of 75 or more, the bar of megafilter's
+   `good_gt_score` check, so a wallet that filters on that score drops the other 912. A check that only asks whether
+   a token lists the coin's own links passes all 914. [H9 · `/onchain/networks/solana/tokens/{mint}/info`,
    `/coins/{id}`]
 
-   ![759 of 3,082 lookalikes list the coin's own website, X or Telegram](docs/findings/h9.png)
+   ![914 of 3,492 lookalikes list the coin's own website, X or Telegram](docs/findings/h9.png)
 
-2. **First buyers' money went into copies nobody trades.** In the 971 lookalikes measured over their first 48 hours,
-   buyers who sold nothing in that time put in $882,679: $572,184 by wallets that first bought after the launch
-   second, and $310,494 in the launch second, together with the launch. On 4 December, 855 of those lookalikes had no
-   trade at all in the previous 24 hours, and $712,257 of the money had gone into them. [H5, H10 ·
+2. **First buyers' money went into copies nobody trades.** In the 1,596 lookalikes measured over their first 48 hours,
+   buyers who sold nothing in that time put in $1,455,180: $732,251 by wallets that first bought after the launch
+   second, and $722,929 in the launch second, together with the launch. On 5 December, 1,474 of those lookalikes had
+   no trade at all in the previous 24 hours, and $1,291,648 of the money had gone into them. [H5, H10 ·
    `/onchain/networks/solana/tokens/{mint}/trades/range`, `/tokens/multi`]
 
    It is money put in, not money still held. Of 100 random buyers who put $100 or more into a lookalike after the
@@ -30,32 +30,32 @@ them, and how much their first buyers put in. The copies that list a coin's own 
    later trades show no sale by that wallet, and CoinGecko's wallet transfers show the tokens leaving by transfer for
    9 of 10 checked. [Solana `getTokenAccountsByOwner`, `/onchain/networks/solana/wallets/{address}/transfers`]
 
-   ![$712,257 of $882,679 put in and not sold, in lookalikes with no trade in 24 h](docs/findings/h10.png)
+   ![$1,291,648 of $1,455,180 put in and not sold, in lookalikes with no trade in 24 h](docs/findings/h10.png)
 
-3. **Coins that are not on Solana are copied there.** CoinGecko lists 32 of the names with no Solana address, so no
-   Solana token with their ticker is the coin. Solana had 1,465 lookalikes of them; among the big coins from other
-   chains, XLM had 173, HBAR 126 and XMR 126. [H1 · `/coins/list`, `/onchain/search/pools`]
+3. **Coins that are not on Solana are copied there.** CoinGecko lists 35 of the names with no Solana address, so no
+   Solana token with their ticker is the coin. Solana had 1,631 lookalikes of them; among the big coins from other
+   chains, XLM had 173, HBAR 128 and XMR 126. [H1 · `/coins/list`, `/onchain/search/pools`]
 
-   ![1,465 Solana lookalikes of 32 coins CoinGecko lists with no Solana token](docs/findings/h1.png)
+   ![1,631 Solana lookalikes of 35 coins CoinGecko lists with no Solana token](docs/findings/h1.png)
 
-4. **The same wallets come back.** 134 wallets launched copies of two or more names; one,
-   [AGpW…ZorH](https://solscan.io/account/AGpW9UdK4S7BaU5j5G9pTUCjbWtW9uuYDDdvN7Z9ZorH), launched 25 copies of 14
-   names in four days. [H2 · creator from the pump.fun curve account, Solana RPC]
+4. **The same wallets come back.** 191 wallets launched copies of two or more names; one,
+   [AGpW…ZorH](https://solscan.io/account/AGpW9UdK4S7BaU5j5G9pTUCjbWtW9uuYDDdvN7Z9ZorH), launched 45 copies of 17
+   names between 30 November and 4 December. [H2 · creator from the pump.fun curve account, Solana RPC]
 
-   ![134 wallets launched copies of 2 or more names](docs/findings/h2.png)
+   ![191 wallets launched copies of 2 or more names](docs/findings/h2.png)
 
 Every number above is recomputed by one command from the committed table (see "Check it yourself"). Search does not
-return the same pools every day: of 4,236 copies first seen on an earlier day, the 4 December search did not
-return 2,152, so every copy is followed by its address once found [H8].
+return the same pools every day: of 6,438 copies first seen on an earlier day, the 5 December search did not
+return 3,425, so every copy is followed by its address once found [H8].
 
 ## See it live
 
 The site is rebuilt from each day's snapshot. Home, one name, the creators and the wallet check on a phone
-(4 December 2026):
+(5 December 2026):
 
 | | |
 |---|---|
-| ![Home: 759 lookalikes list the real coin's own links](docs/screenshots/home_1440.png) | ![XLM: every copy, measured first](docs/screenshots/xlm_1440.png) |
+| ![Home: 914 lookalikes list the real coin's own links](docs/screenshots/home_1440.png) | ![XLM: every copy, measured first](docs/screenshots/xlm_1440.png) |
 | ![Creators: wallets that launched copies of several names](docs/screenshots/creators_1440.png) | ![Check a wallet on a phone](docs/screenshots/check_375.png) |
 
 ## Check it yourself
@@ -153,7 +153,7 @@ in a pump.fun curve account is the first fee payer; USD counts only buys paid in
 compare hosts and handles, not page content.
 
 Track: Analytics. This is the listing's launchpad survival study, applied to copies of famous coins: how they
-launch, who launches them, and how fast trading in them stops. On 4 December, 855 of the 971 lookalikes measured over
+launch, who launches them, and how fast trading in them stops. On 5 December, 1,474 of the 1,596 lookalikes measured over
 their first 48 hours had no trade in the previous 24 hours.
 
 ## Limits in short

@@ -20,13 +20,15 @@ table for the current snapshot.
   github.com, pump.fun, x.com and the like) never count. A handle counts when it is the same, ignoring case and a
   leading @. Copies whose token info was read before 4 December 2026 are read again once; until then they are unknown.
 - **GT Score [H9]**: the same token info carries GeckoTerminal's GT Score, kept as read that day. CoinGecko's pool
-  filter (`/onchain/pools/megafilter`, check `good_gt_score`) keeps tokens scoring 75 or more. On 4 December, 1 of
-  the 759 lookalikes that list the coin's own links scored 75 or more (median 40; lookalikes listing no coin link:
-  median 30). Listing links lifts a copy's score a little, not to the bar.
+  filter (`/onchain/pools/megafilter`, check `good_gt_score`) keeps tokens scoring 75 or more. On 5 December, 2 of
+  the 914 lookalikes that list the coin's own links scored 75 or more (median 41; lookalikes listing no coin link:
+  median 30). Listing links lifts a copy's score a little, not to the bar. The same bar applied to the real thing:
+  for each name with a Solana token CoinGecko lists, that token's `/info` is read once a week and its score kept in
+  `anchors.csv` (`real_token_gt_score`); H9 says how many reach 75 (from the 6 December run on).
 - **The coin-link list** (`data/derived/coin_links.csv` and `.json`, rebuilt every day) has one row per copy whose token
   info lists the coin's own website, X account or Telegram: the mint, the name and the coin's CoinGecko id, which
-  links match, the matched host or handle, and whether the GT Score reached 75. 814 rows on 4 December (759 lookalikes,
-  55 ticker shares).
+  links match, the matched host or handle, and whether the GT Score reached 75. 1,018 rows on 5 December (914 lookalikes,
+  104 ticker shares).
 - **Buyers** are wallets that bought in the first 48 hours, excluding the creator and the launch service.
 - **USD in, not sold** sums the buys of buyers who sold nothing in that window. It is money put in and not taken out within
   48 hours, not a loss and not a current balance. It is too high when a buyer sold on a venue the trade feed does

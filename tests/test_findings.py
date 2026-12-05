@@ -75,12 +75,17 @@ class FindingCardTests(unittest.TestCase):
 
     def test_h9_image_gives_the_gt_score_bar_count(self):
         claims = dict(SUMMARY['claims'], H9={'value': {'lookalike': {
-            'known': 3082, 'matched': 759, 'gt_known': 759, 'gt_good': 1,
+            'known': 3082, 'matched': 759, 'names': 50, 'gt_known': 759, 'gt_good': 1,
             'top_anchors': [{'anchor': 'FIGHT', 'matched': 135}],
             'top_fixed': [{'anchor': 'XLM', 'matched': 71}, {'anchor': 'HBAR', 'matched': 63}]}}})
         out, written = self.write({'claims': claims})
         self.assertIn('h9', written)
         svg = (out / 'findings' / 'h9.svg').read_text()
         self.assertIn('>759<', svg)
-        self.assertIn('GT Score 75 or more, CoinGecko’s good_gt_score bar: 1 of 759', svg)
+        self.assertIn('CoinGecko’s good_gt_score bar (75) is met by 1 of 759', svg)
+        self.assertIn('lookalikes list the real coin’s website, X or Telegram, of 3,082 checked', svg)
+        self.assertIn('+ 625 more across 48 other names', svg)  # 759 - 71 - 63 over the two bars shown
+        claims['H9']['value']['real_tokens'] = {'names': 34, 'known': 22, 'good': 9}
+        out, _ = self.write({'claims': claims})
+        self.assertIn('is met by 1 of 759 · real tokens: 9 of 22', (out / 'findings' / 'h9.svg').read_text())
         self.assertIn('>XLM<', svg)

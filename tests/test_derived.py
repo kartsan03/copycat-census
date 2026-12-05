@@ -2,6 +2,7 @@
 
 import base64
 import contextlib
+import csv
 import io
 import json
 import os
@@ -290,7 +291,7 @@ class DerivedTests(TemporaryTests):
                 {'anchor': 'XMR', 'tier': 'lookalike', 'coin_link_match': ''},
                 {'anchor': 'XMR', 'tier': 'ticker_share', 'coin_link_match': 'none'}]
         value = derived.coin_link_copies(rows)
-        self.assertEqual(value['lookalike'], {'known': 4, 'total': 5, 'matched': 3, 'gt_known': 2, 'gt_good': 1,
+        self.assertEqual(value['lookalike'], {'known': 4, 'total': 5, 'matched': 3, 'names': 2, 'gt_known': 2, 'gt_good': 1,
                                               'website': 2, 'x': 2, 'telegram': 0,
                                               'top_anchors': [{'anchor': 'XLM', 'matched': 2},
                                                               {'anchor': 'HBAR', 'matched': 1}], 'top_fixed': []})
@@ -502,6 +503,28 @@ class RecheckTests(TemporaryTests):
         self.assertEqual(value['top_anchors'][0], {'anchor': 'MEME', 'matched': 2})
         self.assertEqual(value['top_fixed'], [{'anchor': 'XLM', 'matched': 1}])
         self.assertIn('; big coins from other chains: XLM (1)', derived.claim_text('H9', derived.coin_link_copies(rows, anchors))[0])
+
+    def test_h9_holds_the_real_tokens_to_the_same_gt_score_bar(self):
+        rows = [dict(copy_row('XLM', mint='X1'), coin_link_match='x', good_gt_score='false')]
+        snapshot_anchors = [{'symbol': 'JUP', 'coin_ids': ['jupiter'], 'official_mints': ['J1', 'J2'],
+                             'real_gt_scores': {'J1': 89.6, 'J2': None}},
+                            {'symbol': 'BONK', 'coin_ids': ['bonk'], 'official_mints': ['B1'], 'real_gt_scores': {'B1': 59.6}},
+                            {'symbol': 'XLM', 'coin_ids': ['stellar'], 'official_mints': []},
+                            {'symbol': 'NEW', 'coin_ids': ['new'], 'official_mints': ['N1'], 'real_gt_scores': {'N1': None}}]
+        anchors = derived.anchor_rows({'anchors': snapshot_anchors})
+        self.assertEqual({row['symbol']: row['real_token_gt_score'] for row in anchors},
+                         {'BONK': 59.6, 'JUP': 89.6, 'NEW': None, 'XLM': None})
+        # As written to anchors.csv and read back: strings, blanks for unread.
+        with tempfile.TemporaryDirectory() as folder:
+            derived.write_csv(Path(folder) / 'anchors.csv', derived.ANCHOR_FIELDS, anchors)
+            with (Path(folder) / 'anchors.csv').open(newline='', encoding='utf-8') as stream:
+                as_read = list(csv.DictReader(stream))
+        value = derived.coin_link_copies(rows, as_read)
+        self.assertEqual(value['real_tokens'], {'names': 3, 'known': 2, 'good': 1})
+        statement, count = derived.claim_text('H9', value)
+        self.assertIn('real tokens: 1 of 2 Solana tokens CoinGecko lists for these names with a GT Score read had 75 or more',
+                      statement)
+        self.assertIn('; real tokens: 2 of 3 GT Scores read', count)
 
     def test_live_samples_only_measured_windows(self):
         client = FakeClient()

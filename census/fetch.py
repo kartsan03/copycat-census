@@ -356,6 +356,31 @@ def coin_links(client, store, coin_id, as_of, refresh=True):
     return value
 
 
+def real_token_scores(client, store, anchor, as_of, refresh=True):
+    """GT Score of each Solana token CoinGecko lists for the name (its /info), kept in the store for 7 days; None when
+    not read. The real token's score is what a copy's score is compared with."""
+    scores = {}
+    for mint in anchor.get('official_mints') or []:
+        name = 'real/' + re.sub(r'[^A-Za-z0-9]', '_', mint) + '.json'
+        saved = store.read(name)
+        fetched = parse_time(saved.get('fetched_at'))
+        if 'gt_score' in saved and fetched and timedelta(0) <= as_of - fetched <= timedelta(days=COIN_LINKS_DAYS):
+            scores[mint] = saved['gt_score']
+            continue
+        info = None
+        if refresh:
+            try:
+                info = fetch_token_info(client, mint)
+            except DailyCapReached:
+                raise
+            except FetchError:
+                info = None
+        if info:
+            store.write(name, {'gt_score': info['gt_score'], 'fetched_at': iso(as_of)})
+        scores[mint] = info['gt_score'] if info else saved.get('gt_score')
+    return scores
+
+
 def enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, *, refresh=True):
     name = 'mints/' + row['mint'] + '.json'
     saved = store.read(name)
@@ -582,6 +607,7 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
         # The coin's own links (one call per coin id a week), before its copies are read.
         for anchor in selected:
             anchor['coin_links'] = {coin: coin_links(client, store, coin, as_of) for coin in anchor.get('coin_ids', [])}
+            anchor['real_gt_scores'] = real_token_scores(client, store, anchor, as_of)
         # Whether each copy still trades: one call per 30 copies, before the trade windows take the budget.
         activity = read_activity(client, [row for anchor in selected for row in anchor['candidates']
                                           if row['classification'] == 'copy'])
@@ -618,6 +644,8 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
         for coin in anchor.get('coin_ids', []):
             if links.get(coin) is None:
                 links[coin] = coin_links(client, store, coin, as_of, refresh=False)
+        if anchor.get('real_gt_scores') is None:
+            anchor['real_gt_scores'] = real_token_scores(client, store, anchor, as_of, refresh=False)
         for row in anchor['candidates']:
             if row['classification'] == 'copy' and 'metrics' not in row:
                 enrich_copy(client, row, anchor, store, as_of, trade_pages, rpc_pages, refresh=False)

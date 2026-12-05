@@ -57,7 +57,7 @@ class RenderTests(unittest.TestCase):
         home = kpi(snapshot['anchors'], snapshot, link_list=True)
         primary = home.split('class="pri">')[1].split('</div>')[0]
         self.assertEqual(primary, '1')
-        self.assertIn('of 2 Solana lookalikes read list the real coin’s own website, X account or Telegram', home)
+        self.assertIn('Solana lookalikes list the real coin’s own website, X account or Telegram, of 2 checked', home)
         self.assertIn('href="data/coin_links.csv" download', home)
         self.assertIn('lookalikes of 1 coins CoinGecko lists with no Solana token', home)
         self.assertNotIn('coin_links.csv', kpi(snapshot['anchors'], snapshot))
@@ -65,6 +65,14 @@ class RenderTests(unittest.TestCase):
         for row in rows:
             row['coin_link_match'] = None
         self.assertIn('Solana lookalikes of 1 coins CoinGecko lists with no Solana token</div>', kpi(snapshot['anchors'], snapshot))
+
+    def test_limits_are_said_once_in_the_footer_not_above_the_numbers(self):
+        from census.render import page
+        html_text = page('Home', '<section class="kpi">1</section>', {'warnings': ['Pool search is bounded.']})
+        self.assertNotIn('counts are floors', html_text.split('<footer>')[0].lower())
+        footer = html_text.split('<footer>')[1]
+        self.assertIn('title="Pool search is bounded."', footer)
+        self.assertIn('Counts are floors · method &amp; limits', footer)
 
     def test_no_sells_field_and_text(self):
         snapshot = demo_snapshot()

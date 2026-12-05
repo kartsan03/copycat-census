@@ -121,12 +121,18 @@ def h9(snapshot, value):
         return None
     fixed = row.get('top_fixed') or []
     rows = [(item['anchor'], item['matched']) for item in (fixed or row['top_anchors'])]
-    caption = label(LEFT, 300, 'big coins from other chains' if fixed else 'most often', META)
-    score = (label(LEFT, 520, f"GT Score 75 or more, CoinGecko’s good_gt_score bar: {number(row['gt_good'])} of "
-                   f"{number(row['gt_known'])}", META) if row.get('gt_known') else '')
+    caption = label(LEFT, 296, 'big coins from other chains' if fixed else 'most often', META)
+    # The bars show three names; the line under them accounts for the rest of the headline count.
+    rest, names = row['matched'] - sum(count for _, count in rows), row.get('names')
+    more = (label(LEFT, 478, f"+ {number(rest)} more across {number(names - len(rows))} other names")
+            if rest > 0 and names and names > len(rows) else '')
+    real = value.get('real_tokens') or {}
+    versus = f" · real tokens: {number(real['good'])} of {number(real['known'])}" if real.get('known') else ''
+    score = (label(LEFT, 526, f"CoinGecko’s good_gt_score bar (75) is met by {number(row['gt_good'])} of "
+                   f"{number(row['gt_known'])}{versus}", BASE, INK) if row.get('gt_known') else '')
     return card(snapshot, number(row['matched']),
-                f"of {number(row['known'])} lookalikes read list the coin’s own website, X or Telegram",
-                caption + bars(rows, top=322) + score, 'Lookalikes that list the coin’s own links')
+                f"lookalikes list the real coin’s website, X or Telegram, of {number(row['known'])} checked",
+                caption + bars(rows, top=312, step=48) + more + score, 'Lookalikes that list the coin’s own links')
 
 
 CARDS = (('h1', 'H1', h1), ('h2', 'H2', h2), ('h5', 'H5', h5), ('h10', 'H10', h10), ('h8', 'H8', h8), ('h9', 'H9', h9))
