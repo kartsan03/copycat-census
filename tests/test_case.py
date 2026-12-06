@@ -64,6 +64,17 @@ class CaseTests(unittest.TestCase):
         results = self.check(payer_of_second='Other')
         self.assertEqual(results['token Buye…uyer'], ('1 of 2', False))
 
+    def test_results_json_keeps_every_check_and_fails_when_one_fails(self):
+        from census.case import result_json
+        case = {'case': 'c', 'mint': MINT, 'checks': [{'name': 'buy', 'second': 's1', 'txs': ['a']},
+                                                      {'name': 'sell', 'second': 's2', 'txs': ['b', 'c']}]}
+        outcomes = [[('SOL into the pool', '5,047.07', True)], [('wallets that gave up the copy', '199', False)]]
+        out = result_json(case, outcomes, 7, now='2026-12-06T00:00:00Z')
+        self.assertFalse(out['all_pass'])
+        self.assertEqual([c['transactions'] for c in out['checks']], [1, 2])
+        self.assertEqual(out['checks'][1]['results'], [{'check': 'wallets that gave up the copy', 'value': '199', 'pass': False}])
+        self.assertTrue(result_json(case, [outcomes[0], []], 0)['all_pass'])
+
 
 if __name__ == '__main__':
     unittest.main()

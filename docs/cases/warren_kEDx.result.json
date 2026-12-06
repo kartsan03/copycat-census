@@ -1,0 +1,78 @@
+{
+ "case": "Warren lookalike kEDx…pump, launch second and the sell second 48 minutes later",
+ "mint": "kEDxUFqsj8sfk7NYBG3iQQPycupjLyRvw8jRzGzpump",
+ "checked_at": "2026-12-06T18:25:24Z",
+ "rpc_calls": 379,
+ "all_pass": true,
+ "checks": [
+  {
+   "name": "launch-second buy",
+   "second": "2026-12-02T23:18:37Z",
+   "transactions": 1,
+   "results": [
+    {
+     "check": "transactions read",
+     "value": "1 of 1",
+     "pass": true
+    },
+    {
+     "check": "all in 2026-12-02T23:18:37Z",
+     "value": "1 of 1",
+     "pass": true
+    },
+    {
+     "check": "SOL into the pool",
+     "value": "5,047.07",
+     "pass": true
+    },
+    {
+     "check": "copy tokens out of the pool",
+     "value": "203,434,009",
+     "pass": true
+    },
+    {
+     "check": "received by 9nPH…4mzs",
+     "value": "yes",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "sell second",
+   "second": "2026-12-03T00:07:00Z",
+   "transactions": 100,
+   "results": [
+    {
+     "check": "transactions read",
+     "value": "100 of 100",
+     "pass": true
+    },
+    {
+     "check": "all in 2026-12-03T00:07:00Z",
+     "value": "100 of 100",
+     "pass": true
+    },
+    {
+     "check": "SOL out of the pool",
+     "value": "4,928.94",
+     "pass": true
+    },
+    {
+     "check": "wallets that gave up the copy",
+     "value": "200",
+     "pass": true
+    },
+    {
+     "check": "sold everything they held",
+     "value": "200 of 200",
+     "pass": true
+    },
+    {
+     "check": "token account opened in a transaction paid by 9nPH…4mzs",
+     "value": "200 of 200",
+     "pass": true
+    }
+   ]
+  }
+ ]
+}

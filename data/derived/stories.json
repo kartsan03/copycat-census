@@ -1,0 +1,226 @@
+{
+ "schema_version": 1,
+ "snapshot_date": "2026-12-06",
+ "attribution": "Data: CoinGecko API, GeckoTerminal; derived counts only; chain reads: Solana public RPC",
+ "official_links": {
+  "source": "data/derived/summary.json claims.H9",
+  "lookalikes": 6925,
+  "links_read": 3915,
+  "list_the_coins_own_links": 1162,
+  "names": 41,
+  "by_link": {
+   "website": 718,
+   "x": 863,
+   "telegram": 377
+  },
+  "top_big_coins": [
+   {
+    "anchor": "XLM",
+    "matched": 71
+   },
+   {
+    "anchor": "HBAR",
+    "matched": 63
+   },
+   {
+    "anchor": "TAO",
+    "matched": 21
+   }
+  ],
+  "top_names": [
+   {
+    "anchor": "QRL",
+    "matched": 254
+   },
+   {
+    "anchor": "FIGHT",
+    "matched": 204
+   },
+   {
+    "anchor": "mihao",
+    "matched": 76
+   }
+  ],
+  "quality_vs_identity": {
+   "rule": "GeckoTerminal GT Score of 75 or more",
+   "lookalikes_listing_links": {
+    "pass": 4,
+    "scored": 1162
+   },
+   "real_solana_tokens": {
+    "pass": 16,
+    "scored": 36
+   }
+  }
+ },
+ "big_coins": {
+  "source": "data/derived/summary.json claims.H1",
+  "lookalikes_of_other_chain_coins": 1904,
+  "coins": 40,
+  "top_big_coins": [
+   {
+    "anchor": "XLM",
+    "copies": 173
+   },
+   {
+    "anchor": "HBAR",
+    "copies": 128
+   },
+   {
+    "anchor": "XMR",
+    "copies": 126
+   }
+  ],
+  "top_names": [
+   {
+    "anchor": "QRL",
+    "copies": 286
+   },
+   {
+    "anchor": "CASHCAT",
+    "copies": 226
+   },
+   {
+    "anchor": "XLM",
+    "copies": 173
+   }
+  ],
+  "all_lookalikes": 6925
+ },
+ "warren": {
+  "source": "docs/cases/warren_kEDx.json + docs/cases/warren_kEDx.result.json (checked 2026-12-06T18:25:24Z) + data/derived/summary.json claims.H5",
+  "anchor": "Warren",
+  "mint": "kEDxUFqsj8sfk7NYBG3iQQPycupjLyRvw8jRzGzpump",
+  "creator": "5MQ8xxsd5V5w4eT1Veu8rVqGeCyG3NEJYrpX8UDNobM2",
+  "pool": "AXWGb9XkFpHJZhhud4NwGJwtrsGieEZ1XkEkp27LhMmF",
+  "launch": {
+   "second": "2026-12-02T23:18:37Z",
+   "buyer": "9nPHAGfH4DRaDutgAxnBDiYRicUiG8fGLSom2hNW4mzs",
+   "transactions": 1,
+   "sol_into_pool": 5047.07,
+   "tokens_out_of_pool": 203434009
+  },
+  "sell": {
+   "second": "2026-12-03T00:07:00Z",
+   "transactions": 100,
+   "wallets": 200,
+   "sold_everything": 200,
+   "sol_out_of_pool": 4928.94,
+   "token_accounts_opened_by_buyer": 200
+  },
+  "transactions": 101,
+  "checks": 11,
+  "buy_value_no_sale_usd": 355667.7,
+  "recheck": "python3 -m census.case docs/cases/warren_kEDx.json --json"
+ },
+ "creator_9xkt": {
+  "source": "data/derived/summary.json claims.H5 + docs/audit/funding_9xkt_1205.json + docs/audit/reconcile_1206/result.json",
+  "creator": "9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg",
+  "pools": "FluxBeam",
+  "copies": 37,
+  "buy_value_no_sale_usd": 239322.35,
+  "funding": {
+   "read": "2026-12-05",
+   "wallets": 123,
+   "usd": 179581.15,
+   "outcome": {
+    "creator_linked": {
+     "wallets": 40,
+     "usd": 12629.02
+    },
+    "no_link_found": {
+     "wallets": 3,
+     "usd": 17.73
+    },
+    "unread": {
+     "wallets": 80,
+     "usd": 166934.4
+    }
+   },
+   "creator_funded_window": {
+    "first": "2026-12-02T22:04:42Z",
+    "last": "2026-12-02T22:05:33Z",
+    "seconds": 51,
+    "wallets": 40
+   },
+   "buy_and_burn_sample": {
+    "wallets": 23,
+    "outcome": {
+     "unread": {
+      "wallets": 22,
+      "usd": 57242.09
+     },
+     "creator_linked": {
+      "wallets": 1,
+      "usd": 261.37
+     }
+    }
+   }
+  },
+  "drawn_pairs": {
+   "pairs": 9,
+   "bought_and_burned_in_one_transaction": 9
+  }
+ },
+ "money": {
+  "source": "docs/audit/reconcile_1206/result.json",
+  "population": {
+   "pairs": 173256,
+   "usd": 2180974.43
+  },
+  "largest_50": {
+   "pairs": 50,
+   "usd": 1391041.83,
+   "outcomes": [
+    {
+     "outcome": "sold on chain",
+     "pairs": 6,
+     "usd": 152556.79
+    },
+    {
+     "outcome": "sent out of its account",
+     "pairs": 20,
+     "usd": 957536.64
+    },
+    {
+     "outcome": "held at the end of the window",
+     "pairs": 23,
+     "usd": 279003.09
+    },
+    {
+     "outcome": "no copy moved in its own accounts",
+     "pairs": 1,
+     "usd": 1945.31
+    }
+   ]
+  },
+  "drawn_40": {
+   "pairs": 40,
+   "usd": 6358.85,
+   "outcomes": [
+    {
+     "outcome": "sold on chain",
+     "pairs": 6,
+     "usd": 1832.51
+    },
+    {
+     "outcome": "sent out of its account",
+     "pairs": 14,
+     "usd": 878.84
+    },
+    {
+     "outcome": "burned",
+     "pairs": 16,
+     "usd": 3139.07
+    },
+    {
+     "outcome": "held at the end of the window",
+     "pairs": 4,
+     "usd": 508.43
+    }
+   ]
+  },
+  "not_read_usd": 783573.75,
+  "note": "Two samples, shown apart: the 50 largest pairs by dollars, and 40 others drawn in proportion to buy value (seed 1206). Buy value is not money lost or still held."
+ }
+}

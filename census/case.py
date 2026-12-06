@@ -129,11 +129,22 @@ def report(case, outcomes):
     return '\n'.join(lines)
 
 
+def result_json(case, outcomes, rpc_calls, now=None):
+    """Every check's results as data, for pages and summaries that must not retype the case's numbers."""
+    now = now or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    return {'case': case['case'], 'mint': case['mint'], 'checked_at': now, 'rpc_calls': rpc_calls,
+            'all_pass': all(passed for results in outcomes for *_, passed in results),
+            'checks': [{'name': check['name'], 'second': check['second'], 'transactions': len(check['txs']),
+                        'results': [{'check': label, 'value': value, 'pass': passed} for label, value, passed in results]}
+                       for check, results in zip(case['checks'], outcomes)]}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('case')
     parser.add_argument('--cache', help='RPC response cache (default: a fresh temporary folder)')
     parser.add_argument('--report', action='store_true', help='also write the case page next to the case file (<case>.md)')
+    parser.add_argument('--json', action='store_true', help='also write every result next to the case file (<case>.result.json)')
     args = parser.parse_args(argv)
     case = json.load(open(args.case, encoding='utf-8'))
     client = Client(args.cache or tempfile.mkdtemp(prefix='case-'), 0)
@@ -150,6 +161,11 @@ def main(argv=None):
         page = Path(args.case).with_suffix('.md')
         page.write_text(report({**case, 'path': args.case}, outcomes), encoding='utf-8')
         print(f'case page: {page}')
+    if args.json:
+        out = Path(args.case).with_suffix('.result.json')
+        out.write_text(json.dumps(result_json(case, outcomes, client.calls['rpc']), indent=1, ensure_ascii=False) + '\n',
+                       encoding='utf-8')
+        print(f'results: {out}')
     return 0 if ok else 1
 
 

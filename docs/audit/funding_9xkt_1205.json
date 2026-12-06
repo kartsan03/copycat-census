@@ -1,0 +1,43 @@
+{
+ "question": "Who first funded the wallets that bought 9xkt…kZyg's measured copies and sold nothing in the trade rows?",
+ "creator": "9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg",
+ "read": "2026-12-05",
+ "method": "For each wallet, the oldest successful transaction (up to 40,000 signatures back, Solana getSignaturesForAddress and getTransaction) and the SOL that paid for it. A wallet with more history than that is \"unread\": its first funder was not reached. Exchange-like funders are never counted as links.",
+ "wallets": 123,
+ "usd": 179581.15,
+ "outcome": {
+  "creator_linked": {
+   "wallets": 40,
+   "usd": 12629.02
+  },
+  "no_link_found": {
+   "wallets": 3,
+   "usd": 17.73
+  },
+  "unread": {
+   "wallets": 80,
+   "usd": 166934.4
+  }
+ },
+ "creator_linked_first_funding": {
+  "first": "2026-12-02T22:04:42Z",
+  "last": "2026-12-02T22:05:33Z",
+  "seconds": 51,
+  "wallets": 40
+ },
+ "buy_and_burn_sample": {
+  "wallets": 23,
+  "outcome": {
+   "unread": {
+    "wallets": 22,
+    "usd": 57242.09
+   },
+   "creator_linked": {
+    "wallets": 1,
+    "usd": 261.37
+   }
+  },
+  "note": "Wallets seen buying a copy and burning it in the same transaction in the 5 December money audit (docs/METHOD.md)."
+ },
+ "rpc_calls": 2375
+}
