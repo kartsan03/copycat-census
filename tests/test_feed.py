@@ -67,6 +67,62 @@ class FeedTests(unittest.TestCase):
         self.build()
         self.assertEqual(before, ((self.out / 'latest.json').read_bytes(), (self.out / 'deltas/2026-12-06.json').read_bytes()))
 
+    def test_receipt_root_binds_rows_rules_and_previous_day(self):
+        from census import receipt
+        self.build()
+        latest = json.loads((self.out / 'latest.json').read_text())
+        body_bytes = (self.out / 'receipt.json').read_bytes()
+        self.assertEqual(latest['receipt']['root'], hashlib.sha256(body_bytes).hexdigest())
+        self.assertIsNone(latest['receipt']['previous_root'])
+        body = json.loads(body_bytes)
+        self.assertEqual(body['full_sha256'], latest['sha256'])
+        self.assertEqual(body['rules_sha256'], receipt.rules_sha256())
+        self.assertIn('lists_coin_links', body['fields'])
+        rows = json.loads((self.out / 'full.json').read_bytes())
+        # Every row is in exactly the shard its mint names, as its canonical line; shard hashes match.
+        lines = []
+        for key, meta in body['shards'].items():
+            data = (self.out / 'shards' / f'{key}.jsonl').read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), meta['sha256'])
+            for line in data.splitlines(keepends=True):
+                self.assertEqual(receipt.shard_of(json.loads(line)['mint']), key)
+                lines.append(line)
+        self.assertEqual(sorted(lines), sorted(feed.encoded(row) for row in rows))
+        state, row = receipt.check(self.out, 'A')
+        self.assertEqual((state, row), ('valid', rows[0]))
+        self.assertEqual(receipt.check(self.out, 'Z')[0], 'absent')
+        first_root = latest['receipt']['root']
+        # A same-day rerun keeps the chain; the next day chains to today's root.
+        self.build()
+        self.assertEqual(json.loads((self.out / 'latest.json').read_text())['receipt'],
+                         {'root': first_root, 'previous_root': None, 'file': 'receipt.json'})
+        for row in self.rows:
+            row['snapshot_date'] = '2026-12-06'
+        self.rows[0]['tier'] = 'ticker_share'
+        self.build()
+        nxt = json.loads((self.out / 'latest.json').read_text())['receipt']
+        self.assertEqual(nxt['previous_root'], first_root)
+        self.assertNotEqual(nxt['root'], first_root)
+        # One changed byte in a shard, or a changed receipt, is caught.
+        key = receipt.shard_of('A')
+        path = self.out / 'shards' / f'{key}.jsonl'
+        path.write_bytes(path.read_bytes().replace(b'"lookalike"', b'"ticker_share"', 1))
+        self.assertEqual(receipt.check(self.out, 'A')[0], 'altered')
+        self.build()
+        self.assertEqual(receipt.check(self.out, 'A')[0], 'valid')
+        (self.out / 'receipt.json').write_bytes((self.out / 'receipt.json').read_bytes().replace(b'"rows":', b'"rows": ', 1))
+        self.assertEqual(receipt.check(self.out, 'A')[0], 'altered')
+
+    def test_rules_hash_follows_each_rules_file(self):
+        from census import receipt
+        with tempfile.TemporaryDirectory(dir='/tmp/ptS') as directory:
+            for name in receipt.RULES_FILES:
+                (Path(directory) / name).parent.mkdir(parents=True, exist_ok=True)
+                (Path(directory) / name).write_text(name)
+            first = receipt.rules_sha256(directory)
+            (Path(directory) / receipt.RULES_FILES[-1]).write_text('changed')
+            self.assertNotEqual(receipt.rules_sha256(directory), first)
+
     def test_not_a_copy_correction_removes_with_reason_even_on_first_build(self):
         corrections = self.root / 'corrections.csv'
         write_csv(corrections, ['mint', 'field', 'old', 'new', 'reason', 'source', 'date'],

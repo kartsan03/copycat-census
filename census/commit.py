@@ -62,7 +62,10 @@ def shortvec(n):
 
 def memo_for(latest):
     previous = (latest.get('previous') or {}).get('sha256') or 'none'
-    return f"copycat-census feed/v{latest['feed_version']} {latest['snapshot_date']} sha256:{latest['sha256']} prev:{previous}"
+    # The receipt root (census/receipt.py) binds each row's shard, the rules hash and the previous day's root.
+    root = (latest.get('receipt') or {}).get('root')
+    return (f"copycat-census feed/v{latest['feed_version']} {latest['snapshot_date']} sha256:{latest['sha256']}"
+            + (f" root:{root}" if root else '') + f" prev:{previous}")
 
 
 def message(payer, blockhash, memo):

@@ -644,6 +644,9 @@ def publish_feed(snapshot, out):
                 latest.get('snapshot_date') == snapshot['date'] and (saved / 'full.json').read_bytes() == feed.encoded(current)):
             shutil.copytree(saved, target, dirs_exist_ok=True)
     current, latest = feed.publish(copies, anchors, links, snapshot['date'], snapshot.get('as_of'), target, corrections)
+    # The browser's anchor check reads the Memo records next to the receipt.
+    if not snapshot.get('demo') and (saved / 'commitments.jsonl').is_file():
+        shutil.copyfile(saved / 'commitments.jsonl', target / 'commitments.jsonl')
     names = {a['symbol']: a.get('name') for a in snapshot['anchors']}
     compact = {'snapshot_date': latest['snapshot_date'], 'mints': {
         r['mint']: [r['anchor'], r['tier'], r['lists_coin_links'], r['launch_time'], r['first_seen_at'],

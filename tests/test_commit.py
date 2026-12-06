@@ -71,6 +71,9 @@ class CommitTests(unittest.TestCase):
                          f"copycat-census feed/v1 2026-12-06 sha256:{latest['sha256']} prev:{'ab' * 32}")
         latest['previous'] = None
         self.assertTrue(commit.memo_for(latest).endswith(' prev:none'))
+        root = dict(latest, receipt={'root': 'cd' * 32, 'previous_root': None})
+        self.assertEqual(commit.memo_for(root), f"copycat-census feed/v1 2026-12-06 sha256:{latest['sha256']} root:{'cd' * 32} prev:none")
+        self.assertLessEqual(len(commit.memo_for(root).encode()), 566)
 
     def test_message_is_one_signer_paying_for_one_memo_instruction(self):
         payer, blockhash = b58encode(bytes([9] * 32)), b58encode(bytes(range(32)))

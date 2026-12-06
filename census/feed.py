@@ -115,8 +115,14 @@ def publish(copies, anchors, links, snapshot_date, as_of, out, corrections=LABEL
              'changed': [{'mint': mint, 'field': field, 'from': old[mint].get(field), 'to': new[mint].get(field)}
                          for mint in sorted(new.keys() & old.keys()) for field in COMPARE
                          if old[mint].get(field) != new[mint].get(field)], 'removal_reasons': removed}
+    # Per-mint receipts: the day's root chains to the previous day's root (kept on a same-day rerun).
+    from .receipt import write as write_receipt
+    prior_receipt = (previous or {}).get('receipt') or {}
+    previous_root = prior_receipt.get('previous_root') if same else prior_receipt.get('root')
+    root = write_receipt(out, current, snapshot_date, digest, previous_root)
     latest = {'feed_version': '1', 'snapshot_date': snapshot_date, 'as_of': as_of, 'rows': len(current),
               'sha256': digest, 'previous': prior, 'corrections': count, 'attribution': ATTRIBUTION,
+              'receipt': {'root': root, 'previous_root': previous_root, 'file': 'receipt.json'},
               'scope': {'names': sorted(row['symbol'] for row in anchors),
                         'searched_names': sorted(row['symbol'] for row in anchors
                                                  if row.get('search_status') in ('exhausted', 'search_page_cap')),
