@@ -48,6 +48,18 @@ class CaseTests(unittest.TestCase):
         self.assertEqual(results['token Buye…uyer'], ('2 of 2', True))
         self.assertTrue(all(ok for _, ok in results.values()))
 
+    def test_case_page_links_every_transaction_and_marks_each_check(self):
+        from census.case import report
+        case = {'case': 'A case', 'anchor': 'X', 'mint': MINT, 'creator': 'Creator', 'pool': POOL,
+                'launch_time': '2026-12-03T00:00:00Z', 'source': 'Signatures from trades.', 'path': 'docs/cases/x.json',
+                'checks': [{'name': 'sell second', 'txs': ['s1', 's2'], 'second': '2026-12-03T00:07:00Z'}]}
+        page = report(case, [[('wallets that gave up the copy', '2', True), ('SOL out of the pool', '1.00', False)]])
+        self.assertIn('(https://solscan.io/tx/s1)', page)
+        self.assertIn('(https://solscan.io/tx/s2)', page)
+        self.assertIn('| wallets that gave up the copy | 2 | PASS |', page)
+        self.assertIn('| SOL out of the pool | 1.00 | FAIL |', page)
+        self.assertIn('python3 -m census.case docs/cases/x.json --report', page)
+
     def test_a_token_account_opened_by_someone_else_fails_the_check(self):
         results = self.check(payer_of_second='Other')
         self.assertEqual(results['token Buye…uyer'], ('1 of 2', False))

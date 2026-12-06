@@ -44,8 +44,8 @@ Solana.
    [9nPH…4mzs](https://solscan.io/account/9nPHAGfH4DRaDutgAxnBDiYRicUiG8fGLSom2hNW4mzs), put 5,047 SOL into the pool
    ($355,666 by the trade record) for almost all of its tokens. 48 minutes later, 200 wallets sold every token they
    held in the same second and took 4,929 SOL out of the pool; the token account of each of the 200 had been opened in
-   a transaction paid for by 9nPH…4mzs. `python3 -m census.case docs/cases/warren_kEDx.json` rereads all 101
-   transactions and the 200 accounts from Solana, with no key. In the launch second of a QRL copy
+   a transaction paid for by 9nPH…4mzs. The [case page](docs/cases/warren_kEDx.md) links all 101 transactions, and
+   `python3 -m census.case docs/cases/warren_kEDx.json` rereads them and the 200 accounts from Solana, with no key. In the launch second of a QRL copy
    ([939j…pump](https://solscan.io/token/939jtYn2sEZxoXW5Dmg2Y3NTDJUD9PqQr6DbyWLJpump)), one wallet,
    [2Vh9…NWph](https://solscan.io/account/2Vh92FH7awJvyBNBm1qQ8hF5QQYAY2GC3z6CEj4XNWph), paid 4,992 SOL in one
    [transaction](https://solscan.io/tx/5qq2BPdkLKNc9e1hY24Q4LNUNB9AHfQTcZ4ixPiLrqDyzxXPPr82YkVu6gNrUYfeYSxB7EHHwNzW5bKBqyC3haYc)
@@ -64,7 +64,7 @@ Solana.
    ([QRL check](docs/audit/qrl_1206/MONEY.md)).
    [H5 · Solana `getTransaction`, `getSignaturesForAddress`]
 
-   ![$1,291,648 of $1,455,180 put in and not sold, in lookalikes with no trade in 24 h](docs/findings/h10.png)
+   [![$1,403,933 of $2,180,974 put in and not sold, in lookalikes with no trade in 24 h](docs/findings/h10.png)](docs/cases/warren_kEDx.md)
 
 3. **Coins that are not on Solana are copied there.** CoinGecko lists 40 of the names with no Solana address, so no
    Solana token with their ticker is the coin. Solana had 1,904 lookalikes of them; among the big coins from other

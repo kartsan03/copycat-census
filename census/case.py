@@ -7,6 +7,7 @@ the numbers come from its own balances: SOL (wrapped) into or out of the pool's 
 the pool, who received or gave up the copy, and the block time. Exit code 0 when every check passes."""
 import argparse
 import json
+from pathlib import Path
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -110,21 +111,45 @@ def run_check(client, case, check):
     return results
 
 
+def report(case, outcomes):
+    """A case page: every check with its result, and a Solscan link for every transaction and wallet it reads."""
+    short = lambda key: f'{key[:4]}…{key[-4:]}'
+    account = lambda key: f'[{short(key)}](https://solscan.io/account/{key})'
+    lines = [f"# {case['case']}", '',
+             f"Copy: [{case['anchor']} lookalike {short(case['mint'])}](https://solscan.io/token/{case['mint']}) · creator "
+             f"{account(case['creator'])} · pool {account(case['pool'])} · launched {case['launch_time']}", '',
+             case['source'], '',
+             f"Rerun from the chain, public RPC, no key: `python3 -m census.case {case.get('path', 'docs/cases/<case>.json')} --report`", '']
+    for check, results in zip(case['checks'], outcomes):
+        lines += [f"## {check['name'][:1].upper() + check['name'][1:]} ({len(check['txs'])} transaction{'s' if len(check['txs']) != 1 else ''}, {check['second']})", '',
+                  '| Check | Result | |', '| --- | --- | --- |']
+        lines += [f"| {label} | {value} | {'PASS' if passed else 'FAIL'} |" for label, value, passed in results]
+        lines += ['', 'Transactions: ' + ' · '.join(f'[{sig[:6]}](https://solscan.io/tx/{sig})' for sig in check['txs']), '']
+    lines += ['These are facts read from the chain; nothing here says why anyone traded.', '']
+    return '\n'.join(lines)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('case')
     parser.add_argument('--cache', help='RPC response cache (default: a fresh temporary folder)')
+    parser.add_argument('--report', action='store_true', help='also write the case page next to the case file (<case>.md)')
     args = parser.parse_args(argv)
     case = json.load(open(args.case, encoding='utf-8'))
     client = Client(args.cache or tempfile.mkdtemp(prefix='case-'), 0)
     print(case['case'])
-    ok = True
+    ok, outcomes = True, []
     for check in case['checks']:
         print(f'\n{check["name"]} ({len(check["txs"])} transactions)')
-        for label, value, passed in run_check(client, case, check):
+        outcomes.append(run_check(client, case, check))
+        for label, value, passed in outcomes[-1]:
             ok &= passed
             print(f'  {"PASS" if passed else "FAIL"}  {label}: {value}')
     print(f'\nRPC calls: {client.calls["rpc"]} · ' + ('all checks pass' if ok else 'a check failed'))
+    if args.report:
+        page = Path(args.case).with_suffix('.md')
+        page.write_text(report({**case, 'path': args.case}, outcomes), encoding='utf-8')
+        print(f'case page: {page}')
     return 0 if ok else 1
 
 
