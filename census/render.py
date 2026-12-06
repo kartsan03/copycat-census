@@ -11,6 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
+from . import editorial
 from .classify import SKIP_SYMBOLS, check_index, load_official, normalize
 from .common import parse_time
 from .derived import UNOBSERVED
@@ -172,21 +173,23 @@ def preview_tags(title, path, image=None):
                    f'<meta name="twitter:image" content="{SITE_URL}/{esc(image)}">')
 
 
-def page(title, body, snapshot, prefix='', script=None, path='', image=None):
-    notices = '<div class="notice">Synthetic demo · invented observations</div>' if snapshot.get('demo') else ''
+def page(title, body, snapshot, prefix='', script=None, path='', image=None, header=None, lede='', current='', lookup=False):
+    notices = '<div class="wrap"><div class="notice">Synthetic demo · invented observations</div></div>' if snapshot.get('demo') else ''
     # Limits are said once, in the footer, never above the numbers; the full warning sentences are its tooltip.
     limits = f' title="{esc(" ".join(snapshot["warnings"]))}"' if snapshot.get('warnings') else ''
     scripts = f'<script src="{prefix}assets/site.js" defer></script>'
+    if lookup or script:
+        # The live mint lookup: GeckoTerminal token info classified in the browser, the feed row proved by its receipt.
+        scripts += ''.join(f'<script src="{prefix}assets/{name}" defer></script>' for name in ('mintcheck.js', 'receipt.js', 'lookup.js'))
     if script:
         scripts += f'<script src="{prefix}assets/solana.js" defer></script><script src="{prefix}assets/{script}" defer></script>'
+    top = header if header is not None else editorial.band(prefix, title, lede, current)
+    as_of = f'<time class="meta" datetime="{esc(snapshot.get("as_of", ""))}">Snapshot as of {esc(format_time(snapshot.get("as_of"), "header"))}</time>'
     return f'''<!doctype html>
 <html lang="en" data-prefix="{prefix}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{DESCRIPTION}">{preview_tags(title, path, image)}
 <title>{esc(title)} · Copycat Census</title><link rel="stylesheet" href="{prefix}assets/style.css">{scripts}</head>
-<body><header class="meta"><a class="brand" href="{prefix}index.html">Copycat Census</a>
-<nav aria-label="Main"><a href="{prefix}index.html">Names</a><a href="{prefix}creators.html">Creators</a><a href="{prefix}check.html">Check</a><a href="{prefix}method.html">Method</a></nav>
-<div class="header-data"><time datetime="{esc(snapshot.get('as_of', ''))}">as of {esc(format_time(snapshot.get('as_of'), 'header'))}</time><button class="theme" type="button" data-theme-toggle aria-label="Toggle light theme (t)">Light / dark · t</button></div></header>
-<main>{notices}{body}</main><footer>{attribution(prefix)}<a class="meta footer-note" href="{prefix}method.html"{limits}>Observed candidates · method &amp; limits</a></footer></body></html>'''
+<body>{top}<main class="page">{notices}<div class="wrap">{body}</div></main><footer><div class="wrap">{attribution(prefix)}<span class="footer-note">{as_of}<a class="meta" href="{prefix}method.html"{limits}>Observed candidates · method &amp; limits</a></span><p class="art-credit">{editorial.ART_CREDIT}</p></div></footer></body></html>'''
 
 
 def metric(value, label, href, source=''):
@@ -209,7 +212,7 @@ def coin_links_listed(anchors):
 LINK_KINDS = {'website': 'website', 'x': 'X account', 'telegram': 'Telegram'}
 
 
-def kpi(anchors, snapshot, name=None, prefix='', outcome=None, link_list=False):
+def kpi(anchors, snapshot, name=None, prefix='', outcome=None, link_list=False, lead=True):
     count = total(anchors, 'copies')
     measured = total(anchors, 'measured_copies')
     unknown_scope = bool(anchors) and all(unsearched(anchor) for anchor in anchors)
@@ -225,7 +228,7 @@ def kpi(anchors, snapshot, name=None, prefix='', outcome=None, link_list=False):
                             f"of {whole_usd(outcome['usd_kept'])} bought, no sale in trade rows · lookalikes with no trade in 24 h",
                             prefix + 'method.html#windows',
                             'CoinGecko /onchain/networks/solana/tokens/{mint}/trades/range · /tokens/multi')
-    flagship = other_chain(anchors) if name is None else []
+    flagship = other_chain(anchors) if name is None and lead else []  # lead=False: plain totals (the hero already leads)
     # As in claim H1, a coin counts once it has a lookalike; a name with none found is not "copied".
     copied = len([anchor for anchor in flagship if tier_summary(anchor, 'lookalike').get('copies')])
     if flagship and total(flagship, 'copies') and listed:
@@ -264,53 +267,67 @@ def kpi(anchors, snapshot, name=None, prefix='', outcome=None, link_list=False):
         links + usd_metric) + '</div></section>'
 
 
-def launch_strips(anchors, snapshot, large=False, prefix='names/'):
+def launch_days(anchor, snapshot, days=28):
+    """Lookalike launches per day over the 28 days before the snapshot, repeat creators' launches stacked on top."""
     end = parse_time(snapshot.get('as_of'))
     if not end:
-        return '<p>Launch dates not measured yet.</p>'
-    start = end - timedelta(days=90)
+        return '<p class="meta">Launch dates not measured yet.</p>'
+    start = end.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=days - 1)  # UTC days, snapshot day last
     repeat = {row['creator'] for row in snapshot.get('repeat_creators', [])}
-    rows = []
-    for anchor in anchors:
-        normal, repeated = [], []
-        missing_dates = 0
-        # Lookalikes only, the tier every headline counts.
-        for row in (row for row in copies(anchor) if row.get('tier') != 'ticker_share'):
-            launched = parse_time(row.get('launch_time'))
-            if not launched:
-                missing_dates += 1
-            elif start <= launched <= end:
-                x = round(6 + (launched - start).total_seconds() / (end - start).total_seconds() * 988)
-                points = repeated if creator_of(row) in repeat else normal
-                points.append(f'M{x} 20h.01')
-        normal_path, repeat_path = ''.join(normal), ''.join(repeated)
-        dots = (f'<path class="launch-dot" d="{normal_path}"/>' if normal_path else '')
-        if repeat_path:
-            # A dark outline keeps caution dots legible on the light canvas.
-            ident = 'repeat-' + slug(anchor)
-            dots += (f'<defs><path id="{ident}" d="{repeat_path}" vector-effect="non-scaling-stroke"/></defs>'
-                     f'<use class="repeat-outline" href="#{ident}"/><use class="launch-dot repeat" href="#{ident}"/>')
-        rows.append(f'<div class="strip-row"><a class="strip-name" data-name="{esc(anchor.get("name", anchor["symbol"]))}" data-anchor="{esc(anchor["symbol"])}" href="{prefix}{slug(anchor)}.html">${esc(anchor["symbol"])}</a>'
-                    f'<svg class="launch-strip" viewBox="0 0 1000 40" preserveAspectRatio="none" role="img" aria-label="${esc(anchor["symbol"])} launches in 90 days; {missing_dates} dates not measured"><path class="strip-line" d="M6 20H994"/>{dots}</svg></div>')
-    # Legend and dated axis come before the strips, so the first strip on screen can be read without scrolling.
-    axis = ('<div class="axis meta">' + ''.join(f'<span>{format_time(start + (end - start) * part / 2, "date")}</span>' for part in range(3)) + '</div>')
-    example = example_copy(anchors, prefix) if not large else ''
-    legend = ('<div class="legend meta"><span>Lookalike launches · 90 days</span><span><i class="dot" aria-hidden="true"></i> Lookalike launch</span>'
-              '<span><i class="dot repeat" aria-hidden="true"></i> Repeat creator</span>' + example + '</div>')
-    # A long list repeats the axis below it; a single name page strip needs it once.
-    return legend + '<div class="strip-scroll' + (' large' if large else '') + '">' + axis + '<div class="strips">' + ''.join(rows) + '</div>' + ('' if large else axis) + '</div>'
+    bins = [[0, 0] for _ in range(days)]
+    missing = earlier = 0
+    for row in (row for row in copies(anchor) if row.get('tier') != 'ticker_share'):
+        launched = parse_time(row.get('launch_time'))
+        if not launched:
+            missing += 1
+        elif launched < start:
+            earlier += 1
+        elif launched <= end:
+            bins[(launched - start).days][creator_of(row) in repeat] += 1
+    peak = max([sum(item) for item in bins] + [1])
+    width, base, height = 900, 150, 130
+    step = width / days
+    bars = []
+    for index, (other, repeated) in enumerate(bins):
+        day = format_time(start + timedelta(days=index), 'date')
+        for value, below, cls in ((other, 0, ''), (repeated, other, 'repeat')):
+            if value:
+                h = max(1.5, value / peak * height)
+                y = base - below / peak * height - h
+                label = f'{value} lookalike launch{"es" if value != 1 else ""}{" by repeat creators" if cls else ""} · {day}'
+                bars.append(f'<rect class="{cls} rise" x="{index * step + 3:.1f}" y="{y:.1f}" width="{step - 6:.1f}" height="{h:.1f}" '
+                            f'style="--d:{index * 30}ms"><title>{esc(label)}</title></rect>')
+    ticks = ''.join(f'<text x="{index * step + 3:.1f}" y="{base + 20}">{format_time(start + timedelta(days=index), "date")}</text>'
+                    for index in range(0, days, 7))
+    seen = sum(map(sum, bins))
+    notes = [f'{seen} in {days} days', 'repeat creators stacked in gold']
+    notes += [f'{earlier} earlier'] if earlier else []
+    notes += [f'{missing} dates not measured'] if missing else []
+    return (f'<figure class="panel weeks-panel" data-play><div class="section-head"><h2>Lookalike launches per day</h2>'
+            f'<span class="meta">{" · ".join(notes)}</span></div>'
+            f'<svg class="weeks" viewBox="0 0 {width} 178" role="img" aria-label="${esc(anchor["symbol"])} lookalike launches per day, {days} days">'
+            f'<line class="axis-line" x1="0" x2="{width}" y1="{base}" y2="{base}"/>{"".join(bars)}{ticks}</svg></figure>')
+
+
+def example_pair(anchors):
+    """One copy to show from the home page: a lookalike that lists the coin's own links and whose creator the check
+    page can read live (a pump.fun mint: its curve account keeps the creator), XLM first, then the most money put in."""
+    linked = [(anchor, row) for anchor in anchors for row in copies(anchor)
+              if row.get('coin_link_match') and row.get('tier') == 'lookalike']
+    if not linked:
+        return None
+    return min(linked, key=lambda pair: (not pair[1]['mint'].endswith('pump'), pair[0]['symbol'] != 'XLM',
+                                         -(pair[1].get('metrics', {}).get('stuck_buyer_usd') or 0), pair[1]['mint']))
 
 
 def example_copy(anchors, prefix):
     """One copy to inspect from the home page: a lookalike that lists the coin's own links and whose creator the check
     page can read live (a pump.fun mint: its curve account keeps the creator), XLM first, then the most money put in;
     its name-page row opens its evidence."""
-    linked = [(anchor, row) for anchor in anchors for row in copies(anchor)
-              if row.get('coin_link_match') and row.get('tier') == 'lookalike']
-    if not linked:
+    pair = example_pair(anchors)
+    if not pair:
         return ''
-    anchor, row = min(linked, key=lambda pair: (not pair[1]['mint'].endswith('pump'), pair[0]['symbol'] != 'XLM',
-                                                -(pair[1].get('metrics', {}).get('stuck_buyer_usd') or 0), pair[1]['mint']))
+    anchor, row = pair
     return (f'<a class="inspect" href="{prefix}{slug(anchor)}.html#mint-{esc(row["mint"])}">Inspect one copy · '
             f'${esc(anchor["symbol"])} lookalike {esc(short(row["mint"]))}</a>')
 
@@ -319,7 +336,7 @@ def drawer(ident, title, body):
     return f'<dialog class="drawer" id="{esc(ident)}" aria-labelledby="{esc(ident)}-title"><button type="button" data-close-drawer>Close</button><h2 id="{esc(ident)}-title">{esc(title)}</h2>{body}</dialog>'
 
 
-def ranking(snapshot, outcome=None, link_list=False):
+def ranking(snapshot, outcome=None, link_list=False, totals=''):
     anchors = sorted(snapshot.get('anchors', []), key=lambda a: (unsearched(a), -(tier_summary(a).get('copies') or 0), slug(a)))
     rows = []
     for anchor in anchors:
@@ -331,7 +348,7 @@ def ranking(snapshot, outcome=None, link_list=False):
             quiet(DASH) if value is None else f'{value:,.2f}' for value in (before, after))
         measured, count = look.get('measured_copies'), look.get('copies')
         rows.append((f' data-drawer="name-detail" data-anchor="{esc(anchor["symbol"])}" tabindex="0" aria-label="Inspect ${esc(anchor["symbol"])}"', [
-            f'<a href="names/{slug(anchor)}.html">${esc(anchor["symbol"])}</a>', number(count),
+            f'<a href="names/{slug(anchor)}.html" data-anchor="{esc(anchor["symbol"])}" data-name="{esc(anchor.get("name") or anchor["symbol"])}">${esc(anchor["symbol"])}</a>', number(count),
             number(tier_summary(anchor, 'ticker_share').get('copies')), number(None if unsearched(anchor) else summary.get('copies_7d')),
             rates, money_cell(look.get('stuck_buyer_usd')), number(measured) if measured else DASH]))
     search = '<section class="search"><label for="search">Search names or mints</label><input id="search" type="search" placeholder="Name or mint" autocomplete="off"><div id="search-results" class="result" aria-live="polite"></div><noscript>Search requires JavaScript. All names are listed below.</noscript></section>'
@@ -340,8 +357,39 @@ def ranking(snapshot, outcome=None, link_list=False):
     for column, title in enumerate(['Name', 'Lookalikes', 'Ticker shares', 'Copies 7 d', None, 'Measured USD · lookalikes']):
         if title:
             names = names.replace('<th scope="col">' + title + '</th>', f'<th scope="col" aria-sort="' + ('descending' if column == 1 else 'none') + f'"><button type="button" class="sort" data-sort="{column}">{title}</button></th>')
-    return kpi(anchors, snapshot, outcome=outcome, link_list=link_list) + launch_strips(anchors, snapshot) + search + names + drawer(
-        'name-detail', 'Name observations', '<div data-name-evidence></div>')
+    downloads = (' · <a href="data/coin_links.csv" download>coin-link list · CSV</a> · <a href="data/coin_links.json" download>JSON</a>'
+                 if link_list else '')
+    head = (f'<div class="section-head" id="all-names"><div><h2>All {len(anchors)} names</h2><p>Lookalikes and ticker shares per name; '
+            'select a row for its copies, or open the name.</p></div>'
+            f'<p class="meta">{example_copy(anchors, "names/")}{downloads}</p></div>')
+    return head + totals + search + names + drawer('name-detail', 'Name observations', '<div data-name-evidence></div>')
+
+
+def headline(anchors):
+    """The hero's one finding: copies that list the coin's own links (claim H9), else coins with no Solana token (H1)."""
+    listed, read = coin_links_listed(anchors)
+    if listed:
+        return (f'{number(listed)} Solana lookalikes list the real coin’s own links.',
+                f'Of {number(read)} lookalikes I read: a coin’s name or ticker at an address CoinGecko does not list for that coin.')
+    flagship = other_chain(anchors)
+    if flagship and total(flagship, 'copies'):
+        copied = len([anchor for anchor in flagship if tier_summary(anchor, 'lookalike').get('copies')])
+        return (f'{number(total(flagship, "copies"))} Solana lookalikes of {copied} coins that have no Solana token.',
+                'CoinGecko lists these coins on other chains only. Paste a mint to check it against the listing.')
+    return (f'{number(total(anchors, "copies"))} lookalikes of {len(anchors)} names on Solana.',
+            'Tokens with a coin’s name or ticker at an address CoinGecko does not list for that coin. Paste a mint to check it.')
+
+
+def home(snapshot, outcome=None, link_list=False, stories=None, feed=None):
+    """-> (header, body) of the home page: one finding and the lookup bar, three story windows, case files, all names."""
+    anchors = snapshot.get('anchors', [])
+    title, lede = headline(anchors)
+    pair = example_pair(anchors)
+    example = (pair[1]['mint'], pair[0]['symbol']) if pair else None
+    header = editorial.hero('', esc(title), esc(lede), feed or {})
+    body = editorial.stories(stories or {}, example) + editorial.dossier(stories or {})
+    totals = kpi(anchors, snapshot, outcome=outcome, lead=False)
+    return header, body + '<section class="names-section">' + ranking(snapshot, outcome, link_list, totals) + '</section>'
 
 
 def name_page(anchor, snapshot):
@@ -369,8 +417,8 @@ def name_page(anchor, snapshot):
             text(TIERS.get(row.get('tier'))), format_time(row.get('launch_time')), text(row.get('launchpad')),
             creator_link(creator_of(row), '../'), creator_link(row.get('launched_via'), '../'),
             number(observed.get('buyers')) if known else DASH, money_cell(observed.get('stuck_buyer_usd')), flag_text]))
-    return (f'<h1>${esc(anchor["symbol"])}</h1>' + kpi([anchor], snapshot, anchor['symbol'], '../') +
-            launch_strips([anchor], snapshot, True, '') + table(
+    return (kpi([anchor], snapshot, anchor['symbol'], '../') +
+            launch_days(anchor, snapshot) + '<h2 class="table-title">Every copy</h2>' + table(
                 ['Mint', 'Token name', 'Tier', 'Launched · UTC', 'Launchpad', 'Creator', 'Launched via', 'Buyers', 'Bought, no sale in rows', 'Flags'], rows,
                 'Earliest pool observed · first 48 h · resolved creator and launch service excluded · select row for evidence', 'copies') +
             drawer('copy-detail', 'Copy evidence', '<div data-copy-evidence></div>') +
@@ -386,7 +434,7 @@ def creators_page(snapshot):
         links = ', '.join(f'<a href="names/{normalize(name) or "unnamed"}.html">${esc(name)}</a>' for name in row['anchors'])
         rows.append((f' id="{esc(row["creator"])}"', [f'<span class="code">{esc(row["creator"])}</span>', links,
                      number(row['copies']), format_time(launched[0] if launched else None), format_time(launched[-1] if launched else None), explorer('account', row['creator'], 'Solscan')]))
-    body = '<h1>Repeat creators</h1><section class="kpi"><div><div class="pri">' + number(len(repeats)) + '</div><div class="scope">wallets · copies of several names</div></div></section>' + table(
+    body = '<section class="kpi"><div><div class="pri">' + number(len(repeats)) + '</div><div class="scope">wallets · copies of several names</div></div></section>' + table(
         ['Wallet', 'Names', 'Copies', 'First launch · UTC', 'Last launch · UTC', 'Explorer'], rows, 'Resolved creators · at least two names · high-volume launchers separate')
     if repeats:
         top = repeats[0]
@@ -507,7 +555,7 @@ def method_page(snapshot, downloads=()):
             audit += (f'<p>{validation["derivative"]} labelled pairs refer to the coin under another ticker; '
                       'they are outside the census by definition and not scored.</p>')
     limits = snapshot.get('coverage', {})
-    return ('<div class="method"><h1>Method</h1><h2>Tier definitions</h2><p>A copy is an unlisted exact normalized ticker match. '
+    return ('<div class="method"><h2>Tier definitions</h2><p>A copy is an unlisted exact normalized ticker match. '
     'Normalization lowercases and removes everything except ASCII letters and digits. Official listed Solana mints, the anchor’s own CoinGecko identity, listed overrides in labels/known_official.csv and tokens with the reason “bridge or wrapped name” are excluded. Listed mints are every Solana address CoinGecko lists for any coin, so a same-ticker token that CoinGecko lists as a coin in its own right is never a copy. A shared name alone never makes a token a copy: identity comes from CoinGecko’s /coins/list platform addresses, not from which tokens one wallet happens to hold. '
     'Near ticker matches are excluded from copy counts.</p><p><strong>Lookalike:</strong> the normalized token name matches the anchor name or ticker. '
     'Name normalization joins ASCII words and removes a final “token”, “coin” or “official” when there is more than one word. '
@@ -558,8 +606,8 @@ def method_page(snapshot, downloads=()):
 def check_page(snapshot, count=None):
     if count is None:
         count = len({row['mint'] for _, row in all_copies(snapshot)})
-    return f'''<h1>Check a token or wallet</h1><section class="kpi"><div><div class="pri">{number(count)}</div><div class="scope">copy mints in the index · all tiers</div></div></section>
-<section class="check-section"><h2>Is this token a copy?</h2><form id="mint-form"><div class="form-line"><label class="grow" for="mint">Token mint<input id="mint" class="code" required autocomplete="off" spellcheck="false"></label><button type="submit">Look up mint</button></div></form><div id="mint-result" class="result" aria-live="polite"></div><div id="verify-result" class="result" aria-live="polite"></div></section>
+    return f'''<section class="kpi"><div><div class="pri">{number(count)}</div><div class="scope">copy mints in the daily feed · all tiers</div></div></section>
+<section class="check-section"><h2>Is this token a copy?</h2><p>GeckoTerminal is read live, with no key, and the token is classified in this browser with the census rules. If the mint is in the daily feed, its row is hashed against the day’s receipt.</p><form id="mint-form"><div class="form-line"><label class="grow" for="mint">Token mint<input id="mint" class="code" required autocomplete="off" spellcheck="false"></label><button type="submit">Check</button></div></form><div id="live-result" class="result" aria-live="polite"></div><div id="mint-result" class="result" aria-live="polite"></div><div id="verify-result" class="result" aria-live="polite"></div></section>
 <section class="check-section" data-as-of="{esc(format_time(snapshot.get('as_of'), 'header'))}" id="wallet-section"><h2>Copies in my wallet</h2><form id="wallet-form"><div class="form-line"><label class="grow" for="wallet">Wallet address<input id="wallet" class="code" required autocomplete="off" spellcheck="false"></label><button id="scan" type="submit">Check balances</button></div></form><div class="form-line"><button type="button" data-connect="phantom">Connect Phantom</button><button type="button" data-connect="solflare">Connect Solflare</button></div><div class="muted">Current non-zero balances only; sold or closed positions are not seen; public key only.</div><div id="wallet-result" class="result" aria-live="polite"></div></section><details class="advanced"><summary>Advanced · Solana RPC</summary><label for="rpc">Solana RPC URL</label><input id="rpc" type="url" value="https://solana-rpc.publicnode.com" spellcheck="false" autocomplete="off"><div class="muted">The default reads balances through this site and the creator through a public node; any RPC URL works.</div></details><noscript>Browser checks require JavaScript.</noscript>'''
 
 
@@ -656,6 +704,23 @@ def publish_feed(snapshot, out):
     return current
 
 
+def read_stories(derived, snapshot):
+    """The home page's story numbers, only when stories.json was built from this snapshot."""
+    path = Path(derived or 'data/derived') / 'stories.json'
+    if snapshot.get('demo') or not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding='utf-8'))
+    return data if data.get('snapshot_date') == snapshot.get('date') else {}
+
+
+def feed_receipt(out):
+    path = Path(out) / 'data/feed/v1/latest.json'
+    if not path.is_file():
+        return {}
+    latest = json.loads(path.read_text(encoding='utf-8'))
+    return {'snapshot_date': latest.get('snapshot_date'), 'root': (latest.get('receipt') or {}).get('root')}
+
+
 def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/cases.csv'),
            official=Path('labels/known_official.csv')):
     out = Path(out)
@@ -699,13 +764,20 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
     for filename in ('rank-stuck.html', 'rank-creators.html', 'assets/copies.js'):
         (out / filename).unlink(missing_ok=True)
     outcome = ((summary or {}).get('claims', {}).get('H10') or {}).get('value', {}).get('lookalike')
-    (out / 'index.html').write_text(page('Names', ranking(snapshot, outcome, 'coin_links.csv' in downloads), snapshot), encoding='utf-8')
-    for title, filename, content in [('Creators', 'creators.html', creators_page(snapshot)), ('Method', 'method.html', method_page(snapshot, downloads)), ('Check', 'check.html', check_page(snapshot, len(feed_rows)))]:
+    header, body = home(snapshot, outcome, 'coin_links.csv' in downloads, read_stories(derived, snapshot), feed_receipt(out))
+    (out / 'index.html').write_text(page('Copycat Census', body, snapshot, header=header, lookup=True), encoding='utf-8')
+    for title, filename, content, lede in [
+            ('Repeat creators', 'creators.html', creators_page(snapshot), 'Wallets that launched lookalikes of several names.'),
+            ('Method', 'method.html', method_page(snapshot, downloads), 'Tiers, windows, coverage and the checks behind every number.'),
+            ('Check a token or wallet', 'check.html', check_page(snapshot, len(feed_rows)),
+             'Paste a mint for a live read and the feed receipt, or a wallet for the copies it holds.')]:
         (out / filename).write_text(page(title, content, snapshot, script='check.js' if filename == 'check.html' else None,
-                                         path=filename), encoding='utf-8')
+                                         path=filename, lede=esc(lede), current=title.split()[-1].capitalize() if filename != 'check.html' else 'Check'), encoding='utf-8')
     for anchor in snapshot.get('anchors', []):
+        lede = esc(f'{anchor.get("name") or anchor["symbol"]} · lookalikes and ticker shares on Solana, with the evidence for each copy.')
         (out / 'names' / (slug(anchor) + '.html')).write_text(page('$' + anchor['symbol'], name_page(anchor, snapshot), snapshot, '../',
-                                                                   path=f'names/{slug(anchor)}.html', image=f'cards/{slug(anchor)}.png'), encoding='utf-8')
+                                                                   path=f'names/{slug(anchor)}.html', image=f'cards/{slug(anchor)}.png',
+                                                                   lede=lede, current='Names'), encoding='utf-8')
         (out / 'cards' / (slug(anchor) + '.svg')).write_text(share_card(anchor, snapshot), encoding='utf-8')
         (out / 'badges' / (slug(anchor) + '.svg')).write_text(badge(anchor, snapshot), encoding='utf-8')
 

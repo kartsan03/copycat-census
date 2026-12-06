@@ -128,9 +128,19 @@
     } catch (error) { paragraph(output, error.message); }
     finally { button.disabled = false; }
   }
+  // Live GeckoTerminal read and feed receipt (lookup.js), shown above the snapshot row; skipped where lookup.js is absent.
+  async function live(mint, shown) {
+    const L = window.CensusLookup, output = el('live-result');
+    if (!L || !output) return null;
+    output.replaceChildren(L.node('div', '', 'shimmer'));
+    const answer = await L.lookup(mint, {shown, rpc: rpc()});
+    output.replaceChildren(L.summary(answer, {full: true}), L.receipt(answer));
+    return answer;
+  }
   async function lookup(autoVerify) {
     const mint = el('mint').value.trim();
     const output = document.createElement('div'); el('mint-result').replaceChildren(output); el('verify-result').replaceChildren();
+    if (el('live-result')) el('live-result').replaceChildren();
     let rows;
     try { rows = await window.CensusData.loadCopies(); }
     catch (error) { paragraph(output, error.message); return; }
@@ -138,12 +148,16 @@
     if (!matches.length) {
       try { S.publicKey(mint); }
       catch (error) { paragraph(output, error.message); return; }
-      paragraph(output, 'No match in this snapshot. Absence from the index does not establish affiliation or safety.'); return;
+      paragraph(output, 'Not in this snapshot’s index; the live read above classifies it with the same rules. Absence from the index does not establish affiliation or safety.');
+      await live(mint, null); return;
     }
+    const reading = live(mint, matches[0]);
+    paragraph(output, 'Snapshot row', 'label');
     for (const row of matches) copyDetails(output, row);
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Verify creator';
     button.addEventListener('click', () => verify(matches[0], button)); output.append(button);
     if (autoVerify) { await verify(matches[0], button); el('verify-result').scrollIntoView?.({block: 'center'}); }
+    await reading;
   }
   el('mint-form').addEventListener('submit', event => { event.preventDefault(); return lookup(false); });
   // check.html?mint=<address>, linked from each copy on a name page: look it up and read Solana at once.

@@ -109,22 +109,20 @@ test('wallet connection calls only connect/publicKey and reads current balances 
   assert.match(e['wallet-result'].textContent, /current non-zero balances/);
   assert.equal(e.scan.disabled, false);
 });
-test('theme key ignores text entry; home search uses only the local derived index', async () => {
+test('the dark editorial page has no theme switch; home search uses only the local derived index', async () => {
   const root = new Element(), search = new Element('input'), output = new Element();
-  const theme = new Element('button'), docEvents = {}, store = new Map();
+  const docEvents = {}, store = new Map();
   const name = new Element('a'); name.textContent = '$MUSE'; name.dataset = {anchor: 'MUSE', name: 'Muse Protocol'};
   const emptyName = new Element('a'); emptyName.textContent = '$EMPTY'; emptyName.dataset = {anchor: 'EMPTY', name: 'Quiet Token'};
   const document = {documentElement: root, getElementById: id => id === 'search' ? search : output,
     createElement: tag => new Element(tag), addEventListener: (name, fn) => { docEvents[name] = fn; },
-    querySelectorAll: selector => selector === '[data-theme-toggle]' ? [theme] : selector === '.strip-name' ? [name, emptyName] : []};
+    querySelectorAll: selector => selector === '#names tbody a[data-anchor]' ? [name, emptyName] : []};
   vm.runInNewContext(fs.readFileSync(`${__dirname}/../census/static/site.js`, 'utf8'), {
     document, window: {},
     fetch: async url => { assert.equal(url, 'data/copies.json'); return {ok: true, json: async () => [{anchor: 'MUSE', mint: 'theMint', tier: 'lookalike'}]}; },
     localStorage: {getItem: key => store.get(key), setItem: (key, value) => store.set(key, value)}
   });
-  docEvents.keydown({key: 't', target: {closest: () => true}}); assert.equal(root.dataset.theme, undefined);
-  docEvents.keydown({key: 't', target: {closest: () => false}}); assert.equal(root.dataset.theme, 'light');
-  await theme.fire('click'); assert.equal(root.dataset.theme, 'dark');
+  assert.equal(docEvents.keydown, undefined); assert.equal(root.dataset.theme, undefined);
   search.value = 'mint'; await search.fire('input');
   assert.match(output.textContent, /MUSE · theMint/);
   assert.equal(descendants(output).find(node => node.tagName === 'a').href, 'names/muse.html#mint-theMint');

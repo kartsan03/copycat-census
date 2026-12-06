@@ -13,6 +13,53 @@
     return indexRequest;
   }
   window.CensusData = {loadCopies};
+  // Motion: a block marked data-play animates once it scrolls into view; the hero frame shrinks as the page scrolls.
+  const still = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const blocks = [...document.querySelectorAll('[data-play]')];
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  // Story window 3 replays the check on its own mint: the feed row hashed against the receipt, then one field changed.
+  async function replay(block) {
+    const demo = block.querySelector && block.querySelector('[data-demo-mint]');
+    const R = window.CensusReceipt;
+    if (!demo || !R) return;
+    const mint = demo.dataset.demoMint, typed = demo.querySelector('[data-type]'), result = block.querySelector('[data-demo-result]');
+    if (!still) for (let end = 1; end <= mint.length; end += 2) { typed.textContent = mint.slice(0, end); await wait(16); }
+    typed.textContent = mint;
+    const base = `${root.dataset.prefix || ''}data/feed/v1/`;
+    const real = await R.verify(mint, {base});
+    if (!real.row) return;
+    const changed = real.row.tier === 'lookalike' ? 'ticker_share' : 'lookalike';
+    const altered = await R.verify(mint, {base, alter: row => ({...row, tier: changed})});
+    const chip = (state, text) => { const span = element('span'); span.className = `state ${state} reveal`; span.append(element('i'), text); return span; };
+    const states = element('div'), after = element('div');
+    states.className = after.className = 'states';
+    states.append(chip(real.state, real.state === 'valid' ? 'Receipt valid' : 'Receipt check failed'),
+      chip(real.anchor ? real.anchor.state : 'pending', {pending: 'Anchor pending', recorded: 'Memo recorded', anchored: 'Anchored on Solana', mismatch: 'Memo mismatch'}[real.anchor ? real.anchor.state : 'pending']));
+    after.append(chip(altered.state, altered.state === 'altered' ? 'Row altered' : altered.state));
+    const line = element('p', `${real.row.tier === 'ticker_share' ? 'Ticker share' : 'Lookalike'} of $${real.row.anchor}`); line.className = 'verdict-line reveal';
+    const how = element('p', `Feed of ${real.snapshot_date} · shard ${real.shard} of 256 · day root ${real.root.slice(0, 10)}… · rules ${String(real.rules_sha256).slice(0, 10)}…`); how.className = 'meta reveal';
+    const ask = element('p', `Set its tier to ${changed.replace('_', ' ')} in this browser and hash again:`); ask.className = 'meta reveal';
+    result.replaceChildren(line, how, states, ask, after);
+  }
+  function play(block) { block.classList.add('play'); replay(block).catch(() => {}); }
+  if (still || typeof IntersectionObserver === 'undefined') blocks.forEach(play);
+  else {
+    const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { seen.unobserve(entry.target); play(entry.target); }
+    }), {threshold: 0.15});
+    blocks.forEach(block => seen.observe(block));
+  }
+  document.querySelectorAll('[data-menu]').forEach(button => button.addEventListener('click', () => {
+    const nav = button.closest('nav'), open = !nav.hasAttribute('data-open');
+    nav.toggleAttribute('data-open', open); button.setAttribute('aria-expanded', String(open));
+  }));
+  const frame = document.querySelector && document.querySelector('[data-hero]');
+  if (frame && !still) {
+    let queued = false;
+    const shrink = () => { queued = false; frame.style.setProperty('--p', Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.9))).toFixed(4)); };
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(shrink); } }, {passive: true});
+    shrink();
+  }
   const dash = '–';
   function valueText(value) { return value && value !== 'unknown' ? value.replaceAll('_', ' ') : dash; }
   function element(tag, text = '') { const node = document.createElement(tag); node.textContent = text; return node; }
@@ -22,16 +69,6 @@
     if (dd.textContent === dash) dd.className = 'muted';
     dl.append(dd);
   }
-  try { if (localStorage.getItem('census-theme') === 'light') root.dataset.theme = 'light'; } catch (_) { /* file preview */ }
-  function toggleTheme() {
-    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    try { localStorage.setItem('census-theme', root.dataset.theme); } catch (_) { /* private browsing */ }
-  }
-  document.querySelectorAll('[data-theme-toggle]').forEach(button => button.addEventListener('click', toggleTheme));
-  document.addEventListener('keydown', event => {
-    if (event.key.toLowerCase() === 't' && !event.ctrlKey && !event.metaKey && !event.altKey &&
-        !event.target.closest('input,textarea,select,[contenteditable]')) toggleTheme();
-  });
   document.querySelectorAll('[data-drawer]').forEach(row => {
     async function open(event) {
       if (event.target.closest('a,button,input')) return;
@@ -133,7 +170,7 @@
     let index;
     try { index = await loadCopies(); }
     catch (error) { status.textContent = error.message; return; }
-    const names = [...document.querySelectorAll('.strip-name')].filter(link => `${link.textContent} ${link.dataset.name || ''}`.toLowerCase().includes(query));
+    const names = [...document.querySelectorAll('#names tbody a[data-anchor]')].filter(link => `${link.textContent} ${link.dataset.name || ''}`.toLowerCase().includes(query));
     const matchingAnchors = new Set(names.map(link => link.dataset.anchor));
     const rows = index.filter(row => matchingAnchors.has(row.anchor) || row.anchor.toLowerCase().includes(query) || row.mint.toLowerCase().includes(query));
     status.textContent = rows.length ? `${rows.length} matching copy observations` : names.length ? `${names.length} matching names · no copies in this snapshot` : 'No match in this snapshot. Absence from the index does not establish affiliation or safety.';
