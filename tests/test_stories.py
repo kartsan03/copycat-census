@@ -39,6 +39,13 @@ class StoriesTests(unittest.TestCase):
                                {'check': 'sold everything they held', 'value': '200 of 200', 'pass': True},
                                {'check': 'token account opened in a transaction paid by 9nPH…4mzs', 'value': '200 of 200',
                                 'pass': True}]}]}
+        self.result['flows'] = {
+            launch['name']: [{'signature': launch['txs'][0], 'read': True, 'slot': 1, 'second': launch['second'],
+                              'pool_sol': 5047.07, 'pool_tokens': -203434009.0, 'sellers': []}],
+            sells['name']: [{'signature': sig, 'read': True, 'slot': 10 + i % 2, 'second': sells['second'],
+                             'pool_sol': -49.2894, 'pool_tokens': 996534.0,
+                             'sellers': [{'wallet': f'W{i}a', 'tokens': 498267.0}, {'wallet': f'W{i}b', 'tokens': 498267.0}]}
+                            for i, sig in enumerate(sells['txs'])]}
         self.write('case_result', self.result)
         top = [{'creator': WARREN, 'copies': 1, 'usd': 355667.7}, {'creator': CREATOR, 'copies': 37, 'usd': 239322.35}]
         self.summary = {'schema_version': 1, 'claims': {
@@ -70,6 +77,9 @@ class StoriesTests(unittest.TestCase):
         self.assertEqual((warren['sell']['wallets'], warren['sell']['sold_everything'], warren['transactions']), (200, 200, 101))
         self.assertEqual((warren['launch']['sol_into_pool'], warren['sell']['sol_out_of_pool']), (5047.07, 4928.94))
         self.assertEqual(warren['buy_value_no_sale_usd'], 355667.7)
+        self.assertEqual((len(warren['flow']['sell']), warren['flow']['sell_slots'], warren['flow']['tokens_sold']),
+                         (100, 2, 99653400.0))
+        self.assertEqual(warren['flow']['launch'][0]['pool_sol'], 5047.07)
         creator = built['creator_9xkt']
         self.assertEqual((creator['copies'], creator['buy_value_no_sale_usd']), (37, 239322.35))
         self.assertEqual(creator['funding']['creator_funded_window'],
@@ -102,6 +112,20 @@ class StoriesTests(unittest.TestCase):
             stories.build(self.root)
         self.write('case_result', {**self.result, 'mint': 'other'})
         with self.assertRaisesRegex(stories.Mismatch, 'another case'):
+            stories.build(self.root)
+
+    def test_flows_that_do_not_match_the_checked_totals_stop_the_build(self):
+        sell = self.result['checks'][1]['name']
+        for change, message in ((lambda rows: rows[0].update(pool_sol=-1), 'do not add up to SOL out'),
+                                (lambda rows: rows[0]['sellers'].pop(), 'every selling wallet'),
+                                (lambda rows: rows[0].update(read=False), 'not read')):
+            broken = json.loads(json.dumps(self.result))
+            change(broken['flows'][sell])
+            self.write('case_result', broken)
+            with self.assertRaisesRegex(stories.Mismatch, message):
+                stories.build(self.root)
+        self.write('case_result', {key: value for key, value in self.result.items() if key != 'flows'})
+        with self.assertRaisesRegex(stories.Mismatch, 'no per-transaction flows'):
             stories.build(self.root)
 
     def test_case_values_read_as_numbers(self):

@@ -64,6 +64,19 @@ class CaseTests(unittest.TestCase):
         results = self.check(payer_of_second='Other')
         self.assertEqual(results['token Buye…uyer'], ('1 of 2', False))
 
+    def test_flows_list_each_transaction_in_slot_order_with_each_sellers_tokens(self):
+        from census.case import flows
+        late, early = sell_tx('A', 5, 40), sell_tx('B', 3, 30)
+        late['slot'], early['slot'] = 9, 8
+        failed = sell_tx('C', 1, 1)
+        failed['meta']['err'] = {'InstructionError': [0, 'x']}
+        client = FakeClient({'s1': late, 's2': early, 's3': failed}, None)
+        rows = flows(client, {'pool': POOL, 'mint': MINT}, {'txs': ['s1', 's2', 's3']})
+        self.assertEqual([(row['signature'], row['read']) for row in rows], [('s3', False), ('s2', True), ('s1', True)])
+        self.assertEqual((rows[1]['pool_sol'], rows[1]['pool_tokens'], rows[1]['sellers']),
+                         (-30.0, 3.0, [{'wallet': 'B', 'tokens': 3.0}]))
+        self.assertEqual(rows[2]['slot'], 9)
+
     def test_results_json_keeps_every_check_and_fails_when_one_fails(self):
         from census.case import result_json
         case = {'case': 'c', 'mint': MINT, 'checks': [{'name': 'buy', 'second': 's1', 'txs': ['a']},

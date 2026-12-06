@@ -129,14 +129,36 @@ def report(case, outcomes):
     return '\n'.join(lines)
 
 
-def result_json(case, outcomes, rpc_calls, now=None):
+def flows(client, case, check):
+    """Per transaction, in slot order: SOL and copy tokens into (+) or out of (-) the pool, and each wallet whose copy
+    balance fell, with how much. Data for a flow chart; the checks above stay the verdict."""
+    pool, mint, rows = case['pool'], case['mint'], []
+    for signature in check['txs']:
+        try:
+            tx = read(client, signature)
+        except FetchError:
+            tx = None
+        if not tx or (tx.get('meta') or {}).get('err'):
+            rows.append({'signature': signature, 'read': False})
+            continue
+        sellers = {}
+        for _, owner, held, after in seller_accounts(tx, mint, pool):
+            sellers[owner] = sellers.get(owner, Decimal(0)) + held - after
+        rows.append({'signature': signature, 'read': True, 'slot': tx.get('slot'), 'second': second(tx),
+                     'pool_sol': float(balance_changes(tx, pool, WSOL)), 'pool_tokens': float(balance_changes(tx, pool, mint)),
+                     'sellers': [{'wallet': owner, 'tokens': float(amount)} for owner, amount in sorted(sellers.items())]})
+    return sorted(rows, key=lambda row: (row.get('slot') or 0, row['signature']))
+
+
+def result_json(case, outcomes, rpc_calls, now=None, flow=None):
     """Every check's results as data, for pages and summaries that must not retype the case's numbers."""
     now = now or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     return {'case': case['case'], 'mint': case['mint'], 'checked_at': now, 'rpc_calls': rpc_calls,
             'all_pass': all(passed for results in outcomes for *_, passed in results),
             'checks': [{'name': check['name'], 'second': check['second'], 'transactions': len(check['txs']),
                         'results': [{'check': label, 'value': value, 'pass': passed} for label, value, passed in results]}
-                       for check, results in zip(case['checks'], outcomes)]}
+                       for check, results in zip(case['checks'], outcomes)],
+            **({'flows': flow} if flow is not None else {})}
 
 
 def main(argv=None):
@@ -163,8 +185,9 @@ def main(argv=None):
         print(f'case page: {page}')
     if args.json:
         out = Path(args.case).with_suffix('.result.json')
-        out.write_text(json.dumps(result_json(case, outcomes, client.calls['rpc']), indent=1, ensure_ascii=False) + '\n',
-                       encoding='utf-8')
+        flow = {check['name']: flows(client, case, check) for check in case['checks']}
+        out.write_text(json.dumps(result_json(case, outcomes, client.calls['rpc'], flow=flow), indent=1, ensure_ascii=False)
+                       + '\n', encoding='utf-8')
         print(f'results: {out}')
     return 0 if ok else 1
 

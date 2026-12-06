@@ -80,9 +80,29 @@ def warren(case, result, claims):
                      'wallets': sell['wallets that gave up the copy'], 'sold_everything': sell['sold everything they held'],
                      'sol_out_of_pool': sell['SOL out of the pool'],
                      'token_accounts_opened_by_buyer': sell[next(k for k in sell if k.startswith('token account opened'))]},
+            'flow': flow(result, launch, sells, sell),
             'transactions': len(launch['txs']) + len(sells['txs']), 'checks': sum(len(item['results']) for item in result['checks']),
             'buy_value_no_sale_usd': creators[case['creator']]['usd'],
             'recheck': f"python3 -m census.case {SOURCES['case']} --json"}
+
+
+def flow(result, launch, sells, sell):
+    """The case's transactions in slot order, for a flow chart; their sums must equal the checked totals."""
+    rows = result.get('flows') or {}
+    check(launch['name'] in rows and sells['name'] in rows, 'case result has no per-transaction flows (rerun with --json)')
+    buy = [row for row in rows[launch['name']] if row['read']]
+    out = [row for row in rows[sells['name']] if row['read']]
+    check(len(out) == len(sells['txs']) and len(buy) == len(launch['txs']), 'some case transactions were not read')
+    check(abs(sum(row['pool_sol'] for row in out) + sell['SOL out of the pool']) < 0.01, 'sell flows do not add up to SOL out')
+    wallets = {seller['wallet'] for row in out for seller in row['sellers']}
+    check(len(wallets) == sell['wallets that gave up the copy'], 'sell flows do not name every selling wallet')
+    return {'launch': [{'slot': row['slot'], 'signature': row['signature'], 'pool_sol': row['pool_sol'],
+                        'pool_tokens': row['pool_tokens']} for row in buy],
+            'sell': [{'slot': row['slot'], 'signature': row['signature'], 'pool_sol': row['pool_sol'],
+                      'wallets': len(row['sellers']), 'tokens': round(sum(seller['tokens'] for seller in row['sellers']), 6)}
+                     for row in out],
+            'sell_slots': len({row['slot'] for row in out}),
+            'tokens_sold': round(sum(seller['tokens'] for row in out for seller in row['sellers']), 6)}
 
 
 def creator_copies(claims, funding, reconcile):

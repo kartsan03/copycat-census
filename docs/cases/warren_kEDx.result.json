@@ -1,8 +1,8 @@
 {
  "case": "Warren lookalike kEDx…pump, launch second and the sell second 48 minutes later",
  "mint": "kEDxUFqsj8sfk7NYBG3iQQPycupjLyRvw8jRzGzpump",
- "checked_at": "2026-12-06T18:25:24Z",
- "rpc_calls": 379,
+ "checked_at": "2026-12-06T19:35:09Z",
+ "rpc_calls": 382,
  "all_pass": true,
  "checks": [
   {
@@ -74,5 +74,1820 @@
     }
    ]
   }
- ]
+ ],
+ "flows": {
+  "launch-second buy": [
+   {
+    "signature": "3ukEJ7sKtBZ876FgvnUQr8Ex1eTwoWnsnnERmArXKCLojagcPkJA9hELy9X2dGuEo4R2rgGeVrttjeXrffaUCnEw",
+    "read": true,
+    "slot": 476750265,
+    "second": "2026-12-02T23:18:37Z",
+    "pool_sol": 5047.074600365,
+    "pool_tokens": -203434009.422671,
+    "sellers": []
+   }
+  ],
+  "sell second": [
+   {
+    "signature": "255mKDmXpEeGWj9UX5cywzvVWuzEt4AYhRde6H9osfWHpCNhnDwb6Sqbtu7NCw9mpPLPyKpuiwsU3r4xQSsda1xe",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -9.608850473,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "2DmRCFTGvWMsjeGZ2666kSvARk7s9pmTtyPnYeNUR1hN",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "6nEsFgi3A5A7ZnG3gc36BagHDCsdBLmzNUPngfhDiVLJ",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2PmSntFyWeefpRphXRBdVG23frjNSNj8YdQrEDwxgvcWDhurXV63Y2UK6bnt4G3ASxWH71bb145Cq9iWgFxqDN8z",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -6.83114169,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "CDg345NH6attr4H8za8h1kA4zPQR6AH2NF4y8DNsVEnd",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "J1bkCZVzFv32gRtKBgTngu4vTy9juJfu5Roi2V1adcEc",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2RyPdPqUZ83SkrR9Y9urwUmPN4BpRrmrjuxBULRfhruKeburpajKCpWyxwdUYNEZy8PiB8G6Yw9T9MK3g8WLa3zU",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -8.043088478,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "4CtMVmtWpYKriLE4anmAtBLRtzQyy4p4QoL9D4yNm7va",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "5gRCidexbxPFyphaUtZbaLZMD1UtU6GmdDMby3hUxViX",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2aJJQgdhA6dsgbAveeQvh8HTf35J7HT87WnaRDs2WPAXfzzS5cRoUXe6XQu5ue69Ha5voNkpSRRYi9tf8AQ2rwes",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -6.325440053,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "8BYu15c8Px2SUcp3tAW6TDy3b2mHWhiVqspVDHtxj5S9",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "HxXydj7dxXKt8hb1eqXYKosE2wgDXhipbM86yXnhTQDi",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2eZYRK9r66Y4yFeBHVzPSryqEnjicPEZzoGLAUWp1248tPNi6FwTb6EuptvJrUWkDKW44eQRfT7RCz5zTiQFruaV",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -26.288653536,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "6Qk12fzdSFGhcScer7FA3oNTuZVkKGRS16KfLtLgwoY8",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "98QAEhHr9Bbjgssxqq6QGyjpnPvukypCvTBjZfp1Smrf",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2pnsNsgj5UYDi6SEKgtgfguR5h6s9eoB5hmtgdAUgNdTz2JzitUCyknARLrTGkzkF1RjhhZjsGKpPov6mZDGGmTj",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -16.315343881,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "3RTFU8FpdYiPM8ZREyxN9X2H7aBmpFF8E92yDtbHvfdj",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "EQhZM964gtRq9pB7g13cXprhU4ff3d1b8TWiGWsq8UGu",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2qePh5VYryAFEPogMsoDwRhEvDgNzMXzZyxb3MbCSHqwkxRiBfrhQwAhyaARKFr7KRRdb7Y5cN899T7fPP4BZwG5",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -54.893693541,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "5LJ9xzYxAF9xEvU4RQsW519ngorCDBRQit7w5pb3tVtq",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Ak6RGUuJkqhNd4iPorsafbv8AzuQhWcx4spudHWVHgwB",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2sFBEFng1jLwW3DMWmWutKmYpDfPwgQEfjGYLWX7sP3QvDpgPyJ2LEbZJm7yfKztoedhH1uikcZikAASEBdJZCuV",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -18.489131094,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "5mCub4n9B3G1VvnpL62ap4Bbs9EQLXspUhFxZWfWBEo6",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "88cRnmx7AMWbeLbq5ev2D7muJcE5jmZNiPgRE7kjurtZ",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2weuCMiqPSbo3Wbe4YfFTvFqvgNAqJ4B2HZP4DbNrpAAmUPMfr6Z3gdEBy2jqUsQdy6p69p9TLXbQEREx2fbeXG1",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -13.70898824,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "GKoa4gM8LoJ9M8D7rpw4snUEbt5mNunnASdb7VUH9cxz",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "pQNBGxXxgHF8kCacRKbDMgLaqbVQEYxbDwY7YZvv3UT",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2wr46ztkw3FP3BADTmND2PABDckr2DZrmcLk3BKrp1bo94MUSXwyz1sZxpEGssnmNM7kyBHayTzbp3VGh19PcqVP",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -49.259244292,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "4XuEVFG2h2G2VonYzCStrswzGJfZDqJ66afT9yf4uVMU",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Aff7o6Bbpr3cydGUa4SL2MXZQYFsSuyqHNMQc94J1kFv",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2xUdb979rSjhsF5eQ1Wbs98ihWakEsXtA1LqxMvn4s3XEWeHz84rg53yMwF5wbaDKry3wrtb2G96bfuw4Bgj6JDh",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -8.773799157,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "FD2jMDxvqwFwjPBoJN9FJrRgHQPJR5mSmHrWgs3Dw5BC",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "FkiJYmPJkX1omxYTBMsdXxVrz1V8RV6uFaEQi1rd6K4B",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "36zrgJUV6vvgnv1zAdZ65Nz6gySBtTdPXufSW6si6vxLB44QrnPBaNcwFtJWuojQKLj67ZirBSsrtpfZpR4g4T5k",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -19.742757062,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "6LY5NeqwtKWEMEG7W3T5oKkyhaJeGxiDHrzjLY8P13ru",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "7TLjZkYRAvHHpRuh48NqaxeT6R6QuPhJt7kPUbhHt2kc",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "3LkDU654F9HKkrwVpvRDChKK8z4p4g6ppny3LQBc7nmiXHnEX6NAyfKy2UMKbGiPW3b1rNHXBh4qjH9sixJeUWj6",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -7.711510897,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "2k3H6exqAHpQdZ6nLzL5jvC182pMcngVigNAmZL8tTPk",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "EfbZRoGRLfa9DGAUSJ8pP4i5jfmrTAixt7rYGk4fEfHo",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "3R6fyoYzAUMSSh8ECux4v3E89GMtrFAqURHAYh3u6ets5HU4mPYb47vPaPoRZeKEbdD8f18xuFMchrvyXL1Ha6Zi",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -28.435363702,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "7jAixr1xbYRMfrC7bwQqHaJcJSPafgnmwL9cx8tthgXu",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Cfge65kCZe3aWito415AvDdB7fmxkBzrA5sicbzCFpa4",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "3RFmbwg62kn9RLvc55mmYUvtDiTpBoexQW6W3x1vJaw5MQxso9yY8QawSmhHxzm3ncCtYdRAZu1dKs6T91EY5Esj",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -220.602654902,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "7ALivDP1BKDwsTmMHbgq9s8yn4rz5vKDPxQrqDcTGSwh",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "9JSAwcoHMBMx86SJS7DWGhSq9m76zMJgtu9Rc8kuoXZa",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "3gV3W8k1YzEZReB5SvLDvvta2fQ26FKP6tgcB3ckfBcdNAAhDQDwVy4rcBHLUn3RF8Tp33idbdiJQCdBwZaYowHE",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -5.873900672,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "3SEh8yVkbxAZMvbgSdu19XXeDN4atKcaHWT287iV8cZg",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "C1A76pQxGCktRcdY9TDYHNEU56nF5RnTJrpw3JGQggMx",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "3kVb9XBZzoWuCy3kY6sGyrLQPuUZNf9w1j3aPZAdUK5ifLGbFXTBy83H9Jap6Y6C8m87nvdbW3LYjeoLCKfsbkpY",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -15.369528204,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "6P6tTPpgGKJFJScZ2BMxmUwqbuPdbu2CK5GmCy2TJFcA",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "E4YJ16c9b96awEWAKkqdwsAeqTV27YGrLiRvJrzV8Qx7",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "3kYBoZrhv96boJv5qCJgdpzJbMYJ5a2DtSAhgdL5NDagC2jocRHLEzRJNu81wVA5Re1ZrpPdSEe3ichjziiNZRqL",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -61.553923579,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "2DXzBoTJkX4RXfqnPCQpku41tQA3hGRcGvmGbpi5fVR5",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "7oCymcjtEVGnnKy1oYouosaCqaWPMCrUoyW4TiLuaHsL",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "3yU7oMQK9jnmUnX9tPsVcavgbDfgHrMNe2HPctoAHGSt7YWsQjJoiW2xfpbAFizk3MQHpa327ZVboEWCdf26yhrW",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -147.383436275,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "94hBYpyeb1xNn3F1z69WnFBVsriqFDH5LAZeTkiYgxb5",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Fz1AfEvJFGijoXs6mCUDkiTgu7PehAx7pCPHVpYrGKFa",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "42132w6DVbvG9dJucM46QsvnTNFMmBfBCfs76DzJjPXwgmKSSMjbeZaPja1ipzVhMVeVinX35H1Ag3yHwkFACaoi",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -40.312789488,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "9bFwhp2DW9B8BwboyiunAj7gWj77QmGHm1HjK6jin1GN",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "DaSGHSUNmrVmDNjUoDLqQCzaVKBTkQeQQNzVyHRqjCSG",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4BB2Lxx9AJogxDE3xN6QNXvYV71DpijhJd4KZYsqCWCaQQLk9zMwBYqhUyyXEExxcbACkPBQKT4Za7NvJqmDtokZ",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -4.622803296,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "CL1VTeCANXfpXQPSQEVLBjhEM5mVraacAaFo4ZckmhSZ",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "DvQNg9Zja3gPjqwmo1utwKxiimZE2YXvUquswK2wT8nD",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4FZZPfTQc76FWrQKHWdBGKMC48tGgNepsagUFe3WE7hbei39StBuNkEaLv1yuQ2W3HuxzHV2mnckYh16LFdJZEWK",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -5.28215573,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "5vBiHkVv8m85w2CSgUgevTNZ1h3SK7ZkyBwNbbx8ue9j",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "8XZc7TEngKTTt2GVa2bzMf1R5qE9A7F9L2bvowcuA6gT",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4Gci8LscnfMhhkcv3gxLabQcr3Xc6WPoYTkXaGxJv83ta51bQv2WhNhof7FPFyPrYfUho6fFEks8HmUS7ADnYvrK",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -14.503664923,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "341UEbZzC78dH6WihQPFUzzcXgn1JYXL8EdqEgNSoDuy",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "iobxk852GG7atVio4H49d9zpAdXcdwYXQWQ1qh5kS9s",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4Mnri4iS6bVB5T78ggSvAabmoBJGzAKh3kU6RfG25p4ekGfcLdtAYwHJpQxgNrNXi8hgLfDYRn5YoWmTBYro3wNZ",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -6.093399278,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "7ZvEvpSxtjoMoM5iA9JLNmJvhjHoe4BHBXr2YwfLxhfZ",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "9DmgohMyKr3jagssEdPQi2e9vi8D3U3D6JhGkqFPegSs",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4MrmixxEMyqHWktey8FrsgXiSDqiMtu8TwEA8SbrM2GX2nUQMyyPudtgLJ9B5orRcti39xxPYDtF5wYQZaX54mPZ",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -12.97790173,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "9mLWhyGkwHikB9WFPn6UrRvx7BZRS7ZQFuJpdhrzPiuh",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "GrUhnXaeA3SfRDqzxiRYZnDWRZ4GD4wR7M2U5byUzohF",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4PXrmfS2wyVDnBN39hRc32unG7nuLsFmSeFLfjEV9im53w6LdPEtbeGfPznsgf15fftMZR9HMdut4zNfQxZMcADU",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -1140.032616445,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "3BKr4akg7ATDNmiQ9kygPq7Zt54wdggKpJzq2rt3VxQ3",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "FeaJ7Rb4d1Gv88K7Q9BEuFPcVokMzQNYVLWeDLq1ns7g",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4jUtx5mUEhxUyyd1kXujicJy1XLTPR6x6LsG4ZSybgyE1CGUmScV3RybMaJsVP3rr9fU1KNm9Hvf3PGym3ptm3X1",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -366.01162205,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "8QVDEEHbPR3t41ZT8U4fsemimQjNnrHCE1ctsc1B8XeH",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "8mUR9SRUrYbs8ST4yNt8DNXR5vXMwetCBf6kEcFuA7YQ",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4rjxaQb15Yf9cbEDwHYm1qDMe9UuPrGLUTS2cAQPpz7GwDVecvXqgixWhXctvrmL4biq2zT8ubc5DBSfRQ7fR5Dc",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -7.107052267,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "77Z4hUbupJbxSUH5XTodEVBFh4kLQArnS8Qt3ZCcdfX",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Fp7mEEcUTZAmrN2xKkvtNyJB1ZH1UwQmkiQmxypHcrwm",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4tQuujNx3jRmfmNXcac3RxQm92idvGW4RegfQSTwdfrqGKYcAsDGFbs1ypSNEfud4n4u2ESHVUoKGMEMScrCP9kf",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -9.177089653,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "21DxEr3UP5psWfrdqcz7fENKvZkoNQrmzEBdWmc99S4C",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "9cZBHZzBJSLe8Jn6SqAWwcK5fXM4qHZMcNtt5EMuf6oH",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4tprgmwhrYVSuNgrB2AWQN4hUzUkGVrRtQHQAr5uht3jmo4zg4vKm2oWMUQuusHuCNz4atdBajZ1URT6gGXhy6mN",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -24.376267427,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "8XV7sPWJUrKZAeoxB8cqJh3Tr6Phzsbo5wB1dT7mLdHm",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "CqQQNxybwXCmvRpKFC1cwGqCca8ft9ZYkXCPtaoGrWdA",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "56Wmdj2DDF6jXCaUrvvHYVRxUeMM22JdQsqTBV3N5yNZrnTg1TNr26bx3DRtBsRD97x349snkzcg6X52FwuJsCMT",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -4.477269849,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "4ZxWSaxLqYK1vcnx2sgr4B9AWbbTZk88N7NvR9xcKsN6",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "AznxX1KhgLpLD88qLYmfu7iPVjFgMvpU5aZyLpgsPC1c",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5PHbBe8WNXYH8HdbT2YEdACiBiKCUrEupsDq8rie3GevPx5598C3gHrRhhxTLmhcyPR9mYAfRG2A66kfBMyFbuxP",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -11.680898731,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "BFBugnbRYt8nT4q8qTFgEQfYBK7LK48pXMDqtau4WAX",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "DpSBXbsCyzjCg4BTofuqwhCgmFudPEVRaQEmMMaGCx5z",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5TV1m9XmERv1cX5Pn5UWc8CmVcRuiGaPmkKL7dNycuMW8zbTkb4MyVc49gS8RVCEQecJEouNu1uQr71ZCddLwk6t",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -499.763957486,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "57Wmfe6PVyknzF55ADPMV7XgMMHUSR99rZ6PY5tQ5nkZ",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Ey1xfTqyw8Gux91MvMYymj1pH6fbddJVjko1h8JX1x7R",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5aQZUasEPuq5VSQvY2pPU3A36SUmDdDLXy8dpTeFnuZRbUrjjvKTYHTCTDUsXPsjRAXjV6ufMjugpiPC7rL1cbMW",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -79.10388562,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "4jGK2Pz9AAEo8vEAHo5rgX7mJ29th4AJwyJK5xvAkuqk",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "HsV2QyXDcqQLQHEnn4yKT7i4NywhBgRKBvMPKWfta9P4",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5eobdNzCuDhSB1TrT7KNbL5YzMhs8bFnFxn61HGiA9NVhysVRRKguuxKuCeis9WDwVwLjErGbRjUchAcDoU2Cowr",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -5.666056195,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "8DkcUAKNWZD3h7vtSKZkwhfZ2zkCannAUxfstadENuuH",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "GEUynorEVqH1Yze2iAyPFGGwyg43fLCMz2U1WzRfkmyD",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5fiPBMSTxfa2wXasXEFRYzvsn9KSJzxx4ARTGAnhzG8WuHVjfRMqj1kDo3MdqxNzdxRtmH6ehDvmUKg8W2AKaLjm",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -7.400029515,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "9pB9v1ogie6qMnSE2XFW3P2zshaBWcQc8tHmkKtMfHjA",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "DzhkQjKMRYmJjb9ZPDWcdsRrMhjEtk2DYmFqqPxu32Vh",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5kR8UnAacgGLMGnnUWMRJURf4VMTRC5XMyY7pCrskm9ckhbsXr1yKSTREfjfxTNZSLcB1ndyV7fzhg9BZr82KaNY",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -6.570997269,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "87JM6x64Vy3b9dyxuLbav2vuJc9f8ZcBboCLsDtikiVn",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Eq6zcG8AjVQy8j3UVJ2KXwPMry1hGoAZcFqvoo3TBBao",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5u8v4H9Se5vtSstwBNy6YyynBGLThkNygwvbHhEugCHUtVVocqD4AH2a3pQ5z3yGiLo84LsaqECohmiEEfkbLANC",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -4.936002076,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "4MLZb8UL9rwRDbcySDcqzMXpTUNbabTtcXo4t1tWC9Vy",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "5HVbExeqag34MiNkXmLQEWPBq9cN7VyA7nu18KfaECcG",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5wPCXp1WTWXcsgBKxouMi9PCJvn2tUAkjjTQ9Rdw7k4mS9o1DButfghQug55qKRHb1i6fTaf8oTxc52jiMuoPqXd",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -36.727523269,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "1473Crc6DAMvN5xskFbsFBcvswfo43DHGV9CYjk92s4p",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "7PoVdjmKwPmK1duUHxqFrapxtSMsuf5so2AxwS8C3W1B",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "7DsHnGPTg9EdhLFbgVDqZDHrqrEoo6LhrsCaAKXip4LzvWtdRz25w7mrXaW6LvRdn1WYHBVJeUjLM8sQGH5XFNW",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -11.104150486,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "AWG5wVJweCj5eCrBpU6ByeoGN98WERv1RC22f1JUV1aG",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "FcCAJs5ec9DCnWVvgWx4yNcSjVfMn5PkSszdq6VB1LNM",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "8HYwNHbLAQxHx1eJBgf5rPXDwA4seQLhvx1Pcn4WnebEddnQkVE5CYqxB5MNDHdpQvuH8VSxijr2xyUiBBLYkHK",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -12.303796014,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "61qBmAegcZx1zE8K6tDu9cT4SuA1hxUckL96T795BaJV",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "AS61z4Ha5UtDD2Zras2BcpbP7U9iALiB2haZQMGatBWr",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "AoR5RPdtVwLsmXW2EAYiVQg87dAdE66rnV55LVAwsVan1t4raHQteSyGhciFbAhXhPcddRbKDQ87S5jzXc9XRxc",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -69.505075183,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "3SCfui54mVo1XMeKGF6dKTbQHwfwAWebm4tVDRM1194q",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "FMqt66S1VBz9ni9UcS8fmJPTQKm8MDmsig7CaG38267J",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "Aq53vzaawXF6a46VnQTWeRGe3Xu5SQAak9YoQkzDD5HH92juzfb2w53Ck3zSAUbyqXB6VBtiDzvvgyDK5Bd2Bup",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -723.273809001,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "AjbjgpEJe45kJtCUfQ4U2DwPJABvk5cxSBfJpNSyNvZe",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "ZXoZSzZsFaQXcMjKEdxB6RZ3AVSJcbJjP6NgV1C9r4J",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "Bf8QuTkz5TXzastjv4wiA5EWFSvPGKdobK7pANV4cMJv5QwZB24ddChutsEFe84jTESa83FP25r2qFm4G8himFZ",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -4.775552337,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "B7zGXR92bwWDKuVAKgyzg6bRNwuyE9hUEEpUMgWNAabT",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "HF9xow1YALbVmcUU1cvU5BD11uYhygpLjtFtVUiPomez",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "Gd4mkbhc5FPdQJCWRsWEi1hdKdM2ReMzk6ydfvpQE2RSHMNL6ToAVw6ZiFqGZ1rT3ApwcwCbHe8P2i4Bz4q51da",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -44.450186579,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "9pHpt4zEXbPz88opJc7N9LWwYbpvG43vdmjsPJR4eTB9",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "GEZPFx1p3ZSoYibQECYvtVm2pj95XEAnDm4vdbz96xBB",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "KvgnsrjVctHPgEf44ADVe6c8V4LaynQMzYUAgsMqfXsWB1XKfLMgY8gdXqQnZUQCbtfrNvy3oTLZZWnSm6GiyF8",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -10.071826519,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "9PrQMuvd3a5tyW4wBiaonPs5Wdkv8rMcHRUvJieNEEo1",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "A8T2b7DTj6sYuf16hAaSNfwRhTmSUCvhnfiWG1oAy8w4",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "MpgK3HLhgqR1FEKH16om85hNYTXCzx9RFmBak1EQ84JPbZJBxDj4Lza5qwB2S8zPtpoxzVNmcdV8JDs9g4bs4Jk",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -5.469055044,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "5mPsRMYDDPKoSCZL7o8B9Lq37ddxrAx4ZFpWACP4mzWC",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Bjh3MDdMezmigqfrHRaVE4NP8beRAow1pWXrJXz8rbFw",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "NNayiGEQQPbKCyoCeNSzMeLkoi5tNXKapgVEJwCvg1YLaU66fRGXCqXjCzg1rM9qrYmVpVaS22PyFVHL99XsXMS",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -30.856318073,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "6bDmnFs29hc4cMjk5NUXsT7gxqv9YbJwcQUiWaeKrbR7",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "CoEwm5cyESE9AWFi5n1PqTAFUred22NdQx2m5ycdRUWN",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "PWJoBqQy2YiCWG473B6LzPiFtNPE7gJedtRLUQZTnWRuZv323zSBhxuR55nSeHDdptBEqqnyRPnPV2s7frepqiu",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -22.665294433,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "4dWUj1V62Su9vpxdhLp8QTgZPnm6n3Ts7u1Y7h8ikzYg",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "8uKRxaXeaf8xmgiUuAXLYDEArHeCPXLamAzSDj1exTYe",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "PfhhCc3kfcoaL2XZQQGrjXaDVcv4ZUDE6E56N52bswtNXbvpRojeDbzHZoqGKH6qZ9sfrqmpyJHhUfMzRqUisiW",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -10.569101708,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "6fkFzDSv3yZAdtnJcNjkdvsDHEXwamx8g8WL7wSA5bRT",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "9A24uoDbHTTiYy5C52HXRn4wmyGePE2QPx6Ku1zKf6aB",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "QYen1Z2FMqDE9hHpASkrajbn7KhrakkkLMfWHpMTYLHeDSsNN4LCNyBksANRs9zc6kx4tRX5VWmnDkLo5qXo9uJ",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -105.397077181,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "AYBGddTy2hxpwr3QDwNtVtbjBZV1eq4SsVemrajwQyvu",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "HqmJBDv3GEQafjHtLvxetF3DD1QerBP5M6FMW8ff4JP2",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "aVwL4Bg7CdUbYk7WYp8wAncWdjHbcTzW7cvpMTsMpir5WJsfZ9hmb3guPjx9KnhG8TE3uce8rDjeZq6v6ozxe6F",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -33.600317213,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "7bBqVVhbeCDq4uxBCQvuJjRjAyBYJRScabE8HrP8PhVC",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "ARpR8BnhesENk5icRZK1wU9AEiibY7EXpXYDBWxvruXi",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "b4Cq6TxT7ciWArkPxFt7s6Epwmc7KzQmSVm4WUKvQZrYaKcpEmPeC5NVW9RDmP8snzusb6RhZcZdyG4zaciL4Bh",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -8.396529336,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "81BqCJCADDH6iiXUuPJLPoTsBtKC2xNFYxvKtctbVtM2",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "DKFJkVyiVwwDMvmuzoJAzGsAGsRpV55jZqzh1xywRZM9",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "oJR5h8CgE33eKGL2jE2PyLKCpvcQtQeKR1xdxGUEHiwDkCwLHDK7YgKrf89ZRT5VCExiSpMRUJ6k9bL4esN4zAo",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -21.128406033,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "7QQjLFhU1PBkV8CofRdJfPDzVcpEKH37uvzq8KxPKppZ",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "7bkAVWcCkgS8yq9sC4nRiW3r8jnE4exw2gv8D8SYsuFN",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "oLvFhFNhaSG2ZMWG4jP3MyE2QHcKEaXf5DJGuAkA8bsacSjo9iZsAny7iHzx61eWcS6e4CW7BEWRBLjVUBbdqGi",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -17.351270032,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "5FTbJpKggpUAPf2aAgZ2y4cLuxfVrS1DKbVRffxvnZsm",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "8XefFMtXkUqFvb9eVTSwhVvHbNPbxmKYcaBjTHCt9UMm",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "osL6VHCQ39wVk4haa8XELq1EH4TEHQ3PwFqizr5hbjyd7v4EBdeVKBu8pFWynewAzyN2kuf5JeRSKae3fh792SS",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -5.104679083,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "B36ch4PbmBhaTBsRCkMYqTTWGexJandFeUhfiKJW19BK",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "C9Ny28DytCGGV8j4pSjJvrwddubsnoQRuYwMWB5Nhkrp",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "r5h3JgcKSTjQpDtpZCG9DwJhz8RQLQVwbS4XVZY3UDUAFh2Lpod7oRiYZUTcFXmQd52DComDh1SujsV2P7uprHm",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -279.626845167,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "CTtPjjGqyQ12pYjAFi3JNjg43AVXTZtuUZ2GYrMquja5",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "H73mdpPfSh3SizhePBS38s1oENyYFnrvoWBwdtq86u5m",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "uFYSeLfZC6GT9s5VKGCSUXhSGRTw9oTMzrSnLo5RfrpNya4BWD7qWHFWHRvT5DbadjUZPn8uh6KNSFjEkWnwcim",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -178.486824976,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "9v2JjcWYtyN7d2z6eZSmVS2TXa39gooJPRPiqjyb5g2K",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "J6xPEEJUgnQXEUC1qgBBHfQhykfrCkJrxFyxcW4ka1d9",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "uw2UwCKEacnesq8fvPhRQ8rL9ktpqkGRScJG1qKLAFitkFzD2Ce6mdKXxCbxp8q3APTzAyhDci1JscqQfkhbeAU",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -90.839482794,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "BtH1Us4UWh537Sv7AXJWqAH29jsppjKRWgryag81Z34t",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "wpm1NV4VwUxp7sTNBeSR2YUiz8o2U6uVrRcEfa3esZo",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "v9NAXReaouAPsh1Cf28Kxtpfw73xq1HVf1xnCfHigCiXvhWb9u4UxqgpQjS6mDqhW3MeEo5rWL83VdZhcxn48Cm",
+    "read": true,
+    "slot": 476763776,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -123.760521491,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "2ScsYoqJmDYjZMWrCfj4ke3wfw471T9KwQPAcbcC3q7Z",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "CyHuhpMz8AGVaavW7VdzWiYy7Rrdscmh4FWdyeUw17B2",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "26rZFt1vgJ6GGUJ32mACBeUUxxzSSLH9LPtyDQ1EZmCZWHXsgnDZJ7S61inFgiaeg72dGHWL7gr2WcvLnJ1W8HvT",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -3.245597737,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "8gvuqHRNfkJTSxsrrzWLQzSQxjqnyzoELYciSa7MP6Pi",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "GVpvNBP3aXr1KjLGD7HDV5QDVMedkykoz49FB2voc5hW",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "29zvqXMqAscWMUAV2ytTpAFdUj4Vkm64EKrTn3UNycPVsmcfnUQgJ1xjZxcuVsHhsQv8LMXGTbn32QFtCzFkpEaj",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -3.159668412,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "GjsgudQKZ6JJNs3V1Cy4qfcsxorNk3FWbnNyLrTBp1np",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "GpaSk3MoxhJUWzKzWrZsTH84C9xM9RQ1EMkxvMAsiMSD",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2BK93Sa2pHFyZkJjxCUSbrYWyqqk9dC1mywDgEHW2WsaD8R8g25FfQV5DCC38PDRfQp2Lf3UgXgBLgE1i4UxusKu",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.011959771,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "FG1K2WXmoyJi4aibptYUjyBb5JTHQbaF3CoeXRQTH1hP",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "GkMpjmx8bcLhkreMcjSvec8M9GuLadTPNhK5CwDh7eVg",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2PufFRkkVDEg7DetSH2BrH7UWRKX9xE73fjtFammpwuHXhi49DBtFyQ5Y3TMLYSA9KoGYZ5wceb2HGfWqnjbVCLi",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.403432671,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "2PaxqKEdH8aYmmwz5HiTtgyAkzNfmdFoPkibpWRA8kTP",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "AJw6nzPw3iyoidAQVphjkMAkJ7rXyHJNY8LanF8A2FXB",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2Q5duNbGLKBGfm4DUDSVjTVzt7fjq1DRVCbinLDxtY51FuMNdujtTyiYQLuhHCiVCkG5iRtx2aYJxvgzrEUkcGco",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -3.843307427,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "2n3xMUXYof4iiK3tTkpYVsPjAyjFNrWWGXe41GoqzEhD",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "9VTQJSJjeMynpfFMGTdMrc1bFyZaVrrQpFsUg6uHMcJU",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2W6UJ3WQCWoPEpgrcHKzWrPyAfmaDjzz4aNu2StAFS3cdV5wZspLRRr6L6iu8thZVPEoq1MWFkGJauiX4MEdhxmp",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.519176506,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "8Gi6qFw8mFEGR6KR1sYiF3BcWhs5L3bxU6PtUPj7jPcK",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "8yjShkw8s81R1EoFrKbMKfy2gDYGYgZFKBMyLgc4ZKjL",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2diye9bjzyP1jLPQ69d27wPNejSr68K3QgufJ6gfy6ZQm3XBwEnLR3GyrG9cEfERmSfmykPZVJ4BkDDzoQDXxYgW",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.348530387,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "2iEt2Qn1wz37t96ieudPcy5jHc2mQ2Q3z9ySqHbjgPQY",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "3jgGm75Zp2imsBVQCYqc2pJwq8TfHwGjWyQ9hG1kac1E",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "2w24o7SJtiHVAQ1V8BxnZMYaGHMKKyvotn4v1wEywqRKpvEwx5oNetGA9nAxy3KNr4v9jvTkk6FMZVkGn5Dq6mqn",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.997743029,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "DoZY14bxXyonWgmZhfcMdQR1MfXzyCC9LnSESvzLGX2W",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "EDxs8Cg5onsTphuVnyVxuuJEkg7AnA3G91LYbmDBGGRX",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "33WFDFjzUrojEQpqwnHxVb3xZXstxaHPZ1bBmawEQXDYzTRgEMcMVgGTmDcM2oXrW628zwRV4eoinZRHR3yTxMso",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -1.777905954,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "7i2MV1dRtvYMskfTdhhB8WHP6WtxpCNakGRghZccZfX1",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Ch4yaAYAJnfXodJtmRnYWW7DcHuweFPqv4f9Vnf5WbbS",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "33h6iR4YwVGNj4S4vff7Vg3cT7HKpzDBwgxBCHookXKJwhgxtMsXAvLErh9WdHytV5JKfWmSn1siwjSP7Vr51khF",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.460283599,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "AUEooSuRBxqtKrqB9PXTVaWkJnHkDEXVKMka6N9eh8CZ",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "DsXdf1atEdJQDHrNa3MHXv893q3ye9LneEXnrfb7KZX2",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "34PerFCJPjPtNEVcij6b2mauh9keEwRwUe6Djq6v4Y1zF2J1YmANv1PUchTC8ubG29DsyXTGXauRZ9z96m3UkWuA",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -1.813981353,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "DV1GkdSaiRmiz4P1Yh55egRxktPGwaNGXZ85d57mtvNK",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "GPS7TZDjyjTmM3uxANjbgFFSfjTf5Z7DofT8C26uPrne",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "368RSxdmdarHL4jzvYxqaB9ps23QopXk4xJXfuK68oC52inGu8pgdHumRZcbyq5FuzDjAWmTJy4ggucJUiHFn82h",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.643489827,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "2ihT7gDRioHmr5fjJyhC6RZQ8GBvyyNT8dozVSjebTFW",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "5Xq56mqXx27u4hCjC7wVg7bMTo6UW2K38VD23FV2nK7H",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "3G6KtmC9ATrPyX3tuRMXPGAragxV8zaihuTudZ2gP4Mt4muJZt2o9xq5k8RDPhfZojY24EyVJdBwUnKRgJ1h2Upo",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -3.077108134,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "2yfWkY27pNpD9CAkNPzCdeJmh6XN1AG4A5B2sjbPYjy5",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Gvuxey3GKNz64ksqkgKTyjzQZya4Ktk9BivTzbV5w6LG",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "3P2UnE9B9ZKX3uPStHMEQVUv3pnAqnEKfCnkgEHWDCAYCCG9oijd7rq6z9PMa3E8Aq6ePsxAtZmZzPbcd7ET2Fas",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -3.335081979,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "7G4JPNRXrNizcdkLrwnyHURiBxPvkAUAYpJSU827Eaqo",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "BLY1SJ1X8akuiU9CywFQiWuYkbVt6TgWUBM2ZT2Ksrhf",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "3y7JhrMEpY5C8t5L9z8jZVmFprx91tUKqrPVVjK3dnJsNQzNNd9BVDeBmsQmRA1cyq7JfsVL6hrU4urBLerJE2LR",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -1.851166393,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "2iaomeEhiVgpXekgWgjkPRv99FNqkCgWhPmR8jWLuFdF",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "AMdeMTf96jAb4h3azeQ54onRqTJTMYnSiLzHxpH3iL4E",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "456Jygu2cCZEB37sbZH9xGsy6KD32dNkZM1i9aKPi4CqtieJaM3UvGYLVV7h77iZQue3HYDHxhC2amH1CwF35QZ6",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.847957365,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "6ji3CAsAqkAHD2Ga97wpZcv2FoTWv7Z1iwKJDLGf9AQ8",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Cmz9L4TW8eWNxD8wikSiMS1Ye4NzAyW7i9uG8Z1UTmRQ",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "47HF5mxHqPAHbYpc1vouQaaDViiK42bpydbd2B9ZEMCMJtxhvhyzuTYK2rTXrmWX4z4qSxVP5zuff7RoqSVmxttt",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -3.62692462,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "9mkD3CW1sXcm9RHGCW7v3pgza39oeBHkAtQc31nxBZm5",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Ei82kn4QKHrzygqrFgSUZZWN41ND1VtfuaqKtUhV39KM",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "48PPka52U32CJnA4CjXNAXA1gy31FUzqRkLEdv61nHU7sWqVWpkNeWHPMoeEjhCFVZ4ZqsDwHwkRWdavn4U4zGMs",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -1.969851434,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "Cu3efupQWQBuFZX4XHEJNPBaXz5naLbEKrMUR9ECng8P",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "nMFBAhmuGMYzB6T3rgv99VFU1nEFbgUCyTPusHoG8Wy",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "49SZbCAQqZPE2sm9x8dsVLono46DP2KEnq4ViooxbR4eqspYJdNoPZru5sLGdHjtqoyfi8S2BXaByJ5VbU5okhT",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.055433354,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "25nwESn86rsZ3B3BEQTTjjEX6gtZRSGCKj5CDy39V6Ja",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "4EosFbGa12oc67kjVbqVdri85ziUR5s9LDCnQ7FZFTLj",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4AamNExaLyKCqsXuqtttVkjivNTUNkS7tU2BB6qBUsKy45V1Ah9ARv5oVwqSVN8eQd46FzkhSMUmSBRdeJaXjDaC",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -1.929051757,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "5GRYipddPpMiRsAAANe4Wi1njMARPY3Cv7ocdNWrcob6",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Dzixsf3r8UGNy6QVnT5kHjccfq5Tc9KGshEGRZWGfks",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4GGbxp7dPBvuiDhdePtRHsdfk6omT5JTeGrXSRP1JYZncCE1P7vkkeKeYNJGYJMFJMtTik5Z8FYyADQoPHwaqGok",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -1.708911324,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "BGk3wKQeZd1XnWHHnn28JoEEnj6EzP9qxjVrdAUju7ZF",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "GkBwU9VG17zrnqkmw3qdx5xjFfsZzVJ4dnoSuGfeLrWR",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4Lb3zr7dNiHrRzhDJRktkzSUoeU2RSAmXiJ2WqH68Mvq2ZTN2PJoFpCndhKXKLHKbeLVRE7Bh5akg3NEXsuzeago",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.194659015,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "2KvqFxLwLvtM8Dna1JrQf6MuVcCaFQxnAiGVbx6x6pne",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "C4yZHnrXsVUQGJ915yTjdsbD9LYjdTiwUvXw6YtzsjDS",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4NsfG3QiVaovDzWAYJ7xKDkJtVCRBtUqJgXYYJJQd9oEBBvL85bGNZd2kUSVVqeYktoptKQM3sS73QUP57JFGDTZ",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -3.958836398,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "DqcvZ3kFLE2jFaogNheGx5AQJBNt5MoJfow8iUnpTRJp",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "dKt1LZGGwfzgnniCdGLpQacMANTvVxg7MR8z1NeJiGm",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4Nvu7deguYJ6xKuENUZd1qfC1wUZcP8KEeHYa3t3KNa2Axh5BhX298oGjeHjXZBR8vfKTiYwovB12FKFZm3e2jBg",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -4.079655865,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "93vWVQQpPq27cFtMfyUWMZ9ef9oKo7kbwfbyaj76SAix",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "hVMMXV3by326phrcWfVrGSM4ksLJzukoVrbWYzWReNb",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "4RXfXw9CS2BLqHRb5pGNALBETn5kaFyRSh4u5KKfTx38XahgV5tq38EFxZgMpuXKH2sqj6dooJ2rVN76jcLDaRcs",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.777241159,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "7pQYzqQaRPvuGSsLq8fboiqYQs5iXbJwoAx6h8L97WuK",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "C1jHWmBjbaFk3PXBxTq7eCEQBDfjSQWCdUg3digHCcvt",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5AMFEmivF7UTmPh37v6uENnEhZH8g3vstQaDwq74a9Yd63bTZ9BE7ZEony9ZPmXCwkT75fLJZTaW7fE7nr7KHoeG",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -1.675910921,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "3iwC5hvsQCuug26yS1vQeeXR6iFKXeZUpN3XJFrSzt1f",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "5dAH3TFpq3QwLtAGbXMRB7C1xTAJgaoQByoKVr2YBrx5",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5Vkkxyya5S2S2UfTWhburMLvvbM9K7dsGL5XSXvNCnRh26swV2V7AG4nNMKX4c8n6MaJUHbxvDR5G5GJ6dhyz1me",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.244224405,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "HriAW6c5mEshVd9Gk4ct4UEPxCUxVhxumBaReWb1GFqt",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "zZWFTdn7KKkrVrMm5DEZy9cXVjV5WmDGUbfmABmYFCh",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5Yue8cwbE3U1yPfesUxazow8zKcNMvSzvR7D6j59qkpY7AHn6MPPkN7wRupZxnVqKyiQriFxt97gurWRqvFEasEU",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.921410293,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "3qGMgseSDPE2GHC3X1ZVHyvGVsMHXje4hYsHcGu6mUcL",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "3y1jwE5d7apMqNzJahWKLKtSUyG7ED4t3yaZMNwjE4Av",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5oiKYHaHeD2keGCTFBetsZ5aj3StDin1jLhvWePwEjBWzKZNBr1bF218mNZsyDp9rWrgRBs2ogNQUg2cR5i5RqHB",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -1.889507063,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "EfAWVZPvjtxH39B4BoqHZq9tsF1Q3rGTfvhnXWe35ByM",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "Mh6cQZkJZn56uYHmZxCSoHebmyVvE6ApkAEDu962wPy",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5pV6FcB3Biug4Mxxipkd12NLyupfvtFiDD7YQMw3dAfwLGQzsoEpiHtiEHzNXYSxurYgkVLG8WEx52jfmhqyQdyo",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.709127368,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "3MddkePa8aUAJ6zx2px9imXi1XDgwhpdWZcyYi5Yqak5",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "4x4Y4M8TcLgZ1bbKV6KwUwSerPuR5H7ju4S2qazeCPW1",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5rPYfNpsvBx32XpFmGtZNJ14KYPxDsDyXBxmcLnV69Ubw9auDbPtCWShkxAqHLDQiZa5XSFesim92A1iqUehqkAF",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -4.206093922,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "84ZWpKj3f9zeFiW8DxedCa6y5RRrLBPyE7RSbAERecmp",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "EbStSFFoLtTwaHkr9HkozuUymqQ3VWAYr4jiibk2S8jQ",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "5teqxkhFUW5LgkX9aRL7dPF1v8nDcmVuZtTMqtXdT8WLm1UUkMKHRj87beBGKpC8yMzegNPoNVe4L7qnJgFZjVGX",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -3.525524788,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "4ma6947fiB4vt19DQuaiJpv1wnmtS8PtWA3WL4SxkABn",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "5YqNDDqhpdXyNFzZdAtUNrxRTaPsay4WtyZCuDhZ3aoj",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "6TNKuDbbAvAivkU3CiL8XmDKZGQFxRFGbfP2KW8oN4r9FoEdN8JiVfijfZFRHGZcQWW46gpt1JaxKSWuKeLK9hq",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -3.428320005,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "2TLfkLp42JAhN6d3WSBZex8x9MiUYJWA2xHGwym2ykhJ",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "7zoYnZer7mUWWh6DpLYspNH93hGZFNhbHcXJyVWneQdB",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "EpXVcGEeDbAjAJvhtFkWNEbsTH6THUEXdCocdr7SdgE3HVB9BoCpNE23CLnvF6rsA9WzTVWJND5XZr1AZEXDdtJ",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.295488679,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "33eJ8G7QqsJkngXcTYnN2Kyf832htd3HGhd77nacMB3Y",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "8Rb4dKiN7Nf2xeWvkwP8SesTM97zrTCVA72z5NENnVse",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "R4hDdFSVnqk9kAX6pradwznKTXjbL1x8hKj92XLh65rDEsgu4mXkfZbnmr55Vf2vFdE19NjuMLW8SqVrnFwGuGR",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -1.742896474,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "AhSk5efBdGznjxo7YvpWzugDEUd27r1a2761rH77LjQR",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "GzXUeyDE1uzDG3pZUATxmWym7LBLRkFqdu55AWAgAaAF",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "bxg82YabQgHyvyKfKiFcDRrfyd2yzGchXn1emuyMqaxU9w23PzL2Rc2QYQaYTQuwnKsuEqFhUBiz1t4U4LdCo7a",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.146718246,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "5nmSTqdkMJgQmRVQHdfaC22ub1y6YCc2suUNh7US9sR3",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "9xvCopooCMcueJqaRUTvX7khzX7bfNNo7dkLANWn438a",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "dJTNyW3cpECQkQ8odpwgUqkYosaCDhSg2FtHRkKsg666S1jhPqtVfL8xXHN3ibXVbUdAenXjxDku7PLrZyQfrUb",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -3.732764464,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "DmEEyticBg2rBJ2Q4ppKE26wkLmqfNe2HckSCTdNpyZJ",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "E7J1Qg3nr7Xv5AGUxkAnq55F4Yr4FeLd36DZHh5oQf7p",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "isVpEfAxQBw4bprmTPhYo4PErfT57AnhjGVkmSEcRGZxBML5RRnWqjm8PgayuAnmfQdceY1c4bMQusRP9B1eqZ7",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.100331855,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "C3yeTf9rLvMB5F46sdns5kbxxqHDhafmihbU9p7k1wPh",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "GAR1kA1sXcq8Y4poh2RY1NJQEgjbwVn8F6uqgoYs1eeN",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "jdhgZ8ntGwS9SASee76scQPRuZvbgVQSmApUVFB6RpFBZ7E22QnnGMdtQtRaGqxhmYo13CswJSt2QkUXCR4dhye",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -4.3385045,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "D2GAEFL5FvHBWsfmhjiT7B5ntsPxqQ6WznXMCxWDfkKz",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "FFT1nHJnt9wHoatUDKtBUnyWovhtsqvH3783cFkfaE9N",
+      "tokens": 498267.0
+     }
+    ]
+   },
+   {
+    "signature": "pk2eN52CsoL9HH7xVWCdwLgTGW3muqsJwk2o2Axts8gEMoWZ2j8mr6aViJ3CHi2daLN8JAJZw44A2WdGb67P8mV",
+    "read": true,
+    "slot": 476763777,
+    "second": "2026-12-03T00:07:00Z",
+    "pool_sol": -2.580210388,
+    "pool_tokens": 996534.0,
+    "sellers": [
+     {
+      "wallet": "28ZBzL48G2QHrrK4uqF1KHrzVfUpASsFbm3jrDZPe8jp",
+      "tokens": 498267.0
+     },
+     {
+      "wallet": "6Uc4jawb4gaRsFA1HGnyB41JyptL4eLTQYTmZ23Y9S72",
+      "tokens": 498267.0
+     }
+    ]
+   }
+  ]
+ }
 }
