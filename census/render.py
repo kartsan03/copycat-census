@@ -11,7 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
-from .classify import SKIP_SYMBOLS, normalize
+from .classify import SKIP_SYMBOLS, check_index, load_official, normalize
 from .common import parse_time
 from .derived import UNOBSERVED
 from .labels import evaluate, read_pairs
@@ -653,7 +653,8 @@ def publish_feed(snapshot, out):
     return current
 
 
-def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/cases.csv')):
+def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/cases.csv'),
+           official=Path('labels/known_official.csv')):
     out = Path(out)
     for folder in ('names', 'cards', 'badges', 'data'):
         (out / folder).mkdir(parents=True, exist_ok=True)
@@ -687,6 +688,10 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
                   tier=feed_rows[row['mint']]['tier'] or row['tier'])
              for row in derived_index(snapshot) if row['mint'] in feed_rows]
     (out / 'data/copies.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    # The live mint check classifies a pasted mint in the browser with the same rules (assets/mintcheck.js).
+    names = dict(check_index(snapshot.get('anchors', []), load_official(official)), snapshot_date=snapshot.get('date'),
+                 attribution='Data: CoinGecko API (names, coin links); GeckoTerminal (token info, read live)')
+    (out / 'data/check_names.json').write_text(json.dumps(names, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     # Remove obsolete generated entry points and the eager index script on rerender.
     for filename in ('rank-stuck.html', 'rank-creators.html', 'assets/copies.js'):
         (out / filename).unlink(missing_ok=True)

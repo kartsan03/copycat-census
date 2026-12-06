@@ -1,0 +1,528 @@
+{
+ "anchors": [
+  {
+   "symbol": "XLM",
+   "name": "Stellar",
+   "coin_ids": [
+    "stellar"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "coin_links": {
+    "stellar": {
+     "homepage": [
+      "https://www.Stellar.org/"
+     ],
+     "twitter": "StellarOrg",
+     "telegram": null
+    }
+   }
+  },
+  {
+   "symbol": "HYPE",
+   "name": "Hyperliquid",
+   "coin_ids": [
+    "hyperliquid"
+   ],
+   "official_mints": [],
+   "trending_mints": [
+    "99999999999999999999999999999999999999999999"
+   ],
+   "coin_links": {
+    "hyperliquid": {
+     "homepage": [
+      "https://hyperfoundation.org/",
+      "https://github.com/hyperliquid"
+     ],
+     "twitter": "https://x.com/HyperliquidX",
+     "telegram": "t.me/hyperliquid_announcements"
+    }
+   }
+  },
+  {
+   "symbol": "AAVE",
+   "name": "Aave",
+   "coin_ids": [
+    "aave"
+   ],
+   "official_mints": [
+    "77777777777777777777777777777777777777777777"
+   ],
+   "trending_mints": [],
+   "coin_links": {
+    "aave": null
+   }
+  },
+  {
+   "symbol": "TRUMP",
+   "name": "Official Trump",
+   "coin_ids": [
+    "official-trump"
+   ],
+   "official_mints": [],
+   "trending_mints": []
+  }
+ ],
+ "hand_labels": [
+  [
+   "trump",
+   "66666666666666666666666666666666666666666666"
+  ]
+ ],
+ "index": {
+  "names": [
+   {
+    "symbol": "AAVE",
+    "name": "Aave",
+    "coin_ids": [
+     "aave"
+    ],
+    "official_mints": [
+     "77777777777777777777777777777777777777777777"
+    ],
+    "trending_mints": [],
+    "links": null
+   },
+   {
+    "symbol": "HYPE",
+    "name": "Hyperliquid",
+    "coin_ids": [
+     "hyperliquid"
+    ],
+    "official_mints": [],
+    "trending_mints": [
+     "99999999999999999999999999999999999999999999"
+    ],
+    "links": {
+     "homes": [
+      "hyperfoundation.org"
+     ],
+     "x": [
+      "hyperliquidx"
+     ],
+     "telegram": [
+      "hyperliquid_announcements"
+     ]
+    }
+   },
+   {
+    "symbol": "TRUMP",
+    "name": "Official Trump",
+    "coin_ids": [
+     "official-trump"
+    ],
+    "official_mints": [],
+    "trending_mints": [],
+    "links": null
+   },
+   {
+    "symbol": "XLM",
+    "name": "Stellar",
+    "coin_ids": [
+     "stellar"
+    ],
+    "official_mints": [],
+    "trending_mints": [],
+    "links": {
+     "homes": [
+      "stellar.org"
+     ],
+     "x": [
+      "stellarorg"
+     ],
+     "telegram": []
+    }
+   }
+  ],
+  "hand_labels": [
+   [
+    "trump",
+    "66666666666666666666666666666666666666666666"
+   ]
+  ]
+ },
+ "cases": [
+  {
+   "title": "lookalike with site and X",
+   "mint": "11111111111111111111111111111111111111111111",
+   "attributes": {
+    "websites": [
+     "http://stellar.org/about"
+    ],
+    "twitter_handle": "@stellarorg",
+    "telegram_handle": null,
+    "gt_score": 12.5,
+    "coingecko_coin_id": null,
+    "symbol": "XLM",
+    "name": "Stellar Token",
+    "address": "11111111111111111111111111111111111111111111"
+   },
+   "expected": [
+    {
+     "anchor": "XLM",
+     "match": "exact",
+     "classification": "copy",
+     "official_reason": null,
+     "tier": "lookalike",
+     "lists_coin_links": [
+      "website",
+      "x"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ticker share, links read, none listed",
+   "mint": "22222222222222222222222222222222222222222222",
+   "attributes": {
+    "websites": [
+     "https://medium.com/x"
+    ],
+    "twitter_handle": null,
+    "telegram_handle": null,
+    "gt_score": 80,
+    "coingecko_coin_id": null,
+    "symbol": "$xlm",
+    "name": "XLM Dog",
+    "address": "22222222222222222222222222222222222222222222"
+   },
+   "expected": [
+    {
+     "anchor": "XLM",
+     "match": "exact",
+     "classification": "copy",
+     "official_reason": null,
+     "tier": "ticker_share",
+     "lists_coin_links": []
+    }
+   ]
+  },
+  {
+   "title": "near match is not a copy",
+   "mint": "33333333333333333333333333333333333333333333",
+   "attributes": {
+    "websites": [],
+    "twitter_handle": null,
+    "telegram_handle": null,
+    "gt_score": null,
+    "coingecko_coin_id": null,
+    "symbol": "HYPEAI",
+    "name": "Hype.ai",
+    "address": "33333333333333333333333333333333333333333333"
+   },
+   "expected": [
+    {
+     "anchor": "HYPE",
+     "match": "near",
+     "classification": "near",
+     "official_reason": null,
+     "tier": null,
+     "lists_coin_links": []
+    }
+   ]
+  },
+  {
+   "title": "CoinGecko lists it (GeckoTerminal coin id)",
+   "mint": "44444444444444444444444444444444444444444444",
+   "attributes": {
+    "websites": [],
+    "twitter_handle": null,
+    "telegram_handle": null,
+    "gt_score": null,
+    "coingecko_coin_id": "hype-other",
+    "symbol": "HYPE",
+    "name": "Hype Other",
+    "address": "44444444444444444444444444444444444444444444"
+   },
+   "expected": [
+    {
+     "anchor": "HYPE",
+     "match": "exact",
+     "classification": "official",
+     "official_reason": "CoinGecko listing",
+     "tier": null,
+     "lists_coin_links": []
+    }
+   ]
+  },
+  {
+   "title": "the name's own CoinGecko coin (listed first)",
+   "mint": "55555555555555555555555555555555555555555555",
+   "attributes": {
+    "websites": [],
+    "twitter_handle": null,
+    "telegram_handle": null,
+    "gt_score": null,
+    "coingecko_coin_id": "hyperliquid",
+    "symbol": "hype",
+    "name": "Hyperliquid",
+    "address": "55555555555555555555555555555555555555555555"
+   },
+   "expected": [
+    {
+     "anchor": "HYPE",
+     "match": "exact",
+     "classification": "official",
+     "official_reason": "CoinGecko listing",
+     "tier": null,
+     "lists_coin_links": []
+    }
+   ]
+  },
+  {
+   "title": "hand label",
+   "mint": "66666666666666666666666666666666666666666666",
+   "attributes": {
+    "websites": [],
+    "twitter_handle": null,
+    "telegram_handle": null,
+    "gt_score": null,
+    "coingecko_coin_id": null,
+    "symbol": "TRUMP",
+    "name": "Trump",
+    "address": "66666666666666666666666666666666666666666666"
+   },
+   "expected": [
+    {
+     "anchor": "TRUMP",
+     "match": "exact",
+     "classification": "official",
+     "official_reason": "hand label",
+     "tier": null,
+     "lists_coin_links": null
+    }
+   ]
+  },
+  {
+   "title": "official mint for the name",
+   "mint": "77777777777777777777777777777777777777777777",
+   "attributes": {
+    "websites": [],
+    "twitter_handle": null,
+    "telegram_handle": null,
+    "gt_score": null,
+    "coingecko_coin_id": null,
+    "symbol": "AAVE",
+    "name": "Aave",
+    "address": "77777777777777777777777777777777777777777777"
+   },
+   "expected": [
+    {
+     "anchor": "AAVE",
+     "match": "exact",
+     "classification": "official",
+     "official_reason": "CoinGecko listing",
+     "tier": null,
+     "lists_coin_links": null
+    }
+   ]
+  },
+  {
+   "title": "trending token (unlisted)",
+   "mint": "99999999999999999999999999999999999999999999",
+   "attributes": {
+    "websites": [],
+    "twitter_handle": null,
+    "telegram_handle": null,
+    "gt_score": null,
+    "coingecko_coin_id": null,
+    "symbol": "HYPE",
+    "name": "Hype",
+    "address": "99999999999999999999999999999999999999999999"
+   },
+   "expected": [
+    {
+     "anchor": "HYPE",
+     "match": "exact",
+     "classification": "official",
+     "official_reason": "trending token (unlisted)",
+     "tier": null,
+     "lists_coin_links": []
+    }
+   ]
+  },
+  {
+   "title": "bridge name",
+   "mint": "88888888888888888888888888888888888888888888",
+   "attributes": {
+    "websites": [],
+    "twitter_handle": null,
+    "telegram_handle": null,
+    "gt_score": null,
+    "coingecko_coin_id": null,
+    "symbol": "AAVE",
+    "name": "Aave (Wormhole)",
+    "address": "88888888888888888888888888888888888888888888"
+   },
+   "expected": [
+    {
+     "anchor": "AAVE",
+     "match": "exact",
+     "classification": "official",
+     "official_reason": "bridge or wrapped name",
+     "tier": null,
+     "lists_coin_links": null
+    }
+   ]
+  },
+  {
+   "title": "bridge word inside a Unicode word",
+   "mint": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+   "attributes": {
+    "websites": [],
+    "twitter_handle": null,
+    "telegram_handle": null,
+    "gt_score": null,
+    "coingecko_coin_id": null,
+    "symbol": "AAVE",
+    "name": "éwrapped Aave",
+    "address": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+   },
+   "expected": [
+    {
+     "anchor": "AAVE",
+     "match": "exact",
+     "classification": "copy",
+     "official_reason": null,
+     "tier": "ticker_share",
+     "lists_coin_links": null
+    }
+   ]
+  },
+  {
+   "title": "coin links unknown",
+   "mint": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+   "attributes": {
+    "websites": [
+     "https://aave.com"
+    ],
+    "twitter_handle": null,
+    "telegram_handle": null,
+    "gt_score": null,
+    "coingecko_coin_id": null,
+    "symbol": "AAVE",
+    "name": "Aave Coin",
+    "address": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+   },
+   "expected": [
+    {
+     "anchor": "AAVE",
+     "match": "exact",
+     "classification": "copy",
+     "official_reason": null,
+     "tier": "lookalike",
+     "lists_coin_links": null
+    }
+   ]
+  },
+  {
+   "title": "handles as URLs",
+   "mint": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+   "attributes": {
+    "websites": [
+     "https://github.com/hyperliquid"
+    ],
+    "twitter_handle": "https://twitter.com/HyperliquidX/status/1?s=2",
+    "telegram_handle": "https://t.me/hyperliquid_announcements",
+    "gt_score": null,
+    "coingecko_coin_id": null,
+    "symbol": "HYPE",
+    "name": "HYPE official",
+    "address": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+   },
+   "expected": [
+    {
+     "anchor": "HYPE",
+     "match": "exact",
+     "classification": "copy",
+     "official_reason": null,
+     "tier": "lookalike",
+     "lists_coin_links": [
+      "telegram",
+      "x"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "X handle on another host",
+   "mint": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+   "attributes": {
+    "websites": [],
+    "twitter_handle": "https://example.com/HyperliquidX",
+    "telegram_handle": null,
+    "gt_score": null,
+    "coingecko_coin_id": null,
+    "symbol": "HYPE",
+    "name": "Hype",
+    "address": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "expected": [
+    {
+     "anchor": "HYPE",
+     "match": "exact",
+     "classification": "copy",
+     "official_reason": null,
+     "tier": "lookalike",
+     "lists_coin_links": []
+    }
+   ]
+  },
+  {
+   "title": "Official Trump without the word",
+   "mint": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "attributes": {
+    "websites": [],
+    "twitter_handle": null,
+    "telegram_handle": null,
+    "gt_score": null,
+    "coingecko_coin_id": null,
+    "symbol": "TRUMP",
+    "name": "Trump Official",
+    "address": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+   },
+   "expected": [
+    {
+     "anchor": "TRUMP",
+     "match": "exact",
+     "classification": "copy",
+     "official_reason": null,
+     "tier": "lookalike",
+     "lists_coin_links": null
+    }
+   ]
+  },
+  {
+   "title": "contains two tickers",
+   "mint": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+   "attributes": {
+    "websites": [],
+    "twitter_handle": null,
+    "telegram_handle": null,
+    "gt_score": null,
+    "coingecko_coin_id": null,
+    "symbol": "XLMHYPE",
+    "name": "x",
+    "address": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+   },
+   "expected": [
+    {
+     "anchor": "HYPE",
+     "match": "near",
+     "classification": "near",
+     "official_reason": null,
+     "tier": null,
+     "lists_coin_links": []
+    },
+    {
+     "anchor": "XLM",
+     "match": "near",
+     "classification": "near",
+     "official_reason": null,
+     "tier": null,
+     "lists_coin_links": []
+    }
+   ]
+  }
+ ]
+}

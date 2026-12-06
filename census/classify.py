@@ -235,3 +235,24 @@ def coin_link_match(token_info, coin_links):
     match; None when the token info (from /info) or every link set of the coin is unknown."""
     found = coin_link_values(token_info, coin_links)
     return None if found is None else sorted(found)
+
+
+def check_index(anchors, exceptions=()):
+    """What a browser needs to classify one pasted mint the way classify_token and coin_link_values do: per tracked
+    name its symbol, name, CoinGecko ids, official and trending mints, and the coin's own website hosts and handles
+    (None when no link set of the coin was read). exceptions are load_official pairs."""
+    names = []
+    for anchor in anchors:
+        known = [links for links in (anchor.get('coin_links') or {}).values() if isinstance(links, dict)]
+        links = None
+        if known:
+            homes = {url_host(url) for links_ in known for url in links_.get('homepage') or ()}
+            links = {'homes': sorted(host for host in homes if host and not shared_host(host)),
+                     'x': sorted({handle(links_.get('twitter'), X_HOSTS) for links_ in known} - {''}),
+                     'telegram': sorted({handle(links_.get('telegram'), TELEGRAM_HOSTS) for links_ in known} - {''})}
+        names.append({'symbol': anchor['symbol'], 'name': anchor.get('name', anchor['symbol']),
+                      'coin_ids': sorted(anchor.get('coin_ids') or []),
+                      'official_mints': sorted(anchor.get('official_mints') or []),
+                      'trending_mints': sorted(anchor.get('trending_mints') or []), 'links': links})
+    return {'names': sorted(names, key=lambda row: normalize(row['symbol'])),
+            'hand_labels': sorted([anchor, mint] for anchor, mint in exceptions)}

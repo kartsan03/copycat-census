@@ -12,6 +12,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import unquote, urlparse
 
+from census.classify import check_index
 from census.demo import demo_snapshot
 from census.fetch import main as fetch_main
 from census.labels import main as labels_main
@@ -306,6 +307,12 @@ class RenderTests(unittest.TestCase):
             # The browser index adds the feed's two public facts and nothing else.
             self.assertTrue(all(set(row) == expected | {'first_seen_at', 'lists_coin_links'} for row in written))
             self.assertEqual([{k: v for k, v in row.items() if k in expected} for row in written], index)
+            # The live mint check reads the tracked names and the coin's own links, nothing per copy.
+            names = json.loads((out / 'data/check_names.json').read_text())
+            self.assertEqual({k: names.pop(k) for k in ('snapshot_date', 'attribution')}['snapshot_date'], snapshot['date'])
+            self.assertEqual(names, json.loads(json.dumps(check_index(snapshot['anchors']))))
+            self.assertEqual(len(names['names']), len(snapshot['anchors']))
+            self.assertTrue((out / 'assets/mintcheck.js').is_file())
 
     def test_missing_new_fields_are_unknown_not_reclassified(self):
         snapshot = demo_snapshot()

@@ -1,8 +1,9 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from census.classify import classify_candidates, coin_link_match, coin_link_values, listed_mints, load_official, normalize, select_anchors
+from census.classify import check_index, classify_candidates, classify_token, coin_link_match, coin_link_values, listed_mints, load_official, normalize, select_anchors
 from fixtures import LAUNCH, pools, trending
 
 
@@ -170,3 +171,34 @@ class CoinLinkMatchTests(unittest.TestCase):
         other = {'homepage': ['https://lumens.example'], 'twitter': None, 'telegram': None}
         self.assertEqual(coin_link_match(self.info(websites=['http://lumens.example']), [self.COIN, other]),
                          ['website'])
+
+
+class CheckIndexTests(unittest.TestCase):
+    """tests/data/mintcheck_cases.json pins census/static/mintcheck.js (tests/test_mintcheck.js) to these rules."""
+    fixture = json.loads((Path(__file__).parent / 'data/mintcheck_cases.json').read_text(encoding='utf-8'))
+
+    def test_index_is_what_the_browser_reads(self):
+        built = check_index(self.fixture['anchors'], [tuple(pair) for pair in self.fixture['hand_labels']])
+        self.assertEqual(json.loads(json.dumps(built)), self.fixture['index'])
+        hype = next(row for row in built['names'] if row['symbol'] == 'HYPE')
+        self.assertEqual(hype['links'], {'homes': ['hyperfoundation.org'], 'x': ['hyperliquidx'],
+                                         'telegram': ['hyperliquid_announcements']})
+        self.assertIsNone(next(row for row in built['names'] if row['symbol'] == 'AAVE')['links'])
+
+    def test_fixture_expectations_still_follow_classify(self):
+        labels = {tuple(pair) for pair in self.fixture['hand_labels']}
+        for case in self.fixture['cases']:
+            attrs, got = case['attributes'], []
+            for anchor in self.fixture['anchors']:
+                token = {'mint': case['mint'], 'symbol': attrs['symbol'], 'name': attrs['name'],
+                         'coin_id': attrs['coingecko_coin_id']}
+                listed = set(anchor['official_mints']) | ({case['mint']} if attrs['coingecko_coin_id'] else set())
+                if not classify_token(anchor, token, listed, labels):
+                    continue
+                info = {'source': 'info', 'websites': attrs['websites'], 'twitter_handle': attrs['twitter_handle'],
+                        'telegram_handle': attrs['telegram_handle']}
+                got.append({'anchor': anchor['symbol'], 'match': token['match'], 'classification': token['classification'],
+                            'official_reason': token['official_reason'], 'tier': token.get('tier'),
+                            'lists_coin_links': coin_link_match(info, list((anchor.get('coin_links') or {}).values()))})
+            got.sort(key=lambda m: (m['match'] != 'exact', m['anchor']))
+            self.assertEqual(got, case['expected'], case['title'])
