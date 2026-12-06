@@ -53,6 +53,15 @@ table for the current snapshot.
   27; for 10 of those 27, CoinGecko's wallet transfers (`/onchain/networks/solana/wallets/{address}/transfers`,
   filtered by the copy) show a transfer out for 9. So most of this money left the buyers' wallets after 48 hours by
   transfer, not by a sale in the copy's own pools.
+- **How fast the money goes in (6 December 2026)** For the 1,647 copies whose 48-hour window was read in the runs of
+  5 and 6 December, `census.speed build` redid the census's sum of money put in and not sold from that run's trade
+  pages (creator left out, buys paid in SOL or a dollar stablecoin) and split it by when each wallet first bought.
+  The redone sum matched the stored one for 1,644 copies; the other 3 (stored $0, redone $25 to $117) are left out.
+  In the 1,109 lookalikes: $1,300,170, of it $976,090 (75%) from wallets whose first buy was in the launch second,
+  $104,741 in the rest of the first minute, $209,237 in the rest of the first hour and $10,012 later (99.2% within the
+  hour). The census first listed these copies a median 9.0 hours after launch; in the 1,004 it listed before the
+  window closed, $7,506 of $1,250,385 came from 997 wallets whose first buy came after the listing. Ticker shares:
+  97.4% within the hour. Table: [docs/audit/speed_1206.csv](audit/speed_1206.csv); totals: `python3 -m census.speed check`.
 - **Money audit (5 December 2026)** A second fixed sample (seed 1205) of 30 of the 111,047 buyer-copy pairs that count
   as money put in and not sold: the 10 largest by USD, 10 random launch-second buyers and 10 random later buyers of
   $100 or more. Each buyer's own token account for the copy (the associated account under the copy's token program,

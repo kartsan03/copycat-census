@@ -226,6 +226,8 @@ def kpi(anchors, snapshot, name=None, prefix='', outcome=None, link_list=False):
                             prefix + 'method.html#windows',
                             'CoinGecko /onchain/networks/solana/tokens/{mint}/trades/range · /tokens/multi')
     flagship = other_chain(anchors) if name is None else []
+    # As in claim H1, a coin counts once it has a lookalike; a name with none found is not "copied".
+    copied = len([anchor for anchor in flagship if tier_summary(anchor, 'lookalike').get('copies')])
     if flagship and total(flagship, 'copies') and listed:
         # The home page leads with copies that list the real coin's own links (claim H9), then the coins with no Solana
         # token (claim H1); the list behind the first number is a download.
@@ -235,7 +237,7 @@ def kpi(anchors, snapshot, name=None, prefix='', outcome=None, link_list=False):
                 + '</div><div class="scope">' + esc(f'Solana lookalikes list the real coin’s own website, X account or Telegram, of {number(read)} checked')
                 + '</div><div class="meta source">CoinGecko /onchain/networks/solana/tokens/{mint}/info · /coins/{id}' + fetch
                 + '</div></div><div class="secondaries">'
-                + metric(number(total(flagship, 'copies')), f'lookalikes of {len(flagship)} coins CoinGecko lists with no Solana token',
+                + metric(number(total(flagship, 'copies')), f'lookalikes of {copied} coins CoinGecko lists with no Solana token',
                          '#names', 'CoinGecko /coins/list · /onchain/search/pools')
                 + metric(number(count), f'lookalikes of all {len(anchors)} names', '#names', 'CoinGecko /onchain/search/pools')
                 + metric(DASH if unknown_scope else number(len(snapshot.get('repeat_creators', []))), 'repeat creators', prefix + 'creators.html',
@@ -244,7 +246,7 @@ def kpi(anchors, snapshot, name=None, prefix='', outcome=None, link_list=False):
     if flagship and total(flagship, 'copies'):
         # Before coin links are read, the home page leads with the one finding only CoinGecko's listing can show (claim H1).
         return ('<section class="kpi" aria-label="Observed counts"><div><div class="pri">' + quiet(esc(number(total(flagship, 'copies'))))
-                + '</div><div class="scope">' + esc(f'Solana lookalikes of {len(flagship)} coins CoinGecko lists with no Solana token')
+                + '</div><div class="scope">' + esc(f'Solana lookalikes of {copied} coins CoinGecko lists with no Solana token')
                 + '</div><div class="meta source">CoinGecko /coins/list · /onchain/search/pools</div></div><div class="secondaries">'
                 + metric(number(count), f'lookalikes of all {len(anchors)} names', '#names', 'CoinGecko /onchain/search/pools')
                 + metric(number(total(anchors, 'copies', 'ticker_share')), 'ticker-share copies', '#names') + links

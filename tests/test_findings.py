@@ -82,10 +82,10 @@ class FindingCardTests(unittest.TestCase):
         self.assertIn('h9', written)
         svg = (out / 'findings' / 'h9.svg').read_text()
         self.assertIn('>759<', svg)
-        self.assertIn('CoinGecko’s good_gt_score bar (75) is met by 1 of 759', svg)
+        self.assertIn('GT Score 75 or more: 1 of 759 copies', svg)
         self.assertIn('lookalikes list the real coin’s website, X or Telegram, of 3,082 checked', svg)
         self.assertIn('+ 625 more across 48 other names', svg)  # 759 - 71 - 63 over the two bars shown
         claims['H9']['value']['real_tokens'] = {'names': 34, 'known': 22, 'good': 9}
         out, _ = self.write({'claims': claims})
-        self.assertIn('is met by 1 of 759 · real tokens: 9 of 22', (out / 'findings' / 'h9.svg').read_text())
+        self.assertIn('1 of 759 copies · 9 of 22 real tokens', (out / 'findings' / 'h9.svg').read_text())
         self.assertIn('>XLM<', svg)

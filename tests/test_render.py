@@ -51,9 +51,14 @@ class RenderTests(unittest.TestCase):
                 {'mint': 'B', 'classification': 'copy', 'tier': 'lookalike', 'coin_link_match': []},
                 {'mint': 'C', 'classification': 'copy', 'tier': 'lookalike', 'coin_link_match': None}]
         tiers = {'lookalike': {'copies': 3, 'measured_copies': 0, 'stuck_buyer_usd': None}, 'ticker_share': {'copies': 0}}
+        none = {'lookalike': {'copies': 0, 'measured_copies': 0, 'stuck_buyer_usd': None}, 'ticker_share': {'copies': 0}}
         snapshot = {'anchors': [{'symbol': 'XLM', 'coin_ids': ['stellar'], 'official_mints': [], 'unlisted_coin_ids': [],
                                  'search_status': 'complete', 'search_pages': 1, 'summary': {'tiers': tiers},
-                                 'candidates': rows}], 'repeat_creators': []}
+                                 'candidates': rows},
+                                # A coin with no Solana address and no lookalike found is not counted (as in claim H1).
+                                {'symbol': 'ALGO', 'coin_ids': ['algorand'], 'official_mints': [], 'unlisted_coin_ids': [],
+                                 'search_status': 'complete', 'search_pages': 1, 'summary': {'tiers': none},
+                                 'candidates': []}], 'repeat_creators': []}
         home = kpi(snapshot['anchors'], snapshot, link_list=True)
         primary = home.split('class="pri">')[1].split('</div>')[0]
         self.assertEqual(primary, '1')

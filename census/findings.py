@@ -127,9 +127,10 @@ def h9(snapshot, value):
     more = (label(LEFT, 478, f"+ {number(rest)} more across {number(names - len(rows))} other names")
             if rest > 0 and names and names > len(rows) else '')
     real = value.get('real_tokens') or {}
-    versus = f" · real tokens: {number(real['good'])} of {number(real['known'])}" if real.get('known') else ''
-    score = (label(LEFT, 526, f"CoinGecko’s good_gt_score bar (75) is met by {number(row['gt_good'])} of "
-                   f"{number(row['gt_known'])}{versus}", BASE, INK) if row.get('gt_known') else '')
+    # Kept to one line inside the right margin: GT Score 75 is the bar of CoinGecko's good_gt_score filter.
+    versus = f" · {number(real['good'])} of {number(real['known'])} real tokens" if real.get('known') else ''
+    score = (label(LEFT, 526, f"GT Score 75 or more: {number(row['gt_good'])} of {number(row['gt_known'])} copies{versus}",
+                   BASE, INK) if row.get('gt_known') else '')
     return card(snapshot, number(row['matched']),
                 f"lookalikes list the real coin’s website, X or Telegram, of {number(row['known'])} checked",
                 caption + bars(rows, top=312, step=48) + more + score, 'Lookalikes that list the coin’s own links')

@@ -178,7 +178,10 @@ def check(sample_path=SAMPLE, out=RESULT, cache=None):
     meta = Path(sample_path).with_suffix('.meta.json')
     summary = {
         'pairs': len(results), 'read': len(read),
-        'population': json.loads(meta.read_text())['population'] if meta.exists() else None,
+        'sample': None if str(sample_path) == str(SAMPLE) else str(sample_path),
+        'population': json.loads(meta.read_text()).get('population') if meta.exists() else None,
+        # A hand-picked set (not the seeded sample) says what it is in its own meta file.
+        'intro': json.loads(meta.read_text()).get('intro') if meta.exists() else None,
         'no_sale_on_chain': sum(r['no_sale_on_chain'] for r in read),
         'sold_on_chain_usd': round(sum(float(r['buy_usd']) for r in read if not r['no_sale_on_chain']), 2),
         'paid_on_chain': sum(r['buy_transactions'] > 0 for r in read),
@@ -200,11 +203,13 @@ def report(result):
     s, rows = result['summary'], result['pairs']
     def money(value):
         return f'${float(value):,.2f}'
-    lines = ['# Money audit: "put in, not sold", rechecked on Solana', '',
-             f"A fixed sample of {s['pairs']} buyer-copy pairs (seed 1205) from the {s['population']:,} that the census counts as",
-             'putting money into a lookalike and selling nothing in its first 48 hours (CoinGecko trades). For each pair I read',
-             "the buyer's own token account for the copy over the same 48 hours on public Solana RPC, with no key, and sort every",
-             'transaction by what moved. Rerun: `python3 -m census.audit_money check`.', '',
+    intro = s.get('intro') or (f"A fixed sample of {s['pairs']} buyer-copy pairs (seed 1205) from the {s['population']:,} that "
+                                 'the census counts as putting money into a lookalike and selling nothing in its first 48 hours '
+                                 '(CoinGecko trades).')
+    lines = ['# Money audit: "put in, not sold", rechecked on Solana', '', intro,
+             "For each pair I read the buyer's own token account for the copy over the same 48 hours on public Solana RPC,",
+             'with no key, and sort every transaction by what moved. Rerun: `python3 -m census.audit_money check`'
+             + (f" `--sample {s['sample']}`." if s.get('sample') else '.'), '',
              '| Result | Pairs |', '| --- | --- |',
              f"| No sale on chain in the window | {s['no_sale_on_chain']} of {s['read']} |",
              f"| Paid for the copy on chain (SOL or dollar stablecoins) | {s['paid_on_chain']} |",
