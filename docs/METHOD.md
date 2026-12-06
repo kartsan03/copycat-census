@@ -31,8 +31,9 @@ table for the current snapshot.
   links match, the matched host or handle, and whether the GT Score reached 75. 1,018 rows on 5 December (914 lookalikes,
   104 ticker shares).
 - **Buyers** are wallets that bought in the first 48 hours, excluding the creator and the launch service.
-- **USD in, not sold** sums the buys of buyers who sold nothing in that window. It is money put in and not taken out within
-  48 hours, not a loss and not a current balance. It is too high when a buyer sold on a venue the trade feed does
+- **Buy value with no sale in the trade rows** sums the buys of buyers who show a buy and no sale in CoinGecko's trade
+  rows for that window. It is buy value, not a loss and not a current balance; a sale the rows do not show counts as
+  no sale (see the reconcile below). It is too high when a buyer sold on a venue the trade feed does
   not cover, moved the tokens and sold from another wallet, or is the creator under another address. It is too low
   when a buy has no USD amount. Only buys paid in SOL, USDC, USDT or USD1 carry a USD amount, so a pool quoted in a
   thinly traded token cannot inflate the sum. Pool liquidity is not used for the same reason: on 3 December 2026 two
@@ -55,7 +56,7 @@ table for the current snapshot.
   filtered by the copy) show a transfer out for 9. So most of this money left the buyers' wallets after 48 hours by
   transfer, not by a sale in the copy's own pools.
 - **How fast the money goes in (6 December 2026)** For the 1,647 copies whose 48-hour window was read in the runs of
-  5 and 6 December, `census.speed build` redid the census's sum of money put in and not sold from that run's trade
+  5 and 6 December, `census.speed build` redid the census's sum of buy value with no sale in the trade rows from that run's trade
   pages (creator left out, buys paid in SOL or a dollar stablecoin) and split it by when each wallet first bought.
   The redone sum matched the stored one for 1,644 copies; the other 3 (stored $0, redone $25 to $117) are left out.
   In the 1,109 lookalikes: $1,300,170, of it $976,090 (75%) from wallets whose first buy was in the launch second,
@@ -64,7 +65,7 @@ table for the current snapshot.
   window closed, $7,506 of $1,250,385 came from 997 wallets whose first buy came after the listing. Ticker shares:
   97.4% within the hour. Table: [docs/audit/speed_1206.csv](audit/speed_1206.csv); totals: `python3 -m census.speed check`.
 - **Money audit (5 December 2026)** A second fixed sample (seed 1205) of 30 of the 111,047 buyer-copy pairs that count
-  as money put in and not sold: the 10 largest by USD, 10 random launch-second buyers and 10 random later buyers of
+  in the buy value with no sale in the trade rows: the 10 largest by USD, 10 random launch-second buyers and 10 random later buyers of
   $100 or more. Each buyer's own token account for the copy (the associated account under the copy's token program,
   then the other program, then the wallet's own history) was reread over the same 48 hours, and every transaction was
   sorted by its token instructions, so a buy and a burn in one transaction still show. Of the 28 read (2 wallets have
@@ -74,6 +75,21 @@ table for the current snapshot.
   (all on 9xkt…kZyg copies); five launch-second "buys" of about $0 were tokens received without paying; for two, no
   copy moved in the wallet's own accounts, because CoinGecko's trade row names the fee payer. Table and rerun:
   [docs/audit/MONEY.md](audit/MONEY.md), `python3 -m census.audit_money check`.
+- **Reconcile on chain (6 December 2026)** The 50 largest of the 173,256 buyer-copy pairs behind the 6 December sum
+  of $2,180,974 ($1,391,042 together), and 40 of the others drawn at random (seed 1206) with a chance in proportion
+  to their buy value, so each drawn pair stands for an equal share of the other $789,932. Each was reread like the
+  money audit, and also: a transfer of the copy into an account whose owner paid out SOL, wrapped SOL or a dollar
+  stablecoin in the same transaction counts as a sale even when the proceeds went elsewhere (a pool or curve bought
+  it); what the buyer still held at 48 hours is the net of every copy movement in the window; and the sender of its
+  first SOL is read from its oldest transaction when its history is under 3,000 transactions (found for 28 of 90).
+  All 90 were read: $1,397,401 of the sum; $783,574 is not read. Largest 50: sold on chain 6 ($152,557: five QRL
+  buyers who got 1.7 to 583 SOL, and one dust sale of 0.0015 SOL by a wallet that sent the rest out in 675
+  transfers), sent out of the account 20 ($957,537), held at 48 hours 23 ($279,003), no copy moved in its own
+  accounts 1 ($1,945). Drawn 40: burned 16, sent out 14, sold on chain 6, held 4, so about 15% of the dollars not
+  read are likely in buyers who did sell. No sale found on chain is in CoinGecko's trade rows under the buyer. No buyer got its first
+  SOL from the copy's own creator, among those traced. Table and rerun:
+  [docs/audit/reconcile_1206/MONEY.md](audit/reconcile_1206/MONEY.md),
+  `python3 -m census.audit_money check --sample docs/audit/reconcile_1206/pairs.csv`.
 - **Where did it go? (trace, 5 December 2026)** A fresh draw (seed 1205) of 90 buyer-copy pairs from the 1,095 where
   the buyer put in $100 or more after the launch second and sold nothing in 48 hours: 84 held none of the copy. For
   the first 50 of those 84, every token instruction on the buyer's own token account for the copy was read over

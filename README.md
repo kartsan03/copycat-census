@@ -17,7 +17,7 @@ is a mismatch with CoinGecko's registry: it does not prove the coin's issuer did
 on who made it or why.
 
 A ticker match shows that a name is reused. This census also finds the copies that carry the real coin's own links,
-counts them across all 3,915 lookalikes read, and follows the buyers' money: what they put in, where the tokens went,
+counts them across all 3,915 lookalikes read, and follows the buyers' money: what they paid, where the tokens went,
 and, for the largest cases, who funded the buyers. Each copy on a name page links to a live check of its creator on
 Solana.
 
@@ -34,15 +34,26 @@ Solana.
 
    ![1,162 of 3,915 lookalikes list the coin's own website, X or Telegram](docs/findings/h9.png)
 
-2. **First buyers' money went into copies nobody trades, almost all of it in the first hour.** In the 2,074
-   lookalikes measured over their first 48 hours, buyers who sold nothing in that time put in $2,180,974: $894,605 by
-   wallets that first bought after the launch second, and $1,286,369 in the launch second, together with the launch.
-   On 6 December, 1,929 of those lookalikes had no trade at all in the previous 24 hours, and $1,403,933 of the money
-   had gone into them. In the 1,109 lookalikes whose windows were read on 5 and 6 December, 99% of this money came from
-   wallets whose first buy was within an hour of launch, 75% in the launch second ([table](docs/audit/speed_1206.csv)).
+2. **Almost all of the buy value came in the first hour, and on chain the largest buys were mostly sent on or held,
+   not sold.** In the 2,074 lookalikes measured over their first 48 hours, buyers with a buy and no sale in
+   CoinGecko's trade rows bought $2,180,974 (below: buy value with no sale in the trade rows): $1,286,369 in the launch
+   second, together with the launch, and $894,605 by wallets that first bought later. In the 1,109 lookalikes whose
+   windows were read on 5 and 6 December, 99% of it came from wallets whose first buy was within an hour of launch, 75%
+   in the launch second ([table](docs/audit/speed_1206.csv)). On 6 December, 1,929 of the 2,074 had no trade at all in
+   the previous 24 hours, and $1,403,933 of it had gone into them.
    [H5, H10 · `/onchain/networks/solana/tokens/{mint}/trades/range`, `/tokens/multi`]
 
-   Three creators' copies hold 43% of it. In the launch second of one Warren copy
+   I read the 50 largest buyer-copy pairs behind that sum ($1,391,042, 64% of it) on Solana, and 40 of the other
+   pairs drawn at random in proportion to their buy value, each over the same 48 hours
+   ([reconcile](docs/audit/reconcile_1206/MONEY.md)). Of the 50 largest, 20 bought and then sent the copy out of their
+   own account ($957,537), 23 still held it at 48 hours ($279,003), and 6 had sold on chain ($152,557): five QRL buyers,
+   for 1.7 to 583 SOL each, and one dust sale of 0.0015 SOL. None of those six sales is in the trade rows under the buyer. Of the 40
+   drawn pairs, 16 bought and burned the copy, 14 sent it out, 6 had sold on chain and 4 held it, so by that draw about 15%
+   of the $783,574 not read (6 of 40) is in buyers who did sell. The figure is buy value, not money lost or still held: of 90
+   random buyers who bought $100 or more after the launch second, 84 held none of the copy on 5 December.
+   [H5 · Solana `getTransaction`, `getSignaturesForAddress`]
+
+   Three creators' copies hold 43% of the buy value. In the launch second of one Warren copy
    ([kEDx…pump](https://solscan.io/token/kEDxUFqsj8sfk7NYBG3iQQPycupjLyRvw8jRzGzpump)), one wallet,
    [9nPH…4mzs](https://solscan.io/account/9nPHAGfH4DRaDutgAxnBDiYRicUiG8fGLSom2hNW4mzs), put 5,047 SOL into the pool
    ($355,666 by the trade record) for almost all of its tokens. 48 minutes later, 200 wallets sold every token they
@@ -52,22 +63,16 @@ Solana.
    ([939j…pump](https://solscan.io/token/939jtYn2sEZxoXW5Dmg2Y3NTDJUD9PqQr6DbyWLJpump)), one wallet,
    [2Vh9…NWph](https://solscan.io/account/2Vh92FH7awJvyBNBm1qQ8hF5QQYAY2GC3z6CEj4XNWph), paid 4,992 SOL in one
    [transaction](https://solscan.io/tx/5qq2BPdkLKNc9e1hY24Q4LNUNB9AHfQTcZ4ixPiLrqDyzxXPPr82YkVu6gNrUYfeYSxB7EHHwNzW5bKBqyC3haYc)
-   ($337,580 by the trade record) and then sent the copy out of its account in 34 transfers.
+   ($337,580 by the trade record) and then sent the copy out of its account in 34 transfers. The largest buyers of a
+   QTC, a CATE and another QRL copy did the same in 655 to 753 transfers.
    Another $239,322 went into 37 copies launched by [9xkt…kZyg](https://solscan.io/account/9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg) on FluxBeam pools
    whose fee account it owns. When I traced its first 27 copies on 5 December, 123 wallets that bought no other
    creator's copies had put money into them: 40 got their first SOL from 9xkt…kZyg, all within 51 seconds on
-   2 December, and all 22 of the others I traced bought each copy and burned it in the same transaction. Without
-   these three creators' copies, buyers who sold nothing put in $1,247,472. It is money put in,
-   not money still held: of 90 random buyers who put in $100 or more after the launch second and sold nothing, 84
-   held none of the copy on 5 December. On the chain, 27 of 28 sampled buyers indeed sold nothing in those 48 hours,
-   and the three largest in that sample (the Warren copy, a QTC copy and a CATE copy, $507,525 together) each bought
-   once and then moved the copy out of their own account in 655 to 669 transfers ([money audit](docs/audit/MONEY.md)).
-   The largest buyers of two QRL copies did the same in 676 and 753 transfers; two other large QRL buyers did sell,
-   in their own transactions on the pool CoinGecko's trade rows cover, and neither sale is among those rows
-   ([QRL check](docs/audit/qrl_1206/MONEY.md)).
-   [H5 · Solana `getTransaction`, `getSignaturesForAddress`]
+   2 December, and all 22 of the others I traced bought each copy and burned it in the same transaction; so did all 9
+   of its buyers in the drawn pairs. Without these three creators' copies, the buy value with no sale in the trade
+   rows is $1,247,472.
 
-   [![$1,403,933 of $2,180,974 put in and not sold, in lookalikes with no trade in 24 h](docs/findings/h10.png)](docs/cases/warren_kEDx.md)
+   [![$1,403,933 of $2,180,974 bought with no sale in the trade rows, in lookalikes with no trade in 24 h](docs/findings/h10.png)](docs/cases/warren_kEDx.md)
 
 3. **Coins that are not on Solana are copied there.** CoinGecko lists no Solana address for 40 of the names, so in its
    registry no Solana token with their ticker is the coin. Solana had 1,904 lookalikes of them; among the big coins from other
@@ -116,16 +121,19 @@ accounts; 11 checks, each `PASS` or `FAIL`:
 python3 -m census.case docs/cases/warren_kEDx.json
 ```
 
-The money behind finding 2, from the chain alone (about 5 minutes): 30 buyers the census counts as putting money in
-and selling nothing, each reread from its own token account over the same 48 hours, sorted into buys, sales,
-transfers and burns ([result](docs/audit/MONEY.md)):
+The money behind finding 2, from the chain alone: the 50 largest buyer-copy pairs and 40 drawn by buy value, each
+reread from its own token account over the same 48 hours and sorted into buys, sales (also when the pool paid the
+proceeds elsewhere), transfers and burns, with what each still held at 48 hours and who sent it its first SOL
+([result](docs/audit/reconcile_1206/MONEY.md); a few hours on the public RPC node). The 30-pair check of
+5 December takes about 5 minutes ([result](docs/audit/MONEY.md)):
 
 ```sh
+python3 -m census.audit_money check --sample docs/audit/reconcile_1206/pairs.csv
 python3 -m census.audit_money check
 ```
 
 How fast that money goes in, from the committed per-copy table (no key, no network): for the copies whose 48-hour
-window was read on 5 and 6 December, the money put in and not sold, split by when each wallet first bought and by
+window was read on 5 and 6 December, the buy value with no sale in the trade rows, split by when each wallet first bought and by
 whether that was before or after the census first listed the copy. The table was built from that run's trade pages
 (`python3 -m census.speed build`); each row's total matches the stored one for 1,644 of 1,647 copies, and only those
 count:
@@ -154,8 +162,8 @@ function). No packages are installed for either.
 | `/onchain/search/pools?query=<ticker>&network=solana` | Every pool whose token carries the ticker, up to 10 pages | The copies: mint, name and launch time (earliest pool found) |
 | `/onchain/networks/solana/tokens/{mint}/info` | The token's CoinGecko coin id, the website, X account and Telegram its token info lists, and its GT Score | A token that is the coin itself is set aside; copies that list the coin's own links, and how many reach GT Score 75 [H9]; the daily list |
 | `/coins/{id}` | The coin's own website, X account and Telegram as CoinGecko lists them | What a copy's links are compared with [H9] |
-| `/onchain/networks/solana/tokens/multi/{mints}` | Each copy's 24-hour volume at the daily run, 30 copies a call | Money put in that went into copies nobody traded that day [H10] |
-| `/onchain/networks/solana/tokens/{mint}/trades/range` | Trades in the first 48 hours after launch | Buyers, sells, USD put in and not sold, the "no sells seen" flag |
+| `/onchain/networks/solana/tokens/multi/{mints}` | Each copy's 24-hour volume at the daily run, 30 copies a call | Buy value that went into copies nobody traded that day [H10] |
+| `/onchain/networks/solana/tokens/{mint}/trades/range` | Trades in the first 48 hours after launch | Buyers, sells, buy value with no sale in the rows, the "no sells seen" flag |
 
 What only CoinGecko gives here: which coins are real and which Solana addresses are theirs (`/coins/list` and the
 coin id on each token), which is what makes a token a copy at all; each coin's own website and accounts
@@ -233,17 +241,17 @@ over their first 48 hours had no trade in the previous 24 hours.
 - **Counts are observed candidates.** Search stops at 10 pages and does not return the same pools every day, so some
   copies are missed; once seen, a copy is followed by its address. Not every candidate is a copy: in the labelled
   sample, 2 of 90 lookalikes were older same-name tokens launched before the coin existed.
-- **USD in, not sold** is money put in and not taken out within 48 hours: not a loss and not a current balance. In a
-  sample, 84 of 90 such buyers held none of the copy on 5 December; of 43 traced, 27 had bought and burned it in the
-  same transaction and 9 had sent it to another wallet. Buys placed in the launch second are reported apart.
-  It rests on CoinGecko's trade rows, and a sale they do not show under the buyer counts as not sold: on chain, 1 of
-  28 buyers in the random sample and 2 of the 5 large QRL buyers I read had sold in the window. The two QRL sales are
-  not among the rows at all, although every page was read.
+- **Buy value with no sale in the trade rows** is what buyers paid who show a buy and no sale in CoinGecko's trade
+  rows for the first 48 hours: not a loss and not a current balance. A sale the rows do not show counts as no sale.
+  On chain, 6 of the 50 largest pairs ($152,557 of $1,391,042) and 6 of 40 pairs drawn by buy value had sold in the
+  window, none of those sales in the rows under the buyer although every page was read; $783,574 of the sum is not read on chain.
+  Most of the rest was sent to other wallets, burned, or held at 48 hours, and 84 of 90 random buyers held none of
+  the copy on 5 December. Buys placed in the launch second are reported apart.
 - **Creator profit** is not claimed. For the three top-20 creators whose full token list CoinGecko's wallet PnL
   returned, it lists none of their 28 copies, and creators' own wallets bought about as much of their copies as they
   sold in the first 48 hours.
 - **A daily list comes after the money.** The census first lists a copy a median 9 hours after launch, and 99% of
-  the money put in and not sold went in within the first hour (finding 2). The feed is a record and a lookup, not a
+  the buy value with no sale in the trade rows went in within the first hour (finding 2). The feed is a record and a lookup, not a
   warning before the first buys; the rule behind it (the coin's own links on a token that is not the coin's listed
   address) can be checked from CoinGecko data at the moment of a buy.
 - **Creators** from a fee payer are a proxy; shared wallets show shared launches, not shared owners.

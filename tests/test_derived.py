@@ -346,7 +346,7 @@ class DerivedTests(TemporaryTests):
                                               'unread': 1, 'unread_usd': 20.0, 'volume_known': 3, 'no_trade_24h': 2,
                                               'total': 4})
         statement, count = derived.claim_text('H10', value)
-        self.assertIn('lookalike: USD 100.50 of the USD 170.50 put in by buyers who sold nothing is in 1 of 3 measured '
+        self.assertIn('lookalike: USD 100.50 of the USD 170.50 bought by buyers with no sale in the trade rows is in 1 of 3 measured '
                       'copies with no trade in the 24 hours before the snapshot; 2 of 3 copies with a known 24 h volume '
                       'had no trade', statement)
         self.assertIn('lookalike: 24 h volume read for 3 of 4 copies; 1 measured copies unread', count)

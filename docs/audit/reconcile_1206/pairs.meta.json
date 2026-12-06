@@ -1,0 +1,8 @@
+{
+ "population": 173256,
+ "population_usd": 2180974.43,
+ "pairs_usd": 2180895.11,
+ "largest_usd": 1391041.83,
+ "seed": 1206,
+ "intro": "The 50 largest of the 173,256 buyer-copy pairs behind the census sum of $2,180,974 (lookalikes, 48-hour windows closed by the 6 December run; buyers with a buy and no sale in CoinGecko's trade rows), $1,391,042 together, and 40 of the other pairs drawn at random (seed 1206) with a chance in proportion to their buy value, so each stands for an equal share of the remaining dollars."
+}

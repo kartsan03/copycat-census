@@ -159,7 +159,7 @@
       "files": [
         "copies.csv"
       ],
-      "statement": "lookalike: USD put in by buyers who sold nothing USD 2,180,974.43, of which USD 1,286,368.96 by wallets whose first buy came in the launch second and USD 894,605.47 by wallets that first bought later; the most by one creator's copies: USD 355,667.70 in 1 copies of 5MQ8xxsd5V5w4eT1Veu8rVqGeCyG3NEJYrpX8UDNobM2, USD 338,512.60 in 1 copies of 7Fqyn6jdGmWKmcfk6byYUD5DUhrdBKUuKBom1s3oKAPj, USD 239,322.35 in 37 copies of 9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg; 0 had no trades seen; ticker_share: USD put in by buyers who sold nothing USD 461,837.01, of which USD 181,423.03 by wallets whose first buy came in the launch second and USD 280,413.98 by wallets that first bought later; the most by one creator's copies: USD 67,520.37 in 1 copies of 6hM3fWrMAeWLAKvmpfDDw5AWj5Yy7DdhawyVM4LuFZmu, USD 43,583.63 in 7 copies of 9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg, USD 42,125.18 in 1 copies of DerSB2r2GnnkQgxweaj24A7A5RWM7ZFNgz8MS4aNN5E9; 1 had no trades seen.",
+      "statement": "lookalike: USD bought by buyers with no sale in the trade rows USD 2,180,974.43, of which USD 1,286,368.96 by wallets whose first buy came in the launch second and USD 894,605.47 by wallets that first bought later; the most by one creator's copies: USD 355,667.70 in 1 copies of 5MQ8xxsd5V5w4eT1Veu8rVqGeCyG3NEJYrpX8UDNobM2, USD 338,512.60 in 1 copies of 7Fqyn6jdGmWKmcfk6byYUD5DUhrdBKUuKBom1s3oKAPj, USD 239,322.35 in 37 copies of 9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg; 0 had no trades seen; ticker_share: USD bought by buyers with no sale in the trade rows USD 461,837.01, of which USD 181,423.03 by wallets whose first buy came in the launch second and USD 280,413.98 by wallets that first bought later; the most by one creator's copies: USD 67,520.37 in 1 copies of 6hM3fWrMAeWLAKvmpfDDw5AWj5Yy7DdhawyVM4LuFZmu, USD 43,583.63 in 7 copies of 9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg, USD 42,125.18 in 1 copies of DerSB2r2GnnkQgxweaj24A7A5RWM7ZFNgz8MS4aNN5E9; 1 had no trades seen.",
       "count": "2074 of 6925 lookalike copies measured; launch-second split known for 2074 of them; 1258 of 4417 ticker_share copies measured; launch-second split known for 1258 of them"
     },
     "H6": {
@@ -380,7 +380,7 @@
       "files": [
         "copies.csv"
       ],
-      "statement": "lookalike: USD 1,403,932.79 of the USD 2,180,974.43 put in by buyers who sold nothing is in 1929 of 2074 measured copies with no trade in the 24 hours before the snapshot; 5118 of 6833 copies with a known 24 h volume had no trade; ticker_share: USD 378,597.02 of the USD 461,837.01 put in by buyers who sold nothing is in 1193 of 1258 measured copies with no trade in the 24 hours before the snapshot; 3328 of 4332 copies with a known 24 h volume had no trade.",
+      "statement": "lookalike: USD 1,403,932.79 of the USD 2,180,974.43 bought by buyers with no sale in the trade rows is in 1929 of 2074 measured copies with no trade in the 24 hours before the snapshot; 5118 of 6833 copies with a known 24 h volume had no trade; ticker_share: USD 378,597.02 of the USD 461,837.01 bought by buyers with no sale in the trade rows is in 1193 of 1258 measured copies with no trade in the 24 hours before the snapshot; 3328 of 4332 copies with a known 24 h volume had no trade.",
       "count": "lookalike: 24 h volume read for 6833 of 6925 copies; 40 measured copies unread; ticker_share: 24 h volume read for 4332 of 4417 copies; 19 measured copies unread"
     }
   }

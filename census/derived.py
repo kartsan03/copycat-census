@@ -462,7 +462,7 @@ def claim_text(claim_id, value):
             if top and row['usd_kept'] is not None:
                 amount += "; the most by one creator's copies: " + ', '.join(
                     f"USD {item['usd']:,.2f} in {item['copies']} copies of {item['creator']}" for item in top)
-            statements.append(f"{tier}: USD put in by buyers who sold nothing {amount}; {row['no_trades_seen']} had no trades seen")
+            statements.append(f"{tier}: USD bought by buyers with no sale in the trade rows {amount}; {row['no_trades_seen']} had no trades seen")
             counts.append(f"{row['measured']} of {row['total']} {tier} copies measured; "
                           f"launch-second split known for {row.get('split_known', 0)} of them")
         return '; '.join(statements) + '.', '; '.join(counts)
@@ -487,7 +487,7 @@ def claim_text(claim_id, value):
                               f"{row['unread']} measured copies unread")
                 continue
             quiet, kept = f"USD {row['quiet_usd']:,.2f}", f"USD {row['usd_kept']:,.2f}"
-            statements.append(f"{tier}: {quiet} of the {kept} put in by buyers who sold nothing is in {row['quiet']} of "
+            statements.append(f"{tier}: {quiet} of the {kept} bought by buyers with no sale in the trade rows is in {row['quiet']} of "
                               f"{row['measured']} measured copies with no trade in the 24 hours before the snapshot; "
                               f"{row['no_trade_24h']} of {row['volume_known']} copies with a known 24 h volume had no trade")
             counts.append(f"{tier}: 24 h volume read for {row['volume_known']} of {row['total']} copies; "
