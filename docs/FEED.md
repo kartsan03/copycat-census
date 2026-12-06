@@ -57,6 +57,22 @@ Boolean and array values use JSON in CSV cells; blank scalar values mean null. A
 
 I only add fields within v1. A breaking change gets a new `/data/feed/v2/` path.
 
+### On-chain commitment
+
+Each daily build can also write its `sha256` to Solana in one Memo transaction:
+`copycat-census feed/v1 <snapshot_date> sha256:<hash> prev:<previous hash>`. The block time shows the hash
+existed on that day, and the `prev` field links each day to the one before. `data/feed/v1/commitments.jsonl`
+lists every memo sent (date, hash, cluster, signer, signature). To check them, with no key and nothing but a
+public RPC:
+
+```sh
+python3 -m census.commit verify
+```
+
+It rereads each transaction, checks that the memo on chain matches its record and that one committed version of
+`full.json` in git history hashes to it, and notes any day with no memo. A memo shows when a hash existed, not who
+checked the rows.
+
 ## Load it
 
 Replace the example host with the deployed site. I keep both files together so you can verify the hash.
