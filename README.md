@@ -57,8 +57,11 @@ Solana.
    these three creators' copies, buyers who sold nothing put in $1,247,472. It is money put in,
    not money still held: of 90 random buyers who put in $100 or more after the launch second and sold nothing, 84
    held none of the copy on 5 December. On the chain, 27 of 28 sampled buyers indeed sold nothing in those 48 hours,
-   and the three largest (the Warren copy, a QTC copy and a CATE copy, $507,525 together) each bought once and then
-   moved the copy out of their own account in 655 to 669 transfers ([money audit](docs/audit/MONEY.md)).
+   and the three largest in that sample (the Warren copy, a QTC copy and a CATE copy, $507,525 together) each bought
+   once and then moved the copy out of their own account in 655 to 669 transfers ([money audit](docs/audit/MONEY.md)).
+   The largest buyers of two QRL copies did the same in 676 and 753 transfers; two other large QRL buyers did sell,
+   in their own transactions on the pool CoinGecko's trade rows cover, and neither sale is among those rows
+   ([QRL check](docs/audit/qrl_1206/MONEY.md)).
    [H5 · Solana `getTransaction`, `getSignaturesForAddress`]
 
    ![$1,291,648 of $1,455,180 put in and not sold, in lookalikes with no trade in 24 h](docs/findings/h10.png)
@@ -228,6 +231,9 @@ over their first 48 hours had no trade in the previous 24 hours.
 - **USD in, not sold** is money put in and not taken out within 48 hours: not a loss and not a current balance. In a
   sample, 84 of 90 such buyers held none of the copy on 5 December; of 43 traced, 27 had bought and burned it in the
   same transaction and 9 had sent it to another wallet. Buys placed in the launch second are reported apart.
+  It rests on CoinGecko's trade rows, and a sale they do not show under the buyer counts as not sold: on chain, 1 of
+  28 buyers in the random sample and 2 of the 5 large QRL buyers I read had sold in the window. The two QRL sales are
+  not among the rows at all, although every page was read.
 - **Creator profit** is not claimed. For the three top-20 creators whose full token list CoinGecko's wallet PnL
   returned, it lists none of their 28 copies, and creators' own wallets bought about as much of their copies as they
   sold in the first 48 hours.

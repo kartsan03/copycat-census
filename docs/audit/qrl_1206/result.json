@@ -1,0 +1,138 @@
+{
+ "summary": {
+  "pairs": 5,
+  "read": 5,
+  "sample": "docs/audit/qrl_1206/pairs.csv",
+  "population": null,
+  "intro": "The largest buyer who sold nothing (CoinGecko trades) in each of the five QRL lookalikes whose 48-hour window was first measured in the 6 December run and holds more than $20,000 of money put in and not sold. Picked by size, not drawn at random.",
+  "no_sale_on_chain": 3,
+  "sold_on_chain_usd": 51810.7,
+  "paid_on_chain": 5,
+  "received_without_paying": 0,
+  "bought_and_burned_in_one_transaction": 0,
+  "sent_out": 3,
+  "not_read": 0,
+  "no_copy_moved_in_its_accounts": 0,
+  "by_stratum": {
+   "largest new (QRL)": 3
+  },
+  "rpc_calls": 0
+ },
+ "pairs": [
+  {
+   "stratum": "largest new (QRL)",
+   "anchor": "QRL",
+   "mint": "939jtYn2sEZxoXW5Dmg2Y3NTDJUD9PqQr6DbyWLJpump",
+   "wallet": "2Vh92FH7awJvyBNBm1qQ8hF5QQYAY2GC3z6CEj4XNWph",
+   "token_program": "token-2022",
+   "window_start": "2026-12-03T17:20:19Z",
+   "window_end": "2026-12-05T17:20:19Z",
+   "buys": "2",
+   "buy_usd": "337579.95",
+   "source": "associated token account",
+   "transactions": 37,
+   "complete": true,
+   "events": {
+    "buy": 1,
+    "sent": 34
+   },
+   "sol_paid": 4992.001351,
+   "stablecoins_paid": 0.0,
+   "first_buy_tx": "5qq2BPdkLKNc9e1hY24Q4LNUNB9AHfQTcZ4ixPiLrqDyzxXPPr82YkVu6gNrUYfeYSxB7EHHwNzW5bKBqyC3haYc",
+   "no_sale_on_chain": true,
+   "buy_transactions": 1
+  },
+  {
+   "stratum": "largest new (QRL)",
+   "anchor": "QRL",
+   "mint": "C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump",
+   "wallet": "HWMadtjyqmQ3jeV1GYTr4dNE9eWhFyeZwdQL1Pci7htk",
+   "token_program": "token-2022",
+   "window_start": "2026-12-03T15:46:03Z",
+   "window_end": "2026-12-05T15:46:03Z",
+   "buys": "39",
+   "buy_usd": "26085.46",
+   "source": "associated token account",
+   "transactions": 40,
+   "complete": true,
+   "events": {
+    "buy": 38,
+    "sale": 1
+   },
+   "sol_paid": 198.814684,
+   "stablecoins_paid": 0.0,
+   "first_buy_tx": "5L8yYiMRjhBYi5kEYA2KDuUXcaKvRcXiNPfu9fhexEe6cWmwrBkgs4FPF3sCHCMKWQTtg8Cn7aajRSYzGJy9Wdd4",
+   "no_sale_on_chain": false,
+   "buy_transactions": 38
+  },
+  {
+   "stratum": "largest new (QRL)",
+   "anchor": "QRL",
+   "mint": "MExdcmZzFgJ2RZyzd1j43vhmMpVmx3kdt93nZfKpump",
+   "wallet": "3TXSRGhXdF43Bh6C5boP78KpUZJpq5oorpyhx4QJrCVu",
+   "token_program": "token-2022",
+   "window_start": "2026-12-03T16:09:25Z",
+   "window_end": "2026-12-05T16:09:25Z",
+   "buys": "2",
+   "buy_usd": "69192.28",
+   "source": "associated token account",
+   "transactions": 755,
+   "complete": true,
+   "events": {
+    "buy": 1,
+    "sent": 753
+   },
+   "sol_paid": 1020.004374,
+   "stablecoins_paid": 0.0,
+   "first_buy_tx": "4FfJqW83yFqnLUeUaNzwLzpq2r9XiYGBmTzbPkZAGjRrScX1bSoMVXi1P9brHQy8BiiEMaroYrWphu3rZkjc56Vf",
+   "no_sale_on_chain": true,
+   "buy_transactions": 1
+  },
+  {
+   "stratum": "largest new (QRL)",
+   "anchor": "QRL",
+   "mint": "HCXUT4nEQ9FBCLhf6QNQu2qKirkGFvoYuw8WuQkpump",
+   "wallet": "8wWFgm9p4Kjj6qLXpVFPgSTSbsHX7uvRVPoxuVGXMiBT",
+   "token_program": "token-2022",
+   "window_start": "2026-12-03T12:23:57Z",
+   "window_end": "2026-12-05T12:23:57Z",
+   "buys": "2",
+   "buy_usd": "48000.72",
+   "source": "associated token account",
+   "transactions": 679,
+   "complete": true,
+   "events": {
+    "buy": 1,
+    "sent": 676
+   },
+   "sol_paid": 764.616113,
+   "stablecoins_paid": 0.0,
+   "first_buy_tx": "28ahDaBg7TmU1XtoFMZ1RAwKkLXQYBTFj4Q5BHzsC5GKRhfjLEt2VkWYR4mWW46Ua6TSxzy68ZZpnnzReJ4j9WGE",
+   "no_sale_on_chain": true,
+   "buy_transactions": 1
+  },
+  {
+   "stratum": "largest new (QRL)",
+   "anchor": "QRL",
+   "mint": "DGA1N9HyXF2EtQcAJhSvJBXS69LihF4kzTnQp3Spump",
+   "wallet": "5j9n3rtAqriatCD7yyJwVMMHnhmyvat9L8rpmPa1mqro",
+   "token_program": "token-2022",
+   "window_start": "2026-12-03T17:24:22Z",
+   "window_end": "2026-12-05T17:24:22Z",
+   "buys": "2",
+   "buy_usd": "25725.24",
+   "source": "associated token account",
+   "transactions": 3,
+   "complete": true,
+   "events": {
+    "buy": 1,
+    "sale": 1
+   },
+   "sol_paid": 190.001545,
+   "stablecoins_paid": 0.0,
+   "first_buy_tx": "3v868dJ3UoVALuch4DvB6rdQ3PH9A56FwQyT5Ct9sRAV5KqLQwSBhZxhco9idkBZ5WtJVryjWhGWGYaqVp19cZ4g",
+   "no_sale_on_chain": false,
+   "buy_transactions": 1
+  }
+ ]
+}

@@ -226,6 +226,8 @@ def report(result):
         lines.append(f"| {r['stratum']} | `{r['wallet'][:4]}…{r['wallet'][-4:]}` | [{r['anchor']}](https://solscan.io/token/{r['mint']}) | "
                      f"{money(r['buy_usd'])} | {events} | {r.get('sol_paid', 0):,.4f} | {r.get('stablecoins_paid', 0):,.2f} | {first} |")
     lines += ['', 'Buy counts differ from CoinGecko\'s because a trade row is one swap leg and a transaction can hold several.',
+              'A trade row names the transaction\'s fee payer, so a buy by two signers is filed under one of them. A sale found',
+              'here on chain was not among CoinGecko\'s trade rows under this wallet, although the census read every page.',
               'Nothing here says why anyone bought or moved a token.', '']
     return '\n'.join(lines)
 
