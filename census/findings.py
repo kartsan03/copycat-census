@@ -69,12 +69,21 @@ def h1(snapshot, value):
 def h2(snapshot, value):
     top = value.get('top_wallet') or {}
     names = top.get('anchors') or []
+    # The names line keeps inside the card (about 70 characters at this size); names that do not fit become a count.
+    line, shown = '', 0
+    for name in names:
+        joined = f'{line} · {name}' if line else name
+        if len(joined) > 64:
+            break
+        line, shown = joined, shown + 1
+    if shown < len(names):
+        line += f' +{number(len(names) - shown)}'
     item = ''
     if top:
         item = (f'<text class="code" x="{LEFT}" y="338" fill="{INK}" font-size="{SECONDARY}">'
                 f'{esc(short_wallet(top["creator"]))}</text>'
                 + label(LEFT, 382, f'one wallet, copies of {number(len(names))} names', META)
-                + label(LEFT, 446, ' · '.join(names), BASE, INK))
+                + label(LEFT, 446, line, BASE, INK))
     return card(snapshot, number(value['wallets']), 'wallets that launched copies of 2 or more names', item,
                 'Repeat creator wallets')
 

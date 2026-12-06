@@ -59,6 +59,20 @@ class FindingCardTests(unittest.TestCase):
             for size, content in re.findall(r'<text x="40"[^>]*font-size="(\d+)"[^>]*>([^<]*)</text>', svg):
                 self.assertLessEqual(len(content) * 0.5 * int(size), 1120, content)
 
+    def test_a_long_name_list_on_the_creator_card_stays_inside_and_counts_the_rest(self):
+        names = ['ANSEM', 'CASHCAT', 'CLAUDIA', 'FIGHT', 'INFINITE', 'Jellykit', 'Jordglob', 'MONTRA', 'PQC', 'QRL',
+                 'QTC', 'SI', 'TROLL', 'Warren', 'BUFFETT', 'QI', 'mihao']
+        summary = {'claims': dict(SUMMARY['claims'], H2={'value': {'wallets': 236, 'top_wallet': {
+            'creator': 'AGpW9UdK4S7BaU5j5G9pTUCjbWtW9uuYDDdvN7Z9ZorH', 'anchors': names}}})}
+        out, _ = self.write(summary)
+        svg = (out / 'findings' / 'h2.svg').read_text()
+        self.assertIn('one wallet, copies of 17 names', svg)
+        line = re.search(r'<text x="40" y="446"[^>]*>([^<]*)</text>', svg).group(1)
+        shown = line.split(' +')[0].split(' · ')
+        self.assertEqual(shown, names[:len(shown)])
+        self.assertTrue(line.endswith(f' +{17 - len(shown)}'), line)
+        self.assertLessEqual(len(line) * 0.5 * 30, 1060, line)
+
     def test_stale_cards_are_removed_when_a_finding_is_no_longer_measured(self):
         out, _ = self.write()
         summary = {'claims': dict(SUMMARY['claims'], H5={'value': {'lookalike': {'usd_kept': None, 'measured': 0}}})}
