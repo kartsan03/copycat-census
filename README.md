@@ -12,6 +12,9 @@ them, and how much their first buyers put in. Every copy is in a versioned daily
 ([docs/FEED.md](docs/FEED.md): one row per mint with its evidence, daily added/removed/changed lists, corrections, and
 each day's file hash chained to the day before) that a wallet or an indexer can load as it is; the copies that list
 a coin's own links are also a short list ([CSV](data/derived/coin_links.csv), [JSON](data/derived/coin_links.json)).
+A lookalike is a Solana token with a coin's name or ticker at an address CoinGecko does not list for that coin. That
+is a mismatch with CoinGecko's registry: it does not prove the coin's issuer did not make it, and it is not a verdict
+on who made it or why.
 
 A ticker match shows that a name is reused. This census also finds the copies that carry the real coin's own links,
 counts them across all 3,915 lookalikes read, and follows the buyers' money: what they put in, where the tokens went,
@@ -66,8 +69,8 @@ Solana.
 
    [![$1,403,933 of $2,180,974 put in and not sold, in lookalikes with no trade in 24 h](docs/findings/h10.png)](docs/cases/warren_kEDx.md)
 
-3. **Coins that are not on Solana are copied there.** CoinGecko lists 40 of the names with no Solana address, so no
-   Solana token with their ticker is the coin. Solana had 1,904 lookalikes of them; among the big coins from other
+3. **Coins that are not on Solana are copied there.** CoinGecko lists no Solana address for 40 of the names, so in its
+   registry no Solana token with their ticker is the coin. Solana had 1,904 lookalikes of them; among the big coins from other
    chains, XLM had 173, HBAR 128 and XMR 126. [H1 · `/coins/list`, `/onchain/search/pools`]
 
    ![1,904 Solana lookalikes of 40 coins CoinGecko lists with no Solana token](docs/findings/h1.png)
@@ -208,8 +211,9 @@ it never builds a transaction or asks to sign.
 - **Window.** The first 48 hours after launch, measured only once it has closed and every trade page was read.
 - **Labelled set.** 220 copy candidates labelled against a written rubric ([labels/RUBRIC.md](labels/RUBRIC.md)),
   with the evidence for each label in [labels/pairs.csv](labels/pairs.csv) and the sampling in
-  [labels/SAMPLE.md](labels/SAMPLE.md). An independent second pass over 44 of them agreed on 42 (both passes per row in
-  [labels/second_pass.csv](labels/second_pass.csv)). Precision: lookalike 88 of 90, ticker share 53 of 89 (the 90th
+  [labels/SAMPLE.md](labels/SAMPLE.md). A second pass over a seeded 44 of them, made without the first labels or the rule's output,
+  agreed on 42 (both passes per row in [labels/second_pass.csv](labels/second_pass.csv)); both passes are mine, not an
+  outside check. Precision: lookalike 88 of 90 (the 2 others are older same-name tokens), ticker share 53 of 89 (the 90th
   sampled row, a bridged NEAR, is now set aside by the rule). Classification recall among retrieved candidates:
   141 of 141 labelled copies; discovery itself is bounded by the 10-page search cap. 8 candidates are the coin under another ticker: outside the census, not scored.
 
@@ -226,8 +230,9 @@ over their first 48 hours had no trade in the previous 24 hours.
 
 ## Limits in short
 
-- **Counts are floors.** Search stops at 10 pages and does not return the same pools every day; once seen, a copy is
-  followed by its address.
+- **Counts are observed candidates.** Search stops at 10 pages and does not return the same pools every day, so some
+  copies are missed; once seen, a copy is followed by its address. Not every candidate is a copy: in the labelled
+  sample, 2 of 90 lookalikes were older same-name tokens launched before the coin existed.
 - **USD in, not sold** is money put in and not taken out within 48 hours: not a loss and not a current balance. In a
   sample, 84 of 90 such buyers held none of the copy on 5 December; of 43 traced, 27 had bought and burned it in the
   same transaction and 9 had sent it to another wallet. Buys placed in the launch second are reported apart.

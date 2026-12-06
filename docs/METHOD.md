@@ -4,11 +4,12 @@ The longer notes behind the README's "Limits in short". The site's method page s
 table for the current snapshot.
 
 - **Launch time** is the earliest pool creation found. The mint can be older.
-- **Counts are floors.** Search returns at most 10 pages per name, and most big names hit that limit. It also does
+- **Counts are observed candidates, not a floor.** Search returns at most 10 pages per name, and most big names hit that limit. It also does
   not return the same pools every day: of the 4,236 copies first seen before 4 December, the 4 December search did
   not return 2,152 [H8]. So every copy is followed by its address once a search has found it, and stays
   counted; copies.csv says when it was first seen and whether that day's search still returned it. Copies that
-  dropped out before a name was first searched are missed.
+  dropped out before a name was first searched are missed. And not every candidate is a copy: in the labelled
+  sample, 2 of 90 lookalikes were older same-name tokens launched before the coin existed.
 - **Trend** counts only copies a search saw within 26 hours of launch, so copies launched before and after a name
   starts trending had the same time to drop out of search. The before window starts 26 hours before the name's first
   search, and a name counts only with at least 24 hours watched on each side. It is not a headline claim: on 4

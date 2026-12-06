@@ -123,7 +123,7 @@ def publish(copies, anchors, links, snapshot_date, as_of, out, corrections=LABEL
                         'tiers': list(TIERS),
                         'rule': 'Exact normalized ticker; listed mints, coin identities and named bridges or wrappers set aside.',
                         'lookalike': 'Token name matches the coin name or ticker, ignoring a trailing token, coin or official.',
-                        'ticker_share': 'Same normalized ticker, different token name; counts are floors.'}}
+                        'ticker_share': 'Same normalized ticker, different token name; observed candidates.'}}
     (out / 'deltas').mkdir(parents=True, exist_ok=True)
     if not same:
         (out / 'deltas' / (snapshot_date + '.json')).write_bytes(encoded(delta))

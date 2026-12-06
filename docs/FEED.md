@@ -1,6 +1,6 @@
 # Daily feed v1
 
-I publish the feed after the daily 00:40 UTC run finishes. Counts are floors: search is capped and can miss tokens.
+I publish the feed after the daily 00:40 UTC run finishes. Counts are observed candidates: search is capped and can miss tokens, and 2 of 90 labelled lookalikes were not copies.
 I use these labels to describe observed names and links. They say nothing about intent and are not a safety score.
 
 I build it offline with:

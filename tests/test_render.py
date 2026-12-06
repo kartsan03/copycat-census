@@ -42,7 +42,7 @@ class RenderTests(unittest.TestCase):
         outcome = {'quiet_usd': 712257.39, 'usd_kept': 882678.56}
         home = kpi([], {}, outcome=outcome)
         self.assertIn('$712,257', home)
-        self.assertIn('of $882,679 in, not sold · lookalikes with no trade in 24 h', home)
+        self.assertIn('of $882,679 bought, no sale in trade rows · lookalikes with no trade in 24 h', home)
         self.assertNotIn('no trade in 24 h', kpi([], {}, name='XLM', outcome=outcome))
         self.assertNotIn('no trade in 24 h', kpi([], {}, outcome={'quiet_usd': None, 'usd_kept': 10.0}))
 
@@ -74,10 +74,10 @@ class RenderTests(unittest.TestCase):
     def test_limits_are_said_once_in_the_footer_not_above_the_numbers(self):
         from census.render import page
         html_text = page('Home', '<section class="kpi">1</section>', {'warnings': ['Pool search is bounded.']})
-        self.assertNotIn('counts are floors', html_text.split('<footer>')[0].lower())
+        self.assertNotIn('observed candidates', html_text.split('<footer>')[0].lower())
         footer = html_text.split('<footer>')[1]
         self.assertIn('title="Pool search is bounded."', footer)
-        self.assertIn('Counts are floors · method &amp; limits', footer)
+        self.assertIn('Observed candidates · method &amp; limits', footer)
 
     def test_no_sells_field_and_text(self):
         snapshot = demo_snapshot()
@@ -212,7 +212,7 @@ class RenderTests(unittest.TestCase):
             card = (Path(directory) / 'cards/muse.svg').read_text()
             self.assertIn('>50</text>', card)
             self.assertIn('>3</text>', card)
-            self.assertIn('$999.00 put in by buyers who sold nothing', card)
+            self.assertIn('$999.00 bought by buyers with no sale in trade rows', card)
             self.assertIn('4 lookalikes measured', card)
             self.assertNotIn('$12.00', card)
 
@@ -325,6 +325,8 @@ class RenderTests(unittest.TestCase):
     def test_counts_sorting_creator_dossier_and_repeat_strip(self):
         snapshot = demo_snapshot()
         a, b = snapshot['anchors']
+        for anchor in (a, b):
+            anchor['candidates'][0]['tier'] = 'lookalike'  # the strip draws lookalikes only
         a['summary']['tiers']['lookalike'].update(copies=7, measured_copies=1, stuck_buyer_usd=12)
         b['summary']['tiers']['lookalike'].update(copies=2, measured_copies=0)
         a['candidates'][0]['creation_signature'] = 'testSignature'
@@ -334,7 +336,7 @@ class RenderTests(unittest.TestCase):
             out = Path(directory); render(snapshot, out)
             home = (out / 'index.html').read_text()
             self.assertIn('<div class="pri">9</div>', home)
-            self.assertIn('1 lookalikes measured, first 48 h', home)
+            self.assertIn('1 of 9 lookalikes measured, first 48 h', home)
             self.assertIn('$12.00', home)
             self.assertLess(home.index('data-anchor="MUSE" tabindex="0"'), home.index('data-anchor="LUMA" tabindex="0"'))
             self.assertEqual(home.count('class="launch-dot repeat"'), 2)
@@ -383,7 +385,7 @@ class RenderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             out = Path(directory); render(snapshot, out)
             content = (out / 'names/muse.html').read_text()
-            self.assertIn('USD in, not sold · 0 lookalikes measured, first 48 h', content)
+            self.assertIn('bought, no sale in trade rows · 0 of 1,639 lookalikes measured, first 48 h', content)
             self.assertIn('<span class="sec"><span class="muted">–</span></span>', content)
             self.assertEqual(content.count('– not measured yet</caption>'), 1)
             self.assertNotIn('>unknown<', content)
@@ -415,8 +417,9 @@ class RenderTests(unittest.TestCase):
             self.assertIn(rule, mobile)
         snapshot = demo_snapshot()
         anchor = snapshot['anchors'][0]
-        anchor['candidates'] += [dict(anchor['candidates'][0], mint='Another', launch_time='2026-08-01T00:00:00Z'),
-                                 dict(anchor['candidates'][0], mint='Normal', metrics={'creator': 'other'})]
+        anchor['candidates'][0]['tier'] = 'lookalike'
+        anchor['candidates'] += [dict(anchor['candidates'][0], mint='Another', launch_time='2026-08-01T00:00:00Z', tier='lookalike'),
+                                 dict(anchor['candidates'][0], mint='Normal', metrics={'creator': 'other'}, tier='lookalike')]
         content = launch_strips([anchor], snapshot)
         self.assertNotIn('<circle', content)
         self.assertNotIn('DEMOMUSECopy', content)
@@ -424,6 +427,17 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(sum(path.count('M') for path in paths), 2)
         self.assertEqual(len(paths), 2)
         self.assertTrue(all(re.fullmatch(r'(?:M\d+ 20h\.01)+', path) for path in paths))
+
+    def test_strip_draws_lookalikes_only_as_the_headline_counts(self):
+        snapshot = demo_snapshot()
+        anchor = snapshot['anchors'][0]
+        dots = lambda: sum(path.count('M') for path in re.findall(
+            r'<path(?: class="launch-dot"| id="repeat-[^\"]+") d="([^\"]+)"', launch_strips([anchor], snapshot)))
+        anchor['candidates'][0]['tier'] = 'ticker_share'
+        self.assertEqual(dots(), 0)
+        anchor['candidates'][0]['tier'] = 'lookalike'
+        self.assertEqual(dots(), 1)
+        self.assertIn('Lookalike launches · 90 days', launch_strips([anchor], snapshot))
 
     def test_home_weight_at_120_names_and_obsolete_outputs_removed(self):
         snapshot = demo_snapshot()

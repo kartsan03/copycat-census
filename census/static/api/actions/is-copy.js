@@ -52,7 +52,7 @@ module.exports = async (req, res) => {
     const slug = anchor.toLowerCase().replace(/[^a-z0-9]/g, '') || 'unnamed';
     const short = creator ? creator.slice(0, 6) + '…' + creator.slice(-4) : 'unknown';
     description = `${identity}. ${listed}. Launch: ${launch?.slice(0, 10) || 'unknown'}. First seen: ${seen?.slice(0, 10) || 'unknown'}. ` +
-      `Creator: ${short}. Feed: ${feed.snapshot_date}. Counts are floors. https://${host}/names/${slug}.html#mint-${mint}`;
+      `Creator: ${short}. Feed: ${feed.snapshot_date}. Observed candidates. https://${host}/names/${slug}.html#mint-${mint}`;
   }
   description += ' Data: CoinGecko API, GeckoTerminal.';
   // Keep the read-only inline result shape here until client support is checked on the deployed preview.

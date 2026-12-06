@@ -657,7 +657,7 @@ def build_snapshot(client, *, anchors=20, search_pages=10, trade_pages=20, rpc_p
         anchor['summary'] = anchor_metrics(anchor['candidates'], as_of)
         anchor['trend'] = trend_metrics(anchor, as_of, trends)
     if any(anchor['search_status'] != 'exhausted' for anchor in snapshot['anchors']):
-        snapshot['warnings'].append('Pool search is bounded; counts are observed minima, not an exhaustive token census.')
+        snapshot['warnings'].append('Pool search is bounded; counts are observed candidates, not an exhaustive token census.')
     unavailable = {'not_fetched', 'missing_launch', 'trades_unavailable', 'trade_page_cap',
                    'repeated_cursor', 'invalid_trades', 'window_not_started'}
     if any(row.get('metrics', {}).get('coverage') in unavailable

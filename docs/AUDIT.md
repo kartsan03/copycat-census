@@ -19,7 +19,7 @@ The reviewer sees cases.csv through audit.html, either on the site or as one fil
 (`python3 -m census.audit page --out review.html`), and sends back the CSV it downloads. The file holds the cases
 only: no label of mine, no stratum. My labels (key.csv) stay out of the repository until the review is scored.
 Only matched hosts and handles survive in the derived tables. Blanks are unknown, including other token links and dates not retained for listed mints.
-Discovery coverage is separate from agreement within this retrieved sample. Counts are floors.
+Discovery coverage is separate from agreement within this retrieved sample. Counts are observed candidates.
 
 ## Rubric
 

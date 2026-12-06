@@ -107,7 +107,7 @@ def review_page(cases):
 <meta name="robots" content="noindex,nofollow"><title>Independent review · Copycat Census</title>
 <link rel="stylesheet" href="assets/style.css"><script src="assets/audit.js" defer></script></head>
 <body class="audit"><header><span>Copycat Census · independent review</span><span id="progress" aria-live="polite">0 of {len(cases)}</span></header>
-<main><p class="notice">Use the evidence to choose one label. I publish counts as floors; names and links do not establish intent.</p>
+<main><p class="notice">Use the evidence to choose one label. I publish counts as observed candidates; names and links do not establish intent.</p>
 <p class="meta">The tables retain matching hosts and handles only. Other listed links were not retained; a blank means unknown. A launch date is the earliest pool found.</p>
 <section id="audit-case" aria-live="polite"><h1 id="case-title">Loading cases</h1><p id="case-id" class="meta"></p><dl id="case-facts"></dl>
 <div class="table-scroll"><table><caption>Listed links · matching values only</caption><thead><tr><th>Link</th><th>Token lists</th><th>Coin's own</th></tr></thead><tbody id="case-links"></tbody></table></div></section>
@@ -116,7 +116,7 @@ def review_page(cases):
 <p id="audit-status" class="meta" role="status">Answers stay in this browser.</p>
 <div class="audit-controls"><button id="audit-prev" type="button">Previous</button><button id="audit-next" type="button">Next</button><button id="audit-download" type="button">Download CSV</button></div>
 <noscript>JavaScript is required to save answers and download the review.</noscript></main>
-<footer>Data: CoinGecko API, GeckoTerminal; derived counts only. Counts are floors.</footer></body></html>'''
+<footer>Data: CoinGecko API, GeckoTerminal; derived counts only. Counts are observed candidates.</footer></body></html>'''
 
 
 def agrees(row):
@@ -182,7 +182,7 @@ def markdown(result=None, sample=None):
     lines += [f'| {name} | {count} |' for name, count in strata.items()]
     lines += ['', 'The reviewer sees cases.csv through audit.html. I keep key.csv and manifest.json off the site.',
               'Only matched hosts and handles survive in the derived tables. Blanks are unknown, including other token links and dates not retained for listed mints.',
-              'Discovery coverage is separate from agreement within this retrieved sample. Counts are floors.', '',
+              'Discovery coverage is separate from agreement within this retrieved sample. Counts are observed candidates.', '',
               '## Rubric', '', 'The full evidence order is in [RUBRIC.md](../labels/RUBRIC.md).', '']
     lines += [f'- **{label}**: {definition}' for label, definition in DEFINITIONS.items()]
     lines += ['', 'An unlabelled ticker share stays a separate class in my key. It is not assumed to be a copy: it claims only',

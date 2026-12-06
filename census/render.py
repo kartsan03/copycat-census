@@ -186,7 +186,7 @@ def page(title, body, snapshot, prefix='', script=None, path='', image=None):
 <body><header class="meta"><a class="brand" href="{prefix}index.html">Copycat Census</a>
 <nav aria-label="Main"><a href="{prefix}index.html">Names</a><a href="{prefix}creators.html">Creators</a><a href="{prefix}check.html">Check</a><a href="{prefix}method.html">Method</a></nav>
 <div class="header-data"><time datetime="{esc(snapshot.get('as_of', ''))}">as of {esc(format_time(snapshot.get('as_of'), 'header'))}</time><button class="theme" type="button" data-theme-toggle aria-label="Toggle light theme (t)">Light / dark · t</button></div></header>
-<main>{notices}{body}</main><footer>{attribution(prefix)}<a class="meta footer-note" href="{prefix}method.html"{limits}>Counts are floors · method &amp; limits</a></footer></body></html>'''
+<main>{notices}{body}</main><footer>{attribution(prefix)}<a class="meta footer-note" href="{prefix}method.html"{limits}>Observed candidates · method &amp; limits</a></footer></body></html>'''
 
 
 def metric(value, label, href, source=''):
@@ -217,12 +217,12 @@ def kpi(anchors, snapshot, name=None, prefix='', outcome=None, link_list=False):
     listed, read = coin_links_listed(anchors)
     links = (metric(number(listed), f'lookalikes list the coin’s own links · of {number(read)} read',
                     prefix + 'method.html#coin-links', 'CoinGecko /onchain/networks/solana/tokens/{mint}/info and /coins/{id}') if read else '')
-    usd_metric = metric(whole_usd(measured_usd(anchors)), f'USD in, not sold · {number(measured)} lookalikes measured, first 48 h',
+    usd_metric = metric(whole_usd(measured_usd(anchors)), f'bought, no sale in trade rows · {number(measured)} of {number(count)} lookalikes measured, first 48 h',
                         prefix + 'method.html#windows', 'CoinGecko /onchain/networks/solana/tokens/{mint}/trades/range')
     if name is None and outcome and outcome.get('quiet_usd') is not None and outcome.get('usd_kept'):
         # Claim H10 from the derived summary: the same value as CLAIMS.md and the h10 image.
         usd_metric = metric(whole_usd(outcome['quiet_usd']),
-                            f"of {whole_usd(outcome['usd_kept'])} in, not sold · lookalikes with no trade in 24 h",
+                            f"of {whole_usd(outcome['usd_kept'])} bought, no sale in trade rows · lookalikes with no trade in 24 h",
                             prefix + 'method.html#windows',
                             'CoinGecko /onchain/networks/solana/tokens/{mint}/trades/range · /tokens/multi')
     flagship = other_chain(anchors) if name is None else []
@@ -235,6 +235,7 @@ def kpi(anchors, snapshot, name=None, prefix='', outcome=None, link_list=False):
                  if link_list else '')
         return ('<section class="kpi" aria-label="Observed counts"><div><div class="pri">' + quiet(esc(number(listed)))
                 + '</div><div class="scope">' + esc(f'Solana lookalikes list the real coin’s own website, X account or Telegram, of {number(read)} checked')
+                + '</div><div class="meta definition">A lookalike has a coin’s name or ticker at an address CoinGecko does not list for that coin: a registry mismatch, not a verdict on who made it or why.'
                 + '</div><div class="meta source">CoinGecko /onchain/networks/solana/tokens/{mint}/info · /coins/{id}' + fetch
                 + '</div></div><div class="secondaries">'
                 + metric(number(total(flagship, 'copies')), f'lookalikes of {copied} coins CoinGecko lists with no Solana token',
@@ -247,6 +248,7 @@ def kpi(anchors, snapshot, name=None, prefix='', outcome=None, link_list=False):
         # Before coin links are read, the home page leads with the one finding only CoinGecko's listing can show (claim H1).
         return ('<section class="kpi" aria-label="Observed counts"><div><div class="pri">' + quiet(esc(number(total(flagship, 'copies'))))
                 + '</div><div class="scope">' + esc(f'Solana lookalikes of {copied} coins CoinGecko lists with no Solana token')
+                + '</div><div class="meta definition">A lookalike has a coin’s name or ticker at an address CoinGecko does not list for that coin: a registry mismatch, not a verdict on who made it or why.'
                 + '</div><div class="meta source">CoinGecko /coins/list · /onchain/search/pools</div></div><div class="secondaries">'
                 + metric(number(count), f'lookalikes of all {len(anchors)} names', '#names', 'CoinGecko /onchain/search/pools')
                 + metric(number(total(anchors, 'copies', 'ticker_share')), 'ticker-share copies', '#names') + links
@@ -272,7 +274,8 @@ def launch_strips(anchors, snapshot, large=False, prefix='names/'):
     for anchor in anchors:
         normal, repeated = [], []
         missing_dates = 0
-        for row in copies(anchor):
+        # Lookalikes only, the tier every headline counts.
+        for row in (row for row in copies(anchor) if row.get('tier') != 'ticker_share'):
             launched = parse_time(row.get('launch_time'))
             if not launched:
                 missing_dates += 1
@@ -292,7 +295,7 @@ def launch_strips(anchors, snapshot, large=False, prefix='names/'):
     # Legend and dated axis come before the strips, so the first strip on screen can be read without scrolling.
     axis = ('<div class="axis meta">' + ''.join(f'<span>{format_time(start + (end - start) * part / 2, "date")}</span>' for part in range(3)) + '</div>')
     example = example_copy(anchors, prefix) if not large else ''
-    legend = ('<div class="legend meta"><span>Copy launches · 90 days · all copy tiers</span><span><i class="dot" aria-hidden="true"></i> Copy launch</span>'
+    legend = ('<div class="legend meta"><span>Lookalike launches · 90 days</span><span><i class="dot" aria-hidden="true"></i> Lookalike launch</span>'
               '<span><i class="dot repeat" aria-hidden="true"></i> Repeat creator</span>' + example + '</div>')
     # A long list repeats the axis below it; a single name page strip needs it once.
     return legend + '<div class="strip-scroll' + (' large' if large else '') + '">' + axis + '<div class="strips">' + ''.join(rows) + '</div>' + ('' if large else axis) + '</div>'
@@ -333,7 +336,7 @@ def ranking(snapshot, outcome=None, link_list=False):
             rates, money_cell(look.get('stuck_buyer_usd')), number(measured) if measured else DASH]))
     search = '<section class="search"><label for="search">Search names or mints</label><input id="search" type="search" placeholder="Name or mint" autocomplete="off"><div id="search-results" class="result" aria-live="polite"></div><noscript>Search requires JavaScript. All names are listed below.</noscript></section>'
     names = table(['Name', 'Lookalikes', 'Ticker shares', 'Copies 7 d', 'Trend before / after per day', 'Measured USD · lookalikes', 'Lookalikes measured'], rows,
-                  'All copy tiers in 7 d and trend · USD: buyers with no sell in first 48 h · open trend windows provisional', 'names')
+                  'All copy tiers in 7 d and trend · USD: buys with no sale in trade rows, first 48 h · open trend windows provisional', 'names')
     for column, title in enumerate(['Name', 'Lookalikes', 'Ticker shares', 'Copies 7 d', None, 'Measured USD · lookalikes']):
         if title:
             names = names.replace('<th scope="col">' + title + '</th>', f'<th scope="col" aria-sort="' + ('descending' if column == 1 else 'none') + f'"><button type="button" class="sort" data-sort="{column}">{title}</button></th>')
@@ -368,7 +371,7 @@ def name_page(anchor, snapshot):
             number(observed.get('buyers')) if known else DASH, money_cell(observed.get('stuck_buyer_usd')), flag_text]))
     return (f'<h1>${esc(anchor["symbol"])}</h1>' + kpi([anchor], snapshot, anchor['symbol'], '../') +
             launch_strips([anchor], snapshot, True, '') + table(
-                ['Mint', 'Token name', 'Tier', 'Launched · UTC', 'Launchpad', 'Creator', 'Launched via', 'Buyers', 'USD in, not sold', 'Flags'], rows,
+                ['Mint', 'Token name', 'Tier', 'Launched · UTC', 'Launchpad', 'Creator', 'Launched via', 'Buyers', 'Bought, no sale in rows', 'Flags'], rows,
                 'Earliest pool observed · first 48 h · resolved creator and launch service excluded · select row for evidence', 'copies') +
             drawer('copy-detail', 'Copy evidence', '<div data-copy-evidence></div>') +
             f'<div class="downloads"><a href="../cards/{slug(anchor)}.svg" download>Share card · SVG</a><a href="../badges/{slug(anchor)}.svg" download>Name badge · SVG</a></div>')
@@ -398,7 +401,7 @@ def creators_page(snapshot):
                             explorer('tx', row.get('creation_signature'), 'Creation transaction'),
                             number(m.get('buyers')) if known else DASH, money_cell(m.get('stuck_buyer_usd'))])
         body += '<h2>Creator dossier</h2><div class="table-scroll"><p class="code">' + esc(top['creator']) + '</p></div>' + table(
-            ['Name', 'Mint', 'Launched · UTC', 'Transaction', 'Buyers', 'USD in, not sold'], dossier,
+            ['Name', 'Mint', 'Launched · UTC', 'Transaction', 'Buyers', 'Bought, no sale in rows'], dossier,
             f'{top["names"]} names · {top["copies"]} copies · first-48-hour observations')
     launchers = snapshot.get('high_volume_launchers', [])
     if 'high_volume_launchers' not in snapshot:
@@ -477,6 +480,14 @@ def open_data(downloads):
             'matched host or handle, and whether its GT Score reached 75. A wallet or indexer can load it as it is.</p>')
 
 
+def false_copies(snapshot):
+    """The labelled lookalikes that were not copies, as the method page states it."""
+    look = (snapshot.get('validation_tiers') or {}).get('lookalike') or {}
+    if not look.get('tp', 0) + look.get('fp', 0):
+        return 'some candidates may not be copies. '
+    return f'in the labelled sample {look["fp"]} of {look["tp"] + look["fp"]} lookalikes were not copies. '
+
+
 def method_page(snapshot, downloads=()):
     validation = snapshot.get('validation', {})
     audit = '<p>Labelled set in progress · precision and recall not measured.</p>'
@@ -512,14 +523,14 @@ def method_page(snapshot, downloads=()):
         '<h2>Selection and coverage</h2><p>Names combine fixed anchors, previously discovered names and new trending-search or trending-pool selections. '
         'Majors and stablecoins are excluded: <code>' + esc(', '.join(sorted(SKIP_SYMBOLS))) + '</code>. '
         'Search uses included base-token metadata and deduplicates pools by mint. Pool search does not return the same pools every day, so once a search returns a copy it is followed by its address and stays in the census; copies.csv records when it was first seen and whether today’s search still returned it. '
-        'Counts are observed minima: a copy that dropped out of search before its name was first searched is missed. The selected universe can change.</p>'
+        'Counts are observed candidates, not a floor: a copy that dropped out of search before its name was first searched is missed, and ' + false_copies(snapshot) + 'The selected universe can change.</p>'
         '<p>Snapshot: ' + esc(format_time(snapshot.get('as_of'), 'header')) + ' · status: ' + esc(snapshot.get('status', 'unknown')) +
         '. Page limits — search: ' + number(limits.get('search_page_limit')) + '; trades per mint: ' + number(limits.get('trade_page_limit')) +
         '; signatures per mint: ' + number(limits.get('signature_page_limit')) + '.</p>' + coverage_table(snapshot) +
         '<h2>What is measured and what is assumed</h2><p>“Launched” is the earliest pool creation found, which may follow mint creation. '
         'The strip covers the 90 days before the snapshot; undated and older copies still contribute to observed totals. The seven-day count uses that same proxy time.</p>'
         '<p>Buyer counts use trade wallet addresses in the first 48 hours after the launch proxy. The resolved creator and a distinct launch service are excluded. '
-        'Any sell, even a partial sell, removes a wallet from the no-sell set. “USD in, not sold” sums reported buy volumes for buyers with no sell in that window. '
+        'Any sell, even a partial sell, removes a wallet from the no-sell set. “Bought, no sale in trade rows” sums reported buy volumes for buyers with no sell in CoinGecko’s trade rows for that window; a sale the rows do not show is not seen. '
         'It is buy-side exposure, not economic loss or a current balance. Transfers, later sells, bots, linked wallets and other venues can change the interpretation.</p>'
         '<p>A sample checked on 4 December 2026: of 100 random buyers who put $100 or more into a lookalike after the launch second and sold nothing in 48 hours, 96 held none of it that day. '
         'For 27 of 30 of them the copy’s later trades show no sale by that wallet, and CoinGecko’s wallet transfers show the tokens leaving by transfer for 9 of 10 checked.</p>'
@@ -581,13 +592,13 @@ def share_card(anchor, snapshot):
     time_label = format_time(snapshot.get('as_of'), 'header')
     scope = '$' + anchor['symbol'] + ' lookalikes on Solana' + (' · CoinGecko lists no Solana token' if other_chain([anchor]) else '')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-<title id="title">{esc(demo + scope)}</title><desc id="desc">{esc(number(count))} lookalikes; {esc(usd(look.get('stuck_buyer_usd')))} put in by buyers who sold nothing; {number(measured)} lookalikes measured. Counts are floors.</desc>
+<title id="title">{esc(demo + scope)}</title><desc id="desc">{esc(number(count))} lookalikes; {esc(usd(look.get('stuck_buyer_usd')))} bought by buyers with no sale in trade rows; {number(measured)} lookalikes measured. Observed candidates.</desc>
 {svg_style()}<rect width="1200" height="630" fill="#000000"/>
 <text x="40" y="46" fill="#b2b2b2" font-size="24">{esc(demo)}Copycat Census · {esc(format_time(snapshot.get('date'), 'date'))}</text><text x="1160" y="46" text-anchor="end" fill="#b2b2b2" font-size="24">As of {esc(time_label)}</text><path d="M40 68H1160" stroke="white" stroke-opacity=".2"/>
 <text class="primary" x="40" y="207" fill="{'#f2ff66' if count else '#ffffff'}" font-size="120">{esc(number(count))}</text>
 <text x="40" y="264" fill="#b2b2b2" font-size="30">{esc(scope)}</text>
 <text x="40" y="351" fill="white" font-size="44">{esc(number(recent))}</text><text x="540" y="351" fill="white" font-size="44">{esc(usd(look.get('stuck_buyer_usd')))}</text>
-<text x="40" y="393" fill="#b2b2b2" font-size="30">launched in the last 7 days</text><text x="540" y="393" fill="#b2b2b2" font-size="30">USD in, not sold · lookalikes</text>
+<text x="40" y="393" fill="#b2b2b2" font-size="30">launched in the last 7 days</text><text x="540" y="393" fill="#b2b2b2" font-size="30">bought, no sale in trade rows</text>
 <text x="40" y="451" fill="#b2b2b2" font-size="24">{number(measured)} lookalikes measured · first 48 h after launch</text>
 {svg_attribution(502)}</svg>'''
 
@@ -596,7 +607,7 @@ def badge(anchor, snapshot):
     look = tier_summary(anchor)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="620" height="164" viewBox="0 0 620 164" role="img" aria-labelledby="title"><title id="title">{esc(anchor['symbol'])} copy census</title><style>text{{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:400;font-variant-numeric:tabular-nums}}</style><rect width="620" height="164" fill="#000000"/>
 <text x="20" y="28" fill="white" font-size="14">{esc(anchor['symbol'])} · {number(look.get('copies'))} lookalikes · {number(tier_summary(anchor, 'ticker_share').get('copies'))} ticker shares</text>
-<text x="20" y="52" fill="#b2b2b2" font-size="12">{'Synthetic demo · ' if snapshot.get('demo') else ''}As of {esc(format_time(snapshot.get('as_of'), 'header'))} · observed minima</text>{svg_attribution(84, True)}</svg>'''
+<text x="20" y="52" fill="#b2b2b2" font-size="12">{'Synthetic demo · ' if snapshot.get('demo') else ''}As of {esc(format_time(snapshot.get('as_of'), 'header'))} · observed candidates</text>{svg_attribution(84, True)}</svg>'''
 
 
 def derived_index(snapshot):

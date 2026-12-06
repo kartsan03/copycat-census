@@ -101,8 +101,8 @@ def h10(snapshot, value):
     # Labels add up to the headline total after rounding.
     other = round(total) - round(quiet)
     item = split_bar(other, round(quiet), f'{dollars(other)} {rest}', f'{dollars(quiet)} no trade in 24 h')
-    return card(snapshot, dollars(quiet), f'of {dollars(total)} put in and not sold, in lookalikes with no trade in 24 h',
-                item, 'USD put in and not sold, in lookalikes nobody traded in the last 24 hours')
+    return card(snapshot, dollars(quiet), f'of {dollars(total)} bought, no sale in trade rows · no trade in 24 h',
+                item, 'USD bought with no sale in trade rows, in lookalikes nobody traded in the last 24 hours')
 
 
 def h8(snapshot, value):
