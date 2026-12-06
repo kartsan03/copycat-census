@@ -98,6 +98,17 @@ class CommitTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             commit.sign(b'x', mismatched)
 
+    def test_node_comes_from_the_callers_path_with_nothing_else_from_the_environment(self):
+        from unittest.mock import patch
+        empty = self.root / 'empty'
+        empty.mkdir()
+        with patch.dict('os.environ', {'PATH': str(empty)}):
+            with self.assertRaisesRegex(RuntimeError, 'not found on PATH'):
+                commit.sign(b'', self.keypair)
+        with patch.dict('os.environ', {'COINGECKO_API_KEY': 'k'}):
+            command, env = commit.node()
+        self.assertEqual(list(env), ['PATH'])
+
     def test_keygen_writes_a_private_file_that_signs(self):
         path = self.root / 'new.json'
         public = commit.keygen(path)

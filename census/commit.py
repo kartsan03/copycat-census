@@ -12,6 +12,8 @@ Send today's memo (needs a funded keypair file; the secret is read only by a Nod
 import argparse
 import base64
 import json
+import os
+import shutil
 import subprocess
 import sys
 import time
@@ -80,9 +82,19 @@ def public_key(keypair):
     return b58encode(bytes(raw[32:]))
 
 
+def node():
+    """Node from the caller's PATH; it gets PATH only, never the rest of the environment (the daily run holds a key there)."""
+    path = os.environ.get('PATH', '')
+    found = shutil.which('node', path=path)
+    if not found:
+        raise RuntimeError('Node.js is needed to sign and was not found on PATH.')
+    return [found], {'PATH': path}
+
+
 def sign(payload, keypair):
-    done = subprocess.run(['node', '-e', SIGN_JS, str(keypair)], input=payload.hex(), capture_output=True, text=True,
-                          timeout=30, env={'PATH': '/usr/bin:/bin'})
+    command, env = node()
+    done = subprocess.run(command + ['-e', SIGN_JS, str(keypair)], input=payload.hex(), capture_output=True, text=True,
+                          timeout=30, env=env)
     if done.returncode:
         raise RuntimeError('Signing failed: ' + (done.stderr.strip().splitlines() or ['no message'])[-1][:80])
     signature = bytes.fromhex(done.stdout)
@@ -92,7 +104,8 @@ def sign(payload, keypair):
 
 
 def keygen(path):
-    subprocess.run(['node', '-e', KEYGEN_JS, str(path)], check=True, timeout=30, env={'PATH': '/usr/bin:/bin'})
+    command, env = node()
+    subprocess.run(command + ['-e', KEYGEN_JS, str(path)], check=True, timeout=30, env=env)
     return public_key(path)
 
 
