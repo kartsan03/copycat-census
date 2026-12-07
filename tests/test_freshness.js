@@ -59,6 +59,10 @@ test('a busy token-info read is retried after a pause before it counts as busy',
     : {ok: true, status: 200, json: async () => ({data: {attributes: {address: 'Mint1', symbol: 'QRL', name: 'QRL'}}})});
   const info = await F.readInfo('Mint1', busyTwice, 0);
   assert.equal(info.status, 'listed'); assert.equal(calls, 3);
+  let failures = 0;
+  const failOnce = async () => (++failures === 1 ? {ok: false, status: 502}
+    : {ok: true, status: 200, json: async () => ({data: {attributes: {address: 'Mint1', symbol: 'QRL', name: 'QRL'}}})});
+  assert.equal((await F.readInfo('Mint1', failOnce, 0)).status, 'listed'); assert.equal(failures, 2);
   calls = -10;
   assert.equal((await F.readInfo('Mint1', busyTwice, 0, 3)).status, 'busy');
 });

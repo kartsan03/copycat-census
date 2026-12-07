@@ -65,12 +65,12 @@ function candidates(pages, index) {
   return [...found.values()].sort((a, b) => b.created - a.created);
 }
 
-// The keyless API answers "busy" (429) after a few quick calls: wait and try again a couple of times.
+// The keyless API answers "busy" (429) after a few quick calls, and now and then a server error: wait and try again.
 async function readInfo(mint, fetcher, gap, tries = 3) {
   let info = {status: 'busy'}, waited = 0;
   for (let attempt = 0; attempt < tries; attempt++) {
     info = await M.readInfo(mint, fetcher);
-    if (info.status !== 'busy') break;
+    if (info.status !== 'busy' && info.status !== 'error') break;
     await sleep(gap * 5); waited += gap * 5;
   }
   return {...info, waited_ms: waited};

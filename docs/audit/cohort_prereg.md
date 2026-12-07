@@ -55,3 +55,6 @@ in `polls.jsonl` as they are. The window, names, rules file, feed sample rule an
 - A token whose info read still fails is classified from the pool list's own token fields (name, ticker, CoinGecko id), with
   the same rules file; its links are recorded as not measured. Each live sighting says which of the two it was classified from.
 - Read latency counts only answered reads (listed or not listed), not the pauses before a retry.
+
+At 04:30 UTC: a server error answer is now retried like a busy one (two of the 15 enrolled rows of the 7 Dec feed got a
+one-off error and stay recorded as errors; their reads answered normally minutes later). Rules file unchanged.
