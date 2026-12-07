@@ -21,6 +21,26 @@ counts them across all 3,915 lookalikes read, and follows the buyers' money: wha
 and, for the largest cases, who funded the buyers. Each copy on a name page links to a live check of its creator on
 Solana.
 
+## Check it in 30 seconds
+
+From a clone of this repository, with no key and no packages. Each command exits `0` when the check passes and
+`1` when it does not:
+
+```sh
+python3 -m census.recheck              # every headline number, recomputed from the committed tables
+python3 -c "import hashlib,json,sys; l=json.load(open('data/feed/v1/latest.json')); sys.exit(hashlib.sha256(open('data/feed/v1/full.json','rb').read()).hexdigest() != l['sha256'])"
+python3 -m census.commit verify        # the feed hashes written to Solana in Memo transactions (public RPC)
+```
+
+The same feed check against the published site:
+
+```sh
+curl -fsS https://YOUR-HOST/data/feed/v1/latest.json -o latest.json && curl -fsS https://YOUR-HOST/data/feed/v1/full.json -o full.json
+python3 -c "import hashlib,json,sys; sys.exit(hashlib.sha256(open('full.json','rb').read()).hexdigest() != json.load(open('latest.json'))['sha256'])"
+```
+
+Every hash, commit and memo signature behind the findings is in [docs/EVIDENCE_LEDGER.md](docs/EVIDENCE_LEDGER.md).
+
 ## What I found (snapshot of 6 December 2026)
 
 1. **Copies list the real coin's own links, and CoinGecko's GT Score rates them low.** Of 3,915 lookalikes whose

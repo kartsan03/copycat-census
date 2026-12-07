@@ -173,11 +173,20 @@ def preview_tags(title, path, image=None):
                    f'<meta name="twitter:image" content="{SITE_URL}/{esc(image)}">')
 
 
-def page(title, body, snapshot, prefix='', script=None, path='', image=None, header=None, lede='', current='', lookup=False):
+# The footer's signature: an ASCII eye in a lens on a coin, turned in 3D by visuals.js (shown only once it draws).
+SEAL = ('<div class="seal-row"><button class="seal" type="button" data-seal hidden aria-label="Census seal, an eye in a lens on a coin. Press to scatter it.">'
+        '<pre aria-hidden="true"></pre><span class="seal-cap">Eye · lens · coin<span>press to scatter</span></span></button></div>')
+
+
+def page(title, body, snapshot, prefix='', script=None, path='', image=None, header=None, lede='', current='', lookup=False,
+         visuals=False):
     notices = '<div class="wrap"><div class="notice">Synthetic demo · invented observations</div></div>' if snapshot.get('demo') else ''
     # Limits are said once, in the footer, never above the numbers; the full warning sentences are its tooltip.
     limits = f' title="{esc(" ".join(snapshot["warnings"]))}"' if snapshot.get('warnings') else ''
     scripts = f'<script src="{prefix}assets/site.js" defer></script>'
+    if visuals:
+        # Canvas visuals (check lens, cohort flow); other pages fetch it from site.js only for the footer seal.
+        scripts += f'<script src="{prefix}assets/visuals.js" defer></script>'
     if lookup or script:
         # The live mint lookup: GeckoTerminal token info classified in the browser, the feed row proved by its receipt.
         scripts += ''.join(f'<script src="{prefix}assets/{name}" defer></script>' for name in ('mintcheck.js', 'receipt.js', 'lookup.js'))
@@ -189,7 +198,7 @@ def page(title, body, snapshot, prefix='', script=None, path='', image=None, hea
 <html lang="en" data-prefix="{prefix}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{DESCRIPTION}">{preview_tags(title, path, image)}
 <title>{esc(title)} · Copycat Census</title><link rel="stylesheet" href="{prefix}assets/style.css">{scripts}</head>
-<body>{top}<main class="page">{notices}<div class="wrap">{body}</div></main><footer><div class="wrap">{attribution(prefix)}<span class="footer-note">{as_of}<a class="meta" href="{prefix}method.html"{limits}>Observed candidates · method &amp; limits</a></span><p class="art-credit">{editorial.ART_CREDIT}</p></div></footer></body></html>'''
+<body>{top}<main class="page">{notices}<div class="wrap">{body}</div></main><footer><div class="wrap">{SEAL}{attribution(prefix)}<span class="footer-note">{as_of}<a class="meta" href="{prefix}method.html"{limits}>Observed candidates · method &amp; limits</a></span><p class="art-credit">{editorial.ART_CREDIT}</p></div></footer></body></html>'''
 
 
 def metric(value, label, href, source=''):
@@ -607,20 +616,63 @@ def method_page(snapshot, downloads=(), registry=None, cohort=False):
         + open_data(downloads) + '</div>'))
 
 
+def check_examples(snapshot):
+    """Real mints for one-click examples on the check page: the hero's lookalike that lists the coin's own links, a
+    ticker share, a lookalike of another name and one coin's own listed Solana token."""
+    anchors = snapshot.get('anchors', [])
+    rows = [(anchor, row) for anchor in anchors for row in copies(anchor)]
+    order = lambda pair: (not pair[1]['mint'].endswith('pump'), -(pair[1].get('metrics', {}).get('stuck_buyer_usd') or 0), pair[1]['mint'])
+    first = example_pair(anchors)
+    taken = {first[0]['symbol']} if first else set()
+    tickers = sorted((pair for pair in rows if pair[1].get('tier') == 'ticker_share' and pair[0]['symbol'] not in taken), key=order)
+    taken |= {tickers[0][0]['symbol']} if tickers else set()
+    others = sorted((pair for pair in rows if pair[1].get('tier') == 'lookalike' and pair[0]['symbol'] not in taken), key=order)
+    taken |= {others[0][0]['symbol']} if others else set()
+    examples = [(pair[1]['mint'], f"${pair[0]['symbol']} {words}", tone) for pair, words, tone in (
+        (first, 'lookalike', 'moon'), (tickers[0] if tickers else None, 'ticker share', 'dusk'),
+        (others[0] if others else None, 'lookalike', 'moon')) if pair]
+    listed = sorted((anchor for anchor in anchors if anchor.get('official_mints') and anchor['symbol'] not in taken),
+                    key=lambda anchor: (-len(copies(anchor)), anchor['symbol']))
+    if listed:
+        examples.append((listed[0]['official_mints'][0], f"${listed[0]['symbol']} listed token", 'green'))
+    return examples
+
+
 def check_page(snapshot, count=None):
+    """Two zones: the mint check and its one answer on the left, the signal lens on the right; the wallet window below."""
     if count is None:
         count = len({row['mint'] for _, row in all_copies(snapshot)})
-    return f'''<section class="kpi"><div><div class="pri">{number(count)}</div><div class="scope">copy mints in the daily feed · all tiers</div></div></section>
-<section class="check-section"><h2>Is this token a copy?</h2><p>GeckoTerminal is read live, with no key, and the token is classified in this browser with the census rules. If the mint is in the daily feed, its row is hashed against the day’s receipt.</p><form id="mint-form"><div class="form-line"><label class="grow" for="mint">Token mint<input id="mint" class="code" required autocomplete="off" spellcheck="false"></label><button type="submit">Check</button></div></form><div id="live-result" class="result" aria-live="polite"></div><div id="mint-result" class="result" aria-live="polite"></div><div id="verify-result" class="result" aria-live="polite"></div></section>
-<section class="check-section" data-as-of="{esc(format_time(snapshot.get('as_of'), 'header'))}" id="wallet-section"><h2>Copies in my wallet</h2><form id="wallet-form"><div class="form-line"><label class="grow" for="wallet">Wallet address<input id="wallet" class="code" required autocomplete="off" spellcheck="false"></label><button id="scan" type="submit">Check balances</button></div></form><div class="form-line"><button type="button" data-connect="phantom">Connect Phantom</button><button type="button" data-connect="solflare">Connect Solflare</button></div><div class="muted">Current non-zero balances only; sold or closed positions are not seen; public key only.</div><div id="wallet-result" class="result" aria-live="polite"></div></section><details class="advanced"><summary>Advanced · Solana RPC</summary><label for="rpc">Solana RPC URL</label><input id="rpc" type="url" value="https://solana-rpc.publicnode.com" spellcheck="false" autocomplete="off"><div class="muted">The default reads balances through this site and the creator through a public node; any RPC URL works.</div></details><noscript>Browser checks require JavaScript.</noscript>'''
+    pills = ''.join(f'<button type="button" class="pill" data-example="{esc(mint)}" data-tone="{tone}" aria-pressed="false"><i></i>'
+                    f'{esc(label)} <span class="code">{esc(short(mint))}</span></button>' for mint, label, tone in check_examples(snapshot))
+    examples = f'<div class="examples" id="examples"><span class="label">Try a real mint</span>{pills}</div>' if pills else ''
+    key = ''.join(f'<li style="--k:var(--{color})">{text}</li>' for color, text in (
+        ('moon', 'Lookalike'), ('dusk', 'Ticker share'), ('green', 'Listed or no match'), ('blue', 'Reading')))
+    return f'''<section class="console" aria-labelledby="check-title"><div class="console-zone">
+<p class="eyebrow"><span class="pulse"></span>Live check · GeckoTerminal, no key</p><h2 id="check-title">Is this token a copy?</h2>
+<p class="console-lede">The token is read live and classified in this browser with the census rules. If the mint is in the daily feed, its row is hashed against the day’s receipt.</p>
+<form id="mint-form" class="console-form"><label class="sr" for="mint">Token mint</label><input id="mint" class="code" required autocomplete="off" spellcheck="false" placeholder="Paste a Solana token mint"><button class="btn plain" type="submit">Check</button></form>{examples}
+<div class="verdict" id="verdict" data-state="idle" data-tone="ink"><p class="verdict-top"><i></i><span id="verdict-state">Waiting for a mint</span></p>
+<p class="verdict-empty">One plain answer appears here. The receipt, hashes and the snapshot row stay folded under it.</p>
+<div id="live-result" class="result" aria-live="polite"></div><div id="mint-result" class="result" aria-live="polite"></div><div id="verify-result" class="result" aria-live="polite"></div></div></div>
+<aside class="window console-window lens-window" aria-label="Signal lens"><div class="window-bar">Signal lens</div>
+<canvas class="lens" id="lens" role="img" aria-label="Signal lens, idle: waiting for a mint"></canvas>
+<div class="lens-readout"><span class="lens-chip" id="lens-state" data-tone="ink">Idle</span><span class="meta" id="lens-note">Sweeping, waiting for a mint</span></div>
+<ul class="lens-key">{key}</ul><div class="lens-foot"><div class="pri">{number(count)}</div><div class="scope">copy mints in the daily feed · all tiers</div></div></aside></section>
+<section class="window console-window wallet-window" data-as-of="{esc(format_time(snapshot.get('as_of'), 'header'))}" id="wallet-section"><div class="window-bar">Wallet · copies held</div>
+<div class="window-body wallet-body"><div><h2>Copies in my wallet</h2><p class="muted">Current non-zero balances only; sold or closed positions are not seen; public key only.</p></div>
+<div><form id="wallet-form" class="console-form"><label class="sr" for="wallet">Wallet address</label><input id="wallet" class="code" required autocomplete="off" spellcheck="false" placeholder="Paste a wallet address"><button class="btn plain" id="scan" type="submit">Check balances</button></form>
+<div class="connects"><button type="button" data-connect="phantom">Connect Phantom</button><button type="button" data-connect="solflare">Connect Solflare</button></div></div>
+<div id="wallet-result" class="result" aria-live="polite"></div></div></section>
+<details class="advanced console-advanced"><summary>Advanced · Solana RPC</summary><label for="rpc">Solana RPC URL</label><input id="rpc" type="url" value="https://solana-rpc.publicnode.com" spellcheck="false" autocomplete="off"><div class="muted">The default reads balances through this site and the creator through a public node; any RPC URL works.</div></details><noscript>Browser checks require JavaScript.</noscript>'''
 
 
 TIER_WORDS = {'lookalike': 'lookalike', 'ticker_share': 'ticker share'}
 
 
 def cohort_page(report, prefix=''):
-    """The 7-9 Dec cohort (docs/audit/cohort_prereg.md): one count and four measures up top, the outcome split once it
-    is due, what is missing, then every sighting and the hashes folded away."""
+    """The 7-9 Dec cohort (docs/audit/cohort_prereg.md): three numbers up top, the flow of every sighting (visuals.js
+    draws it from #cohort-data), the outcome split once it is due, then what is missing, the feed rows, every sighting
+    and the hashes folded away."""
     live, feed, outcomes = report['live'], report['feed'], report['outcomes']
     as_of = parse_time(report['as_of'])
     start, end = parse_time(report['window']['from']), parse_time(report['window']['to'])
@@ -633,11 +685,26 @@ def cohort_page(report, prefix=''):
     unmeasured = sum(row.get('lists_coin_links') is None for row in sightings)
     total = outcomes['graded'] + outcomes['pending']
     due = format_time((start + timedelta(hours=report.get('due_hours', 48))).isoformat(), 'header')
-    head = ('<section class="kpi" aria-label="Cohort"><div><div class="pri">' + quiet(esc(number(live['copies_recorded'])))
-            + '</div><div class="scope">lookalikes and ticker shares seen live, minutes after launch</div></div><div class="secondaries">'
-            + metric(f"{feed['live_agrees']} of {feed['enrolled']}", 'feed rows the keyless live read agrees with', '#feed')
-            + metric(percent(share), 'of launch minutes so far the live sampler saw', '#missing')
-            + metric(f"{number(outcomes['graded'])} of {number(total)}", '48-hour outcomes read', '#outcomes') + '</div></section>')
+    cell = lambda kicker, value, label, href: (f'<div class="kpi-cell"><p class="eyebrow">{kicker}</p><div class="pri">{value}</div>'
+                                               f'<p>{esc(label)}</p><a class="meta" href="{href}">How this is counted</a></div>')
+    head = ('<section class="kpis" aria-label="Cohort in three numbers">'
+            + cell('Seen live', quiet(esc(number(live['copies_recorded']))), 'lookalikes and ticker shares seen live, minutes after launch', '#flow')
+            + cell('Feed agreement', esc(f"{feed['live_agrees']} of {feed['enrolled']}"), 'daily-feed rows the keyless live read agrees with', '#feed')
+            + cell('Watched', quiet(esc(percent(share))), 'of launch minutes so far the live sampler saw', '#missing') + '</section>')
+    data = cohort_data(report)
+    fed, agreed, read = (sum(row[k] for row in data['s']) for k in (1, 3, 4))
+    filters = ''.join(f'<button type="button" data-filter="{key}" aria-pressed="{str(key == "all").lower()}">{label}</button>'
+                      for key, label in (('all', 'All'), ('live', 'Live'), ('feed', 'Feed'), ('links', 'Coin links')))
+    flow = ('<section class="window console-window flow-window" id="flow" aria-label="Cohort flow"><div class="window-bar">Cohort flow · launches 7–9 Dec</div>'
+            f'<div class="flow-tools"><div class="flow-filters" role="group" aria-label="Show sightings">{filters}</div>'
+            '<span class="meta">Point at a band or an hour for its count</span></div>'
+            '<canvas class="flow-canvas" id="flow-canvas" role="img" aria-label="Sightings flowing from live and feed reads to agreement '
+            'and the 48-hour outcome read, over an hourly timeline of the window"></canvas>'
+            f'<p class="flow-readout" id="flow-readout" aria-live="polite">{number(len(data["s"]) - fed)} live sightings and '
+            f'{number(fed)} feed rows · {number(agreed)} where the live read and the feed agree · '
+            f'{number(read)} of {number(len(data["s"]))} 48-hour outcomes read</p></section>'
+            # Counts only, no mints: the page's tables below carry the rows.
+            '<script type="application/json" id="cohort-data">' + json.dumps(data, separators=(',', ':')).replace('<', '\\u003c') + '</script>')
     groups = outcomes.get('lists_coin_links') or {}
     if outcomes['graded']:
         result = table(['Lists the coin’s own links', 'Tokens', 'Traded in the last 24 h', 'Median top pool reserve', 'Median trades in 24 h'],
@@ -667,12 +734,31 @@ def cohort_page(report, prefix=''):
                                          ['Rules (mintcheck.js)', '<br>'.join(f'<span class="code">{esc(h)}</span>' for h in report.get('rules_sha256', []))],
                                          ['Names list', '<br>'.join(f'<span class="code">{esc(h)}</span>' for h in report.get('names_sha256', []))]],
                    'Fixed before the window opened')
-    return (head + f'<div class="method cohort"><h2 id="outcomes">48 hours later</h2>{result}'
-            + f'<h2 id="missing">What is missing</h2>{missing}<h2 id="feed">Feed rows</h2>{enrolls}'
+    return (head + flow + f'<div class="method cohort"><h2 id="outcomes">48 hours later</h2>{result}<div class="drawers">'
+            + f'<details class="advanced" id="missing"><summary>What is missing</summary>{missing}</details>'
+            + f'<details class="advanced" id="feed"><summary>Feed rows</summary>{enrolls}</details>'
             + f'<details class="advanced"><summary>Every sighting ({number(len(sightings))})</summary>{every}</details>'
             + f'<details class="advanced"><summary>Rules and hashes</summary>{hashes}<p class="muted">Window: launches from '
             + f'{esc(format_time(report["window"]["from"], "header"))} to {esc(format_time(report["window"]["to"], "header"))}; '
-            + 'method in docs/audit/cohort_prereg.md.</p></details></div>')
+            + 'method in docs/audit/cohort_prereg.md.</p></details></div></div>')
+
+
+def cohort_data(report):
+    """The flow chart's input, one row per sighting and no mints: [minutes from window start to the sighting,
+    0 live / 1 feed, lists the coin's links 1 / 0 / -1 not measured, live read and feed agree 1 / 0, outcome read 1 / 0]."""
+    start = parse_time(report['window']['from'])
+    sightings = report.get('sightings') or []
+    feed_tier = {row['mint']: row['tier'] for row in sightings if row['source'] == 'feed'}
+    graded = {row.get('mint') for row in report.get('graded') or [] if isinstance(row, dict)}
+    rows = []
+    for row in sorted(sightings, key=lambda row: row['sighted_at']):
+        links = row.get('lists_coin_links')
+        agree = ((row.get('live') or {}).get('agrees') is True if row['source'] == 'feed'
+                 else feed_tier.get(row['mint']) == row['tier'])
+        rows.append([max(0, round((parse_time(row['sighted_at']) - start).total_seconds() / 60)), int(row['source'] == 'feed'),
+                     -1 if links is None else int(bool(links)), int(agree), int(row['mint'] in graded)])
+    return {'from': report['window']['from'], 'to': report['window']['to'], 'as_of': report['as_of'],
+            'due_hours': report.get('due_hours', 48), 's': rows}
 
 
 def registry_note(registry):
@@ -852,12 +938,13 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
             ('Check a token or wallet', 'check.html', check_page(snapshot, len(feed_rows)),
              'Paste a mint for a live read and the feed receipt, or a wallet for the copies it holds.')]:
         (out / filename).write_text(page(title, content, snapshot, script='check.js' if filename == 'check.html' else None,
-                                         path=filename, lede=esc(lede), current=title.split()[-1].capitalize() if filename != 'check.html' else 'Check'), encoding='utf-8')
+                                         path=filename, lede=esc(lede), current=title.split()[-1].capitalize() if filename != 'check.html' else 'Check',
+                                         visuals=filename == 'check.html'), encoding='utf-8')
     if report:
         lede = (f"Lookalikes launched 7–9 Dec 2026, seen live minutes after launch and read again 48 hours later. "
                 f"Updated {format_time(report['as_of'], 'header')}.")
         (out / 'cohort.html').write_text(page('Cohort, 7–9 December', cohort_page(report), snapshot, path='cohort.html',
-                                              lede=esc(lede), current='Method'), encoding='utf-8')
+                                              lede=esc(lede), current='Method', visuals=True), encoding='utf-8')
     else:
         (out / 'cohort.html').unlink(missing_ok=True)
     for anchor in snapshot.get('anchors', []):

@@ -13,6 +13,11 @@
     return indexRequest;
   }
   window.CensusData = {loadCopies};
+  // The footer seal is drawn by visuals.js; a page that does not load it for a chart fetches it here, once.
+  if (document.querySelectorAll('[data-seal]').length && !document.querySelectorAll('script[src$="visuals.js"]').length && document.head) {
+    const visuals = document.createElement('script');
+    visuals.src = `${root.dataset.prefix || ''}assets/visuals.js`; visuals.defer = true; document.head.append(visuals);
+  }
   // Motion: a block marked data-play animates once it scrolls into view; the hero frame shrinks as the page scrolls.
   const still = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const blocks = [...document.querySelectorAll('[data-play]')];

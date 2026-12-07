@@ -35,6 +35,17 @@
     else { const span = document.createElement('span'); span.textContent = '–'; span.className = 'muted'; tx.append(span); }
   }
   const rpc = () => S.rpcClient(el('rpc').value.trim());
+  // The signal lens (visuals.js) follows the check: idle, scanning, then lookalike, ticker_share or clean.
+  function lens(state, note) { window.CensusLensState = {state, note}; if (window.CensusLens) window.CensusLens.set(state, note); }
+  function lensFor(answer) {
+    const tone = window.CensusLookup.verdict(answer).tone, match = answer.live.result && answer.live.result.matches[0];
+    const anchor = (match || answer.feed.row || {}).anchor, name = anchor ? `$${anchor}` : '';
+    if (tone === 'copy') return (match && match.tier || answer.feed.row && answer.feed.row.tier) === 'ticker_share'
+      ? ['ticker_share', `Same ticker as ${name}, another name`] : ['lookalike', `Matches ${name} at an address CoinGecko does not list`];
+    if (tone === 'near') return ['ticker_share', `Close to ${name}, not the same ticker`];
+    if (tone === 'official') return ['clean', 'Listed by CoinGecko as the coin’s own token'];
+    return answer.live.result ? ['clean', 'No tracked name matches'] : ['idle', 'No live answer; try again in a minute'];
+  }
   // Share card for one wallet: drawn in this browser from the public copy index; nothing is uploaded.
   const xml = text => String(text).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const shortKey = key => key.length > 9 ? `${key.slice(0, 4)}…${key.slice(-4)}` : key;
@@ -79,7 +90,7 @@
   async function sharePng(wallet, held, button) {
     button.disabled = true;
     try {
-      const [font, cg, gt] = await Promise.all([dataUrl('assets/fonts/SpaceGrotesk%5Bwght%5D.ttf', 'font/ttf'),
+      const [font, cg, gt] = await Promise.all([dataUrl('assets/fonts/Geist%5Bwght%5D.ttf', 'font/ttf'),
         dataUrl('assets/logos/CG-Lockup.svg', 'image/svg+xml'), dataUrl('assets/logos/GT-Lockup-1.svg', 'image/svg+xml')]);
       const svg = shareSvg({wallet, held, asOf: el('wallet-section')?.dataset.asOf, font, logos: {cg, gt}});
       const image = new Image();
@@ -134,33 +145,50 @@
     if (!L || !output) return null;
     output.replaceChildren(L.node('div', '', 'shimmer'));
     const answer = await L.lookup(mint, {shown, rpc: rpc()});
-    output.replaceChildren(L.summary(answer, {full: true}), L.receipt(answer));
+    // One plain answer first; the receipt, hashes and tamper test fold under it.
+    const proof = L.node('details', '', 'advanced');
+    proof.append(L.node('summary', 'Proof · feed receipt, hashes and tamper test'), L.receipt(answer));
+    output.replaceChildren(L.summary(answer, {full: true}), proof);
     return answer;
   }
   async function lookup(autoVerify) {
     const mint = el('mint').value.trim();
     const output = document.createElement('div'); el('mint-result').replaceChildren(output); el('verify-result').replaceChildren();
     if (el('live-result')) el('live-result').replaceChildren();
+    lens('scanning', 'Reading GeckoTerminal and the feed receipt');
     let rows;
     try { rows = await window.CensusData.loadCopies(); }
-    catch (error) { paragraph(output, error.message); return; }
+    catch (error) { paragraph(output, error.message); lens('idle', 'Index unavailable'); return; }
     const matches = rows.filter(row => row.mint === mint);
     if (!matches.length) {
       try { S.publicKey(mint); }
-      catch (error) { paragraph(output, error.message); return; }
+      catch (error) { paragraph(output, error.message); lens('idle', 'Not a Solana address'); return; }
       paragraph(output, 'Not in this snapshot’s index; the live read above classifies it with the same rules. Absence from the index does not establish affiliation or safety.');
-      await live(mint, null); return;
+      const answer = await live(mint, null);
+      lens(...(answer ? lensFor(answer) : ['idle', 'Not in this snapshot’s index'])); return;
     }
     const reading = live(mint, matches[0]);
     const raw = document.createElement('details'), title = document.createElement('summary');
+    raw.className = 'advanced';
     title.textContent = 'Snapshot row'; raw.append(title); output.append(raw);
     for (const row of matches) copyDetails(raw, row);
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Verify creator';
     button.addEventListener('click', () => verify(matches[0], button)); output.append(button);
     if (autoVerify) { await verify(matches[0], button); el('verify-result').scrollIntoView?.({block: 'center'}); }
-    await reading;
+    const answer = await reading;
+    lens(...(answer ? lensFor(answer) : matches[0].tier === 'ticker_share' ? ['ticker_share', `Ticker share of $${matches[0].anchor} in the feed`]
+      : ['lookalike', `Lookalike of $${matches[0].anchor} in the feed`]));
   }
   el('mint-form').addEventListener('submit', event => { event.preventDefault(); return lookup(false); });
+  // One-click examples under the form: real mints from this snapshot.
+  const examples = el('examples');
+  if (examples) examples.addEventListener('click', event => {
+    const pill = event.target.closest && event.target.closest('[data-example]');
+    if (!pill) return;
+    for (const other of examples.querySelectorAll('[data-example]')) other.setAttribute('aria-pressed', String(other === pill));
+    el('mint').value = pill.dataset.example;
+    return lookup(false);
+  });
   // check.html?mint=<address>, linked from each copy on a name page: look it up and read Solana at once.
   const query = window.location?.search, asked = query ? new URLSearchParams(query).get('mint') : null;
   if (asked) { el('mint').value = asked; window.CensusCheckReady = lookup(true); }

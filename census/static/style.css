@@ -162,7 +162,6 @@ button:hover{border-color:var(--ink-3)}button:disabled{color:var(--ink-3);cursor
 .sort{background:transparent;padding:0;border:0;height:auto;text-align:left;color:inherit;font-size:13px}
 .form-line{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:12px 0}label.grow{flex:1;min-width:220px}
 .result{margin:16px 0;overflow-wrap:anywhere}.result .code{white-space:normal;overflow-wrap:anywhere}.result p{margin:8px 0}.result:empty{display:none}
-.check-section{padding:32px 0;border-bottom:1px solid var(--line)}.check-section h2{font-size:28px}.check-section>p{color:var(--ink-2);max-width:720px}
 details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;color:var(--ink-2)}.receipt details{border-bottom:0;padding-bottom:0}
 dl{display:grid;grid-template-columns:200px 1fr;gap:10px 16px;margin:16px 0}dt{color:var(--ink-3);font-size:14px}dd{overflow-wrap:anywhere;font-size:14px}
 .kpi{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin:40px 0}
@@ -201,5 +200,77 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;paddin
 .facts{grid-template-columns:1fr 1fr}.case{padding:48px 0}.case-figure{padding:16px}.two{grid-template-columns:1fr}
 dl,.receipt dl{grid-template-columns:1fr;gap:4px}.form-line{align-items:stretch}.form-line label{width:100%}th,td{padding:10px 12px}
 footer .wrap{display:block}.attribution{margin-bottom:14px}.footer-note{margin:16px 0 0}.pri{font-size:48px}
+}
+/* Check console: the mint check and its one answer on the left, the signal lens on the right, the wallet window below. */
+.eyebrow{display:flex;align-items:center;gap:8px;font:400 11.5px/1.2 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 16px}
+.console{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:56px;align-items:start;margin:8px 0 0}
+.console-zone{min-width:0}.console h2{font-size:44px;line-height:1.08;letter-spacing:-.03em;margin:0 0 14px}
+.console-lede{color:var(--ink-2);max-width:560px;font-size:16px}
+.console-form{display:flex;gap:8px;margin:28px 0 0;max-width:660px}
+.console-form input{flex:1;height:48px;padding:0 16px;background:var(--bg-2);border-color:var(--line-2);font-size:14px;transition:border-color .2s,box-shadow .2s}
+.console-form input::placeholder{color:var(--ink-3);font-family:'Geist',sans-serif;font-size:15px}
+.console-form input:focus{outline:none;border-color:var(--moon);box-shadow:0 0 0 3px var(--moon-soft)}
+.console-form .btn{height:48px;padding:0 22px}
+.examples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;max-width:660px}.examples .label{margin-right:4px}
+.pill{--tone:var(--ink-3);display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font-size:13px;white-space:nowrap;transition:border-color .2s,color .2s,background-color .2s}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--tone);flex:none}.pill .code{font-size:11.5px;color:var(--ink-3)}
+.pill:hover{color:var(--ink);border-color:var(--tone)}.pill[aria-pressed=true]{color:var(--ink);border-color:var(--tone);background:color-mix(in srgb,var(--tone) 13%,transparent)}
+.pill[data-tone=moon]{--tone:var(--moon)}.pill[data-tone=dusk]{--tone:var(--dusk)}.pill[data-tone=green]{--tone:var(--green)}
+.verdict{--tone:var(--ink-3);position:relative;margin:28px 0 0;padding:20px 22px 20px 25px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);overflow:hidden;transition:border-color .4s}
+.verdict::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tone);transition:background-color .4s}
+.verdict[data-tone=blue]{--tone:var(--blue)}.verdict[data-tone=moon]{--tone:var(--moon)}.verdict[data-tone=dusk]{--tone:var(--dusk)}.verdict[data-tone=green]{--tone:var(--green)}
+.verdict:not([data-tone=ink]){border-color:color-mix(in srgb,var(--tone) 35%,var(--line))}
+.verdict-top{display:flex;align-items:center;gap:8px;font:400 11.5px/1.2 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--tone)}
+.verdict-top i{width:7px;height:7px;border-radius:50%;background:var(--tone)}.verdict[data-tone=blue] .verdict-top i{animation:mark-pulse 1s ease-in-out infinite}
+.verdict-empty{color:var(--ink-3);font-size:14px;margin-top:10px}.verdict:has(.result:not(:empty)) .verdict-empty{display:none}
+.verdict .result{margin:12px 0 0}.verdict .result .verdict-line{font-size:21px;line-height:1.35;letter-spacing:-.015em;color:var(--ink)}
+.verdict .demo-result{gap:10px}.verdict .result>p,.verdict .result>div>p{color:var(--ink-2);font-size:14px}
+.verdict details.advanced{margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--line);border-bottom:0}.verdict details.advanced summary{font-size:14px}
+.verdict details.advanced p{font-size:13.5px;color:var(--ink-2);margin:6px 0}.verdict .result button{height:34px;font-size:14px;margin-top:12px}
+.console-window.window{height:auto;border:1px solid var(--line);border-radius:var(--r-card);box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
+.lens{display:block;width:100%;aspect-ratio:1/1;height:auto;background:radial-gradient(circle at 50% 50%,var(--bg-2),var(--bg) 75%)}
+.lens-readout{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.lens-chip{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 'Geist',sans-serif;color:var(--ink);white-space:nowrap}
+.lens-chip::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ink-3)}
+.lens-chip[data-tone=blue]::before{background:var(--blue);animation:mark-pulse 1s ease-in-out infinite}.lens-chip[data-tone=moon]::before{background:var(--moon)}.lens-chip[data-tone=dusk]::before{background:var(--dusk)}.lens-chip[data-tone=green]::before{background:var(--green)}
+.lens-readout .meta{text-align:right;min-width:0;overflow-wrap:anywhere}
+.lens-key{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 16px 14px;font-size:12px;color:var(--ink-3)}
+.lens-key li::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--k)}
+.lens-foot{display:flex;align-items:baseline;gap:14px;padding:16px;border-top:1px solid var(--line);background:var(--bg-2)}.lens-foot .pri{font-size:36px}.lens-foot .scope{margin:0;font-size:13px;color:var(--ink-3)}
+.wallet-window{margin-top:72px}
+.wallet-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px 48px;padding:32px;align-items:start}
+.wallet-body h2{font-size:28px;margin:0 0 10px}.wallet-body .console-form{margin:0}
+.connects{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.connects button{height:36px;font-size:14px;background:transparent}
+.wallet-body #wallet-result{grid-column:1/-1;margin:0}.wallet-body #wallet-result p{color:var(--ink-2);margin:6px 0}
+.console-advanced{margin:24px 0 0}
+/* Cohort: three numbers, the flow of every sighting, then the audit tables in drawers. */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 56px;border-top:1px solid var(--line)}
+.kpi-cell{padding:28px 32px 0 0;min-width:0}.kpi-cell+.kpi-cell{padding-left:32px;border-left:1px solid var(--line)}
+.kpi-cell .pri{font-size:60px}.kpi-cell p:not(.eyebrow){color:var(--ink-2);margin:14px 0 10px;max-width:290px}
+.flow-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.flow-filters{display:flex;gap:6px;flex-wrap:wrap}
+.flow-filters button{height:30px;padding:0 13px;border-radius:999px;background:transparent;color:var(--ink-2);font-size:13px}
+.flow-filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#171717}
+.flow-canvas{display:block;width:100%;height:460px;cursor:crosshair}
+.flow-readout{padding:12px 16px;border-top:1px solid var(--line);font:400 12.5px/1.5 'Geist Mono',monospace;color:var(--ink-2);min-height:44px}
+.cohort .drawers{margin-top:48px;border-top:1px solid var(--line)}
+.cohort .drawers details.advanced{margin:0;padding:0;border-top:0;border-bottom:1px solid var(--line)}
+.drawers summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:18px;color:var(--ink);list-style:none}
+.drawers summary::-webkit-details-marker{display:none}
+.drawers summary::after{content:'+';font:300 24px/1 'Geist',sans-serif;color:var(--ink-3);transition:transform .3s var(--ease-out-expo)}
+.drawers details[open]>summary::after{transform:rotate(45deg)}.drawers details>:not(summary){margin-bottom:28px}
+/* Footer seal: an ASCII eye in a lens on a coin (visuals.js turns it; press to scatter). */
+.seal-row{flex-basis:100%;display:flex;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.seal{display:flex;align-items:center;gap:20px;height:auto;padding:0;border:0;background:none;color:var(--ink-3);text-align:left;border-radius:var(--r-control)}
+.seal pre{font:500 8px/8px 'Geist Mono',monospace;color:var(--ink-3);user-select:none;transition:color .4s}
+.seal:hover pre,.seal:focus-visible pre{color:var(--moon)}
+.seal-cap{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2)}.seal-cap span{font:400 11px/1 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+@media(max-width:1100px){.console{grid-template-columns:minmax(0,1fr);gap:40px}.lens-window{max-width:520px}.wallet-body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+.console{margin-top:0}.console h2{font-size:32px}.console-form{flex-wrap:wrap}.console-form input{flex-basis:100%}.console-form .btn{flex:1;justify-content:center}
+.pill{height:30px;font-size:12.5px}.verdict{padding:16px 16px 16px 19px}.verdict .result .verdict-line{font-size:18px}
+.wallet-window{margin-top:48px}.wallet-body{padding:20px 16px}
+.kpis{grid-template-columns:minmax(0,1fr);margin:0 0 40px}.kpi-cell,.kpi-cell+.kpi-cell{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}.kpi-cell .pri{font-size:48px}
+.flow-canvas{height:520px}.seal{gap:14px}.seal pre{font-size:6.5px;line-height:6.5px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1}.hero-frame{transform:none!important}}
