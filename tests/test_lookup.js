@@ -64,12 +64,14 @@ test('summary marks a fresh mint as classified live and shows the receipt and an
   const fresh = L.summary({mint: MINT, ms: 412, live: {status: 'listed', result: copy()},
     feed: {state: 'absent', snapshot_date: '2026-12-06', anchor: {state: 'pending'}, row: null}});
   assert.match(fresh.textContent, /GT Score 43 \(75 or more passes\)/);
-  assert.match(fresh.textContent, /fresh: not in the feed of 2026-12-06, classified live · read live in 412 ms/);
+  assert.match(fresh.textContent, /not in the daily list yet, classified live/);
+  // Owner rule #8: no read timing or dates on the first answer; they sit in the receipt's details.
+  assert.ok(!/read live in|2026-12-06/.test(fresh.textContent));
   assert.match(fresh.textContent, /Not in the feed/); assert.match(fresh.textContent, /Anchor pending/);
   const links = all(fresh).filter(node => node.tagName === 'a').map(node => node.href);
   assert.deepEqual(links, [`../check.html?mint=${MINT}`, '../names/qrl.html', `https://solscan.io/token/${MINT}`]);
   const known = L.summary({mint: MINT, ms: 30, live: {status: 'listed', result: copy()}, feed: FEED}, {full: true});
-  assert.match(known.textContent, /first seen 2026-12-04 in the feed of 2026-12-06/);
+  assert.ok(!known.textContent.includes('first seen'));
   assert.match(known.textContent, /Receipt valid/);
   assert.ok(!known.textContent.includes('Open the full check'));
 });
@@ -78,8 +80,13 @@ test('receipt: pending anchor is said in words, and changing one field in the br
   const verify = async (mint, options) => (options.alter
     ? {state: 'altered', reasons: [`shard line ${options.alter(FEED.row).tier}`]} : FEED);
   const {L, calls} = load({verify});
-  const box = L.receipt({mint: MINT, feed: FEED});
-  assert.match(box.textContent, /Day root/); assert.match(box.textContent, /92\.jsonl · sha256 s{64}/);
+  const box = L.receipt({mint: MINT, ms: 30, feed: FEED});
+  assert.match(box.textContent, /Feed receipt & tamper test/);
+  // The hashes and read details fold into one <details>; the tamper button stays outside it, one click away.
+  const fold = all(box).find(node => node.tagName === 'details');
+  assert.match(fold.textContent, /Day root/); assert.match(fold.textContent, /92\.jsonl · sha256 s{64}/);
+  assert.match(fold.textContent, /First seen2026-12-04/); assert.match(fold.textContent, /Live read30 ms, GeckoTerminal, no key/);
+  assert.ok(!all(fold).some(node => node.tagName === 'button'));
   assert.match(box.textContent, /Anchor pending · the day root is not written to Solana yet/);
   const button = all(box).find(node => node.tagName === 'button');
   await button.events.click();

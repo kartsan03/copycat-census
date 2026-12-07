@@ -37,7 +37,7 @@
       chip(real.anchor ? real.anchor.state : 'pending', {pending: 'Anchor pending', recorded: 'Memo recorded', anchored: 'Anchored on Solana', mismatch: 'Memo mismatch'}[real.anchor ? real.anchor.state : 'pending']));
     after.append(chip(altered.state, altered.state === 'altered' ? 'Row altered' : altered.state));
     const line = element('p', `${real.row.tier === 'ticker_share' ? 'Ticker share' : 'Lookalike'} of $${real.row.anchor}`); line.className = 'verdict-line reveal';
-    const how = element('p', `Feed of ${real.snapshot_date} · shard ${real.shard} of 256 · day root ${real.root.slice(0, 10)}… · rules ${String(real.rules_sha256).slice(0, 10)}…`); how.className = 'meta reveal';
+    const how = element('p', 'Its row in the daily feed hashes to the day\'s receipt.'); how.className = 'meta reveal';
     const ask = element('p', `Set its tier to ${changed.replace('_', ' ')} in this browser and hash again:`); ask.className = 'meta reveal';
     result.replaceChildren(line, how, states, ask, after);
   }

@@ -163,7 +163,7 @@ button:hover{border-color:var(--ink-3)}button:disabled{color:var(--ink-3);cursor
 .form-line{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:12px 0}label.grow{flex:1;min-width:220px}
 .result{margin:16px 0;overflow-wrap:anywhere}.result .code{white-space:normal;overflow-wrap:anywhere}.result p{margin:8px 0}.result:empty{display:none}
 .check-section{padding:32px 0;border-bottom:1px solid var(--line)}.check-section h2{font-size:28px}.check-section>p{color:var(--ink-2);max-width:720px}
-details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;color:var(--ink-2)}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;color:var(--ink-2)}.receipt details{border-bottom:0;padding-bottom:0}
 dl{display:grid;grid-template-columns:200px 1fr;gap:10px 16px;margin:16px 0}dt{color:var(--ink-3);font-size:14px}dd{overflow-wrap:anywhere;font-size:14px}
 .kpi{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin:40px 0}
 .pri{font:500 64px/1 'Geist',sans-serif;letter-spacing:-.03em;white-space:nowrap}.sec{font:500 22px/1.2 'Geist',sans-serif;letter-spacing:-.02em;white-space:nowrap}

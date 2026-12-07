@@ -73,12 +73,10 @@
     const facts = node('p', '', 'meta');
     const parts = [];
     if (result) {
-      parts.push(`${result.name || result.symbol} · ${result.symbol}`);
+      parts.push(result.name || result.symbol);
       if (result.gt_score !== null) parts.push(`GT Score ${Math.round(result.gt_score)}${result.good_gt_score ? '' : ` (${M.GOOD_GT_SCORE} or more passes)`}`);
     }
-    if (feed.row) parts.push(`first seen ${String(feed.row.first_seen_at || '').slice(0, 10) || '–'} in the feed of ${feed.snapshot_date}`);
-    else if (result && result.matches[0] && result.matches[0].classification === 'copy') parts.push(`fresh: not in the feed of ${feed.snapshot_date || 'today'}, classified live`);
-    parts.push(`read live in ${answer.ms} ms`);
+    if (!feed.row && result && result.matches[0] && result.matches[0].classification === 'copy') parts.push('not in the daily list yet, classified live');
     facts.textContent = parts.join(' · ');
     panel.append(facts);
     const states = node('div', '', 'states');
@@ -96,22 +94,25 @@
     panel.append(next);
     return panel;
   }
-  // The proof behind the feed row: day root, shard hash, rules hash, the Solana anchor, and a one-field change to try.
+  // The proof behind the feed row: its state, the Solana anchor and a one-field change to try in sight; the hashes
+  // (day root, shard, rules) and the read details one tap away.
   function receipt(answer) {
     const feed = answer.feed, box = node('div', '', 'receipt');
-    box.append(node('h3', 'Feed receipt'));
-    const dl = node('dl');
-    const add = (title, value, code = false) => {
-      dl.append(node('dt', title));
-      const dd = node('dd', value || '–', value ? (code ? 'code' : '') : 'muted'); dl.append(dd); return dd;
+    box.append(node('h3', 'Feed receipt & tamper test'));
+    const dl = node('dl'), hashes = node('dl');
+    const add = (title, value, code = false, list = dl) => {
+      list.append(node('dt', title));
+      const dd = node('dd', value || '–', value ? (code ? 'code' : '') : 'muted'); list.append(dd); return dd;
     };
     add('Row', FEED_STATE[feed.state] || feed.state);
     if (feed.reasons && feed.reasons.length) add('Why', feed.reasons.join('; '));
-    add('Feed', feed.snapshot_date ? `feed/v1 of ${feed.snapshot_date}` : null);
-    add('Day root', feed.root, true);
-    add('Previous day root', feed.previous_root, true);
-    add('Shard', feed.shard ? `${feed.shard}.jsonl · sha256 ${feed.shard_sha256 || '–'}` : null, true);
-    add('Rules hash', feed.rules_sha256, true);
+    add('Feed', feed.snapshot_date ? `feed/v1 of ${feed.snapshot_date}` : null, false, hashes);
+    if (feed.row) add('First seen', String(feed.row.first_seen_at || '').slice(0, 10) || null, false, hashes);
+    if (Number.isFinite(answer.ms)) add('Live read', `${answer.ms} ms, GeckoTerminal, no key`, false, hashes);
+    add('Day root', feed.root, true, hashes);
+    add('Previous day root', feed.previous_root, true, hashes);
+    add('Shard', feed.shard ? `${feed.shard}.jsonl · sha256 ${feed.shard_sha256 || '–'}` : null, true, hashes);
+    add('Rules hash', feed.rules_sha256, true, hashes);
     const anchor = feed.anchor;
     const dd = add('Solana anchor', anchor ? ANCHOR_STATE[anchor.state] : null);
     if (anchor && anchor.signature) {
@@ -119,6 +120,8 @@
       dd.append(document.createTextNode(' · '), link('memo transaction', `https://solscan.io/tx/${encodeURIComponent(anchor.signature)}${cluster}`));
     } else if (anchor && anchor.state === 'pending') dd.append(document.createTextNode(' · the day root is not written to Solana yet'));
     box.append(dl);
+    const more = node('details', '', 'hashes');
+    more.append(node('summary', 'Hashes and read details'), hashes);
     if (feed.row) {
       const button = node('button', 'Change one field and check again'), out = node('div', '', 'result');
       button.type = 'button';
@@ -133,6 +136,7 @@
       });
       box.append(button, out);
     }
+    box.append(more);
     return box;
   }
   function wire(form, input, output, {full = false, onAnswer = null} = {}) {

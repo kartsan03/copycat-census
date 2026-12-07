@@ -49,10 +49,7 @@ def band(prefix, heading, lede='', current=''):
 
 def hero(prefix, headline, lede, feed):
     """The first screen: one finding and one live lookup bar, nothing else."""
-    date = feed.get('snapshot_date')
-    root = feed.get('root')
-    line = 'Live GeckoTerminal read' + (f' · feed of {esc(day(date))}' if date else '') + (
-        f' · receipt <span class="code">{esc(root[:8])}</span>' if root else '')
+    line = 'Live GeckoTerminal read, no key'
     return (f'{nav(prefix)}<header class="hero"><div class="hero-frame" data-hero>{art(prefix)}'
             f'<div class="hero-copy"><h1>{headline}</h1><p class="hero-lede">{lede}</p>'
             '<form class="mint-bar" id="hero-check" role="search"><label class="sr" for="hero-mint">Solana token mint</label>'
@@ -119,11 +116,11 @@ def warren_mini(warren):
            f'<text x="146" y="{base - 38}" text-anchor="middle">{minutes(warren)} min later</text>'
            f'{"".join(columns)}'
            f'<text class="moon" x="22" y="{base + 16}">{fmt(sol_in)} SOL in</text>'
-           f'<text x="22" y="{base + 30}">1 buy · {clock(warren["launch"]["second"])}</text>'
+           f'<text x="22" y="{base + 30}">1 buy</text>'
            f'<text class="bluet" x="300" y="{base + 16}" text-anchor="end">{fmt(sol_out)} SOL out</text>'
-           f'<text x="300" y="{base + 30}" text-anchor="end">{warren["sell"]["transactions"]} sells · {clock(warren["sell"]["second"])}</text></svg>')
+           f'<text x="300" y="{base + 30}" text-anchor="end">{warren["sell"]["transactions"]} sells</text></svg>')
     cells = ''.join(f'<i style="--d:{1100 + (n % 25) * 22 + (n // 25) * 40}ms"></i>' for n in range(warren['sell']['wallets']))
-    return (f'<div class="label">Launch, then one second {minutes(warren)} minutes later · UTC</div>{svg}'
+    return (f'<div class="label">Launch, then one second {minutes(warren)} minutes later</div>{svg}'
             f'<div class="label">{warren["sell"]["wallets"]} wallets · each sold every token it held</div>'
             f'<div class="wallets" aria-hidden="true">{cells}</div>'
             + stat(f'{short(warren["launch"]["buyer"])}', 'paid to open all 200 token accounts'))

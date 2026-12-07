@@ -152,8 +152,9 @@
       await live(mint, null); return;
     }
     const reading = live(mint, matches[0]);
-    paragraph(output, 'Snapshot row', 'label');
-    for (const row of matches) copyDetails(output, row);
+    const raw = document.createElement('details'), title = document.createElement('summary');
+    title.textContent = 'Snapshot row'; raw.append(title); output.append(raw);
+    for (const row of matches) copyDetails(raw, row);
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Verify creator';
     button.addEventListener('click', () => verify(matches[0], button)); output.append(button);
     if (autoVerify) { await verify(matches[0], button); el('verify-result').scrollIntoView?.({block: 'center'}); }

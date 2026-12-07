@@ -431,7 +431,9 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(header.count('<h1'), 1)
         for ident in ('id="hero-check"', 'id="hero-mint"', 'id="hero-result"'):
             self.assertEqual(header.count(ident), 1)
-        self.assertIn('feed of 6 Dec 2026 · receipt <span class="code">77fb2035</span>', header)
+        # Owner rule #8: one short live cue under the bar, no feed date or receipt hash on the hero.
+        self.assertIn('Live GeckoTerminal read, no key', header)
+        self.assertNotIn('77fb2035', header); self.assertNotIn('6 Dec 2026', header)
         self.assertEqual(body.count('<article class="story reveal"'), 3)
         self.assertIn('three cases from the census', body)
         self.assertIn('Two seconds of one Warren copy', body)
