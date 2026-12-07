@@ -59,13 +59,24 @@ function candidates(pages, index) {
       const created = Date.parse(pool.attributes?.pool_created_at);
       const known = found.get(token.address);
       if (known && known.created <= created) continue;
-      found.set(token.address, {mint: token.address, created, dex: pool.relationships?.dex?.data?.id || null});
+      found.set(token.address, {mint: token.address, created, dex: pool.relationships?.dex?.data?.id || null, token});
     }
   }
   return [...found.values()].sort((a, b) => b.created - a.created);
 }
 
-async function sample({names, pages = 10, max = 40, gap = 2200, fetcher = globalThis.fetch, now = Date.now} = {}) {
+// The keyless API answers "busy" (429) after a few quick calls: wait and try again a couple of times.
+async function readInfo(mint, fetcher, gap, tries = 3) {
+  let info = {status: 'busy'}, waited = 0;
+  for (let attempt = 0; attempt < tries; attempt++) {
+    info = await M.readInfo(mint, fetcher);
+    if (info.status !== 'busy') break;
+    await sleep(gap * 5); waited += gap * 5;
+  }
+  return {...info, waited_ms: waited};
+}
+
+async function sample({names, pages = 4, max = 12, gap = 4000, fetcher = globalThis.fetch, now = Date.now} = {}) {
   const namesBytes = fs.readFileSync(names);
   const index = JSON.parse(namesBytes);
   const started = now();
@@ -84,13 +95,17 @@ async function sample({names, pages = 10, max = 40, gap = 2200, fetcher = global
   for (const item of picked.slice(0, max)) {
     const readAt = now();
     const clock = process.hrtime.bigint();
-    const info = await M.readInfo(item.mint, fetcher);
-    const ms = Number((process.hrtime.bigint() - clock) / 1_000_000n);
-    const result = info.status === 'listed' ? M.check(item.mint, info.attributes, index) : null;
-    const match = result && result.matches[0];
+    const info = await readInfo(item.mint, fetcher, gap);
+    const ms = Number((process.hrtime.bigint() - clock) / 1_000_000n) - info.waited_ms;
+    // Without a token-info read, the pool list's own token fields (name, ticker, CoinGecko id) still classify the token;
+    // only its links stay unknown.
+    const fallback = info.status !== 'listed' && item.token ? {...item.token, address: item.mint, websites: []} : null;
+    const result = info.status === 'listed' ? M.check(item.mint, info.attributes, index) : fallback ? M.check(item.mint, fallback, index) : null;
+    const found = result && result.matches[0];
+    const match = found && fallback ? {...found, lists_coin_links: null} : found;
     rows.push({mint: item.mint, dex: item.dex, pool_created_at: Number.isFinite(item.created) ? iso(item.created) : null,
       read_at: iso(readAt), age_s: Number.isFinite(item.created) ? Math.round((readAt - item.created) / 1000) : null,
-      latency_ms: ms, status: info.status, anchor: match ? match.anchor : null, classification: match ? match.classification : null,
+      latency_ms: ms, retried_ms: info.waited_ms, status: info.status, classified_from: result ? (fallback ? 'pool list' : 'token info') : null, anchor: match ? match.anchor : null, classification: match ? match.classification : null,
       tier: match ? match.tier : null, lists_coin_links: match ? match.lists_coin_links : null,
       gt_score: result ? result.gt_score : null});
     await sleep(gap);
@@ -162,4 +177,4 @@ async function main(argv) {
 }
 
 if (require.main === module) main(process.argv.slice(2)).then(code => process.exit(code));
-module.exports = {candidates, sample, grade, quantile, spread, count, args, sha256, iso, sleep, RULES};
+module.exports = {candidates, readInfo, sample, grade, quantile, spread, count, args, sha256, iso, sleep, RULES};

@@ -43,3 +43,15 @@ token or why. The report is built by `node census/cohort.js report` from the raw
 - The live poll sees only the newest 200 pools per read, so it samples the window; the feed is the full daily list.
 - GeckoTerminal's keyless API allows about 30 calls a minute; a busy reply skips that read until the next run and is counted.
 - A token can be renamed after it is sighted. The outcome read uses the mint address, not the name.
+
+## Amendment, 2026-12-07 02:30 UTC (before any outcome read)
+
+The keyless GeckoTerminal API answered "busy" after about five quick calls. From 00:20 to 02:20 UTC every live poll stopped
+after 5 of its 10 pages, and every token-info read in it came back busy. Those polls recorded no live sightings; they stay
+in `polls.jsonl` as they are. The window, names, rules file, feed sample rule and outcome fields above are unchanged. Changed:
+
+- A live poll reads 4 pages (80 pools) 4 seconds apart, then each candidate 4 seconds apart; a busy read is retried twice
+  after a 20-second pause. Feed enrollment reads 6 seconds apart and outcome reads 6 seconds apart, with the same retry.
+- A token whose info read still fails is classified from the pool list's own token fields (name, ticker, CoinGecko id), with
+  the same rules file; its links are recorded as not measured. Each live sighting says which of the two it was classified from.
+- Read latency counts only answered reads (listed or not listed), not the pauses before a retry.

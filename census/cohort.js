@@ -36,24 +36,25 @@ const files = dir => ({sightings: path.join(dir, 'sightings.jsonl'), outcomes: p
   polls: path.join(dir, 'polls.jsonl'), enrolls: path.join(dir, 'enrolls.jsonl')});
 const hashes = names => ({rules_sha256: F.sha256(fs.readFileSync(F.RULES)), names_sha256: F.sha256(fs.readFileSync(names))});
 
-async function poll({names, dir, fetcher = globalThis.fetch, now = Date.now, gap = 2200}) {
+async function poll({names, dir, fetcher = globalThis.fetch, now = Date.now, gap = 4000}) {
   const at = now();
   if (at < Date.parse(WINDOW.from) || at > Date.parse(WINDOW.to) + 15 * 60e3) return {skipped: 'outside the window'};
   const out = files(dir);
-  const result = await F.sample({names, pages: 10, max: 40, gap, fetcher, now});
+  const result = await F.sample({names, pages: 4, max: 12, gap, fetcher, now});
   const seen = new Set(readJsonl(out.sightings).filter(row => row.source === 'live').map(row => row.mint));
   const rows = result.rows.filter(row => row.classification === 'copy' && inWindow(row.pool_created_at) && !seen.has(row.mint))
     .map(row => ({mint: row.mint, source: 'live', sighted_at: row.read_at, launch_time: row.pool_created_at,
       anchor: row.anchor, tier: row.tier, lists_coin_links: row.lists_coin_links, rules_sha256: result.rules_sha256,
-      names_sha256: result.names_sha256, live: {status: row.status, latency_ms: row.latency_ms, age_s: row.age_s}}));
+      names_sha256: result.names_sha256, live: {status: row.status, latency_ms: row.latency_ms, age_s: row.age_s,
+        classified_from: row.classified_from}}));
   append(out.sightings, rows);
   const {rows: _, summary, ...head} = result;
-  append(out.polls, [{...head, status: summary.status, latency_ms: result.rows.map(row => row.latency_ms),
+  append(out.polls, [{...head, status: summary.status, latency_ms: result.rows.filter(row => ['listed', 'not_listed'].includes(row.status)).map(row => row.latency_ms),
     copies: summary.copies, recorded: rows.length}]);
   return {pools: result.pools_scanned, copies: summary.copies, recorded: rows.length};
 }
 
-async function enroll({names, feed, dir, perDay = PER_DAY, fetcher = globalThis.fetch, gap = 2200}) {
+async function enroll({names, feed, dir, perDay = PER_DAY, fetcher = globalThis.fetch, gap = 6000}) {
   const out = files(dir);
   const latest = JSON.parse(fs.readFileSync(path.join(feed, 'latest.json')));
   const day = latest.snapshot_date;
@@ -72,8 +73,8 @@ async function enroll({names, feed, dir, perDay = PER_DAY, fetcher = globalThis.
   const rows = [];
   for (const row of picked) {
     const clock = process.hrtime.bigint();
-    const info = await M.readInfo(row.mint, fetcher);
-    const latency = Number((process.hrtime.bigint() - clock) / 1_000_000n);
+    const info = await F.readInfo(row.mint, fetcher, gap);
+    const latency = Number((process.hrtime.bigint() - clock) / 1_000_000n) - info.waited_ms;
     const result = info.status === 'listed' ? M.check(row.mint, info.attributes, index) : null;
     const match = result && (result.matches.find(item => item.anchor === row.anchor) || null);
     rows.push({mint: row.mint, source: 'feed', sighted_at: row.first_seen_at, launch_time: row.launch_time, anchor: row.anchor,
@@ -98,7 +99,7 @@ function poolState(body) {
     traders_h24_max: Math.max(0, ...pools.map(pool => num(pool.transactions?.h24?.unique_traders)))};
 }
 
-async function outcome({dir, fetcher = globalThis.fetch, now = Date.now, gap = 2200, limit = 80}) {
+async function outcome({dir, fetcher = globalThis.fetch, now = Date.now, gap = 6000, limit = 60}) {
   const out = files(dir);
   const done = new Set(readJsonl(out.outcomes).map(row => row.mint));
   const launch = new Map();
@@ -148,7 +149,7 @@ function report({dir, feed, prereg}) {
   const feedRows = feed ? new Map(JSON.parse(fs.readFileSync(path.join(feed, 'full.json'))).map(row => [row.mint, row])) : new Map();
   const live = sightings.filter(row => row.source === 'live'), fed = sightings.filter(row => row.source === 'feed');
   const liveInFeed = live.filter(row => feedRows.has(row.mint));
-  const reads = [...polls.flatMap(row => row.latency_ms || []), ...fed.map(row => row.live.latency_ms)];
+  const reads = [...polls.flatMap(row => row.latency_ms || []), ...fed.filter(row => row.live.status !== 'busy').map(row => row.live.latency_ms)];
   const graded = [...new Set(sightings.map(row => row.mint))].filter(mint => outcomes.has(mint)).map(mint => {
     const sighting = sightings.find(row => row.mint === mint && row.source === 'feed') || sightings.find(row => row.mint === mint);
     return {...outcomes.get(mint), links: sighting.lists_coin_links === null ? 'not measured' : sighting.lists_coin_links.length ? 'yes' : 'no'};

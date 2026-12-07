@@ -40,11 +40,25 @@ test('sample times the browser read and classifies it with the census rules; gra
   assert.equal(copy.status, 'listed'); assert.equal(copy.classification, 'copy'); assert.equal(copy.tier, 'lookalike');
   assert.deepEqual(copy.lists_coin_links, ['website']); assert.equal(copy.age_s, 362);
   assert.equal(result.rows.find(row => row.mint === OFFICIAL).status, 'not_listed');
+  // No token info: the pool list's token fields still classify it, and its links stay unknown.
+  const unread = result.rows.find(row => row.mint === OFFICIAL);
+  assert.equal(unread.classified_from, 'pool list'); assert.equal(unread.classification, 'copy'); assert.equal(unread.lists_coin_links, null);
+  assert.equal(copy.classified_from, 'token info');
   assert.deepEqual(result.summary.status, {listed: 1, not_listed: 1});
   assert.equal(result.summary.copies_with_coin_links, 1);
   assert.match(result.rules_sha256, /^[0-9a-f]{64}$/);
   const graded = F.grade([result], [{mint: COPY, anchor: 'QRL', tier: 'lookalike', first_seen_at: '2026-12-08T00:40:01Z'}]);
-  assert.equal(graded.live_copies, 1); assert.equal(graded.in_feed, 1); assert.equal(graded.same_name, 1); assert.equal(graded.same_tier, 1);
-  assert.equal(graded.rows[0].lead_h, 23.6);
+  assert.equal(graded.live_copies, 2); assert.equal(graded.in_feed, 1); assert.equal(graded.same_name, 1); assert.equal(graded.same_tier, 1);
+  assert.equal(graded.rows.find(row => row.mint === COPY).lead_h, 23.6);
   assert.equal(F.grade([result], []).in_feed, 0);
+});
+
+test('a busy token-info read is retried after a pause before it counts as busy', async () => {
+  let calls = 0;
+  const busyTwice = async () => (++calls <= 2 ? {ok: false, status: 429}
+    : {ok: true, status: 200, json: async () => ({data: {attributes: {address: 'Mint1', symbol: 'QRL', name: 'QRL'}}})});
+  const info = await F.readInfo('Mint1', busyTwice, 0);
+  assert.equal(info.status, 'listed'); assert.equal(calls, 3);
+  calls = -10;
+  assert.equal((await F.readInfo('Mint1', busyTwice, 0, 3)).status, 'busy');
 });
