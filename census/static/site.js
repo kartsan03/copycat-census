@@ -53,6 +53,12 @@
     const nav = button.closest('nav'), open = !nav.hasAttribute('data-open');
     nav.toggleAttribute('data-open', open); button.setAttribute('aria-expanded', String(open));
   }));
+  const bar = document.querySelector && document.querySelector('nav.nav');
+  if (bar && window.addEventListener) {
+    const mark = () => bar.toggleAttribute('data-scrolled', window.scrollY > 24);
+    window.addEventListener('scroll', mark, {passive: true});
+    mark();
+  }
   const frame = document.querySelector && document.querySelector('[data-hero]');
   if (frame && !still) {
     let queued = false;

@@ -22,7 +22,10 @@ h2{font-size:36px;line-height:1.16;margin:0 0 16px}h3{font-size:20px;line-height
 /* Navigation floats on the art, as in the reference: mark + three links, one light button on the right. */
 .nav{position:fixed;top:8px;left:8px;right:8px;z-index:10;height:40px;display:flex;align-items:center}
 .nav::before{content:'';position:fixed;top:0;left:0;right:0;height:56px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(12,11,10,.62),rgba(12,11,10,0));
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);
+  border-bottom:1px solid transparent;transition:background-color .25s,border-color .25s}
+/* Once the page moves, the band turns into a solid scrim with a hairline, so no text shows through the nav. */
+.nav[data-scrolled]::before{background:var(--bg);-webkit-mask-image:none;mask-image:none;border-bottom-color:var(--line)}
 .nav .wrap{width:100%;display:flex;align-items:center;gap:32px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.01em}
 .mark{width:18px;height:18px;flex:none}
@@ -47,7 +50,7 @@ h2{font-size:36px;line-height:1.16;margin:0 0 16px}h3{font-size:20px;line-height
 .hero-art{position:absolute;inset:0;z-index:-2;overflow:hidden}.hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;filter:saturate(1.08) brightness(1.07);animation:hero-still-in 1.2s var(--ease-out-expo) both}
 .hero-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,8,10,.45) 0,rgba(8,8,10,0) 120px),linear-gradient(0deg,rgba(8,7,6,.78) 0,rgba(8,7,6,.36) 32%,rgba(8,7,6,0) 56%),linear-gradient(90deg,rgba(8,7,6,.38) 0,rgba(8,7,6,0) 50%)}
 .hero-copy{position:absolute;left:56px;bottom:56px;right:56px;max-width:620px;color:#fff;animation:hero-copy-in .28s var(--ease-out-expo) 80ms both}
-.hero h1{font-size:47px;line-height:1.1;letter-spacing:-.025em;font-weight:400;margin:0}
+.hero h1{font-size:47px;line-height:1.1;letter-spacing:-.025em;font-weight:400;margin:0;opacity:calc(1 - max(0, var(--p, 0) - .55) * 2.6)}
 .hero-lede{font-size:16px;line-height:1.55;color:rgba(255,255,255,.88);max-width:520px;margin:22px 0 30px}
 .mint-bar{display:flex;gap:8px;align-items:center;max-width:580px}
 .mint-bar input{flex:1;min-width:0;height:40px;padding:0 14px;border-radius:var(--r-control);border:1px solid rgba(255,255,255,.26);background:rgba(16,14,12,.52);
@@ -190,7 +193,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;paddin
 @media(max-width:1100px){.stories{grid-template-columns:minmax(0,1fr);max-width:560px;gap:56px}.case{grid-template-columns:minmax(0,1fr);gap:28px}.split{grid-template-columns:minmax(0,1fr);gap:20px}.kpi{align-items:flex-start;flex-direction:column}}
 @media(max-width:700px){
 .hero{min-height:560px}.hero-copy{left:24px;right:24px;bottom:32px}.hero h1{font-size:30px;line-height:1.12}.hero-lede{font-size:15px;margin:14px 0 20px}
-.nav{top:0;left:0;right:0;height:64px}.nav .wrap{padding:0 20px}.nav .btn{display:none}.nav-menu{display:flex}
+.nav{top:0;left:0;right:0;height:64px}.nav::before{height:64px}.nav .wrap{padding:0 20px}.nav .btn{display:none}.nav-menu{display:flex}
 .nav-links{display:none;position:absolute;top:56px;left:8px;right:8px;flex-direction:column;gap:0;padding:8px;border-radius:var(--r-card);background:rgba(20,19,18,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12)}
 .nav[data-open] .nav-links{display:flex;animation:sheet-in .3s var(--ease-out-expo) both}.nav-links a{padding:12px 10px;font-size:16px}
 .mint-bar{flex-wrap:wrap}.mint-bar input{flex-basis:100%}

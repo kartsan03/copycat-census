@@ -463,6 +463,8 @@ class RenderTests(unittest.TestCase):
         for rule in ('.nav .btn{display:none}', '.nav-menu{display:flex}', '.nav[data-open] .nav-links{display:flex'):
             self.assertIn(rule, mobile)
         self.assertIn('overflow-x:clip', CSS)
+        # Scrolled pages get a solid scrim under the fixed nav, so text never shows through it.
+        self.assertIn('.nav[data-scrolled]::before{background:var(--bg);', CSS)
 
     def test_home_weight_at_120_names_and_obsolete_outputs_removed(self):
         snapshot = demo_snapshot()

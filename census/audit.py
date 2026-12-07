@@ -116,7 +116,7 @@ def review_page(cases):
 <p id="audit-status" class="meta" role="status">Answers stay in this browser.</p>
 <div class="audit-controls"><button id="audit-prev" type="button">Previous</button><button id="audit-next" type="button">Next</button><button id="audit-download" type="button">Download CSV</button></div>
 <noscript>JavaScript is required to save answers and download the review.</noscript></main>
-<footer>Data: CoinGecko API, GeckoTerminal; derived counts only. Counts are observed candidates.</footer></body></html>'''
+<footer>Data powered by <a href="https://www.coingecko.com/en/api">CoinGecko</a> · On-chain data powered by <a href="https://www.geckoterminal.com">GeckoTerminal</a>; derived counts only. Counts are observed candidates.</footer></body></html>'''
 
 
 def agrees(row):
