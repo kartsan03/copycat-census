@@ -142,7 +142,7 @@ function outcomeGroup(rows) {
     median_top_reserve_usd: median(rows.map(row => row.top_reserve_usd)), median_trades_h24: median(rows.map(row => row.trades_h24))};
 }
 
-function report({dir, feed, prereg}) {
+function report({dir, feed, prereg, now = Date.now}) {
   const out = files(dir);
   const sightings = readJsonl(out.sightings), outcomes = new Map(readJsonl(out.outcomes).map(row => [row.mint, row]));
   const polls = readJsonl(out.polls), enrolls = readJsonl(out.enrolls);
@@ -155,7 +155,7 @@ function report({dir, feed, prereg}) {
     return {...outcomes.get(mint), links: sighting.lists_coin_links === null ? 'not measured' : sighting.lists_coin_links.length ? 'yes' : 'no'};
   });
   const by = key => outcomeGroup(graded.filter(row => row.links === key));
-  return {schema: 'cohort/v1', window: WINDOW, per_day: PER_DAY, due_hours: DUE_H,
+  return {schema: 'cohort/v1', as_of: F.iso(now()), window: WINDOW, per_day: PER_DAY, due_hours: DUE_H,
     prereg_sha256: prereg ? F.sha256(fs.readFileSync(prereg)) : null,
     rules_sha256: [...new Set(sightings.map(row => row.rules_sha256))], names_sha256: [...new Set(sightings.map(row => row.names_sha256))],
     live: {polls: polls.length, pools_scanned: polls.reduce((sum, row) => sum + row.pools_scanned, 0), minutes_covered: covered(polls),

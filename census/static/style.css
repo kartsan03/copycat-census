@@ -56,7 +56,7 @@ h2{font-size:36px;line-height:1.16;margin:0 0 16px}h3{font-size:20px;line-height
 .mint-bar input{flex:1;min-width:0;height:40px;padding:0 14px;border-radius:var(--r-control);border:1px solid rgba(255,255,255,.26);background:rgba(16,14,12,.52);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:400 14px/1 'Geist Mono',monospace}
 .mint-bar input::placeholder{color:rgba(255,255,255,.66);font-family:'Geist',sans-serif;font-size:15px}
-.live-line{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:rgba(255,255,255,.76)}
+.live-line{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:rgba(255,255,255,.76)}.live-line .try{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4)}.live-line .try:hover{text-decoration-color:#fff}
 .pulse{width:7px;height:7px;border-radius:50%;background:var(--moon);flex:none;animation:mark-pulse 1.6s ease-in-out infinite}
 .hero-result{margin-top:12px;max-width:580px;max-height:46vh;overflow:auto;border-radius:var(--r-card);background:rgba(16,14,12,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,.14);padding:14px 16px;font-size:14px;line-height:1.5;animation:sheet-in .35s var(--ease-out-expo) both}
@@ -170,7 +170,7 @@ dl{display:grid;grid-template-columns:200px 1fr;gap:10px 16px;margin:16px 0}dt{c
 .scope{color:var(--ink-2);margin-top:10px}.source,.definition{margin-top:8px;max-width:46em}
 .secondaries{display:flex;gap:32px;align-items:flex-end;flex-wrap:wrap}.metric{display:block;text-decoration:none}.metric .meta{display:block;max-width:200px;margin-top:4px}
 .notice{margin:16px 0;padding:12px 16px;border:1px solid var(--line-2);border-radius:var(--r-card);color:var(--ink-2)}
-.method{max-width:880px}.method h2{font-size:28px;margin-top:48px}.method p{margin:12px 0;color:var(--ink-2)}.method li{margin:8px 0;color:var(--ink-2)}.method ul{padding-left:20px}.method code{white-space:normal;overflow-wrap:anywhere}
+.method{max-width:880px}.method h2{font-size:28px;margin-top:48px}.cohort{max-width:none}.cohort details{margin-top:32px}h2[id],section[id]{scroll-margin-top:88px}.method p{margin:12px 0;color:var(--ink-2)}.method li{margin:8px 0;color:var(--ink-2)}.method ul{padding-left:20px}.method code{white-space:normal;overflow-wrap:anywhere}
 .downloads{display:flex;gap:24px;margin:24px 0;flex-wrap:wrap}.share{display:block;width:100%;max-width:800px;height:auto;margin:20px 0;border-radius:var(--r-card)}
 .weeks-panel .section-head{margin-bottom:8px}.weeks-panel h2{font-size:20px;margin:0}.table-title{font-size:28px;margin:56px 0 16px}
 .weeks{width:100%;height:auto;display:block;overflow:visible}.weeks rect{fill:var(--blue)}.weeks rect.repeat{fill:var(--moon)}.weeks text{fill:var(--ink-3);font:400 12px 'Geist',sans-serif}.weeks .axis-line{stroke:var(--line-2)}

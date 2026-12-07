@@ -174,13 +174,16 @@ def markdown(result=None, sample=None):
     def cell(value):
         return str(value).replace('|', '\\|').replace('\r', ' ').replace('\n', ' ').replace('<', '&lt;').replace('>', '&gt;')
     strata = sample.get('strata', dict(STRATA))
-    lines = ['# Independent review', '', 'Reviewer: to be named', '',
+    lines = ['# Audit of 85 seeded cases', '', '<!-- registry:start -->', '<!-- registry:end -->', '',
+             '## Blind human review', '',
+             'Not done: no person outside the build has reviewed these cases. The tools below stay ready for one.', '',
              f"I drew {sample.get('n', 'up to 85')} cases from the {sample.get('snapshot_date', 'dated')} derived tables with seed {sample.get('seed', 1205)}.",
              'I draw each stratum, keep each mint once under its first stratum, and shuffle the cases with the same seed.',
              'Strata can overlap, so the final counts can be smaller than the requested draws. This is a fixed sample, not a population estimate.', '',
              '| Stratum | Cases |', '| --- | --- |']
     lines += [f'| {name} | {count} |' for name, count in strata.items()]
-    lines += ['', 'The reviewer sees cases.csv through audit.html. I keep key.csv and manifest.json off the site.',
+    lines += ['', 'The reviewer sees cases.csv through audit.html. I keep key.csv and manifest.json off the site; key.csv is in the',
+              'repository for the registry check above, so a blind review needs a fresh draw with another seed.',
               'Only matched hosts and handles survive in the derived tables. Blanks are unknown, including other token links and dates not retained for listed mints.',
               'Discovery coverage is separate from agreement within this retrieved sample. Counts are observed candidates.', '',
               '## Rubric', '', 'The full evidence order is in [RUBRIC.md](../labels/RUBRIC.md).', '']
@@ -251,7 +254,12 @@ def main(argv=None):
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(json.dumps(result, indent=2) + '\n')
             args.markdown.parent.mkdir(parents=True, exist_ok=True)
-            args.markdown.write_text(markdown(result))
+            text = markdown(result)
+            if args.markdown.exists() and '<!-- registry:start -->' in (old := args.markdown.read_text()):
+                # Keep the automated registry section when the human review is scored.
+                block = old.split('<!-- registry:start -->', 1)[1].split('<!-- registry:end -->', 1)[0]
+                text = text.replace('<!-- registry:start -->\n<!-- registry:end -->', '<!-- registry:start -->' + block + '<!-- registry:end -->')
+            args.markdown.write_text(text)
             print(f"Scored {result['n_scored']} of {result['n_reviewed']} reviewed cases.")
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f'Unable to {args.command} audit: {error}')

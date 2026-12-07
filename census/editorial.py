@@ -6,6 +6,7 @@ site.js adds the motion when a block scrolls into view.
 """
 from datetime import datetime
 from html import escape
+from urllib.parse import quote
 
 
 def esc(value):
@@ -47,9 +48,13 @@ def band(prefix, heading, lede='', current=''):
             f'<div class="band-copy"><div class="wrap"><h1>{esc(heading)}</h1>{lede_html}</div></div></header>')
 
 
-def hero(prefix, headline, lede, feed):
-    """The first screen: one finding and one live lookup bar, nothing else."""
+def hero(prefix, headline, lede, feed, example=None):
+    """The first screen: one finding, one live lookup bar and, beside it, one real lookalike to check in a click."""
     line = 'Live GeckoTerminal read, no key'
+    if example:
+        mint, symbol = example
+        line += (f' · <a class="try" href="{prefix}check.html?mint={quote(mint)}">Check a real ${esc(symbol)} lookalike '
+                 '<span aria-hidden="true">→</span></a>')
     return (f'{nav(prefix)}<header class="hero"><div class="hero-frame" data-hero>{art(prefix)}'
             f'<div class="hero-copy"><h1>{headline}</h1><p class="hero-lede">{lede}</p>'
             '<form class="mint-bar" id="hero-check" role="search"><label class="sr" for="hero-mint">Solana token mint</label>'

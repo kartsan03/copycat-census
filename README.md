@@ -259,9 +259,10 @@ over their first 48 hours had no trade in the previous 24 hours.
 - **Coin links** are what a copy's token info lists on the day it was read, matched by website host or handle;
   hosts many projects share never count. It does not say who set them.
 - **Labels are mine:** tier, coverage, roles and flags are computed from CoinGecko and Solana data, not CoinGecko
-  fields. Nothing here says why anyone launched a token. A blind second review of 85 seeded cases (10 of them the
-  coins' own tokens, as negatives) by a person who did not build this is set up and not done yet
-  ([docs/AUDIT.md](docs/AUDIT.md)); its corrections will go into the feed.
+  fields. Nothing here says why anyone launched a token. An automated check of 85 seeded cases (10 of them the
+  coins' own tokens, as negatives) against CoinGecko's per-coin record and Jupiter's token registry agrees with
+  82 of the 84 labels it can score, and with all 75 own-token calls it can check; no person outside the build has
+  reviewed them ([docs/AUDIT.md](docs/AUDIT.md)).
 
 The full notes are in [docs/METHOD.md](docs/METHOD.md) and on the site's method page.
 

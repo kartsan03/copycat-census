@@ -423,6 +423,60 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn('launch-dot', content)
         self.assertIn('Launch dates not measured yet', launch_days({'symbol': 'XLM', 'candidates': rows}, {}))
 
+    def test_cohort_page_and_registry_note_come_from_their_artifacts(self):
+        report = {'schema': 'cohort/v1', 'as_of': '2026-12-07T10:00:00Z', 'due_hours': 48,
+                  'window': {'from': '2026-12-07T00:00:00Z', 'to': '2026-12-09T20:00:00Z'},
+                  'prereg_sha256': 'p' * 64, 'rules_sha256': ['r' * 64], 'names_sha256': ['n' * 64],
+                  'live': {'polls': 100, 'minutes_covered': 300, 'copies_recorded': 208},
+                  'feed': {'enrolls': [{'feed_date': '2026-12-07', 'eligible': 15, 'enrolled': 15, 'enrolled_at': '2026-12-07T04:18:07Z'}],
+                           'enrolled': 15, 'live_status': {'listed': 13, 'error': 2}, 'live_agrees': 13},
+                  'lookup_latency_ms': {'n': 9, 'p50': 298, 'p90': 651, 'max': 900},
+                  'outcomes': {'graded': 0, 'pending': 223, 'lists_coin_links': {}},
+                  'sightings': [{'mint': 'Mint1' + 'x' * 39, 'source': 'live', 'sighted_at': '2026-12-07T02:23:06Z',
+                                 'launch_time': '2026-12-07T02:18:12Z', 'anchor': 'Jesus', 'tier': 'ticker_share', 'lists_coin_links': None},
+                                {'mint': 'Mint2' + 'x' * 39, 'source': 'feed', 'sighted_at': '2026-12-07T04:18:07Z',
+                                 'launch_time': '2026-12-07T01:00:00Z', 'anchor': 'QRL', 'tier': 'lookalike', 'lists_coin_links': ['website']}]}
+        registry = {'agreed': 82, 'scored': 84, 'own_token': {'agreed': 75, 'checked': 75},
+                    'controls': {'n': 10, 'listed_by_coingecko': 10, 'not_called_copy': 10}}
+        snapshot = demo_snapshot(); snapshot.pop('demo', None)
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            root = Path(directory); (root / 'audit').mkdir()
+            (root / 'report.json').write_text(json.dumps(report)); (root / 'audit/registry_1207.json').write_text(json.dumps(registry))
+            render(snapshot, root / 'site', cohort=root / 'report.json', registry_dir=root / 'audit')
+            text = (root / 'site/cohort.html').read_text()
+            self.assertIn('<div class="pri">208</div>', text)
+            self.assertIn('13 of 15', text)
+            self.assertIn('50.0%', text)  # 300 of the 600 minutes from window start to as_of
+            self.assertIn('300 of 600 so far', text)
+            self.assertIn('Nothing is due yet: the first tokens reach 48 hours on 9 Dec 2026, 00:00 UTC.', text)
+            self.assertIn('2 of 15', text)  # two feed rows the live read did not answer
+            self.assertIn('1 of 2', text)  # one sighting with coin links not measured
+            # The raw table and the hashes start folded (owner rule #7).
+            self.assertIn('<details class="advanced"><summary>Every sighting (2)</summary>', text)
+            self.assertIn('<details class="advanced"><summary>Rules and hashes</summary>', text)
+            self.assertLess(text.index('Every sighting'), text.index('Mint2'))
+            self.assertIn('href="check.html?mint=Mint2', text)
+            method = (root / 'site/method.html').read_text()
+            self.assertIn('It agrees on 82 of 84 cases it can score and on 75 of 75', method)
+            self.assertIn('An automated check, not a person', method)
+            self.assertIn('href="cohort.html"', method)
+            for banned in ('scam', 'rug', 'fraud', 'honeypot', 'dump'):
+                self.assertNotIn(banned, text.lower())
+            # Once outcomes are read, they are split by whether the copy listed the coin's own links.
+            report['outcomes'] = {'graded': 2, 'pending': 221, 'lists_coin_links': {
+                'yes': {'n': 1, 'traded_h24': 1, 'median_top_reserve_usd': 5000.4, 'median_trades_h24': 12},
+                'no': {'n': 1, 'traded_h24': 0, 'median_top_reserve_usd': 10.0, 'median_trades_h24': 0},
+                'not_measured': {'n': 0, 'traded_h24': 0, 'median_top_reserve_usd': None, 'median_trades_h24': None}}}
+            (root / 'report.json').write_text(json.dumps(report))
+            render(snapshot, root / 'site', cohort=root / 'report.json', registry_dir=root / 'audit')
+            text = (root / 'site/cohort.html').read_text()
+            self.assertNotIn('Nothing is due yet', text)
+            self.assertIn('$5,000', text)
+            # No artifact, no page and no link.
+            render(snapshot, root / 'site', cohort=None, registry_dir=None)
+            self.assertFalse((root / 'site/cohort.html').exists())
+            self.assertNotIn('cohort.html', (root / 'site/method.html').read_text())
+
     def test_editorial_home_leads_with_one_finding_and_the_lookup_bar_then_three_stories(self):
         stories = json.loads((Path(__file__).resolve().parents[1] / 'data/derived/stories.json').read_text())
         snapshot = demo_snapshot()
@@ -434,6 +488,9 @@ class RenderTests(unittest.TestCase):
         # Owner rule #8: one short live cue under the bar, no feed date or receipt hash on the hero.
         self.assertIn('Live GeckoTerminal read, no key', header)
         self.assertNotIn('77fb2035', header); self.assertNotIn('6 Dec 2026', header)
+        # One real lookalike beside the bar opens /check and reads it live at once.
+        mint = snapshot['anchors'][0]['candidates'][0]['mint']
+        self.assertIn(f'<a class="try" href="check.html?mint={mint}">Check a real $', header)
         self.assertEqual(body.count('<article class="story reveal"'), 3)
         self.assertIn('three cases from the census', body)
         self.assertIn('Two seconds of one Warren copy', body)

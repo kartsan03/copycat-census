@@ -1,0 +1,86 @@
+case_id,mint,symbol,coingecko_id,our_label,stratum,coingecko_lists_address,jupiter_found,jupiter_verified,jupiter_symbol,jupiter_name,symbol_match,name_match,coin_links_listed,auto_label,agrees,note
+C001,DSgao5mvCnZZLXEH3TVy5K1gqDbkEMbSnXdxwTYrpump,TROLL,troll-2,copy,lookalike,False,True,False,TROLL,TROLL,True,True,,copy,True,name refers to the coin
+C002,F13w3YVsh3M4aNxxJVCB2tmYgg2NCypfXpXdd361pump,Suzy,,ticker_share,ticker_share,,True,False,SUZY,JUST SUZY,True,False,,ticker_share,True,"same ticker, other name; no CoinGecko record to check the address"
+C003,5HDgUB9JwwKbjj1schv1ykct9Ewe2gJskRawWZtGpump,Jellykit,jellykit,ticker_share,ticker_share,False,True,False,JELLYKIT,HE SAYS BRAND LOGO ON WEBSITE,True,False,,ticker_share,True,"same ticker, other name"
+C004,Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x,BRK.Bx,berkshire-hathaway-xstock,official,official,True,True,True,BRK.Bx,Berkshire Hathaway xStock,True,True,,official,True,CoinGecko lists this address for the coin
+C005,5BEztEbJgDxriQ2L3o4NTR1uc5Mcasv39MoM7gqjpt96,HBAR,hedera-hashgraph,copy,largest_usd,False,True,False,HBAR,Hedera,True,True,,copy,True,name refers to the coin
+C006,CLuL5fpfQds1RrREz5ZVDoM1frETjj5pfeVc55xupump,JOB,dogwifjob,copy,coin_links,False,True,False,JOB,DogWifJob,True,True,telegram;website;x,copy,True,name refers to the coin
+C007,4UdgFj61F7GLn6ieUjTK8WBBbRHSFuC2WMFGmxGFenK2,CLAUDIA,claudia-2,ticker_share,ticker_share,False,True,False,CLAUDIA,Claudia Grok Companinion,True,False,,ticker_share,True,"same ticker, other name"
+C008,2VFwCUNUpWy88Citni1sQRcBjC12GgHyCMdWwEY6pump,RIVER,river,ticker_share,older_30d,False,True,False,RIVER,River The Labrador,True,False,,ticker_share,True,"same ticker, other name"
+C009,GFjjfHny6ZLKCn3qKzkGvtCUX4YtCFW3Lj3213F5Pzu7,Jordglob,,copy,lookalike,,True,False,Jordglob,Jordglob,True,True,,copy,True,name refers to the coin; no CoinGecko record to check the address
+C010,G7FRSRKK6P4iJws3q7Cva6eB3MkVtFPR6zpEXwmCnbzp,QNT,quant-network,ticker_share,ticker_share,False,True,False,QNT,Quantum Box,True,False,,ticker_share,True,"same ticker, other name"
+C011,7CUkJQHn5JVXdAys7kXKykK4pw7YnTVQz6bmu1TSMYmV,mihao,ni-hao-cat-2,copy,coin_links,False,True,False,mihao,ni hao cat,True,True,website;x,copy,True,name refers to the coin
+C012,GfEFiay4om4qKwbpNWyhj1cUJTRmLX3tkyWbkLADpump,SI,super-inu-2,ticker_share,ticker_share,False,True,False,SI,Space Inu,True,False,,ticker_share,True,"same ticker, other name"
+C013,B5izthvCuDkEw267QvcpFArRrEnd4KWgPCJsXgropump,QTC,quantus,copy,coin_links,False,True,False,QTC,Quantus,True,True,,copy,True,name refers to the coin
+C014,3p4Af5HTBRVEtasNFAPQK6YVRkWmEfMDwX2XLRtepump,FIGHT,fight-2,copy,lookalike,False,True,False,FIGHT,FIGHT,True,True,telegram;x,copy,True,name refers to the coin
+C015,Dv8HNFS2P31KG3po9FuHbZaBm2PJePwErcVYkGE4pump,mihao,ni-hao-cat-2,copy,lookalike,False,True,False,mihao,ni hao cat,True,True,x,copy,True,name refers to the coin
+C016,5w98UXr6qse5AGCayyGsUj71UFwfyM7S6jdkiFe19B3d,WLFI,world-liberty-financial,copy,coin_links,False,True,False,WLFI,World Liberty Financial,True,True,website;x,copy,True,name refers to the coin
+C017,EzWsdEom7kaCvviTcLv6DNQtgNGz9fiARozGBzdstZ1d,QRL,quantum-resistant-ledger,copy,coin_links,False,True,False,QRL,Quantum Resistant Ledger,True,True,website,copy,True,name refers to the coin
+C018,CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp,CARDS,collector-crypt,official,official,True,True,True,CARDS,Collector Crypt,True,True,website,official,True,CoinGecko lists this address for the coin
+C019,FULiMDFk64NvUpDAGcZk1cqe57vLRciUJZ6nPgkSpump,Jesus,,ticker_share,ticker_share,,True,False,JESUS,Official Jesus Coin,True,False,,ticker_share,True,"same ticker, other name; no CoinGecko record to check the address"
+C020,4Zux2NEQKB4ZXjQrfNdoWvwzYBeTqeFYL9aid4FBETMD,HBAR,hedera-hashgraph,ticker_share,largest_usd,False,True,False,,,False,False,,unsure,,Jupiter record has no name or symbol
+C021,Bt4E9RkLqHnPHefBWdx7GDQ4hgZ48wZA7PDx7etmf7YV,INFINITE,,copy,lookalike,,True,False,INFINITE,FORTNITE INFINITE,True,True,,copy,True,name refers to the coin; no CoinGecko record to check the address
+C022,CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump,Pois,pois,official,official,True,True,False,Pois,Pois,True,True,,official,True,CoinGecko lists this address for the coin
+C023,AjRoMtBKeZQhnnmWfduTAkgnvcsBn7vFEpGXvQ9Cpump,WLFI,world-liberty-financial,ticker_share,coin_links,False,True,False,WLFI,WLFI is under attack,True,False,telegram;website;x,copy,True,lists the coin's own links
+C024,HVL4MCsJbqNbpBzU8ZqyKFpPHGNqEmkEYkU9VUSi4WuV,HBAR,hedera-hashgraph,copy,lookalike,False,True,False,HBAR,HBAR,True,True,telegram;website;x,copy,True,name refers to the coin
+C025,GWHVWDYLuZPUfNaaS4wfX7hpGTcMTudRZuPu7zeTpump,CASHCAT,cash-cat,copy,largest_usd,False,True,False,cashcat,cashcat,True,True,,copy,True,name refers to the coin
+C026,nRowzdySXuAjRtTA8jMjdiyYr4LVaexYKiLXFDLYRec,QTC,quantus,copy,older_30d,False,True,False,QTC,Quantus,True,True,,copy,True,name refers to the coin
+C027,3VbmhAbgRYskVGYb95RCNL8oeJDvpYznjUWJYT3hASCy,CLAUDIA,claudia-2,copy,largest_usd,False,True,False,CLAUDIA,Claudia,True,True,website;x,copy,True,name refers to the coin
+C028,cK96PsrzZKpuD41bczo5Qxn4mdqiCwJGq6CjwBEpump,QTC,quantus,copy,largest_usd,False,True,False,QTC,Quantus,True,True,,copy,True,name refers to the coin
+C029,3YpRmquE9DLex2Rxq8Fi9wAKD169sVng1JCxGxf6RS59,MONTRA,montra,copy,coin_links,False,True,False,MONTRA,Montra,True,True,website;x,copy,True,name refers to the coin
+C030,2njiuYM25GZ1rZztWr9cxFNDiTGNK2FAuCTQJqLeiwEt,XLM,stellar,copy,lookalike,False,True,False,XLM,XLM,True,True,website;x,copy,True,name refers to the coin
+C031,5U1jcKkFoKc2EjKRs1vzEfPdTkgLxuXofWo9EawQpump,APT,aptos,ticker_share,older_30d,False,True,False,APT,APT trend,True,False,,ticker_share,True,"same ticker, other name"
+C032,9k3kQ4bH5Y4Eqy8YicYYURb7Xi5S79e32t6aVu3CS3Ji,CASHCAT,cash-cat,copy,coin_links,False,True,False,CASHCAT,Cash Cat,True,True,website,copy,True,name refers to the coin
+C033,9ZyG89hq6tR2j3afkqUNbRQkCT4PcXjCwB54XfEUpump,INFINITE,,ticker_share,ticker_share,,True,False,INFINITE,Out of Time,True,False,,ticker_share,True,"same ticker, other name; no CoinGecko record to check the address"
+C034,4PCAp7jPhNx6eP48ysqLAkhh3kGQGMW1Wb9e8mUVpump,FIGHT,fight-2,copy,coin_links,False,True,False,FIGHT,FIGHT,True,True,telegram;x,copy,True,name refers to the coin
+C035,CMTYwStU5hczs2dyZzmo2QF9ZjShgMrZ1PZextrbZvjy,EUL,euler,copy,lookalike,False,True,False,EUL,Euler,True,True,,copy,True,name refers to the coin
+C036,fvbmfgcmSEc9qh5stN9UZYSc8j1cPZmorH2NunEpump,CATE,,copy,largest_usd,,True,False,CATE,Catecoin,True,True,,copy,True,name refers to the coin; no CoinGecko record to check the address
+C037,C1MHyoTJpRTeS9AQCyspNVu2EWAYCZwmJ1jNkEArFP1f,APE,apecoin,official,official,True,True,True,APE,ApeCoin,True,True,,official,True,CoinGecko lists this address for the coin
+C038,HNrJHKcmnyQssQpGRx7eVQ15TzRg9TRUm4xCJ8iNpump,WLFI,world-liberty-financial,ticker_share,ticker_share,False,True,False,WLFI,We literally fuck investors,True,False,,ticker_share,True,"same ticker, other name"
+C039,THZVbznfZidaUd589Tm3GQBRvJ5sGBip5jPYjx6o4je,HBAR,hedera-hashgraph,copy,largest_usd,False,True,False,HBAR,Hedera,True,True,,copy,True,name refers to the coin
+C040,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,ZEC,omnibridge-bridged-zcash-solana,official,official,True,True,True,ZEC,Zcash,True,True,,official,True,CoinGecko lists this address for the coin
+C041,GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump,ACT,act-i-the-ai-prophecy,official,official,True,True,True,ACT,Act I : The AI Prophecy,True,True,,official,True,CoinGecko lists this address for the coin
+C042,3Pc8Hbsq6kyQpTY784kZPDBfk916mNLExzyvzUs1pump,INFINITE,,ticker_share,ticker_share,,True,False,Infinite,Infinite Beam Leak,True,False,,ticker_share,True,"same ticker, other name; no CoinGecko record to check the address"
+C043,FF8Ws1Q7tDs8xhxTaJfN7Z9K7uGoR1BMCUyGXmJSMWs9,STRK,starknet,copy,older_30d,False,True,False,STRK,Strk,True,True,,copy,True,name refers to the coin
+C044,VU2SMdcWtSGWAMHebUfhkXPSZX4p3ikJeMQurEMMBFW,USELESS,useless-3,copy,lookalike,False,True,False,USELESS,Useless Coin,True,True,,copy,True,name refers to the coin
+C045,GD1ZdkBT4NVsf8cKTAMaMKkNACLcbgwtCmoBidUJfMvd,FIGHT,fight-2,ticker_share,older_30d,False,True,False,FIGHT,FIGHT FIGHT FIGHT,True,False,,ticker_share,True,"same ticker, other name"
+C046,2mtXrS6QiHpbt6wt3tfD1eqGhafYv7KYLGE2wgMSpump,QI,quantum-inu-2,copy,lookalike,False,True,False,QI,Quantum Inu,True,True,,copy,True,name refers to the coin
+C047,jS9jV5QFicMrjiDiALEPA21Cp8FkfoLdRx55X7wTk7W,OPCAT,,copy,lookalike,,True,False,OPCAT,OP_CAT,True,True,,copy,True,name refers to the coin; no CoinGecko record to check the address
+C048,FXJawzLyiGhs4pJns6z9o667TqJrUoSX3LRPurraUCPQ,XMR,monero,copy,lookalike,False,True,False,XMR,Monero,True,True,,copy,True,name refers to the coin
+C049,HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz,STRK,starknet,official,official,True,True,True,STRK,STRK,True,True,,official,True,CoinGecko lists this address for the coin
+C050,Avk9ZHnMaxFKLSxNHH6Ly1z1kQbhssNJzWJJX8Kepump,INJ,injective-protocol,ticker_share,ticker_share,False,True,False,INJ,I Need Jiggle,True,False,,ticker_share,True,"same ticker, other name"
+C051,2tc9dUWQLTBXTKNY2cu1JCyBKNdFiqFMR5aTG3WKyGey,SI,super-inu-2,ticker_share,ticker_share,False,True,False,SI,Siri Inu,True,False,,ticker_share,True,"same ticker, other name"
+C052,Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8,QTC,quantus,official,official,True,True,True,QTC,Quantus,True,True,telegram;x,official,True,CoinGecko lists this address for the coin
+C053,9hQj9nbU71yHAK1LmffSCtFMFSgDXmVQqDRnPqXrF35m,XLM,stellar,copy,coin_links,False,True,False,XLM,XLM,True,True,website;x,copy,True,name refers to the coin
+C054,5E6QcYCizASwM5AzcbkotxBEuAQtsnYJno4kbA3dQp2L,BLESS,bless-2,ticker_share,ticker_share,False,True,False,BLESS,Solstice Blessing,True,False,,ticker_share,True,"same ticker, other name"
+C055,8ar4TuBK75Pcq3fqzxDXwiNdUecYaAZJwfafSVGtpump,TRUMP,official-trump,ticker_share,ticker_share,False,True,False,TRUMP,The Bottom,True,False,,ticker_share,True,"same ticker, other name"
+C056,CBKkdHknMzKV4hF5C9H7e6vCkzRTCguNKsZobNXESTNK,STONK,stonk-3,copy,lookalike,False,True,False,STONK,Stonk,True,True,,copy,True,name refers to the coin
+C057,4PnCxY2D413FH3NeTPyK69AH6KJ7K8VrzD3WGkWCpump,INJ,injective-protocol,copy,ticker_share,False,True,False,Inj,Inj proto,True,False,,ticker_share,False,"same ticker, other name; my label is a hand label in labels/pairs.csv"
+C058,3sAYLmceMrRMKYDpU8JEDfituDThJoP1yqwNBj8hpump,RENDER,render-token,copy,lookalike,False,True,False,RENDER,RENDER TOKEN,True,True,,copy,True,name refers to the coin
+C059,DQF3n6L6RtSDdieKd5t66AGXHwySdSPULsaikTgWpump,SI,super-inu-2,ticker_share,ticker_share,False,True,False,SI,Stable Inu,True,False,,ticker_share,True,"same ticker, other name"
+C060,9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump,ANSEM,the-black-bull,official,official,True,True,True,ANSEM,The Black Bull,True,True,,official,True,CoinGecko lists this address for the coin
+C061,JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN,JUP,jupiter-exchange-solana,official,official,True,True,True,JUP,Jupiter,True,True,x,official,True,CoinGecko lists this address for the coin
+C062,9WepEnDsDMFjkkb9RkPin67doa1M4JBcSmJAPnesoK4t,XLM,stellar,copy,coin_links,False,True,False,XLM,XLM,True,True,website;x,copy,True,name refers to the coin
+C063,9iXrkk8p6G131741yb875cGR1yns5P9n3tzYGVtbpump,QNT,quant-network,ticker_share,ticker_share,False,True,False,QNT,QUANTHROPIC,True,False,,ticker_share,True,"same ticker, other name"
+C064,7RFz4Pt6wAhCcKa4KNTGbPLF24BUNSjPyi62DPXHBybp,XTEN,extended-2,copy,coin_links,False,True,False,XTEN,Extended,True,True,x,copy,True,name refers to the coin
+C065,HYM2c3fRPxSYMg7o1445vEjVKmSkZ3GATNaV55w9m49H,EVAA,evaa-protocol,copy,ticker_share,False,True,False,EVAA.,evaa sol,True,False,,ticker_share,False,"same ticker, other name; my label is a hand label in labels/pairs.csv"
+C066,A5H81QsL7efEHs4j3TfMpKDMn5mXA7327JZrHnhCBAGS,INJ,injective-protocol,copy,older_30d,False,True,False,INJ,Injective,True,True,website,copy,True,name refers to the coin
+C067,DqPWpiAVJvYHvomqF11z1H9womS6pHtgRkT1As8Gpump,FIGHT,fight-2,copy,coin_links,False,True,False,FIGHT,FIGHT,True,True,telegram;x,copy,True,name refers to the coin
+C068,sVx937N8163oXxTUuQzzNXEkyd3T7hmeMZzz2AvcL68,BLESS,bless-2,copy,older_30d,False,True,False,Bless🔥,Bless Token,True,True,,copy,True,name refers to the coin
+C069,4FmbsPk3xFDYxbe5sCawNMgTGeuYBc5AHL3CNuzehsQ6,TRUMP,official-trump,ticker_share,ticker_share,False,True,False,TRUMP,Trumpcoin,True,False,,ticker_share,True,"same ticker, other name"
+C070,HWU6fi71u6ykTKa6KjXWtzaL8QMKuURne93CA5KTnazE,XMR,monero,copy,largest_usd,False,True,False,XMR,Monero,True,True,,copy,True,name refers to the coin
+C071,9kL5N4siabiLWsNKwH6whFhDygk4yvaJsWepyreqDqRe,XMR,monero,copy,older_30d,False,True,False,XMR,XMR,True,True,,copy,True,name refers to the coin
+C072,kEDxUFqsj8sfk7NYBG3iQQPycupjLyRvw8jRzGzpump,Warren,,copy,largest_usd,,True,False,Warren,Warren Currency,True,True,,copy,True,name refers to the coin; no CoinGecko record to check the address
+C073,685ykfAegvj4ua6bUPv1fUWtzKuXfRTMbYMyqe2gs4PD,AAVE,aave,ticker_share,ticker_share,False,True,False,AAVE,Just Use Aave,True,False,,ticker_share,True,"same ticker, other name"
+C074,5Kapjm95bqpnjG9HTpPMVRohnMEt9PgUbweiVDCYpump,CATE,,copy,lookalike,,True,False,CATE,CATECOIN,True,True,,copy,True,name refers to the coin; no CoinGecko record to check the address
+C075,5ChvFCZdL5VWvpMBEih4scALTLTgNvRumg9aN5yEpump,FIGHT,fight-2,copy,coin_links,False,True,False,FIGHT,FIGHT,True,True,telegram;x,copy,True,name refers to the coin
+C076,BG2tceGszhYR3ATtcXugA9oEUzmrWcHRS5DQgGxn7kmF,XLM,stellar,copy,lookalike,False,True,False,XLM,XLM,True,True,website;x,copy,True,name refers to the coin
+C077,BtLXBLZTpMvPAmT92SmQaXoTmSKWdmzEMtPgEVedyBrn,WLFI,world-liberty-financial,copy,older_30d,False,True,False,WLFI,WLFI,True,True,,copy,True,name refers to the coin
+C078,HsegddwjCpKdPuNDCzGJ4P85Zaj6mUqpQuECNpmAHMgv,mihao,ni-hao-cat-2,copy,lookalike,False,True,False,mihao,ni hao cat,True,True,x,copy,True,name refers to the coin
+C079,FDpXJ3hv4Ro7SBGtciXEoLrVmpkPVpJzQWcpNC8Hpump,KNTQ,kinetiq,ticker_share,ticker_share,False,True,False,KNTQ,ELYSIUM GOVERNANCE,True,False,,ticker_share,True,"same ticker, other name"
+C080,66fURF1sT5vg5EmjtZkhyUuyCER5fWgmR2997E9oAFKG,Pois,pois,copy,lookalike,False,True,False,Pois,Pois,True,True,website,copy,True,name refers to the coin
+C081,FfumghS2JKJnV6oMuSPjGFTpmc4iGm3TjUt1LdVTP7jS,XTEN,extended-2,copy,lookalike,False,True,False,XTEN,Extended,True,True,x,copy,True,name refers to the coin
+C082,AHxNwxkqVqTxGtjRYFnVbrU7Wg2ufT21dybjiTw5pump,PEARL,pearl-2,ticker_share,older_30d,False,True,False,PEARL,Pearl Viper,True,False,,ticker_share,True,"same ticker, other name"
+C083,3Qrq7HZayPrpZEJyhbJwLSHrvTvNBPyAeZpEujUkpump,FIGHT,fight-2,copy,coin_links,False,True,False,FIGHT,FIGHT,True,True,telegram;x,copy,True,name refers to the coin
+C084,Ec2jCXT2Q2WsgJgCDdmsMnkJ4Q6jXHXpBtjEZcwLN2fu,HBAR,hedera-hashgraph,copy,largest_usd,False,True,False,HBAR,Hedera,True,True,,copy,True,name refers to the coin
+C085,DdEbVtWSZQ2UftDt7Pk6exFJCGhnAjtCGujmnrNsoJCr,RIVER,river,copy,lookalike,False,True,False,RIVER,RIVER,True,True,,copy,True,name refers to the coin
