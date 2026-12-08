@@ -1,0 +1,76 @@
+/* Checks one mint's feed receipt in the browser (census/receipt.py writes it): latest.json names the day's root,
+   receipt.json must hash to it, the mint's shard must hash to the receipt's entry, and the row shown on the page
+   must equal the row in the shard. The anchor is the Solana Memo that carries the root (data/feed/v1/commitments.jsonl).
+   Also used by node --test. */
+'use strict';
+((scope) => {
+  const COMPARED = ['anchor', 'tier', 'lists_coin_links', 'first_seen_at', 'creator', 'creation_signature'];
+  const hex = buffer => [...new Uint8Array(buffer)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const sha256 = async bytes => hex(await globalThis.crypto.subtle.digest('SHA-256', bytes));
+  const utf8 = text => new TextEncoder().encode(text);
+  const shardOf = async mint => (await sha256(utf8(mint))).slice(0, 2);
+  const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  // The page index writes an unknown creator as 'unknown'; the feed writes null.
+  const shownValue = (row, field) => (field === 'creator' && row[field] === 'unknown' ? null : row[field]);
+  async function readBytes(fetcher, url) {
+    const response = await fetcher(url, {credentials: 'omit', cache: 'no-cache'});
+    if (!response.ok) throw new Error(`${url} unavailable (${response.status})`);
+    return new Uint8Array(await response.arrayBuffer());
+  }
+  // A memo record for this root, confirmed by the chain's own log line when an RPC reader is given.
+  async function anchorOf(records, root, rpc) {
+    const record = records.find(item => typeof item.memo === 'string' && item.memo.includes(` root:${root} `));
+    if (!record) return {state: 'pending'};
+    if (!rpc) return {state: 'recorded', signature: record.signature, slot: record.slot, cluster: record.cluster};
+    try {
+      const tx = await rpc('getTransaction', [record.signature, {encoding: 'json', maxSupportedTransactionVersion: 1, commitment: 'confirmed'}]);
+      const logs = tx?.meta?.logMessages || [];
+      const ok = !tx?.meta?.err && logs.some(line => line.includes(record.memo));
+      return {state: ok ? 'anchored' : 'mismatch', signature: record.signature, slot: record.slot, cluster: record.cluster};
+    } catch (_) { return {state: 'recorded', signature: record.signature, slot: record.slot, cluster: record.cluster}; }
+  }
+  /* -> {state: 'valid' | 'altered' | 'absent' | 'unavailable', reasons, root, previous_root, snapshot_date, shard, row,
+         anchor: {state: 'pending' | 'recorded' | 'anchored' | 'mismatch'}}
+     alter(row) lets the page show what an edited row looks like: the shard is re-hashed with that row changed. */
+  async function verify(mint, {base = 'data/feed/v1/', fetcher = globalThis.fetch, shown = null, rpc = null, alter = null} = {}) {
+    const result = {state: 'valid', reasons: [], mint};
+    try {
+      const latest = JSON.parse(new TextDecoder().decode(await readBytes(fetcher, base + 'latest.json')));
+      Object.assign(result, {root: latest.receipt?.root || null, previous_root: latest.receipt?.previous_root || null,
+        snapshot_date: latest.snapshot_date, as_of: latest.as_of, full_sha256: latest.sha256});
+      if (!result.root) return {...result, state: 'unavailable', reasons: ['This feed has no receipt yet.']};
+      const receiptBytes = await readBytes(fetcher, base + (latest.receipt.file || 'receipt.json'));
+      const receipt = JSON.parse(new TextDecoder().decode(receiptBytes));
+      if (await sha256(receiptBytes) !== result.root) result.reasons.push('receipt.json does not hash to the root in latest.json');
+      if (receipt.full_sha256 !== latest.sha256) result.reasons.push('the receipt names another full.json');
+      Object.assign(result, {rules_sha256: receipt.rules_sha256, fields: receipt.fields});
+      result.shard = await shardOf(mint);
+      const entry = receipt.shards?.[result.shard];
+      if (!entry) return {...result, state: result.reasons.length ? 'altered' : 'absent'};
+      let bytes = await readBytes(fetcher, `${base}shards/${result.shard}.jsonl`);
+      let lines = new TextDecoder().decode(bytes).split('\n').filter(Boolean);
+      let index = lines.findIndex(line => JSON.parse(line).mint === mint);
+      if (alter && index >= 0) {
+        lines = lines.map((line, i) => (i === index ? JSON.stringify(alter(JSON.parse(line))) : line));
+        bytes = utf8(lines.map(line => line + '\n').join(''));
+      }
+      result.shard_sha256 = await sha256(bytes);
+      if (result.shard_sha256 !== entry.sha256) result.reasons.push(`shard ${result.shard} does not hash to its receipt entry`);
+      if (index < 0) return {...result, state: result.reasons.length ? 'altered' : 'absent'};
+      result.row = JSON.parse(lines[index]);
+      if (shown) for (const field of COMPARED) {
+        if (field in shown && !same(shownValue(shown, field), result.row[field])) result.reasons.push(`${field} on this page differs from the receipt row`);
+      }
+      if (result.reasons.length) result.state = 'altered';
+      let records = [];
+      try {
+        records = new TextDecoder().decode(await readBytes(fetcher, base + 'commitments.jsonl')).split('\n').filter(Boolean).map(JSON.parse);
+      } catch (_) { records = []; }
+      result.anchor = await anchorOf(records, result.root, rpc);
+      return result;
+    } catch (error) { return {...result, state: 'unavailable', reasons: [error.message]}; }
+  }
+  const api = {COMPARED, sha256, shardOf, verify, anchorOf};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else scope.CensusReceipt = api;
+})(globalThis);

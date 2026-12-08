@@ -1,0 +1,42 @@
+{
+  "as_of": "2026-12-07T09:27:23Z",
+  "cases": 85,
+  "scored": 84,
+  "agreed": 82,
+  "by_class": {
+    "copy": {
+      "scored": 51,
+      "agreed": 49,
+      "unscored": 0
+    },
+    "official": {
+      "scored": 10,
+      "agreed": 10,
+      "unscored": 0
+    },
+    "ticker_share": {
+      "scored": 23,
+      "agreed": 23,
+      "unscored": 1
+    }
+  },
+  "own_token": {
+    "checked": 75,
+    "agreed": 75,
+    "kappa": 1.0,
+    "no_coingecko_record": 10
+  },
+  "controls": {
+    "n": 10,
+    "listed_by_coingecko": 10,
+    "jupiter_verified": 9,
+    "not_called_copy": 10
+  },
+  "mine_listed_by_coingecko": [],
+  "mine_verified_on_jupiter": [],
+  "unsure": {
+    "Jupiter record has no name or symbol": 1
+  },
+  "coingecko_read_failed": [],
+  "jupiter_read_failed": 0
+}

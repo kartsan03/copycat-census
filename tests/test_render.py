@@ -16,7 +16,7 @@ from census.classify import check_index
 from census.demo import demo_snapshot
 from census.fetch import main as fetch_main
 from census.labels import main as labels_main
-from census.render import CSS, badge, derived_index, format_time, kpi, launch_strips, main as render_main, page, ranking, render
+from census.render import CSS, badge, derived_index, format_time, home, kpi, launch_days, main as render_main, page, ranking, render
 
 
 class Links(HTMLParser):
@@ -260,21 +260,23 @@ class RenderTests(unittest.TestCase):
             self.assertEqual(snapshot['anchors'][0]['candidates'][0]['name'], original)
 
     def test_style_contract_and_local_assets(self):
-        sizes = set(re.findall(r'font-size:\s*(\d+)px', CSS))
-        sizes.update(re.findall(r'font:\s*400\s+(\d+)px', CSS))
-        self.assertEqual(sizes, {'12', '14', '20', '64'})
-        self.assertEqual(set(re.findall(r'font-weight:\s*([^;}]+)', CSS)), {'400', '500', '400 500'})
-        self.assertEqual(set(re.findall(r'border-radius:\s*([^;}]+)', CSS)), {'0', '50%'})
-        for banned in ('box-shadow', 'gradient(', '@import', 'https://'):
+        # Dark editorial look: local fonts and art only, no lemon accent, no dot plot, motion off on request.
+        for banned in ('@import', 'https://', '#f2ff66', 'launch-dot', '.strip', 'url(http'):
             self.assertNotIn(banned, CSS)
-        for token in ('#000000', '#ffffff', '#b2b2b2', '#4a4a4a', '#f2ff66'):
+        for token in ("font-family:'Geist'", "'Geist Mono'", '--bg:#0f0f0e', '@media(prefers-reduced-motion:reduce)'):
             self.assertIn(token, CSS)
+        self.assertIn('animation:none!important', CSS.split('@media(prefers-reduced-motion:reduce){', 1)[1].split('\n', 1)[0])
+        # Every animated end state is also the static state, so nothing stays half-drawn with motion off.
+        self.assertIn('.play .wallets i{background:var(--blue);', CSS)
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             out = Path(directory)
             render(demo_snapshot(), out)
             for path in ('fonts/SpaceGrotesk[wght].ttf', 'fonts/SpaceMono-Regular.ttf',
                          'fonts/SpaceGrotesk-OFL.txt', 'fonts/SpaceMono-OFL.txt',
-                         'logos/CG-Lockup.svg', 'logos/GT-Lockup-1.svg', 'site.js', 'check.js', 'solana.js'):
+                         'fonts/Geist[wght].ttf', 'fonts/GeistMono[wght].ttf', 'fonts/Geist-OFL.txt',
+                         'art/moon-wide.jpg', 'art/moon-tall.jpg', 'art/moon-band.jpg',
+                         'logos/CG-Lockup.svg', 'logos/GT-Lockup-1.svg', 'site.js', 'check.js', 'solana.js',
+                         'lookup.js', 'receipt.js', 'mintcheck.js'):
                 self.assertTrue((out / 'assets' / path).is_file())
             for path in list((out / 'cards').glob('*.svg')) + list((out / 'badges').glob('*.svg')):
                 tree = ET.fromstring(path.read_text())
@@ -346,7 +348,8 @@ class RenderTests(unittest.TestCase):
             self.assertIn('1 of 9 lookalikes measured, first 48 h', home)
             self.assertIn('$12.00', home)
             self.assertLess(home.index('data-anchor="MUSE" tabindex="0"'), home.index('data-anchor="LUMA" tabindex="0"'))
-            self.assertEqual(home.count('class="launch-dot repeat"'), 2)
+            self.assertLess(home.index('id="all-names"'), home.index('<div class="pri">9</div>'))  # totals sit below the fold
+            self.assertNotIn('launch-dot', home)
             creator = (out / 'creators.html').read_text()
             self.assertIn('Creator dossier', creator)
             self.assertIn('https://solscan.io/tx/testSignature', creator)
@@ -375,7 +378,7 @@ class RenderTests(unittest.TestCase):
                 self.assertNotRegex(content, r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}')
             name = (out / 'names/muse.html').read_text()
             self.assertIn('2026-11-29 12:00', name)
-            self.assertIn('2026-09-03', name)
+            self.assertIn('>2026-11-05</text>', name)  # first day of the 28-day launch chart
             self.assertIn('2026-11-29 12:00', (out / 'creators.html').read_text())
             self.assertEqual(json.loads((out / 'data/copies.json').read_text())[0]['launch_time'], '2026-11-29 12:00')
             self.assertIn('2 Dec 2026, 10:59 UTC', (out / 'cards/muse.svg').read_text())
@@ -399,52 +402,128 @@ class RenderTests(unittest.TestCase):
             self.assertNotIn('>unavailable<', content)
             self.assertGreaterEqual(content.count('<td><span class="muted">–</span></td>'), 7)
 
-    def test_strips_put_legend_and_dated_axis_first_and_offer_one_copy_to_inspect(self):
-        def copy(mint, links, usd, day):
-            return {'mint': mint, 'classification': 'copy', 'tier': 'lookalike', 'coin_link_match': links,
-                    'launch_time': f'2026-12-0{day}T00:00:00Z', 'metrics': {'stuck_buyer_usd': usd}}
-        rows = [copy('LinkedSmall', ['website'], 50.0, 1), copy('LinkedBig', ['x'], 900.0, 2), copy('Plain', [], 5000.0, 3)]
-        snapshot = {'as_of': '2026-12-05T00:40:00Z', 'repeat_creators': [],
-                    'anchors': [{'symbol': 'XLM', 'candidates': rows}, {'symbol': 'HBAR', 'candidates': [copy('Other', ['x'], 1e6, 1)]}]}
-        content = launch_strips(snapshot['anchors'], snapshot)
-        self.assertLess(content.index('class="legend'), content.index('class="strips"'))
-        self.assertLess(content.index('class="axis'), content.index('class="strips"'))
-        self.assertEqual(content.split('class="axis meta">')[1].split('</div>')[0].count('<span>'), 3)
-        self.assertIn('href="names/xlm.html#mint-LinkedBig">Inspect one copy', content)
-        self.assertNotIn('Inspect one copy', launch_strips(snapshot['anchors'][:1], snapshot, True, ''))
-        # A copy whose creator the check page can read live (a pump.fun curve) comes first, whatever its name.
-        snapshot['anchors'][1]['candidates'].append(copy('SmallCurvepump', ['website'], 5.0, 4))
-        self.assertIn('href="names/hbar.html#mint-SmallCurvepump"', launch_strips(snapshot['anchors'], snapshot))
-
-    def test_mobile_strip_contract_and_compact_dot_geometry(self):
-        mobile = CSS.split('@media(max-width:600px){', 1)[1].split('\n', 1)[0]
-        for rule in ('.strip-scroll{overflow-x:visible}', '.strips,.axis{min-width:0}',
-                     '.strip-row{display:block}', '.strip-name{display:block;width:auto;',
-                     '.launch-strip{width:100%;min-width:0;', '.axis{padding:8px 0}'):
-            self.assertIn(rule, mobile)
-        snapshot = demo_snapshot()
-        anchor = snapshot['anchors'][0]
-        anchor['candidates'][0]['tier'] = 'lookalike'
-        anchor['candidates'] += [dict(anchor['candidates'][0], mint='Another', launch_time='2026-08-01T00:00:00Z', tier='lookalike'),
-                                 dict(anchor['candidates'][0], mint='Normal', metrics={'creator': 'other'}, tier='lookalike')]
-        content = launch_strips([anchor], snapshot)
+    def test_launch_days_counts_lookalikes_in_28_days_and_stacks_repeat_creators(self):
+        def row(mint, day, creator='one', tier='lookalike'):
+            return {'mint': mint, 'classification': 'copy', 'tier': tier, 'launch_time': day, 'metrics': {'creator': creator}}
+        rows = [row('A', '2026-12-04T10:00:00Z'), row('B', '2026-12-04T11:00:00Z', 'REPEAT'),
+                row('C', '2026-12-04T12:00:00Z', tier='ticker_share'), row('D', '2026-10-01T00:00:00Z'),
+                row('E', None), row('F', '2026-11-10T00:00:00Z')]
+        snapshot = {'as_of': '2026-12-06T00:40:00Z', 'repeat_creators': [{'creator': 'REPEAT'}]}
+        content = launch_days({'symbol': 'XLM', 'candidates': rows}, snapshot)
+        self.assertIn('Lookalike launches per day', content)
+        self.assertIn('3 in 28 days', content)
+        self.assertIn('1 earlier', content)
+        self.assertIn('1 dates not measured', content)
+        self.assertEqual(content.count('<rect class="repeat rise"'), 1)
+        self.assertEqual(content.count('<rect class=" rise"'), 2)
+        self.assertIn('1 lookalike launch · 2026-12-04', content)
+        self.assertIn('1 lookalike launch by repeat creators · 2026-12-04', content)
+        self.assertIn('1 lookalike launch · 2026-11-10', content)  # bars are UTC calendar days
         self.assertNotIn('<circle', content)
-        self.assertNotIn('DEMOMUSECopy', content)
-        paths = re.findall(r'<path(?: class="launch-dot"| id="repeat-[^\"]+") d="([^\"]+)"', content)
-        self.assertEqual(sum(path.count('M') for path in paths), 2)
-        self.assertEqual(len(paths), 2)
-        self.assertTrue(all(re.fullmatch(r'(?:M\d+ 20h\.01)+', path) for path in paths))
+        self.assertNotIn('launch-dot', content)
+        self.assertIn('Launch dates not measured yet', launch_days({'symbol': 'XLM', 'candidates': rows}, {}))
 
-    def test_strip_draws_lookalikes_only_as_the_headline_counts(self):
+    def test_cohort_page_and_registry_note_come_from_their_artifacts(self):
+        report = {'schema': 'cohort/v1', 'as_of': '2026-12-07T10:00:00Z', 'due_hours': 48,
+                  'window': {'from': '2026-12-07T00:00:00Z', 'to': '2026-12-09T20:00:00Z'},
+                  'prereg_sha256': 'p' * 64, 'rules_sha256': ['r' * 64], 'names_sha256': ['n' * 64],
+                  'live': {'polls': 100, 'minutes_covered': 300, 'copies_recorded': 208},
+                  'feed': {'enrolls': [{'feed_date': '2026-12-07', 'eligible': 15, 'enrolled': 15, 'enrolled_at': '2026-12-07T04:18:07Z'}],
+                           'enrolled': 15, 'live_status': {'listed': 13, 'error': 2}, 'live_agrees': 13},
+                  'lookup_latency_ms': {'n': 9, 'p50': 298, 'p90': 651, 'max': 900},
+                  'outcomes': {'graded': 0, 'pending': 223, 'lists_coin_links': {}},
+                  'sightings': [{'mint': 'Mint1' + 'x' * 39, 'source': 'live', 'sighted_at': '2026-12-07T02:23:06Z',
+                                 'launch_time': '2026-12-07T02:18:12Z', 'anchor': 'Jesus', 'tier': 'ticker_share', 'lists_coin_links': None},
+                                {'mint': 'Mint2' + 'x' * 39, 'source': 'feed', 'sighted_at': '2026-12-07T04:18:07Z',
+                                 'launch_time': '2026-12-07T01:00:00Z', 'anchor': 'QRL', 'tier': 'lookalike', 'lists_coin_links': ['website']}]}
+        registry = {'agreed': 82, 'scored': 84, 'own_token': {'agreed': 75, 'checked': 75},
+                    'controls': {'n': 10, 'listed_by_coingecko': 10, 'not_called_copy': 10}}
+        snapshot = demo_snapshot(); snapshot.pop('demo', None)
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            root = Path(directory); (root / 'audit').mkdir()
+            (root / 'report.json').write_text(json.dumps(report)); (root / 'audit/registry_1207.json').write_text(json.dumps(registry))
+            render(snapshot, root / 'site', cohort=root / 'report.json', registry_dir=root / 'audit')
+            text = (root / 'site/cohort.html').read_text()
+            self.assertIn('<div class="pri">208</div>', text)
+            self.assertIn('13 of 15', text)
+            self.assertIn('50.0%', text)  # 300 of the 600 minutes from window start to as_of
+            self.assertIn('300 of 600 so far', text)
+            self.assertIn('Nothing is due yet: the first tokens reach 48 hours on 9 Dec 2026, 00:00 UTC.', text)
+            self.assertIn('2 of 15', text)  # two feed rows the live read did not answer
+            self.assertIn('1 of 2', text)  # one sighting with coin links not measured
+            # The raw table and the hashes start folded (owner rule #7).
+            self.assertIn('<details class="advanced"><summary>Every sighting (2)</summary>', text)
+            self.assertIn('<details class="advanced"><summary>Rules and hashes</summary>', text)
+            self.assertLess(text.index('Every sighting'), text.index('Mint2'))
+            self.assertIn('href="check.html?mint=Mint2', text)
+            method = (root / 'site/method.html').read_text()
+            self.assertIn('It agrees on 82 of 84 cases it can score and on 75 of 75', method)
+            self.assertIn('An automated check, not a person', method)
+            self.assertIn('href="cohort.html"', method)
+            for banned in ('scam', 'rug', 'fraud', 'honeypot', 'dump'):
+                self.assertNotIn(banned, text.lower())
+            # Once outcomes are read, they are split by whether the copy listed the coin's own links.
+            report['outcomes'] = {'graded': 2, 'pending': 221, 'lists_coin_links': {
+                'yes': {'n': 1, 'traded_h24': 1, 'median_top_reserve_usd': 5000.4, 'median_trades_h24': 12},
+                'no': {'n': 1, 'traded_h24': 0, 'median_top_reserve_usd': 10.0, 'median_trades_h24': 0},
+                'not_measured': {'n': 0, 'traded_h24': 0, 'median_top_reserve_usd': None, 'median_trades_h24': None}}}
+            (root / 'report.json').write_text(json.dumps(report))
+            render(snapshot, root / 'site', cohort=root / 'report.json', registry_dir=root / 'audit')
+            text = (root / 'site/cohort.html').read_text()
+            self.assertNotIn('Nothing is due yet', text)
+            self.assertIn('$5,000', text)
+            # No artifact, no page and no link.
+            render(snapshot, root / 'site', cohort=None, registry_dir=None)
+            self.assertFalse((root / 'site/cohort.html').exists())
+            self.assertNotIn('cohort.html', (root / 'site/method.html').read_text())
+
+    def test_editorial_home_leads_with_one_finding_and_the_lookup_bar_then_three_stories(self):
+        stories = json.loads((Path(__file__).resolve().parents[1] / 'data/derived/stories.json').read_text())
         snapshot = demo_snapshot()
-        anchor = snapshot['anchors'][0]
-        dots = lambda: sum(path.count('M') for path in re.findall(
-            r'<path(?: class="launch-dot"| id="repeat-[^\"]+") d="([^\"]+)"', launch_strips([anchor], snapshot)))
-        anchor['candidates'][0]['tier'] = 'ticker_share'
-        self.assertEqual(dots(), 0)
-        anchor['candidates'][0]['tier'] = 'lookalike'
-        self.assertEqual(dots(), 1)
-        self.assertIn('Lookalike launches · 90 days', launch_strips([anchor], snapshot))
+        snapshot['anchors'][0]['candidates'][0].update(tier='lookalike', coin_link_match=['website'])  # the check card's example
+        header, body = home(snapshot, stories=stories, feed={'snapshot_date': '2026-12-06', 'root': '77fb2035' + '0' * 56})
+        self.assertEqual(header.count('<h1'), 1)
+        for ident in ('id="hero-check"', 'id="hero-mint"', 'id="hero-result"'):
+            self.assertEqual(header.count(ident), 1)
+        # Owner rule #8: one short live cue under the bar, no feed date or receipt hash on the hero.
+        self.assertIn('Live GeckoTerminal read, no key', header)
+        self.assertNotIn('77fb2035', header); self.assertNotIn('6 Dec 2026', header)
+        # One real lookalike beside the bar opens /check and reads it live at once.
+        mint = snapshot['anchors'][0]['candidates'][0]['mint']
+        self.assertIn(f'<a class="try" href="check.html?mint={mint}">Check a real $', header)
+        self.assertEqual(body.count('<article class="story reveal"'), 3)
+        self.assertIn('three cases from the census', body)
+        self.assertIn('Two seconds of one Warren copy', body)
+        self.assertIn('1,162', body)
+        self.assertIn('Case files', body)
+        warren = stories['warren']
+        self.assertGreaterEqual(body.count('href="https://solscan.io/tx/'), len(warren['flow']['sell']))  # every sell links to its transaction
+        for banned in ('launch-dot', 'class="strip', 'scam', 'rug', 'fraud', 'honeypot', 'dump'):
+            self.assertNotIn(banned, (header + body).lower())
+        # Without the day's stories (a demo or another snapshot), only the check card shows and nothing claims three.
+        header, body = home(snapshot)
+        self.assertEqual(body.count('<article class="story reveal"'), 1)
+        self.assertNotIn('three cases', body)
+        self.assertNotIn('Case files', body)
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory); render(snapshot, out)
+            index = (out / 'index.html').read_text()
+            for script in ('assets/mintcheck.js', 'assets/receipt.js', 'assets/lookup.js', 'assets/site.js'):
+                self.assertIn(f'src="{script}"', index)
+            self.assertNotIn('assets/lookup.js', (out / 'creators.html').read_text())
+            self.assertIn('assets/lookup.js', (out / 'check.html').read_text())
+
+    def test_narrow_layouts_never_widen_past_the_screen_and_menu_replaces_the_button(self):
+        wide = CSS.split('@media(max-width:1100px){', 1)[1].split('\n', 1)[0]
+        for rule in ('.stories{grid-template-columns:minmax(0,1fr)', '.case{grid-template-columns:minmax(0,1fr)',
+                     '.split{grid-template-columns:minmax(0,1fr)'):
+            self.assertIn(rule, wide)
+        mobile = CSS.split('@media(max-width:700px){', 1)[1].split('\n}', 1)[0]
+        for rule in ('.nav .btn{display:none}', '.nav-menu{display:flex}', '.nav[data-open] .nav-links{display:flex'):
+            self.assertIn(rule, mobile)
+        self.assertIn('overflow-x:clip', CSS)
+        # Scrolled pages get a solid scrim under the fixed nav, so text never shows through it.
+        self.assertIn('.nav[data-scrolled]::before{background:var(--bg);', CSS)
 
     def test_home_weight_at_120_names_and_obsolete_outputs_removed(self):
         snapshot = demo_snapshot()

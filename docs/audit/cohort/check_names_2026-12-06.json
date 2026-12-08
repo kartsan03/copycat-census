@@ -1,0 +1,1724 @@
+{
+ "names": [
+  {
+   "symbol": "AAVE",
+   "name": "Aave",
+   "coin_ids": [
+    "aave"
+   ],
+   "official_mints": [
+    "AavE1kKKnesPw4MuRJmJ9jZs9QzEE8CPxQ3ViczUDfc1"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "aave.com"
+    ],
+    "x": [
+     "aave"
+    ],
+    "telegram": [
+     "aavesome"
+    ]
+   }
+  },
+  {
+   "symbol": "ACT",
+   "name": "Act I : The AI Prophecy",
+   "coin_ids": [
+    "act-i-the-ai-prophecy"
+   ],
+   "official_mints": [
+    "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [],
+    "x": [
+     "acticommunity"
+    ],
+    "telegram": [
+     "actportal"
+    ]
+   }
+  },
+  {
+   "symbol": "ALGO",
+   "name": "Algorand",
+   "coin_ids": [
+    "algorand"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "algorand.com",
+     "algorand.foundation"
+    ],
+    "x": [
+     "algorand"
+    ],
+    "telegram": [
+     "algorand"
+    ]
+   }
+  },
+  {
+   "symbol": "ANSEM",
+   "name": "The Black Bull",
+   "coin_ids": [
+    "the-black-bull"
+   ],
+   "official_mints": [
+    "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [],
+    "x": [],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "APE",
+   "name": "ApeCoin",
+   "coin_ids": [
+    "apecoin"
+   ],
+   "official_mints": [
+    "C1MHyoTJpRTeS9AQCyspNVu2EWAYCZwmJ1jNkEArFP1f"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "apechain.com"
+    ],
+    "x": [
+     "apecoin"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "APT",
+   "name": "Aptos",
+   "coin_ids": [
+    "aptos"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "aptosfoundation.org"
+    ],
+    "x": [
+     "aptos_network"
+    ],
+    "telegram": [
+     "aptostg"
+    ]
+   }
+  },
+  {
+   "symbol": "ARB",
+   "name": "Arbitrum",
+   "coin_ids": [
+    "arbitrum"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "arbitrum.foundation",
+     "arbitrum.io"
+    ],
+    "x": [
+     "arbitrum"
+    ],
+    "telegram": [
+     "arbitrum"
+    ]
+   }
+  },
+  {
+   "symbol": "ASTER",
+   "name": "Aster",
+   "coin_ids": [
+    "aster-2"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "asterdex.com"
+    ],
+    "x": [
+     "aster_dex"
+    ],
+    "telegram": [
+     "asterdex"
+    ]
+   }
+  },
+  {
+   "symbol": "BB84",
+   "name": "BB84",
+   "coin_ids": [
+    "bb84"
+   ],
+   "official_mints": [
+    "BB843oCDKgqZyQXiGfF5RAHF1ZYsEBQx8oxGq5dPZqHq"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "bb84.sh",
+     "explorer.bb84.sh"
+    ],
+    "x": [
+     "bb84sh"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "BERA",
+   "name": "Berachain",
+   "coin_ids": [
+    "berachain-bera"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "berachain.com"
+    ],
+    "x": [
+     "berachain"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "BILL",
+   "name": "Billions Network",
+   "coin_ids": [
+    "billions-network"
+   ],
+   "official_mints": [
+    "Bi11Je4MH3PpyCNiuTAepRbsA5U6DK3DJy79ZFthddX"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "billions.network"
+    ],
+    "x": [
+     "billions_ntwk"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "Blep",
+   "name": "Blep",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "5xpFkGq6bQ7YdBu55UNcqv75XUH3KMA5FqqtMgSupump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "BLESS",
+   "name": "Bless",
+   "coin_ids": [
+    "bless-2"
+   ],
+   "official_mints": [
+    "A1t2UviBYwyfYZDJyKY2W6Td8ritgsCriUDuNaAQN49S"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "bless.network"
+    ],
+    "x": [
+     "theblessnetwork"
+    ],
+    "telegram": [
+     "blessnetofficial"
+    ]
+   }
+  },
+  {
+   "symbol": "Bonk",
+   "name": "Bonk",
+   "coin_ids": [
+    "bonk"
+   ],
+   "official_mints": [
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "bonkcoin.com"
+    ],
+    "x": [
+     "bonk_inu"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "BRK.Bx",
+   "name": "Berkshire Hathaway xStock",
+   "coin_ids": [
+    "berkshire-hathaway-xstock"
+   ],
+   "official_mints": [
+    "Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "assets.backed.fi",
+     "backed.fi",
+     "xstocks.com"
+    ],
+    "x": [
+     "xstocksfi"
+    ],
+    "telegram": [
+     "xstocksfi"
+    ]
+   }
+  },
+  {
+   "symbol": "BUFFETT",
+   "name": "BuffettCoin",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "G5JSfQP1HJHfiY6MZ5FpaJRNPFoJiZ1TayWJjA5Apump",
+    "GeGrjnLfeHs5snvTRrVZMcHjtKbceiZ5iLa2m8Uvpump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "CAN",
+   "name": "This Can Run",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "EtzMaomH5GXYsJjpJ2wXTC1BmMkpFfk8Xu8GXBgkpump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "CARDS",
+   "name": "Collector Crypt",
+   "coin_ids": [
+    "collector-crypt"
+   ],
+   "official_mints": [
+    "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "collectorcrypt.com",
+     "gacha.collectorcrypt.com"
+    ],
+    "x": [
+     "collector_crypt"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "CASHCAT",
+   "name": "Cash Cat",
+   "coin_ids": [
+    "cash-cat"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "cashcattoken.xyz"
+    ],
+    "x": [
+     "cashcat_token"
+    ],
+    "telegram": [
+     "cashcat_robinhood"
+    ]
+   }
+  },
+  {
+   "symbol": "CatBoy",
+   "name": "CatBoy",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "7u5N2a6aRjL3EpmvFp5LL7dNBHqeC6EAhZ6MMsUspump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "CATE",
+   "name": "Catecoin",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "CC",
+   "name": "Canton",
+   "coin_ids": [
+    "canton-network"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "canton.network"
+    ],
+    "x": [
+     "cantonnetwork"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "CKB",
+   "name": "Nervos Network",
+   "coin_ids": [
+    "nervos-network"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "nervos.org"
+    ],
+    "x": [
+     "nervosnetwork"
+    ],
+    "telegram": [
+     "nervosnetwork"
+    ]
+   }
+  },
+  {
+   "symbol": "CLAUDIA",
+   "name": "Claudia",
+   "coin_ids": [
+    "claudia-2"
+   ],
+   "official_mints": [
+    "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "claudia.gallery"
+    ],
+    "x": [
+     "solclaudia_"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "DRV",
+   "name": "Derive",
+   "coin_ids": [
+    "derive"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "derive.xyz"
+    ],
+    "x": [
+     "derivexyz"
+    ],
+    "telegram": [
+     "+yytv8zei8-pinji1"
+    ]
+   }
+  },
+  {
+   "symbol": "EKUBO",
+   "name": "Ekubo Protocol",
+   "coin_ids": [
+    "ekubo-protocol"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "app.ekubo.org",
+     "ekubo.org"
+    ],
+    "x": [
+     "ekuboprotocol"
+    ],
+    "telegram": [
+     "ekubo_protocol"
+    ]
+   }
+  },
+  {
+   "symbol": "ENA",
+   "name": "Ethena",
+   "coin_ids": [
+    "ethena"
+   ],
+   "official_mints": [
+    "72QvBVwpxqmheEPfaCwWSWqEFsUy3rhWt6JhQBMNTwD1"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "ethena.fi"
+    ],
+    "x": [
+     "ethena_labs"
+    ],
+    "telegram": [
+     "ethena_labs"
+    ]
+   }
+  },
+  {
+   "symbol": "EUL",
+   "name": "Euler",
+   "coin_ids": [
+    "euler"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "euler.finance"
+    ],
+    "x": [
+     "eulerfinance"
+    ],
+    "telegram": [
+     "eulerfinance_official"
+    ]
+   }
+  },
+  {
+   "symbol": "EVAA",
+   "name": "EVAA Protocol",
+   "coin_ids": [
+    "evaa-protocol"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "app.evaa.finance"
+    ],
+    "x": [
+     "evaaprotocol"
+    ],
+    "telegram": [
+     "evaaprotocol"
+    ]
+   }
+  },
+  {
+   "symbol": "Fartcoin",
+   "name": "Fartcoin",
+   "coin_ids": [
+    "fartcoin"
+   ],
+   "official_mints": [
+    "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "infinitebackrooms.com"
+    ],
+    "x": [
+     "fartcoinofsol"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "FEPE",
+   "name": "Pump Quantum Fepe",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "FIGHT",
+   "name": "FIGHT",
+   "coin_ids": [
+    "fight-2"
+   ],
+   "official_mints": [
+    "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "fight.foundation"
+    ],
+    "x": [
+     "joinfightid"
+    ],
+    "telegram": [
+     "fightfiofficial"
+    ]
+   }
+  },
+  {
+   "symbol": "FIONA",
+   "name": "Fiona the Hippo",
+   "coin_ids": [
+    "fiona-the-hippo"
+   ],
+   "official_mints": [
+    "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [],
+    "x": [
+     "fionahippoog"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "GRAM",
+   "name": "Gram (prev. Toncoin)",
+   "coin_ids": [
+    "the-open-network"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "blog.ton.org",
+     "jobs.ton.org",
+     "ton.org"
+    ],
+    "x": [
+     "ton_blockchain"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "HBAR",
+   "name": "Hedera",
+   "coin_ids": [
+    "hedera-hashgraph"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "hedera.com"
+    ],
+    "x": [
+     "hedera"
+    ],
+    "telegram": [
+     "hederahashgraph"
+    ]
+   }
+  },
+  {
+   "symbol": "HYPE",
+   "name": "Hyperliquid",
+   "coin_ids": [
+    "hyperliquid"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "app.hyperliquid.xyz",
+     "hyperfoundation.org"
+    ],
+    "x": [
+     "hyperliquidx"
+    ],
+    "telegram": [
+     "hyperliquid_announcements"
+    ]
+   }
+  },
+  {
+   "symbol": "INFINITE",
+   "name": "FORTNITE INFINITE",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "INJ",
+   "name": "Injective",
+   "coin_ids": [
+    "injective-protocol"
+   ],
+   "official_mints": [
+    "1NJMqVM4PadjuzYmeB7zV7q7DV8oB3ExaQCd9x6KsLz"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "hub.injective.network",
+     "injective.com"
+    ],
+    "x": [
+     "injective"
+    ],
+    "telegram": [
+     "joininjective"
+    ]
+   }
+  },
+  {
+   "symbol": "Jellykit",
+   "name": "Jellykit",
+   "coin_ids": [
+    "jellykit"
+   ],
+   "official_mints": [
+    "As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump"
+   ],
+   "trending_mints": [
+    "As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump"
+   ],
+   "links": {
+    "homes": [],
+    "x": [],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "Jesus",
+   "name": "So Did Jesus",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "JOB",
+   "name": "DogWifJob",
+   "coin_ids": [
+    "dogwifjob"
+   ],
+   "official_mints": [
+    "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "dogwifjob.com"
+    ],
+    "x": [
+     "dogwifjob_sol"
+    ],
+    "telegram": [
+     "dogwifjob"
+    ]
+   }
+  },
+  {
+   "symbol": "Jordglob",
+   "name": "Jordglob",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "AwkjRLtSeoJ3mjdxATSpkG2z9oW4JP9L9dheqTp2pump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "coin_ids": [
+    "jupiter-exchange-solana"
+   ],
+   "official_mints": [
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [],
+    "x": [
+     "jupiterexchange"
+    ],
+    "telegram": [
+     "jup_marketing"
+    ]
+   }
+  },
+  {
+   "symbol": "KNTQ",
+   "name": "Kinetiq",
+   "coin_ids": [
+    "kinetiq"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "kinetiq.xyz"
+    ],
+    "x": [
+     "kinetiq_xyz"
+    ],
+    "telegram": [
+     "kinetiq_announcements"
+    ]
+   }
+  },
+  {
+   "symbol": "LIT",
+   "name": "Lighter",
+   "coin_ids": [
+    "lighter"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "lighter.xyz"
+    ],
+    "x": [
+     "lighter_xyz"
+    ],
+    "telegram": [
+     "lighterxyz_official"
+    ]
+   }
+  },
+  {
+   "symbol": "MEME",
+   "name": "Memecoin",
+   "coin_ids": [
+    "memecoin-2"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "memecoin.org",
+     "memeland.com"
+    ],
+    "x": [
+     "memecoin"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "mihao",
+   "name": "ni hao cat",
+   "coin_ids": [
+    "ni-hao-cat-2"
+   ],
+   "official_mints": [
+    "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "mihao.fun"
+    ],
+    "x": [
+     "iamnihaocat"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "MON",
+   "name": "Monad",
+   "coin_ids": [
+    "monad"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "monad.xyz"
+    ],
+    "x": [
+     "monad"
+    ],
+    "telegram": [
+     "monad_xyz"
+    ]
+   }
+  },
+  {
+   "symbol": "MONTRA",
+   "name": "Montra",
+   "coin_ids": [
+    "montra"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "montramarkets.xyz"
+    ],
+    "x": [
+     "montraxyz"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "NEAR",
+   "name": "NEAR Protocol",
+   "coin_ids": [
+    "near"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "near.org"
+    ],
+    "x": [
+     "nearprotocol"
+    ],
+    "telegram": [
+     "cryptonear"
+    ]
+   }
+  },
+  {
+   "symbol": "OPCAT",
+   "name": "OP_CAT",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "PEARL",
+   "name": "Pearl",
+   "coin_ids": [
+    "pearl-2"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "pearlresearch.ai"
+    ],
+    "x": [
+     "prlnet"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "PENDLE",
+   "name": "Pendle",
+   "coin_ids": [
+    "pendle"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "pendle.finance"
+    ],
+    "x": [
+     "pendle_fi"
+    ],
+    "telegram": [
+     "pendlefinance"
+    ]
+   }
+  },
+  {
+   "symbol": "PENGU",
+   "name": "Pudgy Penguins",
+   "coin_ids": [
+    "pudgy-penguins"
+   ],
+   "official_mints": [
+    "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "pengu.pudgypenguins.com"
+    ],
+    "x": [
+     "pudgypenguins"
+    ],
+    "telegram": [
+     "pengutg"
+    ]
+   }
+  },
+  {
+   "symbol": "PEPE",
+   "name": "Pepe",
+   "coin_ids": [
+    "pepe"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "pepe.vip"
+    ],
+    "x": [
+     "pepecoineth"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "PI",
+   "name": "Pi Network",
+   "coin_ids": [
+    "pi-network"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "minepi.com"
+    ],
+    "x": [
+     "picoreteam"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "P=NIS",
+   "name": "p=nis",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "8qaUqpEvLPLL7Yy8Qrh9U3Bm2XfQgaHRRSc3iDe7pump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "Pois",
+   "name": "Pois",
+   "coin_ids": [
+    "pois"
+   ],
+   "official_mints": [
+    "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "poiscto.com"
+    ],
+    "x": [
+     "poisworld"
+    ],
+    "telegram": [
+     "poisportal"
+    ]
+   }
+  },
+  {
+   "symbol": "PONS",
+   "name": "Pons",
+   "coin_ids": [
+    "pons"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "ponsfamily.com"
+    ],
+    "x": [
+     "ponsdotfamily"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "PQC",
+   "name": "pqc.market",
+   "coin_ids": [
+    "pqc-market"
+   ],
+   "official_mints": [
+    "7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh"
+   ],
+   "trending_mints": [
+    "kQ7vLoHAyf8PMdBY92uZMdnHyioD9kHPj66hJGz9CBD"
+   ],
+   "links": {
+    "homes": [
+     "pqc.market"
+    ],
+    "x": [
+     "pqcmarket"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "PUMP",
+   "name": "Pump.fun",
+   "coin_ids": [
+    "pump-fun"
+   ],
+   "official_mints": [
+    "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [],
+    "x": [
+     "pumpdotfun"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "q/acc",
+   "name": "Quantum Accelerationism",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "QANX",
+   "name": "QANplatform",
+   "coin_ids": [
+    "qanplatform"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "qanplatform.com"
+    ],
+    "x": [
+     "qanplatform"
+    ],
+    "telegram": [
+     "qanplatform"
+    ]
+   }
+  },
+  {
+   "symbol": "QAURA",
+   "name": "Quantum Aura",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "QBTC",
+   "name": "Quantum Resistant Bitcoin",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "HuY8cSA6utZPU3LobnnbHyJFqcRSQpB5nJVoYTyRpump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "QI",
+   "name": "Quantum Inu",
+   "coin_ids": [
+    "quantum-inu-2"
+   ],
+   "official_mints": [
+    "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ"
+   ],
+   "trending_mints": [
+    "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump"
+   ],
+   "links": {
+    "homes": [],
+    "x": [],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "QNT",
+   "name": "Quant",
+   "coin_ids": [
+    "quant-network"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "quant.network"
+    ],
+    "x": [
+     "quantnetwork"
+    ],
+    "telegram": [
+     "quantnetworkannouncements"
+    ]
+   }
+  },
+  {
+   "symbol": "QRL",
+   "name": "Quantum Resistant Ledger",
+   "coin_ids": [
+    "quantum-resistant-ledger"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "theqrl.org"
+    ],
+    "x": [],
+    "telegram": [
+     "qrledgerofficial"
+    ]
+   }
+  },
+  {
+   "symbol": "QTC",
+   "name": "Quantus",
+   "coin_ids": [
+    "quantus"
+   ],
+   "official_mints": [
+    "Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "quantus.com"
+    ],
+    "x": [
+     "quantusnetwork"
+    ],
+    "telegram": [
+     "quantusnetwork"
+    ]
+   }
+  },
+  {
+   "symbol": "RENDER",
+   "name": "Render",
+   "coin_ids": [
+    "render-token"
+   ],
+   "official_mints": [
+    "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "renderfoundation.com",
+     "rendernetwork.com"
+    ],
+    "x": [
+     "rendernetwork"
+    ],
+    "telegram": [
+     "rendernetwork"
+    ]
+   }
+  },
+  {
+   "symbol": "RITUAL",
+   "name": "Ritual",
+   "coin_ids": [
+    "ritual"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "ritual.net"
+    ],
+    "x": [
+     "ritualnet"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "RIVER",
+   "name": "River",
+   "coin_ids": [
+    "river"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "river.inc"
+    ],
+    "x": [
+     "riverdotinc"
+    ],
+    "telegram": [
+     "river_inc"
+    ]
+   }
+  },
+  {
+   "symbol": "SEI",
+   "name": "Sei",
+   "coin_ids": [
+    "sei-network"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "blog.seinetwork.io",
+     "sei.io"
+    ],
+    "x": [
+     "seinetwork"
+    ],
+    "telegram": [
+     "seinetwork"
+    ]
+   }
+  },
+  {
+   "symbol": "SI",
+   "name": "Super Inu",
+   "coin_ids": [
+    "super-inu-2"
+   ],
+   "official_mints": [
+    "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "stonkfun.xyz"
+    ],
+    "x": [],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "SQI",
+   "name": "SUPER QUANTUM INU",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "STONK",
+   "name": "STONK",
+   "coin_ids": [
+    "stonk-3"
+   ],
+   "official_mints": [
+    "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "stonkfun.xyz"
+    ],
+    "x": [
+     "launchonsf"
+    ],
+    "telegram": [
+     "stonkfunxyz"
+    ]
+   }
+  },
+  {
+   "symbol": "STRK",
+   "name": "Starknet",
+   "coin_ids": [
+    "starknet"
+   ],
+   "official_mints": [
+    "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "starknet.io"
+    ],
+    "x": [
+     "starknet"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "SUI",
+   "name": "Sui",
+   "coin_ids": [
+    "sui"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "sui.io"
+    ],
+    "x": [
+     "suinetwork"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "Suzy",
+   "name": "หมูชาซู",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "TAC",
+   "name": "Tacit Token",
+   "coin_ids": [
+    "tacit-token"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "tacit.finance"
+    ],
+    "x": [
+     "tacitfi"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "TAO",
+   "name": "Bittensor",
+   "coin_ids": [
+    "bittensor"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "bittensor.com",
+     "docs.bittensor.com"
+    ],
+    "x": [
+     "opentensor"
+    ],
+    "telegram": [
+     "taobittensor"
+    ]
+   }
+  },
+  {
+   "symbol": "TERMINUS",
+   "name": "TERMINUSCOIN",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "6aPXErchjfESVWejxNu4JWM4xdzCMSwooXtgZDrR4rtR"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "TROLL",
+   "name": "TROLL",
+   "coin_ids": [
+    "troll-2"
+   ],
+   "official_mints": [
+    "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "trollface.io"
+    ],
+    "x": [
+     "troll_"
+    ],
+    "telegram": [
+     "trollsolog"
+    ]
+   }
+  },
+  {
+   "symbol": "TRUMP",
+   "name": "Official Trump",
+   "coin_ids": [
+    "official-trump"
+   ],
+   "official_mints": [
+    "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "gettrumpmemes.com"
+    ],
+    "x": [
+     "realdonaldtrump"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "USELESS",
+   "name": "USELESS COIN",
+   "coin_ids": [
+    "useless-3"
+   ],
+   "official_mints": [
+    "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "letsbonk.fun"
+    ],
+    "x": [],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "VVV",
+   "name": "Venice Token",
+   "coin_ids": [
+    "venice-token"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "venice.ai"
+    ],
+    "x": [
+     "askvenice"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "Warren",
+   "name": "Warren Currency",
+   "coin_ids": [],
+   "official_mints": [],
+   "trending_mints": [
+    "F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4"
+   ],
+   "links": null
+  },
+  {
+   "symbol": "WLFI",
+   "name": "World Liberty Financial",
+   "coin_ids": [
+    "world-liberty-financial"
+   ],
+   "official_mints": [
+    "WLFinEv6ypjkczcS83FZqFpgFZYwQXutRbxGe7oC16g"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "worldlibertyfinancial.com"
+    ],
+    "x": [
+     "worldlibertyfi"
+    ],
+    "telegram": [
+     "defiant1s"
+    ]
+   }
+  },
+  {
+   "symbol": "XLM",
+   "name": "Stellar",
+   "coin_ids": [
+    "stellar"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "stellar.org"
+    ],
+    "x": [
+     "stellarorg"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "XMR",
+   "name": "Monero",
+   "coin_ids": [
+    "monero"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "getmonero.org"
+    ],
+    "x": [
+     "monero"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "XPL",
+   "name": "Plasma",
+   "coin_ids": [
+    "plasma"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "plasma.to"
+    ],
+    "x": [
+     "plasma"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "XTEN",
+   "name": "Extended",
+   "coin_ids": [
+    "extended-2"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "extended.exchange"
+    ],
+    "x": [
+     "extendedapp"
+    ],
+    "telegram": [
+     "extended_updates"
+    ]
+   }
+  },
+  {
+   "symbol": "ZEC",
+   "name": "Zcash",
+   "coin_ids": [
+    "omnibridge-bridged-zcash-solana",
+    "zcash"
+   ],
+   "official_mints": [
+    "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "z.cash"
+    ],
+    "x": [
+     "zcash"
+    ],
+    "telegram": []
+   }
+  },
+  {
+   "symbol": "ZEREBRO",
+   "name": "zerebro",
+   "coin_ids": [
+    "zerebro"
+   ],
+   "official_mints": [
+    "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn"
+   ],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "zerebro.org"
+    ],
+    "x": [
+     "0xzerebro"
+    ],
+    "telegram": [
+     "zerebro0x"
+    ]
+   }
+  },
+  {
+   "symbol": "ZRO",
+   "name": "LayerZero",
+   "coin_ids": [
+    "layerzero"
+   ],
+   "official_mints": [],
+   "trending_mints": [],
+   "links": {
+    "homes": [
+     "layerzero.network"
+    ],
+    "x": [
+     "layerzero_core"
+    ],
+    "telegram": []
+   }
+  }
+ ],
+ "hand_labels": [],
+ "snapshot_date": "2026-12-06",
+ "attribution": "Data: CoinGecko API (names, coin links); GeckoTerminal (token info, read live)"
+}

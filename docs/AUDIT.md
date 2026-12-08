@@ -1,6 +1,57 @@
-# Independent review
+# Audit of 85 seeded cases
 
-Reviewer: to be named
+<!-- registry:start -->
+## Automated registry check
+
+Run 2026-12-07 09:27 UTC over all 85 cases. No person reviewed them: each case is labelled from two registries read live, with fixed rules, and the label is compared with mine.
+
+- **CoinGecko** `/coins/{id}`: the coin's Solana addresses and its own website, X and Telegram.
+- **Jupiter** token registry (keyless): the token's name, symbol, links and verified tag, as read from the chain.
+
+Rules, in order: CoinGecko lists the address for the coin → official; no Jupiter record, Jupiter marks it verified, or a bridge or wrapper name → unsure; the name refers to the coin or the token lists the coin's own website, X or Telegram → copy; same ticker only → ticker share; neither → unsure. Unsure cases are reported, never scored.
+
+| Measure | Result |
+| --- | --- |
+| Scored (registry label not unsure) | 84 of 85 |
+| Agreement with my labels | 82 of 84 (97.6%) |
+| Own token or not, CoinGecko address check | 75 of 75 (100.0%), Cohen's kappa 1.0 |
+| Negative controls (coins' own tokens) CoinGecko still lists | 10 of 10 |
+| Negative controls the registries call a copy | 0 of 10 (specificity 100.0%) |
+| My copies and ticker shares CoinGecko lists as the coin's own | 0 |
+| My copies and ticker shares Jupiter marks verified | 0 |
+| Cases with no CoinGecko record (pool memes; address not checkable there) | 10 |
+
+| My class | Scored | Agreed | Unsure |
+| --- | --- | --- | --- |
+| copy | 51 | 49 | 0 |
+| official | 10 | 10 | 0 |
+| ticker_share | 23 | 23 | 1 |
+
+A ticker share claims only "same ticker, not the coin's own token", so a registry copy confirms it.
+
+### Disagreements
+
+| Case | Mine | Registries | Why |
+| --- | --- | --- | --- |
+| C057 | copy | ticker_share | same ticker, other name; my label is a hand label in labels/pairs.csv |
+| C065 | copy | ticker_share | same ticker, other name; my label is a hand label in labels/pairs.csv |
+
+### Unsure (edge cases, not scored)
+
+| Case | Mine | Why |
+| --- | --- | --- |
+| C020 | ticker_share | Jupiter record has no name or symbol |
+
+### Feed corrections
+
+None: CoinGecko lists none of my copies or ticker shares as the coin's own address.
+
+Per-case rows: [audit/registry_1207.csv](audit/registry_1207.csv); summary: [audit/registry_1207.json](audit/registry_1207.json). Rerun: `python3 -m census.registry_audit` (reads the CoinGecko key from the environment).
+<!-- registry:end -->
+
+## Blind human review
+
+Not done: no person outside the build has reviewed these cases. The tools below stay ready for one.
 
 I drew 85 cases from the 2026-12-05 derived tables with seed 1205.
 I draw each stratum, keep each mint once under its first stratum, and shuffle the cases with the same seed.
@@ -17,7 +68,7 @@ Strata can overlap, so the final counts can be smaller than the requested draws.
 
 The reviewer sees cases.csv through audit.html, either on the site or as one file that opens from disk
 (`python3 -m census.audit page --out review.html`), and sends back the CSV it downloads. The file holds the cases
-only: no label of mine, no stratum. My labels (key.csv) stay out of the repository until the review is scored.
+only: no label of mine, no stratum. My labels are in labels/audit_1205/key.csv, which the registry check above reads, so a blind review now needs a fresh draw with another seed.
 Only matched hosts and handles survive in the derived tables. Blanks are unknown, including other token links and dates not retained for listed mints.
 Discovery coverage is separate from agreement within this retrieved sample. Counts are observed candidates.
 

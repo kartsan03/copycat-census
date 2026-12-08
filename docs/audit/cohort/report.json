@@ -1,0 +1,4033 @@
+{
+ "schema": "cohort/v1",
+ "as_of": "2026-12-07T09:28:48Z",
+ "window": {
+  "from": "2026-12-07T00:00:00Z",
+  "to": "2026-12-09T20:00:00Z"
+ },
+ "per_day": 100,
+ "due_hours": 48,
+ "prereg_sha256": "db5b1e13cdfa8e9addac7a225ef99d41e72ecf7e6405d8d4ff67ee144897c9c2",
+ "rules_sha256": [
+  "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e"
+ ],
+ "names_sha256": [
+  "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc"
+ ],
+ "live": {
+  "polls": 112,
+  "pools_scanned": 8900,
+  "minutes_covered": 298,
+  "window_minutes": 4080,
+  "copies_recorded": 208,
+  "age_s": {
+   "n": 208,
+   "p50": 223,
+   "p90": 372,
+   "max": 484
+  },
+  "later_in_feed": 1,
+  "same_tier_in_feed": 1,
+  "feed_lead_h": {
+   "n": 1,
+   "p50": -50.3,
+   "p90": -50.3,
+   "max": -50.3
+  }
+ },
+ "feed": {
+  "enrolls": [
+   {
+    "feed_date": "2026-12-07",
+    "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+    "enrolled_at": "2026-12-07T04:18:07Z",
+    "eligible": 15,
+    "enrolled": 15,
+    "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+    "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc"
+   }
+  ],
+  "enrolled": 15,
+  "live_status": {
+   "listed": 13,
+   "error": 2
+  },
+  "live_agrees": 13,
+  "live_disagrees": 0
+ },
+ "lookup_latency_ms": {
+  "n": 291,
+  "p50": 298,
+  "p90": 651,
+  "max": 5348
+ },
+ "outcomes": {
+  "graded": 0,
+  "pending": 223,
+  "not_listed": 0,
+  "all": {
+   "n": 0,
+   "traded_h24": 0,
+   "median_top_reserve_usd": null,
+   "median_trades_h24": null
+  },
+  "lists_coin_links": {
+   "yes": {
+    "n": 0,
+    "traded_h24": 0,
+    "median_top_reserve_usd": null,
+    "median_trades_h24": null
+   },
+   "no": {
+    "n": 0,
+    "traded_h24": 0,
+    "median_top_reserve_usd": null,
+    "median_trades_h24": null
+   },
+   "not_measured": {
+    "n": 0,
+    "traded_h24": 0,
+    "median_top_reserve_usd": null,
+    "median_trades_h24": null
+   }
+  }
+ },
+ "sightings": [
+  {
+   "mint": "2wEszF5kfm1bSS4Qf889h1m817zp3bXAzZzgTvZupump",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:23:06Z",
+   "launch_time": "2026-12-07T02:18:12Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 147,
+    "age_s": 295,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Aqqv9YEW4ommGPtTRqpAhWbT5htkwGTPpMtkggVfpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:23:10Z",
+   "launch_time": "2026-12-07T02:17:43Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 247,
+    "age_s": 328,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "5TuqbzgeGskit64ffDandnk5PLhrxo6ZpVYVEt1Xpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:23:14Z",
+   "launch_time": "2026-12-07T02:17:25Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 361,
+    "age_s": 350,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "GdwwRGmoHrAxBuErB8L9ENTDpapgviEzYgVcGRSkpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:23:39Z",
+   "launch_time": "2026-12-07T02:15:42Z",
+   "anchor": "PUMP",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 309,
+    "age_s": 477,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "KgA9h1rcq94UqrjCcVHcAWqJMUxTuxTLuwdhGfgP5vN",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:35:17Z",
+   "launch_time": "2026-12-07T02:33:20Z",
+   "anchor": "CLAUDIA",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 270,
+    "age_s": 118,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "H7P9FuWgwvXxPcMyiRgQCBsKHLoG5GEm5C2zv3E82W6K",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:35:22Z",
+   "launch_time": "2026-12-07T02:32:51Z",
+   "anchor": "CLAUDIA",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 472,
+    "age_s": 151,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4w1vEcDwAd5Kki47R8xo8j9X9ctqjPMBSXuT4RActPWX",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:36:06Z",
+   "launch_time": "2026-12-07T02:32:23Z",
+   "anchor": "CLAUDIA",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 777,
+    "age_s": 224,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4cHu8yhquSnaTNaCosGze28UUCQ2NJpoxNRbqKEGCWca",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:36:31Z",
+   "launch_time": "2026-12-07T02:32:02Z",
+   "anchor": "CLAUDIA",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 482,
+    "age_s": 269,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "31HodaEhLxpzQh2gDpNdrCrWZpSUXDv6eG8GE4zXa6UB",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:40:18Z",
+   "launch_time": "2026-12-07T02:37:50Z",
+   "anchor": "CLAUDIA",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 148,
+    "age_s": 148,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "HNohM5H6CGTLMNB3KkLbaEyAjiCJT7QPZXeKfEB1e3EC",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:40:22Z",
+   "launch_time": "2026-12-07T02:36:59Z",
+   "anchor": "QBTC",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 164,
+    "age_s": 203,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "XNhcXKZDrTnavjLjtF7D4ZqhAmY1ghVGoF9XRN5pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:41:06Z",
+   "launch_time": "2026-12-07T02:36:51Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 502,
+    "age_s": 256,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "J5vmYCo2pjDHP3mNV5ZgVy9QMF83NGDRA5iMgV6e6D9o",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:41:31Z",
+   "launch_time": "2026-12-07T02:36:31Z",
+   "anchor": "CLAUDIA",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 286,
+    "age_s": 300,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "GnWZyRQftJENMZkysSFC7nUKvwAFnoCeedaQLdjnSs4L",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:41:35Z",
+   "launch_time": "2026-12-07T02:36:13Z",
+   "anchor": "QBTC",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 573,
+    "age_s": 322,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "GtRCgEu2JhtBAkipcaazRUnxw6mvH6f3QS2B8ouApump",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:41:59Z",
+   "launch_time": "2026-12-07T02:36:06Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 48,
+    "age_s": 354,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "9odr6YdnUnoyE8qsMPRrCHbiNyavwNfwskpoKrgcpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:45:18Z",
+   "launch_time": "2026-12-07T02:43:02Z",
+   "anchor": "Pois",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 272,
+    "age_s": 136,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "2CQ1q6p3mkydB6EenFK5qxHVbxMytknrWQnbojm6pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:45:22Z",
+   "launch_time": "2026-12-07T02:42:53Z",
+   "anchor": "QTC",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "website"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 154,
+    "age_s": 150,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "D39Gv2PBLNrtRAnAAMEJzozat1LQNVve2aa9gbaXsoYk",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:46:06Z",
+   "launch_time": "2026-12-07T02:41:03Z",
+   "anchor": "CLAUDIA",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 526,
+    "age_s": 304,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4kjauCrhXTSDqfixhvYmSCV6AzoqRGUuiXXBd5KuMUD2",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:50:18Z",
+   "launch_time": "2026-12-07T02:47:42Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 264,
+    "age_s": 156,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "7NeR2GJ824fc3cMS1m11m7L76CashVAUKJi92TgjfJHF",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:50:22Z",
+   "launch_time": "2026-12-07T02:47:04Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 266,
+    "age_s": 198,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "5MVWxYNXjHcmSpaezFKiTvi5xdjFFrwjRSTrDUAHpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:55:18Z",
+   "launch_time": "2026-12-07T02:53:24Z",
+   "anchor": "TRUMP",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 436,
+    "age_s": 114,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "BBgawur9YzsYEJmQqpwnsR81TJCpXapXgKgQA4d7pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T02:55:22Z",
+   "launch_time": "2026-12-07T02:52:57Z",
+   "anchor": "ANSEM",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 832,
+    "age_s": 146,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:00:18Z",
+   "launch_time": "2026-12-07T02:57:04Z",
+   "anchor": "OPCAT",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 401,
+    "age_s": 194,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "6iJnB7ptGVWYYqqrQCLvewKH632QvsgyTDmwa2Wsj9dy",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:05:19Z",
+   "launch_time": "2026-12-07T03:02:32Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 278,
+    "age_s": 167,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "FGrckVLwhvG2haQXtwyJSqiDFV2PtZw97s6gfadhSccS",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:05:23Z",
+   "launch_time": "2026-12-07T03:02:01Z",
+   "anchor": "CATE",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 560,
+    "age_s": 203,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "BjnQiGPfh795DWfGVDdaSy7KNUu4ZQ5yPXpCeBe5pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:10:18Z",
+   "launch_time": "2026-12-07T03:07:54Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 237,
+    "age_s": 144,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "DsgRrCdgCMfEQqNXsQFD4e9NvYi9DY7bJXDTAZY6pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:10:22Z",
+   "launch_time": "2026-12-07T03:06:10Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 720,
+    "age_s": 253,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "J5As7XQVCmFjWJKAShL7as1HRd5iyAp7KasavdtYpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:15:18Z",
+   "launch_time": "2026-12-07T03:12:24Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 251,
+    "age_s": 174,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "3s4R1JKvfoubsCQ21M3sboaKqU7iYWQcWVsToTn3gWr8",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:20:17Z",
+   "launch_time": "2026-12-07T03:18:31Z",
+   "anchor": "SI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 153,
+    "age_s": 107,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "BRaNW59W843jR2frrcv4fcWzrmWv3gQhL98S27bGpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:20:22Z",
+   "launch_time": "2026-12-07T03:16:45Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 201,
+    "age_s": 217,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "8LJsEyyje1FG8yWU4QGbkiDDzCFf1mE8a2imEXjgpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:25:18Z",
+   "launch_time": "2026-12-07T03:21:29Z",
+   "anchor": "SI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 382,
+    "age_s": 229,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "7ZHW2WeBz1Af6UnFyB4HPFv7cWACNU8FQh4gWA7c2fVL",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:30:17Z",
+   "launch_time": "2026-12-07T03:28:06Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 155,
+    "age_s": 132,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "EcNPduMRgUjhbNG36Fv2v5eeTVQxcjvyJSMnADZppump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:35:17Z",
+   "launch_time": "2026-12-07T03:34:13Z",
+   "anchor": "PI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 176,
+    "age_s": 65,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "9wFvYzJA4wfsTumQ5GjiNGGDv2dmV7ctzaEJkxNdpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:45:18Z",
+   "launch_time": "2026-12-07T03:43:30Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 298,
+    "age_s": 108,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "5ciXGB6HQnsiQ3iaDbAvsvMYcUjd2iBDcoYoMyKxqLLo",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:50:17Z",
+   "launch_time": "2026-12-07T03:48:11Z",
+   "anchor": "QI",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 148,
+    "age_s": 127,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "2zS42SkLq6a9qtcUAsnmWHimud5escYGbaWXktJjzV28",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:50:22Z",
+   "launch_time": "2026-12-07T03:46:42Z",
+   "anchor": "QI",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 258,
+    "age_s": 220,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "CHYiJqk9RzNvHxZH2jTMbT1bZhc26rSNxkxnTE9cpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:55:17Z",
+   "launch_time": "2026-12-07T03:52:38Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 429,
+    "age_s": 160,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4Ee5xPB7WULiAWfMPS3sP11Grv3yhnfwX5RsPTBppump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:55:22Z",
+   "launch_time": "2026-12-07T03:52:37Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 546,
+    "age_s": 165,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "BsHmkxqJYWsE7V4X8BgerNAH8kTiHtfxwKyMH3kSpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:56:06Z",
+   "launch_time": "2026-12-07T03:52:36Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 659,
+    "age_s": 211,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "73T9Ru1rnKPCFZebq8jKnrgHTkrmXrcaX3mumZd7pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:56:31Z",
+   "launch_time": "2026-12-07T03:52:24Z",
+   "anchor": "HYPE",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 499,
+    "age_s": 248,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "7gf1316xpSyPGF1JvQW9ynbaT2tNo3NhThLQapbSpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:56:36Z",
+   "launch_time": "2026-12-07T03:52:22Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 490,
+    "age_s": 254,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "5EBK7xzP9VTK5b6DmdrkN7mbi4b5XYaQQbZ1MJvbpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:57:00Z",
+   "launch_time": "2026-12-07T03:52:21Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 473,
+    "age_s": 280,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "8Z36fimc6RHeBmyaQsFDsKvQsvSpfgAbPcMYdiE1pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:57:05Z",
+   "launch_time": "2026-12-07T03:52:20Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 525,
+    "age_s": 285,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "36zWRhvHvgzpykodShqFwjgR6m4cWcJmTb82McBwpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:57:09Z",
+   "launch_time": "2026-12-07T03:52:19Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 660,
+    "age_s": 291,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "8JQyd7ws9RbAxNHceYaQy3yXA9aEtMYbPyvvdTjLpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:57:34Z",
+   "launch_time": "2026-12-07T03:52:13Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 505,
+    "age_s": 321,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Bwi4HubdcmWEpUpidRo2TKfFkfyLqjEmwNPPwejNBahP",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:57:38Z",
+   "launch_time": "2026-12-07T03:52:01Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 418,
+    "age_s": 338,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "8VD8Cb9U7M9cNxpxgpdM9b6yB7JHoJfsCHYoGVBxpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:58:03Z",
+   "launch_time": "2026-12-07T03:50:34Z",
+   "anchor": "ANSEM",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 661,
+    "age_s": 449,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4VBbcgiEoodbq9LqWN28apyHszyz3C6oEtB9fyfZpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T03:58:07Z",
+   "launch_time": "2026-12-07T03:50:04Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 430,
+    "age_s": 484,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "F6ETcr7Lp6czLNjdchHF1d2yws6Hccx28yBHJ6i1pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:00:14Z",
+   "launch_time": "2026-12-07T03:58:15Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "error",
+    "latency_ms": 514,
+    "age_s": 119,
+    "classified_from": "pool list"
+   }
+  },
+  {
+   "mint": "BWZHwVJLqAr7b6BmZghhN33vKqJPnc3TpjjZxZ8Xpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:00:19Z",
+   "launch_time": "2026-12-07T03:57:52Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "error",
+    "latency_ms": 515,
+    "age_s": 147,
+    "classified_from": "pool list"
+   }
+  },
+  {
+   "mint": "J8Lhfvseox6QkYH7NeB91xUrhUjzv4ytcD6wj1kYpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:00:23Z",
+   "launch_time": "2026-12-07T03:57:51Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 902,
+    "age_s": 153,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4NGt1nK7bFfW1ni9JCk8J86BqzvXw9FVBQN7ZTYqpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:00:28Z",
+   "launch_time": "2026-12-07T03:57:50Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 155,
+    "age_s": 158,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4uSbW2cB1tw19xvYX41RGN7jg2fJ6RwpcLAZdC8tpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:00:32Z",
+   "launch_time": "2026-12-07T03:57:49Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 603,
+    "age_s": 164,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Dd1pJUBur2SHtZk4p3bSASZzEG9mWgtz4vkUC1gSpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:01:17Z",
+   "launch_time": "2026-12-07T03:57:48Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 172,
+    "age_s": 209,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Gtdot72KzjNr7U2UDoR8zrteoZaNtzGC3gqtcSXVpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:01:21Z",
+   "launch_time": "2026-12-07T03:57:46Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 321,
+    "age_s": 215,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "CQ74A7TZHGgVFnvXCYKPhJ2YpYdT9aXZZrSTsW4cpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:01:45Z",
+   "launch_time": "2026-12-07T03:57:45Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 431,
+    "age_s": 241,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4EED8LFBprp1cHMTrAj2rNd65cDTCywYUuhcfCKRpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:01:50Z",
+   "launch_time": "2026-12-07T03:57:44Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 310,
+    "age_s": 246,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "CyQSCsi8bragFDNPxCHDL3rvakmtnJqPJwUqVX3Cpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:01:54Z",
+   "launch_time": "2026-12-07T03:57:43Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 483,
+    "age_s": 251,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "AVpznrbP1zja5fprsDVZhkWWWLwn9uQfBKnQBvZepump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:05:18Z",
+   "launch_time": "2026-12-07T04:02:52Z",
+   "anchor": "Pois",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 159,
+    "age_s": 147,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "H9XdJP81nV1N2rD4tr9yXzsSkNFqPvMa3ZjFNj9jM5wc",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:05:22Z",
+   "launch_time": "2026-12-07T04:02:17Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 732,
+    "age_s": 186,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4WsB3dk4QLSgqP5hrhy268TwJwAbZLRLeT5zndpbpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:06:07Z",
+   "launch_time": "2026-12-07T04:01:58Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 683,
+    "age_s": 250,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "AhP31seFYYrnRFEKKwYadDDjCbdQw7XqfZBaHmU8ZB19",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:06:32Z",
+   "launch_time": "2026-12-07T04:01:49Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 320,
+    "age_s": 283,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "ABiv8UXh78FCcughv9Yjh1zdKLwAm4MwwWYi873Ypump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:06:36Z",
+   "launch_time": "2026-12-07T04:01:16Z",
+   "anchor": "Pois",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 590,
+    "age_s": 321,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "3jyaq3zE8iKhS4UvTr8qJ66pvEHdjJVZpTswEmvnpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:07:01Z",
+   "launch_time": "2026-12-07T04:00:47Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 622,
+    "age_s": 374,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "EfNqjuSAxgSRNpERPr2XQpmyENHxwW5kx5anMxSLpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:07:05Z",
+   "launch_time": "2026-12-07T04:00:31Z",
+   "anchor": "Pois",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 521,
+    "age_s": 395,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "QSr5PzqxckUYfgdWn2CEGNSD3zU6xrdcQQEEhugpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:10:18Z",
+   "launch_time": "2026-12-07T04:08:41Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 471,
+    "age_s": 97,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "8WivsQgqJk7ziNa5JqUCm985nbHdgEcrTTfSisDkitkQ",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:10:22Z",
+   "launch_time": "2026-12-07T04:08:39Z",
+   "anchor": "QI",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 678,
+    "age_s": 104,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "KkkPQ56rUgeNmVdRH9epP6PJNBppJN3eYE9jGaupump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:11:07Z",
+   "launch_time": "2026-12-07T04:08:37Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 615,
+    "age_s": 151,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "F61gnxB54Gyw7Bcg1pUcG5NmbxoSsCbhDPcbVQ2zjcPQ",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:11:32Z",
+   "launch_time": "2026-12-07T04:08:17Z",
+   "anchor": "QI",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 267,
+    "age_s": 195,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "HQ7SXok7FSzyP3SYXcE6irvut712eUzR78BjcRoLpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:11:36Z",
+   "launch_time": "2026-12-07T04:07:18Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 598,
+    "age_s": 258,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "6kNTKtKjGmA33zCxFqAKYjkEP2KVDMd2igEem4HRpump",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:02:18Z",
+   "anchor": "P=NIS",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 533,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "6SQkmFxuXX4ZwiymFgZvTrVEXAzKtxAAK7akNbWFjqQq",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:20:19Z",
+   "anchor": "PUMP",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 261,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "8LriM3bja3JbAfiKKAaQFVKHA1BZdCYNTKkQs3kDpump",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:34:09Z",
+   "anchor": "APE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 298,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "FUoHRkkHv4TMGpjH8scyjjE9SUFhkUFsAwjeMr7Qpump",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:41:36Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 314,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "Gg75cNx9Eagxu7xHmdjFSC61fLvefMC5QqryNMTdpump",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:05:03Z",
+   "anchor": "QTC",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "website",
+    "x"
+   ],
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 319,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "xEZuVZchQiP72PUbBna9powWxBLFniyRuez1kFcfK5e",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:37:18Z",
+   "anchor": "JOB",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 537,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "C6uCwfbm71TSzV85BauqDBh2GQkTuEwWnZK1w4Vupump",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:42:45Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 404,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "DX34cQ3SWYM6kUhtCVwQ4V3QU5aFoFwD8oaA1yenpump",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:36:06Z",
+   "anchor": "APE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 270,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "ApbBY55nGEyni1ktu4GNwbkBmn1SdACp5S5A2HCepump",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:36:38Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "error",
+    "latency_ms": 514,
+    "classification": null,
+    "tier": null,
+    "agrees": null
+   }
+  },
+  {
+   "mint": "5wg9bYE2WQXzV84HMpwV3zxTJe5AEVaBcBWQU74J2F6n",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:33:02Z",
+   "anchor": "QRL",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "website"
+   ],
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "error",
+    "latency_ms": 513,
+    "classification": null,
+    "tier": null,
+    "agrees": null
+   }
+  },
+  {
+   "mint": "uvTqdn2Wb8HteWkPnPACjuouRStcoeaGtEFT9tgpump",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:43:38Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 295,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "EAKBx8dpF52gz9tfpYF17uyFvJ9M3aq7Lbmbj8rLvbAR",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:05:13Z",
+   "anchor": "QTC",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "website",
+    "x"
+   ],
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 295,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "7ft2h3Z9fHEwz8x9SiqwWhA2DcYNafSxmjgSY8H6pump",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:38:07Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 331,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "2xLdCh9RgyWyY33LFibNEyoiChe3p45DB8Kpt6szpump",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:01:34Z",
+   "anchor": "P=NIS",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 710,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "HpMdLb4NEmWyw8JSaPkDLgfqsvFn6874s2r2CWHrpump",
+   "source": "feed",
+   "sighted_at": "2026-12-07T00:40:01Z",
+   "launch_time": "2026-12-07T00:42:21Z",
+   "anchor": "OPCAT",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "feed_date": "2026-12-07",
+   "feed_sha256": "7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9",
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 838,
+    "classification": "copy",
+    "tier": "lookalike",
+    "agrees": true
+   }
+  },
+  {
+   "mint": "EVqs2sYaSxErZMQgKpPHVUTGvJCsKFUZFJi4Tw1BRo8Z",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:20:18Z",
+   "launch_time": "2026-12-07T04:18:15Z",
+   "anchor": "CLAUDIA",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 45,
+    "age_s": 123,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "33YNoHMxv4ytF27eVoAYV9Xkq33jshgZbqJSqTRZw6ea",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:25:22Z",
+   "launch_time": "2026-12-07T04:22:07Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 608,
+    "age_s": 196,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "6sqbUWRHPWTDcNoyd21iL3YQLUt8o2dNprhRx1Sdpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:35:17Z",
+   "launch_time": "2026-12-07T04:30:37Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 54,
+    "age_s": 281,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "7KcUtcNQ6SUYG7XxM64eettQGoTgsxhj8WjngbzKpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:35:21Z",
+   "launch_time": "2026-12-07T04:29:50Z",
+   "anchor": "QAURA",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 627,
+    "age_s": 332,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "AepKuFdWgDtEo7zJcoDWUm8MU2JvN1fgG18D3NRzpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T04:40:18Z",
+   "launch_time": "2026-12-07T04:38:43Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 264,
+    "age_s": 95,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "QvEowQ4uoFTF1yZ7fBo71BP67mxySPLkcqcTpps8Tt7",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:00:14Z",
+   "launch_time": "2026-12-07T04:58:05Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 574,
+    "age_s": 130,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "GH783SyxZPCjshH4kb65yHu41xeZVnYbpGf31Qhi9WtG",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:05:17Z",
+   "launch_time": "2026-12-07T05:02:24Z",
+   "anchor": "HBAR",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 154,
+    "age_s": 174,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "EejB8tgiXgNNSuTf8nkd83adLd4LNgPrUb1rcPJgpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:10:18Z",
+   "launch_time": "2026-12-07T05:08:15Z",
+   "anchor": "TROLL",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 151,
+    "age_s": 123,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "FgUAFpWMitmp8pYoKzPxUAaEDrDe4ukEKshvuFxwpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:10:22Z",
+   "launch_time": "2026-12-07T05:07:36Z",
+   "anchor": "STONK",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 352,
+    "age_s": 167,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "CfC4sHh5uno54JzDy8kYueoRiHosbZ7kqTnf89YRpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:11:06Z",
+   "launch_time": "2026-12-07T05:07:09Z",
+   "anchor": "STONK",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 307,
+    "age_s": 238,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "RfysbyKWDKwf87G1w3NHBxVKtikLE6PMm3WqLnAXrvc",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:15:17Z",
+   "launch_time": "2026-12-07T05:13:22Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 144,
+    "age_s": 116,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "GHeUpnABQf9KFPWdW8htrCTBGpqnuUQtmiGvBf21pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:15:21Z",
+   "launch_time": "2026-12-07T05:12:07Z",
+   "anchor": "QI",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 513,
+    "age_s": 195,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "FNR6P46XHm3fVg7xakaGg3mkUvDS1GLy3pD72tmmpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:20:17Z",
+   "launch_time": "2026-12-07T05:18:25Z",
+   "anchor": "QNT",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 372,
+    "age_s": 113,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "8vx1bJ3z7XVnZZVYndMt2ZbLxPfUndFz5YXkMm98pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:20:22Z",
+   "launch_time": "2026-12-07T05:16:34Z",
+   "anchor": "INFINITE",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 625,
+    "age_s": 228,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4ogMdJfgHUWfEsP3te6eFyEFxQgdFWpQXHsk8scgEKKS",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:21:06Z",
+   "launch_time": "2026-12-07T05:15:39Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 316,
+    "age_s": 328,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "572w816tyLdxbe9jVmsBUcJwpUHmQpM2V22XGdiXpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:25:17Z",
+   "launch_time": "2026-12-07T05:21:30Z",
+   "anchor": "P=NIS",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 263,
+    "age_s": 228,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "xeSxT2ZvXx2tabP46USYwmfw3uT2TpuciJu75B8pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:30:18Z",
+   "launch_time": "2026-12-07T05:28:32Z",
+   "anchor": "QTC",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "website"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 233,
+    "age_s": 106,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "GT2LJXhBXJv3iLyTcpxwaxLDMBxxGzy6d8j1dsdapump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:30:22Z",
+   "launch_time": "2026-12-07T05:27:57Z",
+   "anchor": "Jesus",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 478,
+    "age_s": 146,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "HSEpem9riu4k6RkNAu9zVZCf8yC8jiuw5an3Wvt4pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:31:31Z",
+   "launch_time": "2026-12-07T05:27:51Z",
+   "anchor": "QTC",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "website"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 324,
+    "age_s": 221,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "9ZWYnPNXtV9UfdRxphea6h8MnjhNXpC71cdpwRZxUHd9",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:31:35Z",
+   "launch_time": "2026-12-07T05:26:40Z",
+   "anchor": "Suzy",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 458,
+    "age_s": 296,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "7DtVn3btStSDhBUVxnAoe7hdL4WgJaa7qoRqo4RWNJof",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:32:00Z",
+   "launch_time": "2026-12-07T05:26:35Z",
+   "anchor": "Suzy",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 196,
+    "age_s": 325,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4RfpxcCSZsvGibS4DzqyZMPDuy9SERg5wwmJMnU7pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:32:04Z",
+   "launch_time": "2026-12-07T05:26:27Z",
+   "anchor": "Jesus",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 259,
+    "age_s": 338,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "8w5iGgdocSvfjMFKPFgsteggHFk92eKQ7Yu6ofqDp7o4",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:32:08Z",
+   "launch_time": "2026-12-07T05:26:10Z",
+   "anchor": "Suzy",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 242,
+    "age_s": 359,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "B5JcJWGCVFQ8Df7Ack55b8gDPQpvar7AvqoghQb1pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:32:33Z",
+   "launch_time": "2026-12-07T05:25:54Z",
+   "anchor": "Suzy",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 452,
+    "age_s": 399,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "HF4P1EuFDusKEJEge2fpc9C35Nj4ZRJXgD7rseF1pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:32:37Z",
+   "launch_time": "2026-12-07T05:25:48Z",
+   "anchor": "Suzy",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 328,
+    "age_s": 409,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "AJLVSti6HfWF7cZmmKMbKYywaJTXHzqgumrrHDLHpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:33:01Z",
+   "launch_time": "2026-12-07T05:25:48Z",
+   "anchor": "Suzy",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 475,
+    "age_s": 434,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "CigpxoUtP98JarPfQ2iWBP9A19p3wQV6PxtC5Bq6pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:33:06Z",
+   "launch_time": "2026-12-07T05:25:48Z",
+   "anchor": "Suzy",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 651,
+    "age_s": 438,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "7gxj51NioBSEQF4TMYeLdvrdppGFhy3TMejP14oipump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:35:18Z",
+   "launch_time": "2026-12-07T05:33:04Z",
+   "anchor": "Suzy",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 169,
+    "age_s": 135,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "43JNSx8aiuSFH5jA235vnoNH11Hm7QGPz2SMb2p4pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:35:23Z",
+   "launch_time": "2026-12-07T05:32:36Z",
+   "anchor": "Suzy",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 842,
+    "age_s": 167,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "74iNX3imC5kwbUdWmXGZiXyeDwdCDibY4ViEjj1fpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:36:07Z",
+   "launch_time": "2026-12-07T05:32:05Z",
+   "anchor": "Suzy",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 367,
+    "age_s": 243,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "3VdWoC38h5qNwNFsySfmGFAASyJShGUzK39Y3po1eZZb",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:36:32Z",
+   "launch_time": "2026-12-07T05:31:51Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 175,
+    "age_s": 281,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "AqZWBcFZzLrA44MBGb9Pk9aSY9xcSbCoB3ykT2LVpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:36:36Z",
+   "launch_time": "2026-12-07T05:31:42Z",
+   "anchor": "PUMP",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 416,
+    "age_s": 295,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "3fPwY5ixLK7GF1SrfyEbmXxwUVd4tW4kXSezRnWxpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:37:00Z",
+   "launch_time": "2026-12-07T05:31:03Z",
+   "anchor": "QTC",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "website"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 324,
+    "age_s": 358,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "EP3p5SzKYZ4gMdD16qSEJc4aYmoTHWMxMHWpRLAtpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:45:17Z",
+   "launch_time": "2026-12-07T05:42:46Z",
+   "anchor": "QBTC",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 427,
+    "age_s": 152,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Dwe6ZEYZcU6wu1qhHbgJziNGp3SMdUWJR1NmEg85Xye7",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:45:22Z",
+   "launch_time": "2026-12-07T05:42:07Z",
+   "anchor": "BUFFETT",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 162,
+    "age_s": 195,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4gWiamZQfTyowSoMiueXSXp2TVCPuQd3PpvWE6ouRNMz",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:46:06Z",
+   "launch_time": "2026-12-07T05:41:05Z",
+   "anchor": "PUMP",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 207,
+    "age_s": 301,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "76KVpzLHHbNyGeCqYMoERi4SiUYtNFD3UkUFfEyuKd2E",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:50:18Z",
+   "launch_time": "2026-12-07T05:48:39Z",
+   "anchor": "PI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 241,
+    "age_s": 99,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "HprNTH2zeHuackBQ2GSMa946k4AQssqXB79wgW9UTn2d",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:50:22Z",
+   "launch_time": "2026-12-07T05:47:30Z",
+   "anchor": "BUFFETT",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 822,
+    "age_s": 172,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "6cH4KrNCi4cHPDzdbz6nDm8CQGqAfBmRdTe5hihtyGpS",
+   "source": "live",
+   "sighted_at": "2026-12-07T05:55:17Z",
+   "launch_time": "2026-12-07T05:49:40Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 154,
+    "age_s": 338,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "8139sSodp1HBGm7ZFi1RUEdhgPxp2dSb6p4FT2Ui5M46",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:00:18Z",
+   "launch_time": "2026-12-07T05:56:01Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 796,
+    "age_s": 257,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "7b9DHy4J55khfGhYHVRMXoER2PjCWaL1VHB4ESR5CYGk",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:00:43Z",
+   "launch_time": "2026-12-07T05:56:00Z",
+   "anchor": "Bonk",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 302,
+    "age_s": 283,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "diShMNEKG6JS1TfeLfKyNYCJTA3y77A31z1gBgDpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:05:17Z",
+   "launch_time": "2026-12-07T06:00:58Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 289,
+    "age_s": 260,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "8eesZ3Vcoi3ohpa73duQhbWEEHbLsDPsXhtGj1Jkpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:10:17Z",
+   "launch_time": "2026-12-07T06:08:33Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 346,
+    "age_s": 105,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Gyfzq9npv2DTtxH1wqf1VSvAQjFKsJn3zU5Q6jtApump",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:10:21Z",
+   "launch_time": "2026-12-07T06:06:21Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 243,
+    "age_s": 241,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "7kCFtg1Pag9RHEEE6WCmJsVxYGzwAPeZUWB8RjbNtTxE",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:15:17Z",
+   "launch_time": "2026-12-07T06:13:01Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 299,
+    "age_s": 137,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "HYktLaDX8zQQCwbsgWiZ2TvKFKyvHgdQTRw9N1Ggpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:25:18Z",
+   "launch_time": "2026-12-07T06:22:40Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 194,
+    "age_s": 158,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "426VwGYtGYp5QsmQgXzfzejTQELgopT4GW3UkuABpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:25:22Z",
+   "launch_time": "2026-12-07T06:22:00Z",
+   "anchor": "STONK",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 606,
+    "age_s": 202,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "7HhrfhBF4kDtAjHeyzbX7wiFTa12149AmmsTMq9Upump",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:30:17Z",
+   "launch_time": "2026-12-07T06:28:15Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 304,
+    "age_s": 123,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "6xUiSvKDdUcKEmLpbcYCdp2jTf7HvJzytX5qW8N4pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:35:17Z",
+   "launch_time": "2026-12-07T06:33:36Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 364,
+    "age_s": 102,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "9qkDXhzBrDvrmmCT3YoHbADCzhV9CtEi4rT5mfEjpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:40:17Z",
+   "launch_time": "2026-12-07T06:36:38Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 152,
+    "age_s": 220,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "CSd6muTp1h55tHNgJJvobG8Awszd5xB9y2eL5A7pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:40:21Z",
+   "launch_time": "2026-12-07T06:35:52Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 443,
+    "age_s": 270,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Df1fVwQN8E3xaGNNVjbqxNP4cjuJuhJWc5bvusW9gBrQ",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:45:17Z",
+   "launch_time": "2026-12-07T06:43:32Z",
+   "anchor": "PI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 210,
+    "age_s": 106,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "E6FZnJWD5Fwrz1AggBX4q3vPucuHzeaiH5Ngin3Jpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:45:21Z",
+   "launch_time": "2026-12-07T06:41:54Z",
+   "anchor": "PI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 607,
+    "age_s": 208,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "AHxj6JQPD35Huf1LwfEQk3zTto4WManB5rCNrvWfvQaJ",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:46:06Z",
+   "launch_time": "2026-12-07T06:40:12Z",
+   "anchor": "QI",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 327,
+    "age_s": 355,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Fb1HtZTocmieDGxZgfxb3pwddkSYy3JU2hKgpQhcpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T06:55:18Z",
+   "launch_time": "2026-12-07T06:53:31Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 193,
+    "age_s": 107,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "6x2B6hkJvwXstc6QqjcvEufo8oajoySNo8BTBvTxpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:00:18Z",
+   "launch_time": "2026-12-07T06:58:45Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 699,
+    "age_s": 94,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "GVRfr1zvS769NkWEu2Lc35GAmuFC6LfFsLMBKNyapump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:00:43Z",
+   "launch_time": "2026-12-07T06:58:23Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 624,
+    "age_s": 140,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Kz6pP81PjZrfgmcuB2GuyKebR87kSAK7kcmU6JQpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:01:07Z",
+   "launch_time": "2026-12-07T06:58:12Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 652,
+    "age_s": 176,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "2jcT5LTubDYKJWFxurUSFYgX8CsjxXWGoVXTCcehpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:01:32Z",
+   "launch_time": "2026-12-07T06:57:01Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 266,
+    "age_s": 272,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "2m8MaWTnUjNc8QUiT3NZztQFbjZGkTQRLTxkTsFBWz1H",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:01:36Z",
+   "launch_time": "2026-12-07T06:57:00Z",
+   "anchor": "PUMP",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 303,
+    "age_s": 277,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "2ZTrngJNYNoW9otq75fraJdMA4Wo93QfrbUeBEwtpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:02:01Z",
+   "launch_time": "2026-12-07T06:56:48Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 201,
+    "age_s": 313,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "HLVgSjH7pek4WyXUVw9DawbCgU6xdT7DztKiozgYpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:02:05Z",
+   "launch_time": "2026-12-07T06:56:32Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 192,
+    "age_s": 333,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "G71DXCM88zdACqpCG8hRkvKXZ8Ykwqvbv6D1FXzJpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:05:18Z",
+   "launch_time": "2026-12-07T07:03:49Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 735,
+    "age_s": 89,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "9gaLcoMGbGL623mEVvpdqMkRDgKsbGWGxnT8WSWLpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:05:22Z",
+   "launch_time": "2026-12-07T07:03:16Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 796,
+    "age_s": 127,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "2E3YZxc4KRtcvQQf3AxZrD76nvam2uhgZ9p2uQrcpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:06:07Z",
+   "launch_time": "2026-12-07T07:03:15Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 660,
+    "age_s": 173,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "GoUJFx7irKpKZRptz2Hd5BriZ84REjdkeJ7XxCsgpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:06:32Z",
+   "launch_time": "2026-12-07T07:02:56Z",
+   "anchor": "TROLL",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 385,
+    "age_s": 216,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "EFqkbB7kxK1MEs4TfYEMSoCV6ae2rmWVxeaWHtCmpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:06:36Z",
+   "launch_time": "2026-12-07T07:02:18Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 344,
+    "age_s": 259,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "AoxZEE9jaBBF7sFJX22treGFiwdVDLvopWK6pogKpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:10:17Z",
+   "launch_time": "2026-12-07T07:09:09Z",
+   "anchor": "QTC",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "website"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 150,
+    "age_s": 69,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "2VH9pMytUZfH5SPyBcaxMqKT2WRrfVC9afLj22uZpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:10:21Z",
+   "launch_time": "2026-12-07T07:08:45Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 397,
+    "age_s": 97,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4joAZSq4UT5mL1hmX1DQQatrHgyCgTSyiKbtm6Pqpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:11:06Z",
+   "launch_time": "2026-12-07T07:08:31Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 343,
+    "age_s": 155,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "BZNHDcKMbiVeFV9jsmBcw6bPD7vTY3kJXibYaBfcpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:11:30Z",
+   "launch_time": "2026-12-07T07:07:48Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 158,
+    "age_s": 223,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "ECXJoBsEAxGgQ3uD2wxri6GKQaFFvi5bFNhjGXTpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:11:34Z",
+   "launch_time": "2026-12-07T07:07:37Z",
+   "anchor": "QTC",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "website"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 312,
+    "age_s": 238,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "61eFGZWPnN4z99FM2CzakVBksuCS7wTWQzdGRsxUpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:11:59Z",
+   "launch_time": "2026-12-07T07:07:31Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 155,
+    "age_s": 268,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "FcG7U4Vy1Sj3bWETi2KsNG4zGQ3yoW8fav64cB69pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:12:03Z",
+   "launch_time": "2026-12-07T07:07:24Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 150,
+    "age_s": 279,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "9gnehGwidD44hSQyaKvkyY8GCpDcwFmMSuAm9SiyzH1p",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:12:07Z",
+   "launch_time": "2026-12-07T07:05:26Z",
+   "anchor": "QTC",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "website"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 113,
+    "age_s": 401,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "CGXNuivQnBpW9RYqYt1m8kRBxSZN7f73FkphGRDApump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:12:31Z",
+   "launch_time": "2026-12-07T07:05:09Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 161,
+    "age_s": 443,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "2kJ7GdhrsePdZ1HdCVevnqS7VmvDKEgBXRaV2jfspump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:15:18Z",
+   "launch_time": "2026-12-07T07:13:53Z",
+   "anchor": "QTC",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "website"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 162,
+    "age_s": 85,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "AcFq4yNU7dp1ANSniag1AV7RrhuWcEmeEULfJ2jfpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:15:22Z",
+   "launch_time": "2026-12-07T07:13:44Z",
+   "anchor": "PEPE",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 375,
+    "age_s": 98,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4yMVW1XuSQYR1ikzKP8EJrbHV1cEKzYzdGpcvDWmpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:16:06Z",
+   "launch_time": "2026-12-07T07:12:09Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 285,
+    "age_s": 238,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "6wpeqNm1vKkBuQdQSsNqVjKz1dHz8j3XFbEhs6kMpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:16:30Z",
+   "launch_time": "2026-12-07T07:11:45Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 162,
+    "age_s": 286,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "G1GPdFTxqb5p1FZxtPMn9fWKmBphVTPbxgGKdxL1pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:16:35Z",
+   "launch_time": "2026-12-07T07:11:14Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 346,
+    "age_s": 321,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "F4Za4p8D3GBBHDAd4bcjPLdaUiTjDEgN1offteQmpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:16:59Z",
+   "launch_time": "2026-12-07T07:11:05Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 425,
+    "age_s": 354,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "9jMf539tU5q6CBBL8cg8oDtbsUED1TtRGmoFSQ14pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:17:03Z",
+   "launch_time": "2026-12-07T07:10:52Z",
+   "anchor": "TROLL",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 322,
+    "age_s": 372,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "HXuAVX6exw8b58EHUCaGXZsfn4VEdXx9wXTmNMTMpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:17:08Z",
+   "launch_time": "2026-12-07T07:10:50Z",
+   "anchor": "HYPE",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 289,
+    "age_s": 378,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "DvRMUFR9hYqZYHwBKnJZqNN82yXKomWAqsahEow5pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:20:18Z",
+   "launch_time": "2026-12-07T07:18:43Z",
+   "anchor": "FEPE",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 175,
+    "age_s": 95,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "6BjxFAPtDYHeoB8qGUR6rENPhVmSyk9BnvLbFdhko2Yu",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:20:22Z",
+   "launch_time": "2026-12-07T07:17:49Z",
+   "anchor": "FEPE",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 457,
+    "age_s": 153,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "JDpa4QqXwpJDafcyDtDQvifYN1JiNUvrfwepDwCzpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:21:06Z",
+   "launch_time": "2026-12-07T07:17:29Z",
+   "anchor": "APE",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 311,
+    "age_s": 218,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "5Es4Wc3H7kHBLW3qHL5rTQzKsTrzdpaLmN5hN6L6KFS8",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:21:30Z",
+   "launch_time": "2026-12-07T07:17:18Z",
+   "anchor": "FEPE",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 294,
+    "age_s": 253,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4ViexkpY3RbsaF6dnZoTs5EaVqTaQvPSnDK5ziBKpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:21:35Z",
+   "launch_time": "2026-12-07T07:17:05Z",
+   "anchor": "FEPE",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 542,
+    "age_s": 270,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "6AZwAM4uDRDsZ1PLUtQ43gzkv18bxACEVYznriWkpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:21:59Z",
+   "launch_time": "2026-12-07T07:15:58Z",
+   "anchor": "QTC",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "website"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 233,
+    "age_s": 362,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "F5TjevoroJVzGkcWCC5bW8Yr8NsLbqHPUASN2ZDPpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:22:08Z",
+   "launch_time": "2026-12-07T07:15:37Z",
+   "anchor": "TROLL",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 336,
+    "age_s": 391,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "C76BknBDxYKD2nYCtsiZjK2df4wnChDMTjpiQEC4pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:22:32Z",
+   "launch_time": "2026-12-07T07:14:54Z",
+   "anchor": "BB84",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 259,
+    "age_s": 459,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "FDE234mYk2k1s8idfFUaipzWqZTNUCY7xVwfcpX2pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:22:36Z",
+   "launch_time": "2026-12-07T07:14:49Z",
+   "anchor": "QTC",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "website"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 319,
+    "age_s": 468,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "8ZPvkPjgQc2CgoMAAaAHRYwqAVExmGrvQVkLgPHuuChP",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:25:17Z",
+   "launch_time": "2026-12-07T07:22:22Z",
+   "anchor": "ZEC",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 154,
+    "age_s": 175,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "BwNHaRayn2cQ5L3bb8okcjkFUoNnuKdbSdS4noox1CsR",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:30:18Z",
+   "launch_time": "2026-12-07T07:28:14Z",
+   "anchor": "QRL",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "website"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 63,
+    "age_s": 124,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Bb6cL6Cnwh6XtYNyxTNdkNJ5aM8gxcYmRcq271P7pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:30:22Z",
+   "launch_time": "2026-12-07T07:26:34Z",
+   "anchor": "PEPE",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 414,
+    "age_s": 229,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Hg2hJ9BpTwfMpULyKvwkZnrG1HRj8KJ9kaApc8eyyCb",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:40:17Z",
+   "launch_time": "2026-12-07T07:38:31Z",
+   "anchor": "QBTC",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 73,
+    "age_s": 107,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4jJ7ZQcssoMS9h8JAvSjhZ3AHXTqXxbbYdRt9Y5kpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:40:22Z",
+   "launch_time": "2026-12-07T07:37:48Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 261,
+    "age_s": 154,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "EG6NmUDkcnfbjPAfaeGa2gytNbp47RcdePX3ug2dpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:50:18Z",
+   "launch_time": "2026-12-07T07:46:11Z",
+   "anchor": "TRUMP",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 165,
+    "age_s": 247,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "53tNaB4KsoWmQMiUpQVdrCijvNQAHs5xXrbksngBpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T07:55:18Z",
+   "launch_time": "2026-12-07T07:50:02Z",
+   "anchor": "KNTQ",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 399,
+    "age_s": 316,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "ApZVVw5vpNZXqrPAgqU8WxQXomn9fhhVwjGC6H1fpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:00:18Z",
+   "launch_time": "2026-12-07T07:58:35Z",
+   "anchor": "Warren",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 495,
+    "age_s": 104,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "2A6hn8dWfeWmqai8dZjyNk3PAUZmzb52JZBvitWgpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:00:23Z",
+   "launch_time": "2026-12-07T07:58:27Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 1305,
+    "age_s": 116,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "5MfhxJS1AwutDDCYGXKT3vjHXMjQyLrpU6yAw8Pwpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:01:08Z",
+   "launch_time": "2026-12-07T07:56:34Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 822,
+    "age_s": 275,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "AKQWbysbsgkisiuBoNqjmAYVgMyMxcfyJBucEszopump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:05:18Z",
+   "launch_time": "2026-12-07T08:02:51Z",
+   "anchor": "APE",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 139,
+    "age_s": 147,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "F4bi1wwFRmQfPrDa6UrMQipEXXPDMBvMaf3YCsXCpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:05:22Z",
+   "launch_time": "2026-12-07T08:01:08Z",
+   "anchor": "APE",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 225,
+    "age_s": 255,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "EtHys1aNDRE9zEKqzkShm49s2NgbJNfuiLQoK2FApump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:10:17Z",
+   "launch_time": "2026-12-07T08:04:08Z",
+   "anchor": "Warren",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 172,
+    "age_s": 370,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Ae2kQKEkSA9ZGgKBGCR1DJyY91wxMk1UPu3gkr5fkNbW",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:15:17Z",
+   "launch_time": "2026-12-07T08:12:21Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 241,
+    "age_s": 177,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "L8ZK9QQ62PfYtXjA1SRKhra4TbFK3oEvZHughLTpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:20:17Z",
+   "launch_time": "2026-12-07T08:19:37Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 168,
+    "age_s": 40,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "FfkqdbWtjk9MqsVkz2smjZmLjqnBjWGSFgpKKiqgpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:20:21Z",
+   "launch_time": "2026-12-07T08:18:50Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 319,
+    "age_s": 92,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "FNBavHjp64yosXNb2uxhPqcSgw8NwumuHbUgFuWopump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:21:05Z",
+   "launch_time": "2026-12-07T08:17:00Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 320,
+    "age_s": 246,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "W67iWKicG2WyvB4bQQTFWSz1iVRVLyuJ1FJtotepump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:21:30Z",
+   "launch_time": "2026-12-07T08:16:30Z",
+   "anchor": "ANSEM",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 151,
+    "age_s": 300,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "ERyAArMiQ1386U22wz1pyVqNvfQQ3qkBvLgjm4RZjmYW",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:21:34Z",
+   "launch_time": "2026-12-07T08:16:05Z",
+   "anchor": "ZEC",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 225,
+    "age_s": 329,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Hpfs8NKPriZeZ6y1q9j8sq8Vw7GAAhvBGvC9kzw4pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:25:18Z",
+   "launch_time": "2026-12-07T08:21:45Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 313,
+    "age_s": 213,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "rLB1DUnJHo7XKKnPdLAvRJa4b9TBh92dAiq8kCUpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:25:22Z",
+   "launch_time": "2026-12-07T08:20:58Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 294,
+    "age_s": 264,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "GBim2UWeZ9odLtQmWzgFuhr52xdP1HdSy1UQXNBNpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:30:18Z",
+   "launch_time": "2026-12-07T08:28:13Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 199,
+    "age_s": 125,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "FcMWBJW25NtC3Z3uSsW6sHM6rkCEXfnfeZ6EaziWpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:30:22Z",
+   "launch_time": "2026-12-07T08:27:56Z",
+   "anchor": "Warren",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 613,
+    "age_s": 147,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "2BDyVZP5jMyXYiHjcPVsCSNS7BaTj3ytpz5HSG7jpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:31:07Z",
+   "launch_time": "2026-12-07T08:27:32Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 346,
+    "age_s": 215,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "83HcEzdrUHufEnCtT1swtA472JFUxpEJVG8Ti6jgpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:31:31Z",
+   "launch_time": "2026-12-07T08:26:25Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 442,
+    "age_s": 307,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "Hf5bMfCTqySvtpCcSCJzv32N8mh8SaozTBHR3cpQuHCX",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:35:17Z",
+   "launch_time": "2026-12-07T08:29:42Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 398,
+    "age_s": 336,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "CCoy2SiEsCHu6Yiym4UAeJPkaULhkypMGzsWKGVvpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:40:18Z",
+   "launch_time": "2026-12-07T08:36:00Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 67,
+    "age_s": 259,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "APjdRJdqbSNZHp77WqdMX3Rv7Pb7wbZaDRwyNDUopump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:40:22Z",
+   "launch_time": "2026-12-07T08:35:02Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "telegram",
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 483,
+    "age_s": 321,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "5xGWyVYhf2QDozBtiZDGWp5xmfRNuQoUHiL8F549pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:41:07Z",
+   "launch_time": "2026-12-07T08:34:48Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 476,
+    "age_s": 379,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "EN1hXVABh778nTwif6yYdQYrEa5BexYiVQz4fUKVXy7",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:41:31Z",
+   "launch_time": "2026-12-07T08:34:24Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 97,
+    "age_s": 428,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "EQ3ts8AmLhFPWiBRGExEAy1qLCMpCXXkcRdoxJasdXzK",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:45:18Z",
+   "launch_time": "2026-12-07T08:43:58Z",
+   "anchor": "CATE",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 159,
+    "age_s": 80,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "DedEx6xpc2uLwJ1tw97i4g3BP2NVfzqFUucavh6wpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:45:22Z",
+   "launch_time": "2026-12-07T08:42:34Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 171,
+    "age_s": 168,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "D3BJDLrNZ8UJ6miCfnuFvvJBgRbJ1GMsbP3nnZ1JzYmV",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:46:06Z",
+   "launch_time": "2026-12-07T08:41:40Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 129,
+    "age_s": 266,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "cSXD3QA8mpWqFHuNJmrb1AHLpcBGHKHP9ZuPFhdpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:46:30Z",
+   "launch_time": "2026-12-07T08:41:12Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 164,
+    "age_s": 319,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "A571zNvUFjiCEv7LkCyN2CBFuj8vzofr9yRWHqifHAc7",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:46:34Z",
+   "launch_time": "2026-12-07T08:40:46Z",
+   "anchor": "FIGHT",
+   "tier": "lookalike",
+   "lists_coin_links": [
+    "x"
+   ],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 391,
+    "age_s": 349,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "G5LqHHXL47uUH68hr4ktNgToo3ybvtoh17BiTLpgpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:46:59Z",
+   "launch_time": "2026-12-07T08:40:33Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 252,
+    "age_s": 386,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "EUJk8Jui677GYMUgEq8ngaN2SeF4NDZ8swgw6Kd5pump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:50:17Z",
+   "launch_time": "2026-12-07T08:45:52Z",
+   "anchor": "USELESS",
+   "tier": "lookalike",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 590,
+    "age_s": 266,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "4gHUR4GkmJ2FHGYNggsGh3DfZZ3MaqdUPmkhPtZMhLiu",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:50:22Z",
+   "launch_time": "2026-12-07T08:45:26Z",
+   "anchor": "BUFFETT",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 169,
+    "age_s": 297,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "3n6vVke4aet89MTNvkvcjEqurbF3yAMJ4tAXNp5rCagY",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:51:30Z",
+   "launch_time": "2026-12-07T08:44:17Z",
+   "anchor": "PQC",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 253,
+    "age_s": 434,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "DkEvdwkwT5y4ryEidWRfVamAmjrrTT3qgE4nnsX2x124",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:55:18Z",
+   "launch_time": "2026-12-07T08:54:03Z",
+   "anchor": "BUFFETT",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 113,
+    "age_s": 75,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "8WwRKyeyDUNk1mbtmpL9CuW9a9S5SRjnMTfuX55ipump",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:55:22Z",
+   "launch_time": "2026-12-07T08:53:59Z",
+   "anchor": "ALGO",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 5348,
+    "age_s": 83,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "FoAn6aaCPnpVLLQ1fc4uCXGfbphbScmj7R6VHexjK8QA",
+   "source": "live",
+   "sighted_at": "2026-12-07T08:56:11Z",
+   "launch_time": "2026-12-07T08:53:38Z",
+   "anchor": "BUFFETT",
+   "tier": "ticker_share",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 688,
+    "age_s": 153,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "3852NxKaqTx6RB3P1RGnMkdL7mTLD9Nsy6QwLmiKpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T09:10:18Z",
+   "launch_time": "2026-12-07T09:09:12Z",
+   "anchor": "ANSEM",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 929,
+    "age_s": 67,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "GuDYRhV8zHxY9os7zkB9WeZVSRnn1samMKNNJKPXAnKo",
+   "source": "live",
+   "sighted_at": "2026-12-07T09:20:20Z",
+   "launch_time": "2026-12-07T09:18:06Z",
+   "anchor": "Jesus",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 1456,
+    "age_s": 134,
+    "classified_from": "token info"
+   }
+  },
+  {
+   "mint": "CYCb7w7TXmSqFkU69qXZirvEAHaH2ZwQFrJv71hQpump",
+   "source": "live",
+   "sighted_at": "2026-12-07T09:20:25Z",
+   "launch_time": "2026-12-07T09:16:58Z",
+   "anchor": "CLAUDIA",
+   "tier": "lookalike",
+   "lists_coin_links": null,
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "error",
+    "latency_ms": 1100,
+    "age_s": 208,
+    "classified_from": "pool list"
+   }
+  },
+  {
+   "mint": "ELrr3kkEAyebBB9AUz5CqYSdBcjxjJZFBcjEPKCZP1g9",
+   "source": "live",
+   "sighted_at": "2026-12-07T09:21:30Z",
+   "launch_time": "2026-12-07T09:13:50Z",
+   "anchor": "MEME",
+   "tier": "ticker_share",
+   "lists_coin_links": [],
+   "rules_sha256": "92dbed7dd7c9352059342c807326276f8a405debedfdc12835625b46d4b3623e",
+   "names_sha256": "d706d927c05cca5cdf538a62573a398d8e263aecf04613213ffddfa779847edc",
+   "live": {
+    "status": "listed",
+    "latency_ms": 1204,
+    "age_s": 461,
+    "classified_from": "token info"
+   }
+  }
+ ],
+ "graded": []
+}

@@ -36,7 +36,8 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(result['excluded'], {'unsure': 1, 'derivative': 1})
         self.assertEqual(len(result['disagreements']), 2)
         self.assertEqual(len(result['unscored']), 2)
-        self.assertIn('Reviewer: to be named', audit.markdown(result))
+        self.assertIn('Not done: no person outside the build has reviewed these cases.', audit.markdown(result))
+        self.assertNotIn('Reviewer:', audit.markdown(result))
         output, report = self.root / 'result.json', self.root / 'AUDIT.md'
         self.assertEqual(audit.main(['score', '--key', str(key), '--review', str(review), '--out', str(output), '--markdown', str(report)]), 0)
         self.assertEqual(json.loads(output.read_text())['n_scored'], 5)

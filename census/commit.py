@@ -7,10 +7,17 @@ memos, each with its block time, shows that a day's rows were fixed on that day 
 Rerun the check with no key:  python3 -m census.commit verify
 Send today's memo (needs a funded keypair file; the secret is read only by a Node subprocess and never printed):
     python3 -m census.commit send --keypair PATH --cluster devnet|mainnet
+
+The 7-9 Dec cohort (docs/audit/cohort_prereg.md) gets one extra memo a day, ~5,000 lamports, for its append-only
+sightings file: `copycat-census cohort/v1 <day> sightings:<lines> bytes:<n> sha256:<hex> prereg:<hex> prev:<hex>`.
+Later days only append, so the first <n> bytes of the file must still hash to the day's memo:
+    python3 -m census.commit send --cohort DIR --keypair PATH --cluster mainnet [--dry-run]
+    python3 -m census.commit verify --cohort DIR
 """
 
 import argparse
 import base64
+import hashlib
 import json
 import os
 import shutil
@@ -27,6 +34,9 @@ MEMO_PROGRAM = 'MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr'
 CLUSTERS = {'mainnet': 'https://api.mainnet-beta.solana.com', 'devnet': 'https://api.devnet.solana.com'}
 FEED = Path('data/feed/v1')
 LOG_NAME = 'commitments.jsonl'
+COHORT_LOG = Path('docs/audit/cohort/commitments.jsonl')
+PREREG = Path('docs/audit/cohort_prereg.md')
+SIGNATURE_FEE = 5000  # lamports: a legacy transaction with one signature and no priority fee
 
 # Node's built-in ed25519: the keypair file (Solana CLI format, 64 numbers: seed then public key) is read here only.
 SIGN_JS = r'''
@@ -62,7 +72,10 @@ def shortvec(n):
 
 def memo_for(latest):
     previous = (latest.get('previous') or {}).get('sha256') or 'none'
-    return f"copycat-census feed/v{latest['feed_version']} {latest['snapshot_date']} sha256:{latest['sha256']} prev:{previous}"
+    # The receipt root (census/receipt.py) binds each row's shard, the rules hash and the previous day's root.
+    root = (latest.get('receipt') or {}).get('root')
+    return (f"copycat-census feed/v{latest['feed_version']} {latest['snapshot_date']} sha256:{latest['sha256']}"
+            + (f" root:{root}" if root else '') + f" prev:{previous}")
 
 
 def message(payer, blockhash, memo):
@@ -138,7 +151,38 @@ def send(keypair, cluster, feed=FEED, call=rpc, wait=60):
     for record in read_log(log):
         if record['cluster'] == cluster and record['sha256'] == latest['sha256']:
             return record, False
-    url, payer, memo = CLUSTERS[cluster], public_key(keypair), memo_for(latest)
+    payer, memo = public_key(keypair), memo_for(latest)
+    signature, slot = broadcast(keypair, cluster, memo, call, wait)
+    record = {'snapshot_date': latest['snapshot_date'], 'sha256': latest['sha256'],
+              'previous': (latest.get('previous') or {}).get('sha256'), 'cluster': cluster, 'signer': payer,
+              'signature': signature, 'slot': slot, 'memo': memo,
+              'sent_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+    with log.open('a') as handle:
+        handle.write(json.dumps(record, sort_keys=True) + '\n')
+    return record, True
+
+
+def sha256_file(path, size=None):
+    with Path(path).open('rb') as handle:
+        return hashlib.sha256(handle.read() if size is None else handle.read(size)).hexdigest()
+
+
+def cohort_state(sightings, prereg=PREREG):
+    """What a cohort memo commits to: the sightings file as it is now (line count, bytes, sha256) and the prereg hash."""
+    body = Path(sightings).read_bytes()
+    return {'lines': body.count(b'\n'), 'bytes': len(body), 'sha256': hashlib.sha256(body).hexdigest(),
+            'prereg_sha256': sha256_file(prereg)}
+
+
+def cohort_memo_for(record):
+    """record: day, lines, bytes, sha256, prereg_sha256 and previous (the cluster's last cohort memo hash or None)."""
+    return (f"copycat-census cohort/v1 {record['day']} sightings:{record['lines']} bytes:{record['bytes']} "
+            f"sha256:{record['sha256']} prereg:{record['prereg_sha256']} prev:{record.get('previous') or 'none'}")
+
+
+def broadcast(keypair, cluster, memo, call=rpc, wait=60):
+    """Sign and send one memo; -> (signature, slot) once confirmed without error."""
+    url, payer = CLUSTERS[cluster], public_key(keypair)
     blockhash = call(url, 'getLatestBlockhash', [{'commitment': 'confirmed'}])['value']['blockhash']
     payload = message(payer, blockhash, memo)
     wire = shortvec(1) + sign(payload, keypair) + payload
@@ -152,13 +196,75 @@ def send(keypair, cluster, feed=FEED, call=rpc, wait=60):
         time.sleep(2)
     if not status or status.get('err') is not None:
         raise RuntimeError(f'Memo {signature} not confirmed: {status}')
-    record = {'snapshot_date': latest['snapshot_date'], 'sha256': latest['sha256'],
-              'previous': (latest.get('previous') or {}).get('sha256'), 'cluster': cluster, 'signer': payer,
-              'signature': signature, 'slot': status.get('slot'), 'memo': memo,
-              'sent_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+    return signature, status.get('slot')
+
+
+def cohort_send(keypair, cluster, sightings, log=COHORT_LOG, prereg=PREREG, day=None, call=rpc, wait=60, dry_run=False):
+    """One cohort memo per UTC day and cluster. -> (record, sent). A dry run builds the memo and makes no call."""
+    log = Path(log)
+    day = day or datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    chain = [r for r in read_log(log) if r['cluster'] == cluster]
+    for record in chain:
+        if record['day'] == day:
+            return record, False
+    record = dict(cohort_state(sightings, prereg), day=day, cluster=cluster,
+                  previous=chain[-1]['sha256'] if chain else None)
+    record['memo'] = cohort_memo_for(record)
+    if len(record['memo'].encode()) > 566:
+        raise ValueError('Memo longer than one transaction allows.')
+    if dry_run:
+        return dict(record, signer=public_key(keypair) if keypair else None, fee_lamports=SIGNATURE_FEE), False
+    signature, slot = broadcast(keypair, cluster, record['memo'], call, wait)
+    record.update(signer=public_key(keypair), signature=signature, slot=slot,
+                  sent_at=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    log.parent.mkdir(parents=True, exist_ok=True)
     with log.open('a') as handle:
         handle.write(json.dumps(record, sort_keys=True) + '\n')
     return record, True
+
+
+def cohort_verify(sightings, log=COHORT_LOG, call=rpc, cluster=None):
+    """Reread every cohort memo; check it against its record, the chain and the first <bytes> of the sightings file.
+
+    Returns (rows, problems, notes) like verify()."""
+    sightings = Path(sightings)
+    size = sightings.stat().st_size if sightings.is_file() else None
+    records = [r for r in read_log(log) if cluster in (None, r['cluster'])]
+    problems, notes, rows, by_cluster = [], [], [], {}
+    for record in records:
+        by_cluster.setdefault(record['cluster'], []).append(record)
+        tx = call(CLUSTERS[record['cluster']], 'getTransaction',
+                  [record['signature'], {'encoding': 'json', 'maxSupportedTransactionVersion': 0, 'commitment': 'confirmed'}])
+        logs = ((tx or {}).get('meta') or {}).get('logMessages') or []
+        keys = (tx or {}).get('transaction', {}).get('message', {}).get('accountKeys') or []
+        expected = cohort_memo_for(record)
+        logged = f'Program log: Memo (len {len(expected.encode())}): "{expected}"'
+        ok = bool(tx) and tx['meta'].get('err') is None and logged in logs and keys[:1] == [record['signer']]
+        ok = ok and record['memo'] == expected
+        if size is None:
+            prefix = 'no file'
+        elif size < record['bytes']:
+            prefix = 'file shorter'
+            problems.append(f"{record['cluster']} {record['day']}: sightings file is shorter than the committed {record['bytes']} bytes")
+        elif sha256_file(sightings, record['bytes']) != record['sha256']:
+            prefix = 'CHANGED'
+            problems.append(f"{record['cluster']} {record['day']}: the first {record['bytes']} bytes of the sightings file changed")
+        else:
+            prefix = 'prefix ok'
+        when = (datetime.fromtimestamp(tx['blockTime'], timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+                if tx and tx.get('blockTime') else None)
+        rows.append((record['cluster'], record['day'], record['sha256'][:12], when, prefix, 'ok' if ok else 'MISMATCH'))
+        if not ok:
+            problems.append(f"{record['cluster']} {record['day']}: memo on chain does not match the record")
+    for name, chain in by_cluster.items():
+        for before, after in zip(chain, chain[1:]):
+            if after['previous'] != before['sha256']:
+                notes.append(f"{name}: cohort memo of {after['day']} does not name {before['day']} as previous")
+            if after['bytes'] < before['bytes']:
+                problems.append(f"{name} {after['day']}: sightings file shrank after {before['day']}")
+    if size is None and records:
+        notes.append(f'{sightings} not found; memos read, file prefixes not checked')
+    return rows, problems, notes
 
 
 def git_hashes(feed):
@@ -224,19 +330,42 @@ def main(argv=None):
         command.add_argument('--feed', default=str(FEED))
         command.add_argument('--cluster', choices=sorted(CLUSTERS), default=None if name == 'verify' else 'devnet')
         if name != 'verify':
-            command.add_argument('--keypair', required=True)
+            command.add_argument('--keypair', required=name != 'send')
+        if name in ('send', 'verify'):
+            command.add_argument('--cohort', metavar='DIR', help='cohort directory holding sightings.jsonl (cohort memo instead of the feed memo)')
+            command.add_argument('--log', default=str(COHORT_LOG), help='cohort memo log')
+        if name == 'send':
+            command.add_argument('--prereg', default=str(PREREG))
+            command.add_argument('--day', help='UTC day the cohort memo is for (default: today)')
+            command.add_argument('--dry-run', action='store_true', help='build and print the cohort memo; send nothing')
     args = parser.parse_args(argv)
+    if args.command == 'send' and not args.keypair and not (args.cohort and args.dry_run):
+        parser.error('--keypair is required, except for send --cohort --dry-run')
+    if args.command == 'send' and args.dry_run and not args.cohort:
+        parser.error('--dry-run applies to --cohort')
     if args.command == 'keygen':
         print('public key', keygen(args.keypair))
     elif args.command == 'airdrop':
         if args.cluster != 'devnet':
             parser.error('airdrop is for devnet only')
         print(rpc(CLUSTERS['devnet'], 'requestAirdrop', [public_key(args.keypair), 100_000_000]))
+    elif args.command == 'send' and args.cohort:
+        record, sent = cohort_send(args.keypair, args.cluster, Path(args.cohort) / 'sightings.jsonl', args.log, args.prereg,
+                                   args.day, dry_run=args.dry_run)
+        if args.dry_run and 'signature' not in record:
+            print('dry run, nothing sent:', record['cluster'], record['day'], f"{len(record['memo'].encode())} bytes,",
+                  f"fee {record['fee_lamports']} lamports")
+            print(record['memo'])
+        else:
+            print(('sent' if sent else 'already committed'), record['cluster'], record['day'], record['signature'])
     elif args.command == 'send':
         record, sent = send(args.keypair, args.cluster, args.feed)
         print(('sent' if sent else 'already committed'), record['cluster'], record['snapshot_date'], record['signature'])
     else:
-        rows, problems, notes = verify(args.feed, cluster=args.cluster)
+        if args.cohort:
+            rows, problems, notes = cohort_verify(Path(args.cohort) / 'sightings.jsonl', args.log, rpc, args.cluster)
+        else:
+            rows, problems, notes = verify(args.feed, cluster=args.cluster)
         for row in rows:
             print(' '.join(str(value) for value in row))
         for note in notes:
@@ -245,7 +374,6 @@ def main(argv=None):
         print(f'{len(rows)} memos read; {verdict}')
         return 1 if problems else 0
     return 0
-
 
 if __name__ == '__main__':
     sys.exit(main())
