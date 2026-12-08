@@ -494,7 +494,7 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(body.count('<article class="story reveal"'), 3)
         self.assertIn('three cases from the census', body)
         self.assertIn('Two seconds of one Warren copy', body)
-        self.assertIn('1,162', body)
+        self.assertIn(f"{stories['official_links']['list_the_coins_own_links']:,}", body)
         self.assertIn('Case files', body)
         warren = stories['warren']
         self.assertGreaterEqual(body.count('href="https://solscan.io/tx/'), len(warren['flow']['sell']))  # every sell links to its transaction
