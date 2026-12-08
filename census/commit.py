@@ -157,6 +157,9 @@ def send(keypair, cluster, feed=FEED, call=rpc, wait=60):
               'previous': (latest.get('previous') or {}).get('sha256'), 'cluster': cluster, 'signer': payer,
               'signature': signature, 'slot': slot, 'memo': memo,
               'sent_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+    root = (latest.get('receipt') or {}).get('root')
+    if root:
+        record['root'] = root
     with log.open('a') as handle:
         handle.write(json.dumps(record, sort_keys=True) + '\n')
     return record, True
@@ -267,20 +270,41 @@ def cohort_verify(sightings, log=COHORT_LOG, call=rpc, cluster=None):
     return rows, problems, notes
 
 
-def git_hashes(feed):
-    """SHA-256 of every committed version of full.json, from git history (empty outside a git checkout)."""
-    import hashlib
-    path = str(Path(feed) / 'full.json')
+def git_versions(feed, name='full.json'):
+    """Every committed version of feed/<name>, from git history (empty outside a git checkout)."""
+    path = str(Path(feed) / name)
     try:
         commits = subprocess.run(['git', 'log', '--format=%H', '--', path], capture_output=True, text=True,
                                  check=True, timeout=60).stdout.split()
-        return {hashlib.sha256(subprocess.run(['git', 'show', f'{commit}:{path}'], capture_output=True, check=True,
-                                              timeout=60).stdout).hexdigest() for commit in commits}
     except (OSError, subprocess.SubprocessError):
-        return set()
+        return []
+    versions = []
+    for commit in commits:
+        shown = subprocess.run(['git', 'show', f'{commit}:{path}'], capture_output=True, timeout=60)
+        if shown.returncode == 0:
+            versions.append(shown.stdout)
+    return versions
 
 
-def verify(feed=FEED, call=rpc, cluster=None, history=None):
+def git_hashes(feed):
+    """SHA-256 of every committed version of full.json."""
+    import hashlib
+    return {hashlib.sha256(body).hexdigest() for body in git_versions(feed)}
+
+
+def git_receipts(feed):
+    """Root (sha256 of the file) -> the feed hash it names, for every committed version of receipt.json."""
+    import hashlib
+    receipts = {}
+    for body in git_versions(feed, 'receipt.json'):
+        try:
+            receipts[hashlib.sha256(body).hexdigest()] = json.loads(body)['full_sha256']
+        except (ValueError, KeyError, TypeError):
+            continue
+    return receipts
+
+
+def verify(feed=FEED, call=rpc, cluster=None, history=None, receipts=None):
     """Reread every memo from Solana; check it against its record, the hash chain, git history and today's feed.
 
     Returns (rows, problems, notes): a problem is a mismatch; a note is a gap (a day with no memo)."""
@@ -289,6 +313,8 @@ def verify(feed=FEED, call=rpc, cluster=None, history=None):
     latest = json.loads((feed / 'latest.json').read_text())
     records = [r for r in read_log(feed / LOG_NAME) if cluster in (None, r['cluster'])]
     history = git_hashes(feed) if history is None else history
+    if receipts is None:
+        receipts = git_receipts(feed) if any(r.get('root') for r in records) else {}
     problems, notes, rows = [], [], []
     if hashlib.sha256((feed / 'full.json').read_bytes()).hexdigest() != latest['sha256']:
         problems.append('full.json does not hash to latest.json sha256')
@@ -299,8 +325,9 @@ def verify(feed=FEED, call=rpc, cluster=None, history=None):
                   [record['signature'], {'encoding': 'json', 'maxSupportedTransactionVersion': 0, 'commitment': 'confirmed'}])
         logs = ((tx or {}).get('meta') or {}).get('logMessages') or []
         keys = (tx or {}).get('transaction', {}).get('message', {}).get('accountKeys') or []
+        root = record.get('root')
         expected = (f"copycat-census feed/v1 {record['snapshot_date']} sha256:{record['sha256']} "
-                    f"prev:{record['previous'] or 'none'}")
+                    + (f"root:{root} " if root else '') + f"prev:{record['previous'] or 'none'}")
         logged = f'Program log: Memo (len {len(expected.encode())}): "{expected}"'
         ok = bool(tx) and tx['meta'].get('err') is None and logged in logs and keys[:1] == [record['signer']]
         ok = ok and record['memo'] == expected
@@ -313,6 +340,8 @@ def verify(feed=FEED, call=rpc, cluster=None, history=None):
             problems.append(f"{record['cluster']} {record['snapshot_date']}: memo on chain does not match the record")
         if history and record['sha256'] not in history:
             problems.append(f"{record['cluster']} {record['snapshot_date']}: no committed full.json has this hash")
+        if history and root and receipts.get(root) != record['sha256']:
+            problems.append(f"{record['cluster']} {record['snapshot_date']}: no committed receipt.json has this root for this feed")
     for name, chain in by_cluster.items():
         for before, after in zip(chain, chain[1:]):
             if after['previous'] != before['sha256']:

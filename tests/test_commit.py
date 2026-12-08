@@ -155,6 +155,21 @@ class CommitTests(unittest.TestCase):
         _, problems, _ = commit.verify(self.feed, call=self.fake_rpc, history=set())
         self.assertTrue(any('newest memo hash is not latest.json' in problem for problem in problems))
 
+    def test_a_memo_with_a_receipt_root_verifies_against_a_committed_receipt(self):
+        latest = self.write_feed(b'[{"mint":"A"}]', '2026-12-09', previous='ab' * 32)
+        latest['receipt'] = {'root': 'cd' * 32, 'previous_root': None, 'file': 'receipt.json'}
+        (self.feed / 'latest.json').write_text(json.dumps(latest))
+        record, _ = commit.send(self.keypair, 'devnet', self.feed, call=self.fake_rpc, wait=2)
+        self.assertEqual(record['root'], 'cd' * 32)
+        self.assertIn(f"root:{'cd' * 32} prev:{'ab' * 32}", record['memo'])
+        rows, problems, notes = commit.verify(self.feed, call=self.fake_rpc, history={latest['sha256']},
+                                              receipts={'cd' * 32: latest['sha256']})
+        self.assertEqual((problems, [row[-1] for row in rows]), ([], ['ok']))
+        # No committed receipt with that root, or one that names another feed: the root is not backed by git.
+        for receipts in ({}, {'cd' * 32: 'e' * 64}):
+            _, problems, _ = commit.verify(self.feed, call=self.fake_rpc, history={latest['sha256']}, receipts=receipts)
+            self.assertEqual(problems, ['devnet 2026-12-09: no committed receipt.json has this root for this feed'])
+
     def test_a_failed_transaction_is_not_recorded(self):
         def failing(url, method, params):
             if method == 'getSignatureStatuses':
