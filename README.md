@@ -113,13 +113,13 @@ on 6 December, 13 more than the day before.
 
 ## See it live
 
-The site is rebuilt from each day's snapshot. Home, one name, the creators and the wallet check on a phone
-(6 December 2026):
+The site is rebuilt from each day's snapshot. Dark hero, live `/check` console, prospective `/cohort` flow, and phone check
+(8 December 2026):
 
 | | |
 |---|---|
-| ![Home: 1,162 lookalikes list the real coin's own links](docs/screenshots/home_1440.png) | ![XLM: every copy, measured first](docs/screenshots/xlm_1440.png) |
-| ![Creators: wallets that launched copies of several names](docs/screenshots/creators_1440.png) | ![Check a wallet on a phone](docs/screenshots/check_375.png) |
+| ![Home: dark editorial census and live mint lookup](docs/screenshots/home_1440.png) | ![Check: live mint verification console and Signal Lens](docs/screenshots/check_1440.png) |
+| ![Cohort: prospective sightings flow and 48 h outcomes](docs/screenshots/cohort_1440.png) | ![Check a wallet on a phone](docs/screenshots/check_375.png) |
 
 ## Check it yourself
 
