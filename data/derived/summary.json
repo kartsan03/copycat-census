@@ -3,38 +3,38 @@
   "claims": {
     "H1": {
       "value": {
-        "copies": 1904,
-        "anchors": 40,
+        "copies": 3249,
+        "anchors": 57,
         "top_anchors": [
           {
             "anchor": "QRL",
-            "copies": 286
+            "copies": 450
           },
           {
             "anchor": "CASHCAT",
-            "copies": 226
+            "copies": 283
           },
           {
-            "anchor": "XLM",
-            "copies": 173
+            "anchor": "PI",
+            "copies": 181
           }
         ],
         "top_fixed": [
           {
             "anchor": "XLM",
-            "copies": 173
+            "copies": 179
           },
           {
             "anchor": "HBAR",
-            "copies": 128
+            "copies": 160
           },
           {
             "anchor": "XMR",
-            "copies": 126
+            "copies": 152
           }
         ],
         "listing_unknown": 0,
-        "lookalike_copies": 6925
+        "lookalike_copies": 14878
       },
       "definition": "Lookalike pairs of coins CoinGecko lists with no Solana address (issued on other chains); top three, and top\n    three among the fixed big names (labels/fixed_anchors.csv, \"fixed\" in anchors.csv sources).\n    Unlisted names (memes that trended only as a pool) are not other-chain coins and are left out.",
       "function": "other_chain_lookalikes",
@@ -42,12 +42,12 @@
         "copies.csv",
         "anchors.csv"
       ],
-      "statement": "1904 lookalikes of 40 coins CoinGecko lists with no Solana address; top: QRL (286), CASHCAT (226), XLM (173); big coins from other chains: XLM (173), HBAR (128), XMR (126).",
-      "count": "6925 of 6925 listing statuses known"
+      "statement": "3249 lookalikes of 57 coins CoinGecko lists with no Solana address; top: QRL (450), CASHCAT (283), PI (181); big coins from other chains: XLM (179), HBAR (160), XMR (152).",
+      "count": "14878 of 14878 listing statuses known"
     },
     "H2": {
       "value": {
-        "wallets": 236,
+        "wallets": 404,
         "top_wallet": {
           "creator": "AGpW9UdK4S7BaU5j5G9pTUCjbWtW9uuYDDdvN7Z9ZorH",
           "anchors": [
@@ -59,57 +59,65 @@
             "Jellykit",
             "Jordglob",
             "MONTRA",
+            "OPCAT",
             "PQC",
             "Pois",
+            "Poppy",
             "QI",
             "QTC",
             "SI",
             "SQI",
             "TERMINUS",
+            "TWO",
             "Warren",
             "q/acc"
           ],
-          "copies": 47,
-          "creation_signatures": 47
+          "copies": 54,
+          "creation_signatures": 54
         },
-        "eligible_creators": 3439,
-        "rate_unknown_creators": 419
+        "eligible_creators": 5908,
+        "rate_unknown_creators": 759
       },
       "definition": "Known creators spanning at least two anchors, excluding wallets flagged high-volume in either role; unknown rates remain eligible. Copies and signatures count distinct mints.",
       "function": "repeat_creators",
       "files": [
         "copies.csv"
       ],
-      "statement": "236 repeat creator wallets. Top wallet AGpW9UdK4S7BaU5j5G9pTUCjbWtW9uuYDDdvN7Z9ZorH: 17 anchors (ANSEM, CASHCAT, CLAUDIA, FIGHT, INFINITE, Jellykit, Jordglob, MONTRA, PQC, Pois, QI, QTC, SI, SQI, TERMINUS, Warren, q/acc), 47 distinct mints, 47 with creation signatures.",
-      "count": "3439 eligible creators; 419 have unknown volume"
+      "statement": "404 repeat creator wallets. Top wallet AGpW9UdK4S7BaU5j5G9pTUCjbWtW9uuYDDdvN7Z9ZorH: 20 anchors (ANSEM, CASHCAT, CLAUDIA, FIGHT, INFINITE, Jellykit, Jordglob, MONTRA, OPCAT, PQC, Pois, Poppy, QI, QTC, SI, SQI, TERMINUS, TWO, Warren, q/acc), 54 distinct mints, 54 with creation signatures.",
+      "count": "5908 eligible creators; 759 have unknown volume"
     },
     "H3": {
       "value": {
-        "wallets": 1187,
-        "copies": 2783,
-        "total_copies": 11342,
-        "share": 0.2453711867395521,
-        "volume_unknown_copies": 4369
+        "wallets": 2120,
+        "copies": 5221,
+        "total_copies": 24559,
+        "share": 0.21259008917301192,
+        "volume_unknown_copies": 11662
       },
       "definition": "Wallets flagged high-volume as creator or launched-via; share of all anchor/mint pairs listing one in either role.",
       "function": "high_volume_launchers",
       "files": [
         "copies.csv"
       ],
-      "statement": "1187 high-volume launcher wallets; 2783 of 11342 copies (24.54%) list one in either role.",
-      "count": "6973 of 11342 volume statuses known"
+      "statement": "2120 high-volume launcher wallets; 5221 of 24559 copies (21.26%) list one in either role.",
+      "count": "12897 of 24559 volume statuses known"
     },
     "H5": {
       "value": {
         "lookalike": {
-          "usd_kept": 2180974.43,
-          "measured": 2074,
-          "total": 6925,
+          "usd_kept": 2570655.34,
+          "measured": 3708,
+          "total": 14878,
           "no_trades_seen": 0,
-          "launch_second_usd": 1286368.96,
-          "split_known": 2074,
-          "after_launch_usd": 894605.47,
+          "launch_second_usd": 1326137.07,
+          "split_known": 3708,
+          "after_launch_usd": 1244518.27,
           "top_creators": [
+            {
+              "creator": "9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg",
+              "copies": 63,
+              "usd": 379487.87
+            },
             {
               "creator": "5MQ8xxsd5V5w4eT1Veu8rVqGeCyG3NEJYrpX8UDNobM2",
               "copies": 1,
@@ -119,22 +127,17 @@
               "creator": "7Fqyn6jdGmWKmcfk6byYUD5DUhrdBKUuKBom1s3oKAPj",
               "copies": 1,
               "usd": 338512.6
-            },
-            {
-              "creator": "9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg",
-              "copies": 37,
-              "usd": 239322.35
             }
           ]
         },
         "ticker_share": {
-          "usd_kept": 461837.01,
-          "measured": 1258,
-          "total": 4417,
+          "usd_kept": 667478.52,
+          "measured": 2588,
+          "total": 9681,
           "no_trades_seen": 1,
-          "launch_second_usd": 181423.03,
-          "split_known": 1258,
-          "after_launch_usd": 280413.98,
+          "launch_second_usd": 206197.64,
+          "split_known": 2588,
+          "after_launch_usd": 461280.88,
           "top_creators": [
             {
               "creator": "6hM3fWrMAeWLAKvmpfDDw5AWj5Yy7DdhawyVM4LuFZmu",
@@ -143,8 +146,8 @@
             },
             {
               "creator": "9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg",
-              "copies": 7,
-              "usd": 43583.63
+              "copies": 11,
+              "usd": 65609.56
             },
             {
               "creator": "DerSB2r2GnnkQgxweaj24A7A5RWM7ZFNgz8MS4aNN5E9",
@@ -159,20 +162,20 @@
       "files": [
         "copies.csv"
       ],
-      "statement": "lookalike: USD bought by buyers with no sale in the trade rows USD 2,180,974.43, of which USD 1,286,368.96 by wallets whose first buy came in the launch second and USD 894,605.47 by wallets that first bought later; the most by one creator's copies: USD 355,667.70 in 1 copies of 5MQ8xxsd5V5w4eT1Veu8rVqGeCyG3NEJYrpX8UDNobM2, USD 338,512.60 in 1 copies of 7Fqyn6jdGmWKmcfk6byYUD5DUhrdBKUuKBom1s3oKAPj, USD 239,322.35 in 37 copies of 9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg; 0 had no trades seen; ticker_share: USD bought by buyers with no sale in the trade rows USD 461,837.01, of which USD 181,423.03 by wallets whose first buy came in the launch second and USD 280,413.98 by wallets that first bought later; the most by one creator's copies: USD 67,520.37 in 1 copies of 6hM3fWrMAeWLAKvmpfDDw5AWj5Yy7DdhawyVM4LuFZmu, USD 43,583.63 in 7 copies of 9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg, USD 42,125.18 in 1 copies of DerSB2r2GnnkQgxweaj24A7A5RWM7ZFNgz8MS4aNN5E9; 1 had no trades seen.",
-      "count": "2074 of 6925 lookalike copies measured; launch-second split known for 2074 of them; 1258 of 4417 ticker_share copies measured; launch-second split known for 1258 of them"
+      "statement": "lookalike: USD bought by buyers with no sale in the trade rows USD 2,570,655.34, of which USD 1,326,137.07 by wallets whose first buy came in the launch second and USD 1,244,518.27 by wallets that first bought later; the most by one creator's copies: USD 379,487.87 in 63 copies of 9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg, USD 355,667.70 in 1 copies of 5MQ8xxsd5V5w4eT1Veu8rVqGeCyG3NEJYrpX8UDNobM2, USD 338,512.60 in 1 copies of 7Fqyn6jdGmWKmcfk6byYUD5DUhrdBKUuKBom1s3oKAPj; 0 had no trades seen; ticker_share: USD bought by buyers with no sale in the trade rows USD 667,478.52, of which USD 206,197.64 by wallets whose first buy came in the launch second and USD 461,280.88 by wallets that first bought later; the most by one creator's copies: USD 67,520.37 in 1 copies of 6hM3fWrMAeWLAKvmpfDDw5AWj5Yy7DdhawyVM4LuFZmu, USD 65,609.56 in 11 copies of 9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg, USD 42,125.18 in 1 copies of DerSB2r2GnnkQgxweaj24A7A5RWM7ZFNgz8MS4aNN5E9; 1 had no trades seen.",
+      "count": "3708 of 14878 lookalike copies measured; launch-second split known for 3708 of them; 2588 of 9681 ticker_share copies measured; launch-second split known for 2588 of them"
     },
     "H6": {
       "value": {
         "lookalike": {
-          "true": 41,
-          "known": 2061,
-          "total": 6925
+          "true": 67,
+          "known": 3641,
+          "total": 14878
         },
         "ticker_share": {
-          "true": 8,
-          "known": 1327,
-          "total": 4417
+          "true": 12,
+          "known": 2673,
+          "total": 9681
         }
       },
       "definition": "Per tier, true no-sells-seen-48h flags out of known flags; blanks excluded. The existing metric requires a complete nonempty 48-hour window, known creator, at least five buys and zero sells after role exclusions.",
@@ -180,8 +183,8 @@
       "files": [
         "copies.csv"
       ],
-      "statement": "lookalike: 41 of 2061 known flags show no sells seen in 48 h; ticker_share: 8 of 1327 known flags show no sells seen in 48 h.",
-      "count": "lookalike: 2061 of 6925 flags known; ticker_share: 1327 of 4417 flags known"
+      "statement": "lookalike: 67 of 3641 known flags show no sells seen in 48 h; ticker_share: 12 of 2673 known flags show no sells seen in 48 h.",
+      "count": "lookalike: 3641 of 14878 flags known; ticker_share: 2673 of 9681 flags known"
     },
     "H7": {
       "value": {
@@ -220,29 +223,29 @@
     },
     "H8": {
       "value": {
-        "copies": 11342,
+        "copies": 24559,
         "creators": {
-          "curve": 4148,
-          "fee_payer": 3154,
-          "unknown": 4040
+          "curve": 7764,
+          "fee_payer": 5746,
+          "unknown": 11049
         },
         "windows": {
-          "complete": 3574,
+          "complete": 6658,
           "no_trades_seen": 1,
-          "page_cap": 220,
-          "open": 3121,
-          "unavailable": 4426
+          "page_cap": 369,
+          "open": 2996,
+          "unavailable": 14535
         },
         "search": {
-          "returned": 6425,
-          "not_returned": 4917,
+          "returned": 10869,
+          "not_returned": 13690,
           "unknown": 0,
-          "seen_earlier": 8717
+          "seen_earlier": 18868
         },
         "names": {
-          "total": 95,
-          "fully_searched": 12,
-          "page_capped": 83,
+          "total": 145,
+          "fully_searched": 16,
+          "page_capped": 129,
           "other": 0
         }
       },
@@ -252,33 +255,33 @@
         "copies.csv",
         "anchors.csv"
       ],
-      "statement": "11342 copies; creators: curve 4148, fee_payer 3154, unknown 4040; windows: complete 3574, no_trades_seen 1, page_cap 220, open 3121, unavailable 4426; today's search returned 6425, seen earlier but not returned 4917 of 8717 first seen on an earlier day, unknown 0; names fully searched 12, page capped 83, other 0.",
-      "count": "11342 copy rows; 95 anchor rows"
+      "statement": "24559 copies; creators: curve 7764, fee_payer 5746, unknown 11049; windows: complete 6658, no_trades_seen 1, page_cap 369, open 2996, unavailable 14535; today's search returned 10869, seen earlier but not returned 13690 of 18868 first seen on an earlier day, unknown 0; names fully searched 16, page capped 129, other 0.",
+      "count": "24559 copy rows; 145 anchor rows"
     },
     "H9": {
       "value": {
         "lookalike": {
-          "known": 3915,
-          "total": 6925,
-          "matched": 1162,
-          "names": 41,
-          "gt_known": 1162,
-          "gt_good": 4,
-          "website": 718,
-          "x": 863,
-          "telegram": 377,
+          "known": 6001,
+          "total": 14878,
+          "matched": 2074,
+          "names": 56,
+          "gt_known": 2074,
+          "gt_good": 7,
+          "website": 1322,
+          "x": 1394,
+          "telegram": 592,
           "top_anchors": [
             {
-              "anchor": "QRL",
-              "matched": 254
-            },
-            {
               "anchor": "FIGHT",
-              "matched": 204
+              "matched": 420
             },
             {
-              "anchor": "mihao",
-              "matched": 76
+              "anchor": "QRL",
+              "matched": 391
+            },
+            {
+              "anchor": "QTC",
+              "matched": 307
             }
           ],
           "top_fixed": [
@@ -297,19 +300,19 @@
           ]
         },
         "ticker_share": {
-          "known": 2758,
-          "total": 4417,
-          "matched": 111,
-          "names": 20,
-          "gt_known": 111,
+          "known": 4802,
+          "total": 9681,
+          "matched": 152,
+          "names": 26,
+          "gt_known": 152,
           "gt_good": 0,
-          "website": 77,
-          "x": 43,
+          "website": 104,
+          "x": 68,
           "telegram": 3,
           "top_anchors": [
             {
               "anchor": "PQC",
-              "matched": 48
+              "matched": 57
             },
             {
               "anchor": "QTC",
@@ -317,10 +320,14 @@
             },
             {
               "anchor": "SI",
-              "matched": 11
+              "matched": 18
             }
           ],
           "top_fixed": [
+            {
+              "anchor": "PEPE",
+              "matched": 2
+            },
             {
               "anchor": "SEI",
               "matched": 2
@@ -328,17 +335,13 @@
             {
               "anchor": "TRUMP",
               "matched": 2
-            },
-            {
-              "anchor": "HYPE",
-              "matched": 1
             }
           ]
         },
         "real_tokens": {
-          "names": 36,
-          "known": 36,
-          "good": 16
+          "names": 58,
+          "known": 58,
+          "good": 20
         }
       },
       "definition": "Copies whose CoinGecko token info lists the coin's own website, X account or Telegram as CoinGecko lists them for the coin, per tier. Unknown (blank) when the token info or the coin's links were not read. Also how many names have at least one such copy, the top three among the fixed big names (labels/fixed_anchors.csv), and how many of the matched copies had a GT Score of 75 or more (megafilter's good_gt_score check) when their token info was read.",
@@ -347,32 +350,32 @@
         "copies.csv",
         "anchors.csv"
       ],
-      "statement": "lookalike: 1162 of 3915 copies whose token info was read list the coin's own website, X account or Telegram (website 718, X 863, Telegram 377); 4 of 1162 of them with a GT Score read had 75 or more, the bar of megafilter's good_gt_score check; top: QRL (254), FIGHT (204), mihao (76); big coins from other chains: XLM (71), HBAR (63), TAO (21); ticker_share: 111 of 2758 copies whose token info was read list the coin's own website, X account or Telegram (website 77, X 43, Telegram 3); 0 of 111 of them with a GT Score read had 75 or more, the bar of megafilter's good_gt_score check; top: PQC (48), QTC (22), SI (11); big coins from other chains: SEI (2), TRUMP (2), HYPE (1); real tokens: 16 of 36 Solana tokens CoinGecko lists for these names with a GT Score read had 75 or more.",
-      "count": "lookalike: 3915 of 6925 token info read; ticker_share: 2758 of 4417 token info read; real tokens: 36 of 36 GT Scores read"
+      "statement": "lookalike: 2074 of 6001 copies whose token info was read list the coin's own website, X account or Telegram (website 1322, X 1394, Telegram 592); 7 of 2074 of them with a GT Score read had 75 or more, the bar of megafilter's good_gt_score check; top: FIGHT (420), QRL (391), QTC (307); big coins from other chains: XLM (71), HBAR (63), TAO (21); ticker_share: 152 of 4802 copies whose token info was read list the coin's own website, X account or Telegram (website 104, X 68, Telegram 3); 0 of 152 of them with a GT Score read had 75 or more, the bar of megafilter's good_gt_score check; top: PQC (57), QTC (22), SI (18); big coins from other chains: PEPE (2), SEI (2), TRUMP (2); real tokens: 20 of 58 Solana tokens CoinGecko lists for these names with a GT Score read had 75 or more.",
+      "count": "lookalike: 6001 of 14878 token info read; ticker_share: 4802 of 9681 token info read; real tokens: 58 of 58 GT Scores read"
     },
     "H10": {
       "value": {
         "lookalike": {
-          "usd_kept": 2180974.43,
-          "measured": 2074,
-          "quiet_usd": 1403932.79,
-          "quiet": 1929,
-          "unread": 40,
-          "unread_usd": 4433.35,
-          "volume_known": 6833,
-          "no_trade_24h": 5118,
-          "total": 6925
+          "usd_kept": 2570655.34,
+          "measured": 3708,
+          "quiet_usd": 2292299.42,
+          "quiet": 3522,
+          "unread": 72,
+          "unread_usd": 5449.28,
+          "volume_known": 14688,
+          "no_trade_24h": 12874,
+          "total": 14878
         },
         "ticker_share": {
-          "usd_kept": 461837.01,
-          "measured": 1258,
-          "quiet_usd": 378597.02,
-          "quiet": 1193,
-          "unread": 19,
-          "unread_usd": 6.94,
-          "volume_known": 4332,
-          "no_trade_24h": 3328,
-          "total": 4417
+          "usd_kept": 667478.52,
+          "measured": 2588,
+          "quiet_usd": 593036.05,
+          "quiet": 2461,
+          "unread": 66,
+          "unread_usd": 180.37,
+          "volume_known": 9480,
+          "no_trade_24h": 8477,
+          "total": 9681
         }
       },
       "definition": "Per tier: of the USD put in by buyers who sold nothing in complete first-48-hour windows (as in H5), the part in copies with no trade in the 24 hours before the snapshot (24 h volume 0 on /tokens/multi); copies whose volume was not read are counted apart. Also how many of all copies with a known volume had no trade in those 24 hours.",
@@ -380,8 +383,8 @@
       "files": [
         "copies.csv"
       ],
-      "statement": "lookalike: USD 1,403,932.79 of the USD 2,180,974.43 bought by buyers with no sale in the trade rows is in 1929 of 2074 measured copies with no trade in the 24 hours before the snapshot; 5118 of 6833 copies with a known 24 h volume had no trade; ticker_share: USD 378,597.02 of the USD 461,837.01 bought by buyers with no sale in the trade rows is in 1193 of 1258 measured copies with no trade in the 24 hours before the snapshot; 3328 of 4332 copies with a known 24 h volume had no trade.",
-      "count": "lookalike: 24 h volume read for 6833 of 6925 copies; 40 measured copies unread; ticker_share: 24 h volume read for 4332 of 4417 copies; 19 measured copies unread"
+      "statement": "lookalike: USD 2,292,299.42 of the USD 2,570,655.34 bought by buyers with no sale in the trade rows is in 3522 of 3708 measured copies with no trade in the 24 hours before the snapshot; 12874 of 14688 copies with a known 24 h volume had no trade; ticker_share: USD 593,036.05 of the USD 667,478.52 bought by buyers with no sale in the trade rows is in 2461 of 2588 measured copies with no trade in the 24 hours before the snapshot; 8477 of 9480 copies with a known 24 h volume had no trade.",
+      "count": "lookalike: 24 h volume read for 14688 of 14878 copies; 72 measured copies unread; ticker_share: 24 h volume read for 9480 of 9681 copies; 66 measured copies unread"
     }
   }
 }
