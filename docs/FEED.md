@@ -69,17 +69,20 @@ public RPC:
 python3 -m census.commit verify
 ```
 
+Use a full Git clone. Since December 9, the memo also includes `root:<receipt hash>` before `prev:`.
+The checker reads both the normal Git history and [committed archive files](EVIDENCE_LEDGER.md#december-9-recovery).
+It checks the receipt root against the feed hash for each day that names one.
 It rereads each transaction, checks that the memo on chain matches its record and that one committed version of
 `full.json` in git history hashes to it, and notes any day with no memo. A memo shows when a hash existed, not who
 checked the rows.
 
 ## Load it
 
-Replace the example host with the deployed site. I keep both files together so you can verify the hash.
+Download the two files from the same feed version.
 
 ```sh
-curl -fsS https://YOUR-HOST/data/feed/v1/latest.json -o latest.json
-curl -fsS https://YOUR-HOST/data/feed/v1/full.json -o full.json
+curl -fsS https://copycat.cryptobebra.xyz/data/feed/v1/latest.json -o latest.json
+curl -fsS https://copycat.cryptobebra.xyz/data/feed/v1/full.json -o full.json
 ```
 
 ```python

@@ -16,8 +16,29 @@ points at the previous one ([docs/FEED.md](FEED.md)).
 | 2026-12-05 | 8,717 | `203c7f79a1e2d20194be6d4af337a7643d1e221759c32556e682217bed403dec` | `2d4c4b4` | this branch and `main` |
 | 2026-12-06 | 11,342 | `72cae4617362e3be0fed04ef72e7f610b07fa4116877496ea6634c684d2c2aaa` | `831e8c4` | this branch and `main` |
 | 2026-12-07 | 13,520 | `7fb97b41cdb8fe68d5d337d880471a93dce01f12b9c1def437a46c8e17be32e9` | `a271c68` | `main` |
+| 2026-12-08 | 16,401 | `c5bb50fe41d0071b4988b406f46ec0fe80e33d55ba06ae14d148444ffa0860f8` | 96b38da | this branch |
+| 2026-12-09 | 18,870 | `960a05624108a98468896283eedd090408cb16a4d8f67c5ab34ba1c44eae7891` | [reconstructed archive](audit/feed/2026-12-09/) | this branch |
+| 2026-12-10 | 24,559 | `64a224aae4ddb1aac36dd9c4c8c8eb314ff492d0d168a3f30778db4455accb42` | 58dc67f | this branch |
+| 2026-12-11 | 27,575 | `5ea104abdd4a5a0846e452c9736f4042aa95b67dd392f2cc5853857190a766c3` | e350d60 | this branch |
+| 2026-12-12 | 30,306 | `d57b3a216a0d8245faa3e8bce64d6ce5282b314e18f90c8e788fa2dd185ddd00` | 6528c9f | this branch |
 
-Offline check of any row of the table:
+### December 9 recovery
+
+The collector advanced from the December 8 Git version to December 10 without saving December 9 at the
+usual Git path. On December 12 I reconstructed the missing day from the original December 9 snapshot,
+using the derivation and feed code at `7459f30` with the December 8 feed as its predecessor.
+The archived feed and receipt match the two SHA-256 values in the December 9 mainnet memo. The reconstructed
+delta also matches the committed delta byte for byte. No new memo was issued. Verify from the repository root.
+
+```sh
+sha256sum docs/audit/feed/2026-12-09/{full,receipt}.json
+python3 -m unittest discover -s tests -p test_feed_archive.py
+```
+
+The expected feed digest starts with `960a05624108`. The receipt root starts with `787e7d2e98eb`.
+The automated check compares both complete digests with the local commitment record.
+
+Offline check of a regular feed commit:
 
 ```sh
 git show 831e8c4:data/feed/v1/full.json | sha256sum
@@ -26,13 +47,18 @@ git show 831e8c4:data/feed/v1/latest.json | python3 -c "import json,sys; d=json.
 
 ## 2. Mainnet Memo commitments of the feed hash
 
-Each memo reads `copycat-census feed/v1 <day> sha256:<hash> prev:<hash of the day before>`. The block time shows the
-hash existed on that day. The records are in `data/feed/v1/commitments.jsonl` on `main`.
+Each memo includes the feed hash and the previous hash. From December 9 it also carries the receipt root.
+The block time records when the transaction landed, which may be after the snapshot date. The records are in `data/feed/v1/commitments.jsonl` on `main`.
 
 | Feed of | Memo signature | Slot | Sent (UTC) | Record commit |
 | --- | --- | ---: | --- | --- |
 | 2026-12-06 | `3Kjb4RqczMU2sZhsHW7wjLif2MfNAytbDUKSCxgovaWyofweUy1vUK45XehyguhUQB9VH4xCWJrTYLNQ1SFY7vpC` | 478,377,815 | 2026-12-07 00:06:20 | `1aa25a3` |
 | 2026-12-07 | `3iyu9cN4Kj9Fkk8fY7c7feKrqAcHNM6bBmeNYN8pk5TRqh4kZCdGUf9qsfJmjMSLQLrKgvMbfYUVME7D3LuED48T` | 478,442,618 | 2026-12-07 03:56:52 | `a271c68` |
+| 2026-12-08 | [`3rKhSNpA28…`](https://solscan.io/tx/3rKhSNpA28zXkaCxTNsR4uPMZUdhF4Hokt1t5xt9zXzdUf7A4JQMFfDBQSiDFW4jJs1D3bpgtWpHfbVVsipnzB2F) | 478,838,415 | 2026-12-08 03:22:49 | [ledger](../data/feed/v1/commitments.jsonl) |
+| 2026-12-09 | [`P5daUH9Jvr…`](https://solscan.io/tx/P5daUH9JvrNzsappqVJWV1VAnPd2keq56cGYoZbWGJnyKtHZZS4rd8fEhx5RMWfHqQSrkFHWm6xNeyxRrodtf7N) | 479,241,487 | 2026-12-09 03:17:21 | [ledger](../data/feed/v1/commitments.jsonl) |
+| 2026-12-10 | [`z7YtbH5C2z…`](https://solscan.io/tx/z7YtbH5C2z8qYnUmcRFxFqZPb3BNMD3i6zXTPxnTH4a5or1DcN8RPVLKizjSNkyzT7z6hZsw5hoJXDacH9BFPMS) | 479,658,621 | 2026-12-10 04:05:14 | [ledger](../data/feed/v1/commitments.jsonl) |
+| 2026-12-11 | [`65Uefbw2JR…`](https://solscan.io/tx/65Uefbw2JRK8nNz8vZ3d8P8robQ2ggZFTSJCpHLHM9ejDVTdbJDimDhw912kYLcmxuC6q1p69PAeeC8kWjn9biFo) | 480,129,452 | 2026-12-11 08:07:52 | [ledger](../data/feed/v1/commitments.jsonl) |
+| 2026-12-12 | [`5G21WSVvN1…`](https://solscan.io/tx/5G21WSVvN1RVH6Hcvz2WTopSadUniptxFarawFGsFUPsZdqA4yfVMRVX5yhnNk1Pf1XC8uVYLSiFPQqnkYVBXzgV) | 480,581,678 | 2026-12-12 11:03:55 | [ledger](../data/feed/v1/commitments.jsonl) |
 
 Signer: `95C75vzaDUPzhX6fuKeVcKA2feSqgaiWq8Jyv2DVTJP4`. Each memo's `sha256` equals the feed hash in section 1 for
 its day, and its `prev` equals the day before's.
@@ -40,7 +66,7 @@ its day, and its `prev` equals the day before's.
 Offline check that the records name the committed hashes:
 
 ```sh
-git show a271c68:data/feed/v1/commitments.jsonl | python3 -c "import json,sys; [print(r['snapshot_date'], r['sha256'], r['previous'], r['signature']) for r in map(json.loads, sys.stdin)]"
+git show HEAD:data/feed/v1/commitments.jsonl | python3 -c "import json,sys; [print(r['snapshot_date'], r['sha256'], r['previous'], r['signature']) for r in map(json.loads, sys.stdin)]"
 ```
 
 ## 3. Registry check of the 85 seeded cases

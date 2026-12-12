@@ -34,6 +34,10 @@ The pipeline keeps tracking earlier discoveries by mint. [Recompute H8 and H9](C
 | Recompute every number | `python3 -m census.recheck` (committed tables, no network) and `python3 -m census.commit verify` (memos, public RPC) |
 | How the data is used | [How CoinGecko API is used](#how-coingecko-api-is-used) · [How Solana is used](#how-solana-is-used) |
 
+Use a full Git clone for memo verification. The checker reads past feed versions and the
+[reconstructed December 9 pair](docs/EVIDENCE_LEDGER.md#december-9-recovery) from Git.
+A shallow clone or a ZIP lacks that history.
+
 From a clone, with no key and no packages; each command exits `0` when its check passes and `1` when it does not:
 
 ```sh

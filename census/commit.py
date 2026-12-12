@@ -278,9 +278,15 @@ def git_versions(feed, name='full.json'):
                                  check=True, timeout=60).stdout.split()
     except (OSError, subprocess.SubprocessError):
         return []
+    objects = [f'{rev}:{path}' for rev in commits]
+    # Some daily feeds were replaced before a commit. Use only archived bytes tracked at HEAD.
+    if Path(feed) == FEED and commits:
+        archived = subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'HEAD', '--', 'docs/audit/feed'],
+                                  capture_output=True, text=True, check=True, timeout=60).stdout.splitlines()
+        objects.extend(f'HEAD:{item}' for item in archived if Path(item).name == name)
     versions = []
-    for commit in commits:
-        shown = subprocess.run(['git', 'show', f'{commit}:{path}'], capture_output=True, timeout=60)
+    for obj in objects:
+        shown = subprocess.run(['git', 'show', obj], capture_output=True, timeout=60)
         if shown.returncode == 0:
             versions.append(shown.stdout)
     return versions
