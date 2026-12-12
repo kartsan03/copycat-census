@@ -1,17 +1,17 @@
 {
  "schema_version": 1,
- "snapshot_date": "2026-12-11",
+ "snapshot_date": "2026-12-12",
  "attribution": "Data: CoinGecko API, GeckoTerminal; derived counts only; chain reads: Solana public RPC",
  "official_links": {
   "source": "data/derived/summary.json claims.H9",
-  "lookalikes": 16701,
-  "links_read": 6772,
-  "list_the_coins_own_links": 2408,
-  "names": 60,
+  "lookalikes": 18406,
+  "links_read": 8235,
+  "list_the_coins_own_links": 2843,
+  "names": 72,
   "by_link": {
-   "website": 1518,
-   "x": 1680,
-   "telegram": 679
+   "website": 1794,
+   "x": 2001,
+   "telegram": 784
   },
   "top_big_coins": [
    {
@@ -30,33 +30,33 @@
   "top_names": [
    {
     "anchor": "FIGHT",
-    "matched": 493
+    "matched": 535
    },
    {
     "anchor": "QRL",
-    "matched": 399
+    "matched": 443
    },
    {
     "anchor": "QTC",
-    "matched": 329
+    "matched": 332
    }
   ],
   "quality_vs_identity": {
    "rule": "GeckoTerminal GT Score of 75 or more",
    "lookalikes_listing_links": {
     "pass": 7,
-    "scored": 2408
+    "scored": 2843
    },
    "real_solana_tokens": {
-    "pass": 22,
-    "scored": 62
+    "pass": 23,
+    "scored": 68
    }
   }
  },
  "big_coins": {
   "source": "data/derived/summary.json claims.H1",
-  "lookalikes_of_other_chain_coins": 3479,
-  "coins": 57,
+  "lookalikes_of_other_chain_coins": 3537,
+  "coins": 61,
   "top_big_coins": [
    {
     "anchor": "XLM",
@@ -64,7 +64,7 @@
    },
    {
     "anchor": "HBAR",
-    "copies": 160
+    "copies": 162
    },
    {
     "anchor": "XMR",
@@ -74,18 +74,18 @@
   "top_names": [
    {
     "anchor": "QRL",
-    "copies": 454
+    "copies": 499
    },
    {
     "anchor": "CASHCAT",
-    "copies": 294
+    "copies": 297
    },
    {
     "anchor": "PI",
-    "copies": 294
+    "copies": 297
    }
   ],
-  "all_lookalikes": 16701
+  "all_lookalikes": 18406
  },
  "warren": {
   "source": "docs/cases/warren_kEDx.json + docs/cases/warren_kEDx.result.json (checked 2026-12-06T19:35:09Z) + data/derived/summary.json claims.H5",
@@ -831,8 +831,8 @@
   "source": "data/derived/summary.json claims.H5 + docs/audit/funding_9xkt_1205.json + docs/audit/reconcile_1206/result.json",
   "creator": "9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg",
   "pools": "FluxBeam",
-  "copies": 112,
-  "buy_value_no_sale_usd": 644619.44,
+  "copies": 146,
+  "buy_value_no_sale_usd": 861255.4,
   "funding": {
    "read": "2026-12-05",
    "wallets": 123,

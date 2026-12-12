@@ -175,11 +175,11 @@ class RenderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             render(demo_snapshot(), directory, raster=fake_raster)
             name = (Path(directory) / 'names/muse.html').read_text()
-            self.assertIn('<meta property="og:image" content="https://copycat-census.vercel.app/cards/muse.png">', name)
-            self.assertIn('<meta property="og:url" content="https://copycat-census.vercel.app/names/muse.html">', name)
+            self.assertIn('<meta property="og:image" content="https://copycat.cryptobebra.xyz/cards/muse.png">', name)
+            self.assertIn('<meta property="og:url" content="https://copycat.cryptobebra.xyz/names/muse.html">', name)
             self.assertIn('<meta name="twitter:card" content="summary_large_image">', name)
             method = (Path(directory) / 'method.html').read_text()
-            self.assertIn('<meta property="og:url" content="https://copycat-census.vercel.app/method.html">', method)
+            self.assertIn('<meta property="og:url" content="https://copycat.cryptobebra.xyz/method.html">', method)
             self.assertIn('<meta name="twitter:card" content="summary">', method)
             self.assertNotIn('og:image', method)
 

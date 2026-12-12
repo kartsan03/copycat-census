@@ -3,7 +3,7 @@
 from .render import data_uri, esc, format_time, number, svg_attribution, svg_style
 
 W, H = 1200, 675
-INK, INK2, LINE, ACCENT = '#ffffff', '#b2b2b2', 'rgba(255,255,255,.2)', '#f2ff66'
+INK, INK2, LINE, ACCENT = '#171717', '#5c5c5c', 'rgba(23,23,23,.32)', '#94591c'
 META, BASE, SECONDARY, PRIMARY = 24, 30, 44, 120
 LEFT, RIGHT = 40, 1160
 
@@ -23,14 +23,14 @@ def label(x, y, value, size=BASE, fill=INK2, anchor='start', cls=''):
 
 
 def card(snapshot, primary, scope, item, title, accent=True):
-    style = svg_style().replace('</style>', '@font-face{font-family:Mono;src:url(' + data_uri('fonts/SpaceMono-Regular.ttf')
+    style = svg_style().replace('</style>', '@font-face{font-family:Mono;src:url(' + data_uri('fonts/GeistMono[wght].ttf')
                                 + ')}.code{font-family:Mono,monospace}</style>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
             f'aria-labelledby="title"><title id="title">{esc(title)}</title>{style}'
-            f'<rect width="{W}" height="{H}" fill="#000000"/>'
+            f'<rect width="{W}" height="{H}" fill="#f7f7f4"/>'
             + label(LEFT, 46, 'Copycat Census · ' + format_time(snapshot.get('date'), 'date'), META)
             + label(RIGHT, 46, 'As of ' + format_time(snapshot.get('as_of'), 'header'), META, anchor='end')
-            + f'<path d="M{LEFT} 68H{RIGHT}" stroke="white" stroke-opacity=".2"/>'
+            + f'<path d="M{LEFT} 68H{RIGHT}" stroke="#171717" stroke-opacity=".2"/>'
             + f'<text class="primary" x="{LEFT}" y="196" fill="{ACCENT if accent else INK}" font-size="{PRIMARY}">'
             f'{esc(primary)}</text>' + label(LEFT, 246, scope) + item + svg_attribution(560) + '</svg>')
 

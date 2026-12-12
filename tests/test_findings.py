@@ -51,7 +51,7 @@ class FindingCardTests(unittest.TestCase):
             self.assertIn('Data powered by CoinGecko', svg)
             self.assertIn('On-chain data powered by GeckoTerminal', svg)
             self.assertLessEqual(set(re.findall(r'font-size="(\d+)"', svg)), SIZES)
-            self.assertEqual(set(re.findall(r'#[0-9a-fA-F]{6}', svg)) - {'#000000', '#ffffff', '#b2b2b2', '#f2ff66'}, set())
+            self.assertEqual(set(re.findall(r'#[0-9a-fA-F]{6}', svg)) - {'#f7f7f4', '#171717', '#5c5c5c', '#94591c'}, set())
             self.assertNotIn('gradient', svg.lower())
             self.assertNotIn(' rx=', svg)
             self.assertIsNone(WORDS.search(re.sub(r'data:[^)"]+', '', svg)))

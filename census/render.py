@@ -162,7 +162,7 @@ def attribution(prefix=''):
             '<span>On-chain data powered by GeckoTerminal</span></div>')
 
 
-SITE_URL = 'https://copycat-census.vercel.app'  # the project's production address once published
+SITE_URL = 'https://copycat.cryptobebra.xyz'  # the project's production address once published
 DESCRIPTION = 'Observed lookalike tokens on Solana, creator counts and first-48-hour buyer exposure.'
 
 
@@ -919,17 +919,17 @@ def data_uri(path):
 
 
 def svg_style():
-    return '<style>@font-face{font-family:Space;src:url(' + data_uri('fonts/SpaceGrotesk[wght].ttf') + ');font-weight:400 500}text{font-family:Space,sans-serif;font-weight:400;font-variant-numeric:tabular-nums}.primary{font-weight:500;letter-spacing:-.02em}</style>'
+    return '<style>@font-face{font-family:Space;src:url(' + data_uri('fonts/Geist[wght].ttf') + ');font-weight:400 500}text{font-family:Space,sans-serif;font-weight:400;font-variant-numeric:tabular-nums}.primary{font-weight:500;letter-spacing:-.02em}</style>'
 
 
 def svg_attribution(y, small=False):
     size, logo_w, logo_h, text_x, gap = (12, 72, 16, 104, 26) if small else (24, 142, 28, 206, 44)
     x = 20 if small else 40
-    return (f'<path d="M{x} {y - 14}H{600 if small else 1160}" stroke="white" stroke-opacity=".2"/>' + ''.join(
+    return (f'<path d="M{x} {y - 14}H{600 if small else 1160}" stroke="#171717" stroke-opacity=".2"/>' + ''.join(
         f'<a href="{url}"><image x="{x}" y="{y + index * gap}" width="{logo_w}" height="{logo_h}" href="{data_uri(path)}"/>'
-        f'<text x="{text_x}" y="{y + logo_h - 3 + index * gap}" fill="#b2b2b2" font-size="{size}">{text}</text></a>'
-        for index, (url, path, text) in enumerate([(CG_URL, 'logos/CG-Lockup.svg', 'Data powered by CoinGecko'),
-                                                 (GT_URL, 'logos/GT-Lockup-1.svg', 'On-chain data powered by GeckoTerminal')])))
+        f'<text x="{text_x}" y="{y + logo_h - 3 + index * gap}" fill="#5c5c5c" font-size="{size}">{text}</text></a>'
+        for index, (url, path, text) in enumerate([(CG_URL, 'logos/CG-Lockup-ink.svg', 'Data powered by CoinGecko'),
+                                                 (GT_URL, 'logos/GT-Lockup-ink.svg', 'On-chain data powered by GeckoTerminal')])))
 
 
 def share_card(anchor, snapshot):
@@ -941,21 +941,21 @@ def share_card(anchor, snapshot):
     scope = '$' + anchor['symbol'] + ' lookalikes on Solana' + (' · CoinGecko lists no Solana token' if other_chain([anchor]) else '')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
 <title id="title">{esc(demo + scope)}</title><desc id="desc">{esc(number(count))} lookalikes; {esc(usd(look.get('stuck_buyer_usd')))} bought by buyers with no sale in trade rows; {number(measured)} lookalikes measured. Observed candidates.</desc>
-{svg_style()}<rect width="1200" height="630" fill="#000000"/>
-<text x="40" y="46" fill="#b2b2b2" font-size="24">{esc(demo)}Copycat Census · {esc(format_time(snapshot.get('date'), 'date'))}</text><text x="1160" y="46" text-anchor="end" fill="#b2b2b2" font-size="24">As of {esc(time_label)}</text><path d="M40 68H1160" stroke="white" stroke-opacity=".2"/>
-<text class="primary" x="40" y="207" fill="{'#f2ff66' if count else '#ffffff'}" font-size="120">{esc(number(count))}</text>
-<text x="40" y="264" fill="#b2b2b2" font-size="30">{esc(scope)}</text>
-<text x="40" y="351" fill="white" font-size="44">{esc(number(recent))}</text><text x="540" y="351" fill="white" font-size="44">{esc(usd(look.get('stuck_buyer_usd')))}</text>
-<text x="40" y="393" fill="#b2b2b2" font-size="30">launched in the last 7 days</text><text x="540" y="393" fill="#b2b2b2" font-size="30">bought, no sale in trade rows</text>
-<text x="40" y="451" fill="#b2b2b2" font-size="24">{number(measured)} lookalikes measured · first 48 h after launch</text>
+{svg_style()}<rect width="1200" height="630" fill="#f7f7f4"/>
+<text x="40" y="46" fill="#5c5c5c" font-size="24">{esc(demo)}Copycat Census · {esc(format_time(snapshot.get('date'), 'date'))}</text><text x="1160" y="46" text-anchor="end" fill="#5c5c5c" font-size="24">As of {esc(time_label)}</text><path d="M40 68H1160" stroke="#171717" stroke-opacity=".2"/>
+<text class="primary" x="40" y="207" fill="{'#94591c' if count else '#171717'}" font-size="120">{esc(number(count))}</text>
+<text x="40" y="264" fill="#5c5c5c" font-size="30">{esc(scope)}</text>
+<text x="40" y="351" fill="#171717" font-size="44">{esc(number(recent))}</text><text x="540" y="351" fill="#171717" font-size="44">{esc(usd(look.get('stuck_buyer_usd')))}</text>
+<text x="40" y="393" fill="#5c5c5c" font-size="30">launched in the last 7 days</text><text x="540" y="393" fill="#5c5c5c" font-size="30">bought, no sale in trade rows</text>
+<text x="40" y="451" fill="#5c5c5c" font-size="24">{number(measured)} lookalikes measured · first 48 h after launch</text>
 {svg_attribution(502)}</svg>'''
 
 
 def badge(anchor, snapshot):
     look = tier_summary(anchor)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="620" height="164" viewBox="0 0 620 164" role="img" aria-labelledby="title"><title id="title">{esc(anchor['symbol'])} copy census</title><style>text{{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:400;font-variant-numeric:tabular-nums}}</style><rect width="620" height="164" fill="#000000"/>
-<text x="20" y="28" fill="white" font-size="14">{esc(anchor['symbol'])} · {number(look.get('copies'))} lookalikes · {number(tier_summary(anchor, 'ticker_share').get('copies'))} ticker shares</text>
-<text x="20" y="52" fill="#b2b2b2" font-size="12">{'Synthetic demo · ' if snapshot.get('demo') else ''}As of {esc(format_time(snapshot.get('as_of'), 'header'))} · observed candidates</text>{svg_attribution(84, True)}</svg>'''
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="620" height="164" viewBox="0 0 620 164" role="img" aria-labelledby="title"><title id="title">{esc(anchor['symbol'])} copy census</title><style>text{{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:400;font-variant-numeric:tabular-nums}}</style><rect width="620" height="164" fill="#f7f7f4"/>
+<text x="20" y="28" fill="#171717" font-size="14">{esc(anchor['symbol'])} · {number(look.get('copies'))} lookalikes · {number(tier_summary(anchor, 'ticker_share').get('copies'))} ticker shares</text>
+<text x="20" y="52" fill="#5c5c5c" font-size="12">{'Synthetic demo · ' if snapshot.get('demo') else ''}As of {esc(format_time(snapshot.get('as_of'), 'header'))} · observed candidates</text>{svg_attribution(84, True)}</svg>'''
 
 
 def derived_index(snapshot):

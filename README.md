@@ -1,15 +1,22 @@
 # Copycat Census
 
-[Check the QRL lookalike](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump) · [Verify the December 11 memo](https://solscan.io/tx/65Uefbw2JRK8nNz8vZ3d8P8robQ2ggZFTSJCpHLHM9ejDVTdbJDimDhw912kYLcmxuC6q1p69PAeeC8kWjn9biFo)
+![Copycat Census. Same website, different mint. December 12 partial snapshot.](docs/masthead.png)
 
-**Same name. Same website. Different mint.** This Solana token lists `theqrl.org`. CoinGecko listed no Solana address for Quantum Resistant Ledger in the December 11 snapshot. Check the mint and inspect the creator recorded on its bonding curve.
+[Check the QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump) · [Inspect the feed receipt](data/feed/v1/receipt.json) · [Read the Solana memo](https://solscan.io/tx/5G21WSVvN1RVH6Hcvz2WTopSadUniptxFarawFGsFUPsZdqA4yfVMRVX5yhnNk1Pf1XC8uVYLSiFPQqnkYVBXzgV)
 
-On December 11, **2,408 of 6,772** lookalikes with readable token information listed an official website, X account or Telegram link. The [feed receipt](data/feed/v1/receipt.json) covers 27,575 mints across all categories. The walkthrough uses December 10 data. See the [dated analysis](#what-i-found-snapshot-of-6-december-2026) for the earlier study.
+A Solana token links to `theqrl.org`. CoinGecko listed no Solana mint for Quantum Resistant Ledger in
+this snapshot. A copied link can look convincing. Compare the **mint address** with the registry before
+drawing conclusions. An unlisted address alone cannot establish fraud.
 
-![December 11 census showing 2,408 lookalikes with official links](docs/screenshots/home_1440.png)
+**December 12, 2026 · partial snapshot.** Of 18,406 lookalikes, 8,235 had readable token information.
+Of those, **2,843** listed an official website, X profile or Telegram link. The API call cap left some
+observations unknown. The [full feed](data/feed/v1/latest.json) has 30,306 rows including ticker matches.
+The video uses earlier December 10–11 snapshots. Compare dates before comparing counts.
 
-The census compares Solana mint addresses with CoinGecko’s registry. A mismatch alone cannot establish intent.
-Each [daily feed](docs/FEED.md) has a hash recorded in a Solana memo.
+![The December 12 census and address checker](docs/screenshots/census.png)
+
+**Why keep yesterday's results?** The daily search missed 18,035 of 27,574 previously observed entries.
+The pipeline keeps tracking earlier discoveries by mint. [Recompute H8 and H9](CLAIMS.md) from the published tables.
 
 ## Verify in 60 seconds
 
@@ -29,10 +36,14 @@ python3 -c "import hashlib,json,sys; l=json.load(open('data/feed/v1/latest.json'
 python3 -m census.commit verify        # the feed hashes written to Solana in Memo transactions
 ```
 
+## Inside the December 12 snapshot
+
+[Names without a Solana mint](docs/findings/h1.png) · [Repeat creators](docs/findings/h2.png) · [Official links](docs/findings/h9.png) · [Trading inactivity](docs/findings/h10.png)
+
 ## What I found (snapshot of 6 December 2026)
 
 1. **Copies list the real coin's own links, and the GT Score rates them low.** Of 3,915 lookalikes read, 1,162 list
-   the coin's own website, X account or Telegram ([CSV](data/derived/coin_links.csv)). Only 4 reach a GT Score of 75,
+   the coin's own website, X account or Telegram ([Dec 6 table](https://github.com/kartsan03/copycat-census/blob/831e8c4d6ebb33b6ab675a96b1005ec37a6cfebf/data/derived/coin_links.csv)). Only 4 reach a GT Score of 75,
    but 20 of the 36 real Solana tokens of these names are below 75 too. What tells the copy from the coin is
    CoinGecko's list of the coin's own Solana address, which every copy here lacks.
    [H9 · `/onchain/networks/solana/tokens/{mint}/info`, `/coins/{id}`, `/coins/list`]
@@ -72,7 +83,7 @@ Run `python3 -m census.recheck` for the current [claims](CLAIMS.md). The Decembe
 The December 7–9 cohort tracked 1,251 lookalikes near launch. Of the 315 rows eligible for comparison, 313 matched the daily feed.
 The comparison covers only those 315 rows. [Inspect the cohort](https://copycat.cryptobebra.xyz/cohort.html).
 
-![Cohort report with early sightings, comparable rows and launch coverage](docs/screenshots/cohort_1440.png)
+![Cohort report with early sightings, comparable rows and launch coverage](docs/screenshots/cohort.png)
 
 ## Check it yourself
 
