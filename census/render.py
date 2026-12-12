@@ -687,8 +687,8 @@ def method_page(snapshot, downloads=(), registry=None, cohort=False):
         '<h2 id="audit">Labelled-set audit</h2>' + audit + '<p>Precision is TP / (TP + FP); recall is TP / (TP + FN). Copy is positive; official and namesake are negative. '
         'Unsure labels and pairs not retrieved are counted separately. This audit measures classification on retrieved labelled pairs, not discovery recall over Solana, and is not claimed to be held out from official-token overrides.</p>'
         + registry_note(registry)
-        + ('<h2 id="cohort">Launches of 7–9 December, followed live</h2><p>A pre-registered cohort: new lookalikes read live within minutes of launch '
-           'and from the daily feed, then read again 48 hours later. <a href="cohort.html">Cohort status</a>.</p>' if cohort else '')
+        + ('<h2 id="cohort">Launches of 7–9 December, followed live</h2><p>A pre-registered cohort: lookalikes and ticker shares sampled within minutes of launch '
+           'and from the daily feed, with a limited 48-hour follow-up. <a href="cohort.html">Cohort status</a>.</p>' if cohort else '')
         + open_data(downloads) + '</div>'))
 
 
@@ -776,11 +776,11 @@ def cohort_page(report, prefix=''):
                       for key, label in (('all', 'All'), ('live', 'Live'), ('feed', 'Feed'), ('links', 'Coin links')))
     flow = ('<div class="framed flow-frame" style="--frame:var(--frame-3)"><section class="window console-window flow-window" id="flow" aria-label="Cohort flow"><div class="window-bar">Cohort flow · launches 7–9 Dec</div>'
             f'<div class="flow-tools"><div class="flow-filters" role="group" aria-label="Show sightings">{filters}</div>'
-            '<span class="meta">Point at a band or an hour for its count</span></div>'
+            '<span class="meta">Bands count sightings. A mint can appear twice.</span></div>'
             '<canvas class="flow-canvas" id="flow-canvas" role="img" aria-label="Sightings flowing from live and feed reads to agreement '
             'and the 48-hour outcome read, over an hourly timeline from the window opening to the report cut"></canvas>'
             f'<p class="flow-readout" id="flow-readout" aria-live="polite">{number(len(data["s"]) - fed)} live sightings and '
-            f'{number(fed)} feed rows · {number(agreed)} where the live read and the feed agree · '
+            f'{number(fed)} feed rows · {number(agreed)} sightings with the same tier in both sources · '
             f'48-hour outcomes measured for {number(measured)} of {number(mints)} mints by the report cut</p></section></div>'
             # Counts only, no mints: the page's tables below carry the rows.
             '<script type="application/json" id="cohort-data">' + json.dumps(data, separators=(',', ':')).replace('<', '\\u003c') + '</script>')
@@ -832,6 +832,7 @@ def cohort_page(report, prefix=''):
                                          ['Rules (mintcheck.js)', '<br>'.join(f'<span class="code">{esc(h)}</span>' for h in report.get('rules_sha256', []))],
                                          ['Names list', '<br>'.join(f'<span class="code">{esc(h)}</span>' for h in report.get('names_sha256', []))]],
                    'Fixed before the window opened')
+    result = f'<p>{esc(cohort_measured(report))}</p>' + result
     return (head + flow + f'<div class="method cohort"><h2 id="outcomes">48 hours later</h2>{result}<div class="drawers">'
             + f'<details class="advanced" id="missing"><summary>What is missing</summary>{missing}</details>'
             + f'<details class="advanced" id="feed"><summary>Feed rows</summary>{enrolls}</details>'
@@ -1109,8 +1110,13 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
                                          path=filename, lede=esc(lede), current={'creators.html': 'Creators', 'method.html': 'Method'}.get(filename, 'Check'),
                                          visuals=filename == 'check.html', pages=pages), encoding='utf-8')
     if report:
-        lede = (f"Lookalikes launched 7–9 Dec 2026, tracked from live sightings and daily-feed enrollments. {cohort_measured(report)} "
-                f"Report cut {format_time(report['as_of'], 'header')}.")
+        live = report['live']
+        lead = live.get('feed_lead_h') or {}
+        lede = 'Lookalikes and ticker shares tracked through live sightings and daily feeds.'
+        if lead.get('n') and lead.get('p50') is not None:
+            lede = (f'Of {number(live["copies_recorded"])} live sightings, {number(lead["n"])} appeared in a later daily feed. '
+                    f'For those {number(lead["n"])}, the sampler saw the token a median of {number(lead["p50"])} hours before '
+                    'its first feed timestamp.')
         (out / 'cohort.html').write_text(page('Cohort, 7–9 December', cohort_page(report), snapshot, path='cohort.html',
                                               lede=esc(lede), current='Live Cohort', visuals=True, pages=pages), encoding='utf-8')
     else:

@@ -200,8 +200,8 @@
       const nodes = [
         {id: 'live', col: 0, label: 'Live sightings', tag: 'Live', color: C.blue, n: count(r => !r.feed)},
         {id: 'feed', col: 0, label: 'Feed enrolled', tag: 'Feed', color: C.dusk, n: count(r => r.feed)},
-        {id: 'agree', col: 1, label: 'Registry agreed', tag: 'Agreed', color: C.green, n: count(r => r.agree)},
-        {id: 'open', col: 1, label: 'Not confirmed yet', tag: 'Not yet', color: C.ink3, n: count(r => !r.agree)},
+        {id: 'agree', col: 1, label: 'Same tier', tag: 'Match', color: C.green, n: count(r => r.agree)},
+        {id: 'open', col: 1, label: 'No confirmed match', tag: 'Other', color: C.ink3, n: count(r => !r.agree)},
         {id: 'read', col: 2, label: '48 h outcome measured', tag: 'Measured', color: C.moon, n: count(r => r.read)},
         {id: 'due', col: 2, label: '48 h outcome not measured', tag: 'Not measured', color: C.line2, n: count(r => !r.read)}];
       const links = [];
@@ -222,7 +222,7 @@
     const mints = list => new Set(list.map(r => r.id)).size;
     function summary() {
       const n = id => m.nodes.find(x => x.id === id).n;
-      return `${NAMES[filter][0].toUpperCase()}${NAMES[filter].slice(1)}: ${m.list.length} · ${n('agree')} where the live read and the feed agree · ` +
+      return `${NAMES[filter][0].toUpperCase()}${NAMES[filter].slice(1)}: ${m.list.length} · ${n('agree')} sightings with the same tier in both sources · ` +
         `48-hour outcomes measured for ${mints(m.list.filter(r => r.read))} of ${mints(m.list)} mints by the report cut (${day(asOf)}); first due ${day(from + dueHour * 3600e3)}.`;
     }
     const view = surface(canvas, (ctx, w, h, t, dt) => {
@@ -232,7 +232,7 @@
       const nodeW = 8, cols = [pad, w / 2 - nodeW / 2, w - pad - nodeW], total = Math.max(1, m.list.length);
       // Column heads.
       ctx.font = `400 10px ${MONO}`; ctx.fillStyle = rgba(C.ink3, 1);
-      [['SEEN', 'left'], ['AGREED', 'center'], ['48 H OUTCOME', 'right']].forEach(([text, align], i) => {
+      [['SEEN', 'left'], ['TIER', 'center'], ['48 H OUTCOME', 'right']].forEach(([text, align], i) => {
         ctx.textAlign = align; ctx.fillText(text, i === 0 ? cols[0] : i === 1 ? w / 2 : cols[2] + nodeW, 24);
       });
       // Node boxes: height by count (eased), at least 3 px, and each keeps room for its two label lines.

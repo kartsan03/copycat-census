@@ -93,14 +93,23 @@ sha256sum docs/audit/cohort_prereg.md census/static/mintcheck.js docs/audit/coho
 python3 -c "import json; r=json.load(open('docs/audit/cohort/report.json')); print(r['prereg_sha256'], r['rules_sha256'], r['names_sha256'])"
 ```
 
-The cohort's sightings file can also be committed to Solana once a day. The memo is
-`copycat-census cohort/v1 <day> sightings:<lines> bytes:<n> sha256:<hex> prereg:<hex> prev:<hex>`: one signature,
-about 5,000 lamports. The file only grows, so the first `<n>` bytes must still hash to each day's memo. No cohort memo
-has been sent as of this pin. A dry run shows the memo and sends nothing:
+### Cohort reproduction
 
-```sh
-python3 -m census.commit send --cohort DIR --cluster mainnet --dry-run
-```
+Run `node --test tests/test_cohort_record.js` from the repository root with Node 22. It reconstructs the
+[report](audit/cohort/report.json) at its recorded UTC cut from the [input files](audit/cohort/) and
+the partial December 12 feed. It also checks the first 344,629 bytes (724 lines) of sightings against
+the [December 8 commitment](audit/cohort/commitments.jsonl). That commitment covers only the prefix.
+For an independent network check use `python3 -m census.commit verify --cohort docs/audit/cohort`.
+
+The feed sample ends December 10 as specified in the pre-registration. The collector kept running.
+The sample files stop before 18 additional enrollments on December 11–12. Those later feeds can still
+show when an already observed mint first appeared in a feed. The outcome log includes all reads at the cut.
+The report joins them only to the 1,444 distinct eligible mints.
+
+The 48-hour outcome has limited coverage. The six-hour tolerance was set on December 10 after the
+first reads. Of 1,444 mints, 15 were read in time, 415 were read late and 1,014 had no read by the cut.
+Rolling 24-hour figures from late reads measure a different interval. They are excluded. The 15 usable
+reads cannot establish a relationship between borrowed links and trading activity.
 
 ## 5. Rerun everything
 
@@ -118,5 +127,5 @@ checks that a committed `full.json` in git hashes to it:
 
 ```sh
 python3 -m census.commit verify                    # feed memos (records on main)
-python3 -m census.commit verify --cohort DIR       # cohort memos, and the sightings file prefix of each
+python3 -m census.commit verify --cohort docs/audit/cohort  # cohort memos, and the sightings file prefix of each
 ```

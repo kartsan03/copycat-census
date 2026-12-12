@@ -60,6 +60,8 @@ test('10 Dec feed enrollments are binned on the timeline, which runs to the repo
 
 test('48-hour outcome fractions count distinct mints, in the full view and every filter, while flows stay in sightings', () => {
   const ui = cohortUi(data);
+  assert.ok(ui.texts.includes('Same tier'));
+  assert.ok(ui.texts.includes('No confirmed match'));
   // Seven sightings, six mints (mint 0 seen live and enrolled from the feed), one measured.
   assert.match(ui.readout.textContent, /^All sightings: 7 · .* · 48-hour outcomes measured for 1 of 6 mints by the report cut \(10 Dec\)/);
   let seen = ui.sweep();

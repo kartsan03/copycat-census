@@ -590,9 +590,9 @@ class RenderTests(unittest.TestCase):
                 return html.unescape(re.search(r'<header class="band".*?<p>(.*?)</p>', text, re.S).group(1)), text
             # All measured outcomes from feed enrollments: said so, with the feed days, and never "read again" of the live cohort.
             lede, text = built([feed_only])
-            self.assertEqual(lede, 'Lookalikes launched 7–9 Dec 2026, tracked from live sightings and daily-feed enrollments. '
-                                   '48-hour outcomes measured so far: 1 of 3 mints, all enrolled from the daily feed (1 from the 7 Dec feed), '
-                                   'none yet from a live sighting. Report cut 10 Dec 2026, 12:12 UTC.')
+            self.assertIn('Lookalikes and ticker shares', lede)
+            self.assertIn('48-hour outcomes measured so far: 1 of 3 mints, all enrolled from the daily feed (1 from the 7 Dec feed), '
+                          'none yet from a live sighting.', text)
             self.assertNotIn('read again 48 hours later', text)
             # The flow keeps its sightings (4); the outcome fraction is of mints (3), each mint's one outcome counted once.
             self.assertIn('2 live sightings and 2 feed rows', text)
@@ -600,12 +600,12 @@ class RenderTests(unittest.TestCase):
             self.assertNotIn('of 4 48-hour outcomes', text)
             lede, text = built([both, feed_only])
             self.assertIn('48-hour outcomes measured so far: 2 of 3 mints: 1 seen live, 2 enrolled from the daily feed '
-                          '(1 from the 7 Dec feed, 1 from the 8 Dec feed).', lede)
+                          '(1 from the 7 Dec feed, 1 from the 8 Dec feed).', text)
             self.assertIn('48-hour outcomes measured for 2 of 3 mints by the report cut', text)
-            lede, _ = built([live_only])
-            self.assertIn('48-hour outcomes measured so far: 1 of 3 mints, all seen live, none yet from a daily-feed enrollment.', lede)
-            lede, _ = built([])
-            self.assertIn('No 48-hour outcome is measured yet for any of the 3 mints.', lede)
+            _, text = built([live_only])
+            self.assertIn('48-hour outcomes measured so far: 1 of 3 mints, all seen live, none yet from a daily-feed enrollment.', text)
+            _, text = built([])
+            self.assertIn('No 48-hour outcome is measured yet for any of the 3 mints.', text)
         # The browser's rows carry a mint number, the same for both sightings of Both, so its filtered views count mints too.
         rows = cohort_data(cohort_report(sightings, [both]))['s']
         self.assertEqual([row[5] for row in rows], [0, 1, 2, 0])

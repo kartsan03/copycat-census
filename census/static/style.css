@@ -73,10 +73,10 @@ main .btn{background:var(--ink);color:#fff}main .btn .btn-arrow{background:#fff}
 .hero-link{display:inline-flex;align-items:center;gap:10px;color:rgba(255,255,255,.9);font-size:15px;text-decoration:none;white-space:nowrap}
 .hero-link:hover{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5)}.hero-link .pixel{--px:#9fe59b}
 /* Band header for inner pages: the same painting as a compressed banner, as in the scrolled state of the home page. */
-.band{position:relative;margin:8px;height:272px;border-radius:var(--r-hero);overflow:hidden;isolation:isolate;background:#141210}
+.band{position:relative;display:grid;align-items:end;grid-template-columns:minmax(0,1fr);margin:8px;min-height:272px;padding:64px 0 34px;border-radius:var(--r-hero);overflow:hidden;isolation:isolate;background:#141210}
 .band .hero-art img{object-position:50% 40%}
 .band .hero-scrim{background:linear-gradient(180deg,rgba(8,8,10,.6) 0,rgba(8,8,10,0) 120px),linear-gradient(0deg,rgba(8,7,6,.82) 0,rgba(8,7,6,.2) 72%)}
-.band-copy{position:absolute;left:0;right:0;bottom:34px;color:#fff;animation:hero-copy-in .28s var(--ease-out-expo) 80ms both}
+.band-copy{color:#fff;animation:hero-copy-in .28s var(--ease-out-expo) 80ms both}
 .band-copy h1{font-size:47px;line-height:1.08;margin:0;overflow-wrap:anywhere}.band-copy p{color:rgba(255,255,255,.84);margin-top:10px;max-width:660px}
 .page{padding-top:56px}
 /* Editorial split after the hero; its top margin leaves room for the shrinking painting. */
@@ -301,7 +301,7 @@ footer .meta{color:var(--ink-2)}
 .nav{top:0;left:0;right:0;height:64px}.nav::before{height:64px}.nav .wrap{padding:0 20px}.nav .btn{display:none}.nav-menu{display:flex}
 .nav-links{display:none;position:absolute;top:58px;left:8px;right:8px;flex-direction:column;gap:0;padding:8px;border-radius:var(--r-card);background:rgba(251,251,250,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 18px 40px -20px rgba(23,23,23,.4)}
 .nav[data-open] .nav-links{display:flex;animation:menu-sheet-in .3s var(--ease-out-expo) both}.nav-links a,.nav[data-scrolled] .nav-links a{padding:12px 10px;font-size:16px;color:var(--ink)}.nav-links .menu-only{display:block;font-weight:500}
-.hero-frame{--drift:12vh}.split{margin-top:calc(12vh + 72px)}.split h2{font-size:30px}.stories{margin-top:40px}.dossier{margin-top:96px}h2{font-size:28px}.band-copy h1{font-size:34px}.band{height:240px}
+.hero-frame{--drift:12vh}.split{margin-top:calc(12vh + 72px)}.split h2{font-size:30px}.stories{margin-top:40px}.dossier{margin-top:96px}h2{font-size:28px}.band-copy h1{font-size:34px}.band{min-height:240px}
 .story-frame{padding:32px 10px 0}.window-bar{padding:0 56px}
 .facts{grid-template-columns:1fr 1fr}.case{padding:48px 0}.case-figure{padding:16px}.two{grid-template-columns:1fr}
 dl,.receipt dl{grid-template-columns:1fr;gap:4px}.form-line{align-items:stretch}.form-line label{width:100%}th,td{padding:10px 12px}

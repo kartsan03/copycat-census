@@ -2,7 +2,7 @@
 
 ![Copycat Census. Same website, different mint. December 12 partial snapshot.](docs/masthead.png)
 
-[Check the QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump) · [Inspect the feed receipt](data/feed/v1/receipt.json) · [Read the Solana memo](https://solscan.io/tx/5G21WSVvN1RVH6Hcvz2WTopSadUniptxFarawFGsFUPsZdqA4yfVMRVX5yhnNk1Pf1XC8uVYLSiFPQqnkYVBXzgV)
+[Check the QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump#examples) · [Inspect the feed receipt](data/feed/v1/receipt.json) · [Read the Solana memo](https://solscan.io/tx/5G21WSVvN1RVH6Hcvz2WTopSadUniptxFarawFGsFUPsZdqA4yfVMRVX5yhnNk1Pf1XC8uVYLSiFPQqnkYVBXzgV)
 
 A Solana token links to `theqrl.org`. CoinGecko listed no Solana mint for Quantum Resistant Ledger in
 this snapshot. A copied link can look convincing. Compare the **mint address** with the registry before
@@ -29,7 +29,7 @@ The pipeline keeps tracking earlier discoveries by mint. [Recompute H8 and H9](C
 | Check | Where |
 |---|---|
 | The live site | [Copycat Census](https://copycat.cryptobebra.xyz/) (check the snapshot date on the page) |
-| Try the checker | [QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump): a $QRL lookalike that shows theqrl.org; CoinGecko lists no Solana token for QRL |
+| Try the checker | [QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump#examples): a $QRL lookalike that shows theqrl.org; CoinGecko lists no Solana token for QRL |
 | Chained Solana Memo proof | [Memo of 8 Dec](https://solscan.io/tx/3rKhSNpA28zXkaCxTNsR4uPMZUdhF4Hokt1t5xt9zXzdUf7A4JQMFfDBQSiDFW4jJs1D3bpgtWpHfbVVsipnzB2F): `feed/v1 2026-12-08 sha256:c5bb… prev:7fb9…`, each day naming the hash of the day before ([ledger](docs/EVIDENCE_LEDGER.md)) |
 | Recompute every number | `python3 -m census.recheck` (committed tables, no network) and `python3 -m census.commit verify` (memos, public RPC) |
 | How the data is used | [How CoinGecko API is used](#how-coingecko-api-is-used) · [How Solana is used](#how-solana-is-used) |
@@ -86,8 +86,16 @@ Run `python3 -m census.recheck` for the current [claims](CLAIMS.md). The Decembe
 
 ## How often did early sightings match the feed?
 
-The December 7–9 cohort tracked 1,251 lookalikes near launch. Of the 315 rows eligible for comparison, 313 matched the daily feed.
-The comparison covers only those 315 rows. [Inspect the cohort](https://copycat.cryptobebra.xyz/cohort.html).
+The December 7–9 sampler saw **632 lookalikes and 619 ticker shares** within minutes of launch.
+Of those 1,251 sightings, 887 appeared in a later feed by December 12. The median lead was **13.5 hours**
+for those 887. The sampler covered 1,750 of 4,080 launch minutes, so the time advantage applies only to
+the tokens caught by both methods.
+
+Separately, 313 of 315 feed checks returned the same classification. Two reads failed.
+Only 15 of 1,444 distinct mints had usable 48-hour observations. That sample is too small to infer how
+often these tokens keep trading. [Inspect the cohort](https://copycat.cryptobebra.xyz/cohort)
+or rebuild it offline with `node --test tests/test_cohort_record.js` (Node 22).
+[Read the sampling rules and limitations](docs/EVIDENCE_LEDGER.md#cohort-reproduction).
 
 ![Cohort report with early sightings, comparable rows and launch coverage](docs/screenshots/cohort.png)
 
