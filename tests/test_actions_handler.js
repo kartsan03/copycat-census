@@ -65,3 +65,23 @@ test('Action OPTIONS and rejected methods have the same headers', async () => {
   assert.equal((await call('OPTIONS')).statusCode, 200);
   assert.equal((await call('PUT')).statusCode, 405);
 });
+
+// actions.json path matching: `*` is one path segment, `**` any number; the query string is not part of the path.
+function actionFor(rules, url) {
+  const path = new URL(url, 'https://census.example').pathname;
+  for (const rule of rules) {
+    const pattern = rule.pathPattern.split('/').map(part => part === '**' ? '.*' : part === '*' ? '[^/]+'
+      : part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('/');
+    if (new RegExp(`^${pattern}$`).test(path)) return rule.apiPath.includes('*') ? path : rule.apiPath;
+  }
+  return null;
+}
+
+test('Action manifest maps the clean /check URL as well as /check.html', () => {
+  const {rules} = JSON.parse(require('node:fs').readFileSync(require.resolve('../census/static/actions.json'), 'utf8'));
+  assert.equal(actionFor(rules, `/check?mint=${mint}`), '/api/actions/is-copy');
+  assert.equal(actionFor(rules, '/check'), '/api/actions/is-copy');
+  assert.equal(actionFor(rules, `/check.html?mint=${mint}`), '/api/actions/is-copy');
+  assert.equal(actionFor(rules, '/api/actions/is-copy'), '/api/actions/is-copy');
+  assert.equal(actionFor(rules, '/cohort'), null);
+});

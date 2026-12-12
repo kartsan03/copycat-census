@@ -36,6 +36,7 @@
     const result = {state: 'valid', reasons: [], mint};
     try {
       const latest = JSON.parse(new TextDecoder().decode(await readBytes(fetcher, base + 'latest.json')));
+      // full_sha256 is the full feed's hash as latest.json names it; full.json itself is not downloaded or hashed here.
       Object.assign(result, {root: latest.receipt?.root || null, previous_root: latest.receipt?.previous_root || null,
         snapshot_date: latest.snapshot_date, as_of: latest.as_of, full_sha256: latest.sha256});
       if (!result.root) return {...result, state: 'unavailable', reasons: ['This feed has no receipt yet.']};

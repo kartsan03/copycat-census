@@ -246,14 +246,14 @@ class DerivedTests(TemporaryTests):
         self.assertEqual((value['lookalike']['usd_kept'], value['lookalike']['launch_second_usd'],
                           value['lookalike']['split_known']), (115, 90, 2))
         text, count = derived.claim_text('H5', value)
-        self.assertIn('USD 115.00, of which USD 90.00 by wallets whose first buy came in the launch second', text)
+        self.assertIn('USD 115.00, of which USD 90.00 is 48-hour buy volume by wallets whose first buy came in the launch second', text)
         self.assertIn('3 of 3 lookalike copies measured; launch-second split known for 2 of them', count)
         # Later buyers are given apart only when every measured copy has the split.
         self.assertIsNone(value['lookalike']['after_launch_usd'])
         value = derived.usd_kept_lookalike(rows[:2])
         self.assertEqual(value['lookalike']['after_launch_usd'], 20)
         text, _ = derived.claim_text('H5', value)
-        self.assertIn('USD 110.00, of which USD 90.00 by wallets whose first buy came in the launch second and USD 20.00 '
+        self.assertIn('USD 110.00, of which USD 90.00 is 48-hour buy volume by wallets whose first buy came in the launch second and USD 20.00 '
                       'by wallets that first bought later', text)
 
     def test_h6_known_false_is_in_denominator_blank_is_not(self):

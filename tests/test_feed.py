@@ -197,10 +197,12 @@ class FeedTests(unittest.TestCase):
         self.assertTrue((site / 'actions.json').is_file())
         self.assertFalse((site / 'assets/actions.json').exists())
         config = json.loads((site / 'vercel.json').read_text())
-        self.assertEqual(set(config), {'headers', 'rewrites'})
+        self.assertEqual(set(config), {'trailingSlash', 'headers', 'rewrites'})
+        # /check/?mint=… redirects to /check?mint=…, so relative assets/ and data/ paths resolve from the site root.
+        self.assertIs(config['trailingSlash'], False)
         self.assertEqual(config['headers'][0]['source'], '/actions.json')
-        self.assertIn({'source': '/check', 'destination': '/check.html'}, config['rewrites'])
-        self.assertIn({'source': '/check/', 'destination': '/check.html'}, config['rewrites'])
+        self.assertEqual(config['rewrites'], [{'source': f'/{name}', 'destination': f'/{name}.html'}
+                                              for name in ('check', 'cohort', 'method', 'audit', 'creators')])
         index_rows = json.loads((site / 'data/copies.json').read_text())
         self.assertEqual({r['mint'] for r in index_rows}, {r['mint'] for r in full})
         self.assertTrue(all('first_seen_at' in r and 'lists_coin_links' in r for r in index_rows))

@@ -8,6 +8,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from .common import parse_time
+from .editorial import nav
 from .derived import number, read_csv, write_csv
 from .feed import LABELS, ids, read
 
@@ -99,14 +100,19 @@ def read_cases(path):
     return [{field: row[field] for field in CASE_FIELDS} for row in read_csv(path, CASE_FIELDS)]
 
 
-def review_page(cases):
+SITE_SCRIPT = '<script src="assets/site.js" defer></script>'
+
+
+def review_page(cases, site=True, pages=()):
     buttons = ''.join(f'<label class="audit-choice"><button type="button" data-label="{label}" aria-pressed="false">{label.capitalize()}</button>'
                       f'<span>{definition}</span></label>' for label, definition in DEFINITIONS.items())
+    icon = ('<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">' if site else
+            '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 fill=%27none%27%3E%3Crect x=%271%27 y=%271%27 width=%2730%27 height=%2730%27 rx=%278%27 fill=%27%230e0e0c%27/%3E%3Ccircle cx=%2712.5%27 cy=%2716%27 r=%277%27 stroke=%27%23f7f6f2%27 stroke-width=%272.2%27/%3E%3Ccircle cx=%2719.5%27 cy=%2716%27 r=%277%27 fill=%27%23f7f6f2%27 fill-opacity=%270.92%27/%3E%3C/svg%3E">')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Independent review · Copycat Census</title>
-<link rel="stylesheet" href="assets/style.css"><script src="assets/audit.js" defer></script></head>
-<body class="audit"><header><span>Copycat Census · independent review</span><span id="progress" aria-live="polite">0 of {len(cases)}</span></header>
+{icon}<link rel="stylesheet" href="assets/style.css"><script src="assets/audit.js" defer></script>{SITE_SCRIPT if site else ''}</head>
+<body class="audit">{nav('', 'Audit', pages).replace('class="nav"', 'class="nav solid"', 1) if site else ''}<header class="audit-head"><span>Copycat Census · independent review</span><span id="progress" aria-live="polite">0 of {len(cases)}</span></header>
 <main><p class="notice">Use the evidence to choose one label. I publish counts as observed candidates; names and links do not establish intent.</p>
 <p class="meta">The tables retain matching hosts and handles only. Other listed links were not retained; a blank means unknown. A launch date is the earliest pool found.</p>
 <section id="audit-case" aria-live="polite"><h1 id="case-title">Loading cases</h1><p id="case-id" class="meta"></p><dl id="case-facts"></dl>
@@ -219,7 +225,7 @@ def standalone(cases):
     from .render import CSS
     script = (Path(__file__).with_name('static') / 'audit.js').read_text(encoding='utf-8')
     data = json.dumps(cases, ensure_ascii=True).replace('</', '<\\/')
-    html = review_page(cases).replace('<link rel="stylesheet" href="assets/style.css"><script src="assets/audit.js" defer></script>',
+    html = review_page(cases, site=False).replace('<link rel="stylesheet" href="assets/style.css"><script src="assets/audit.js" defer></script>',
                                       f'<style>{CSS}</style>')
     return html.replace('</body></html>', f'<script type="application/json" id="audit-data">{data}</script><script>{script}</script></body></html>')
 

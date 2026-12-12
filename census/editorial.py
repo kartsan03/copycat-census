@@ -23,7 +23,11 @@ MARK = ('<svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7"
         '<circle cx="11" cy="9" r="6" fill="currentColor" fill-opacity=".9"/></svg>')
 ART_CREDIT = ('Painting: Caspar David Friedrich, <i>Two Men Contemplating the Moon</i>, ca. 1825–30. '
               '<a href="https://www.metmuseum.org/art/collection/search/438417">The Metropolitan Museum of Art</a>, public domain.')
-NAV = (('Names', 'index.html#all-names'), ('Creators', 'creators.html'), ('Check', 'check.html'), ('Method', 'method.html'))
+# Main navigation; the check is the one button on the right (and the first link in the phone menu). An entry whose page
+# is not built for this snapshot (the cohort) is left out, so no link ever points at a missing page.
+NAV = (('Live Cohort', 'cohort.html'), ('Creators', 'creators.html'), ('Method', 'method.html'), ('Audit', 'method.html#audit'))
+OPTIONAL = {'cohort.html'}
+CHECK = ('Check a token', 'check.html')
 
 
 def art(prefix, position='50% 50%'):
@@ -32,36 +36,34 @@ def art(prefix, position='50% 50%'):
             '<div class="hero-scrim"></div><div class="grain"></div>')
 
 
-def nav(prefix, current=''):
+def nav(prefix, current='', pages=()):
+    shown = [(title, href) for title, href in NAV if href not in OPTIONAL or href in pages]
     links = ''.join(f'<a href="{prefix}{href}"' + (' aria-current="page"' if title == current else '') + f'>{title}</a>'
-                    for title, href in NAV)
+                    for title, href in shown)
+    check = (f'<a class="menu-only" href="{prefix}{CHECK[1]}"' + (' aria-current="page"' if current == 'Check' else '')
+             + f'>{CHECK[0]}</a>')
     return (f'<nav class="nav" aria-label="Main"><div class="wrap"><a class="brand" href="{prefix}index.html">{MARK}Copycat Census</a>'
-            f'<div class="nav-links" id="nav-links">{links}</div>'
-            f'<a class="btn plain" href="{prefix}check.html">Check a mint</a>'
+            f'<div class="nav-links" id="nav-links">{check}{links}</div>'
+            f'<a class="btn plain" href="{prefix}{CHECK[1]}">{CHECK[0]}</a>'
             '<button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu" data-menu><i></i><i></i></button></div></nav>')
 
 
-def band(prefix, heading, lede='', current=''):
+def band(prefix, heading, lede='', current='', pages=()):
     """Inner pages: the painting as a compressed banner with the page title, as in the reference's scrolled state."""
     lede_html = f'<p>{lede}</p>' if lede else ''
-    return (f'{nav(prefix, current)}<header class="band">{art(prefix, "50% 42%")}'
+    return (f'{nav(prefix, current, pages)}<header class="band" data-band>{art(prefix, "50% 42%")}'
             f'<div class="band-copy"><div class="wrap"><h1>{esc(heading)}</h1>{lede_html}</div></div></header>')
 
 
-def hero(prefix, headline, lede, feed, example=None):
-    """The first screen: one finding, one live lookup bar and, beside it, one real lookalike to check in a click."""
-    line = 'Live GeckoTerminal read, no key'
-    if example:
-        mint, symbol = example
-        line += (f' · <a class="try" href="{prefix}check.html?mint={quote(mint)}">Check a real ${esc(symbol)} lookalike '
-                 '<span aria-hidden="true">→</span></a>')
-    return (f'{nav(prefix)}<header class="hero"><div class="hero-frame" data-hero>{art(prefix)}'
+def hero(prefix, headline, lede, pages=()):
+    """The first screen: one finding over the painting, one primary action and one quiet jump to the live cohort."""
+    second = (f'<a class="hero-link" href="{prefix}cohort.html"><i class="pixel" aria-hidden="true"></i>View live cohort</a>'
+              if 'cohort.html' in pages else
+              f'<a class="hero-link" href="#evidence"><i class="pixel" aria-hidden="true"></i>See the evidence</a>')
+    return (f'{nav(prefix, "", pages)}<header class="hero"><div class="hero-frame" data-hero>{art(prefix)}'
             f'<div class="hero-copy"><h1>{headline}</h1><p class="hero-lede">{lede}</p>'
-            '<form class="mint-bar" id="hero-check" role="search"><label class="sr" for="hero-mint">Solana token mint</label>'
-            '<input id="hero-mint" placeholder="Paste a Solana token mint" autocomplete="off" spellcheck="false" required>'
-            f'<button class="btn" type="submit"><span class="btn-text">Check</span>{ARROW}</button></form>'
-            f'<div class="live-line"><i class="pulse" aria-hidden="true"></i><span>{line}</span></div>'
-            '<div class="hero-result" id="hero-result" aria-live="polite"></div></div></div></header>')
+            f'<div class="hero-actions"><a class="btn" href="{prefix}check.html"><span class="btn-text">Check a Solana token</span>{ARROW}</a>'
+            f'{second}</div></div></div></header>')
 
 
 def day(value):
@@ -80,9 +82,10 @@ def short(value):
     return f'{value[:4]}…{value[-4:]}' if value and len(value) > 9 else value or ''
 
 
-def window(title, body, label=''):
+def window(title, body, label='', live=False):
+    dot = '<i class="pixel" aria-hidden="true"></i>' if live else ''
     return (f'<div class="story-frame"><div class="window" role="group" aria-label="{esc(label or title)}">'
-            f'<div class="window-bar">{esc(title)}</div><div class="window-body">{body}</div></div></div>')
+            f'<div class="window-bar"><span>{dot}{esc(title)}</span></div><div class="window-body">{body}</div></div></div>')
 
 
 def stat(value, text):
@@ -96,101 +99,144 @@ def bar(label, value, share, kind='', delay=0, total=''):
             f'<div class="bar-track"><div class="bar-fill grow {kind}" style="--w:{width:.2f}%;--d:{delay}ms"></div></div></div>')
 
 
-def warren_mini(warren):
-    """Story window 1: one buy into the pool, then the sells of 200 wallets in two slots of the same second."""
-    flow = warren['flow']
-    sol_in, sol_out = warren['launch']['sol_into_pool'], warren['sell']['sol_out_of_pool']
-    top, base, height = 10, 92, 74
-    scale = height / max(sol_in, sol_out)
-    slots = sorted({row['slot'] for row in flow['sell']})
-    columns = []
-    for index, slot in enumerate(slots):
-        y, x = base, 214 + index * 30
-        for order, row in enumerate(row for row in flow['sell'] if row['slot'] == slot):
-            h = -row['pool_sol'] * scale
-            y -= h
-            columns.append(f'<rect class="tx{" s2" if index else ""} rise" x="{x}" y="{y:.2f}" width="24" height="{max(h, .6):.2f}" '
-                           f'style="--d:{700 + index * 260 + order * 6}ms"/>')
-    launch_h = sol_in * scale
-    svg = (f'<svg class="flow" viewBox="0 0 300 128" role="img" aria-label="{fmt(sol_in)} SOL into the pool in one buy at launch; '
-           f'{fmt(sol_out)} SOL out in {warren["sell"]["transactions"]} sells by {warren["sell"]["wallets"]} wallets, '
-           f'{len(slots)} slots of the same second">'
-           f'<line class="axis-line" x1="0" x2="300" y1="{base}" y2="{base}"/>'
-           f'<rect class="launch rise" x="22" y="{base - launch_h:.2f}" width="54" height="{launch_h:.2f}" style="--d:150ms"/>'
-           f'<line class="gap" x1="92" x2="200" y1="{base - 30}" y2="{base - 30}"/>'
-           f'<text x="146" y="{base - 38}" text-anchor="middle">{minutes(warren)} min later</text>'
-           f'{"".join(columns)}'
-           f'<text class="moon" x="22" y="{base + 16}">{fmt(sol_in)} SOL in</text>'
-           f'<text x="22" y="{base + 30}">1 buy</text>'
-           f'<text class="bluet" x="300" y="{base + 16}" text-anchor="end">{fmt(sol_out)} SOL out</text>'
-           f'<text x="300" y="{base + 30}" text-anchor="end">{warren["sell"]["transactions"]} sells</text></svg>')
-    cells = ''.join(f'<i style="--d:{1100 + (n % 25) * 22 + (n // 25) * 40}ms"></i>' for n in range(warren['sell']['wallets']))
-    return (f'<div class="label">Launch, then one second {minutes(warren)} minutes later</div>{svg}'
-            f'<div class="label">{warren["sell"]["wallets"]} wallets · each sold every token it held</div>'
-            f'<div class="wallets" aria-hidden="true">{cells}</div>'
-            + stat(f'{short(warren["launch"]["buyer"])}', 'paid to open all 200 token accounts'))
-
-
 def minutes(warren):
     start = datetime.strptime(warren['launch']['second'], '%Y-%m-%dT%H:%M:%SZ')
     end = datetime.strptime(warren['sell']['second'], '%Y-%m-%dT%H:%M:%SZ')
     return int((end - start).total_seconds() // 60)
 
 
-def links_mini(links):
-    """Story window 2: copies that list the coin's own links, and how few pass GeckoTerminal's quality score."""
+LINK_WORDS = {'website': 'website', 'x': 'X account', 'telegram': 'Telegram'}
+
+
+def words(items):
+    items = list(items)
+    return items[0] if len(items) < 2 else ', '.join(items[:-1]) + ' and ' + items[-1]
+
+
+def credits(prefix):
+    """CoinGecko and GeckoTerminal wordmarks, ink on paper, where their data is shown."""
+    return (f'<span class="credits"><a href="https://www.coingecko.com/en/api" rel="noopener noreferrer"><img src="{prefix}assets/logos/CG-Lockup-ink.svg" alt="CoinGecko API" width="74" height="16"></a>'
+            f'<a href="https://www.geckoterminal.com" rel="noopener noreferrer"><img src="{prefix}assets/logos/GT-Lockup-ink.svg" alt="GeckoTerminal" width="84" height="16"></a></span>')
+
+
+def links_window(links, proof, prefix=''):
+    """Window 1: one lookalike that carries the real coin's links, as a proposed finding with its evidence; the count
+    behind it, and the breakdown one tap away."""
     listed, read = links['list_the_coins_own_links'], links['links_read']
     quality = links['quality_vs_identity']
     fake, real = quality['lookalikes_listing_links'], quality['real_solana_tokens']
-    kinds = (('website', 'website'), ('x', 'X account'), ('telegram', 'Telegram'))
-    rows = ''.join(bar(f'its {title}', fmt(links['by_link'][key]), links['by_link'][key] / listed, 'bluef' if key == 'x' else '', 300 + i * 120)
+    head = ''
+    if proof:
+        kinds = [LINK_WORDS.get(kind, kind) for kind in proof['links']]
+        registry = (f'CoinGecko lists no Solana token for {esc(proof["symbol"])}' if proof['other_chain']
+                    else f'CoinGecko lists {esc(proof["symbol"])} at another address')
+        rows = [('CoinGecko registry', '<b class="no">Not this address</b>')]
+        rows += [(f'Coin’s own {LINK_WORDS.get(kind, kind)}', f'<b>{esc(value)}</b>') for kind, value in proof['matched']]
+        if proof.get('gt_score') is not None:
+            rows.append(('GT Score', f'<b>{proof["gt_score"]:.0f}<span class="muted"> · pass mark 75</span></b>'))
+        ledger = ''.join(f'<div><span>{name}</span>{value}</div>' for name, value in rows)
+        head = (f'<div class="proof reveal"><div class="proof-top"><span class="tag">Lookalike</span>'
+                f'<a class="mini-btn" href="{prefix}check.html?mint={esc(proof["mint"])}">Check it live</a></div>'
+                f'<p class="proof-title">${esc(proof["symbol"])} at another address</p>'
+                f'<p class="proof-sub">Shows {esc(proof["name"])}’s own {esc(words(kinds))}. {registry}.</p>'
+                f'<div class="ledger">{ledger}</div>'
+                f'<div class="proof-foot"><span class="chip code">{esc(short(proof["mint"]))}</span>{credits(prefix)}</div></div>')
+    kinds = (('website', 'its website'), ('x', 'its X account'), ('telegram', 'its Telegram'))
+    rows = ''.join(bar(title, fmt(links['by_link'][key]), links['by_link'][key] / listed, 'bluef' if key == 'x' else '', 200 + i * 120)
                    for i, (key, title) in enumerate(kinds))
-    return (f'<div><div class="big reveal">{fmt(listed)}</div><div class="label" style="margin-top:6px">of {fmt(read)} lookalikes read '
-            'list the real coin’s own links</div></div>'
-            f'<div class="bars">{rows}</div>'
-            f'<div class="label">GT Score 75 or more</div><div class="bars">'
-            + bar('lookalikes with the coin’s links', fmt(fake['pass']), fake['pass'] / fake['scored'], 'moonf', 800, f'of {fmt(fake["scored"])}')
-            + bar('real Solana tokens of these names', fmt(real['pass']), real['pass'] / real['scored'], 'real', 950, f'of {fmt(real["scored"])}')
-            + '</div>')
+    more = (f'<details class="more"><summary>Evidence breakdown</summary><div class="bars">{rows}</div>'
+            '<div class="label">GT Score 75 or more</div><div class="bars">'
+            + bar('lookalikes with the coin’s links', fmt(fake['pass']), fake['pass'] / fake['scored'], 'moonf', 300, f'of {fmt(fake["scored"])}')
+            + bar('real Solana tokens of these names', fmt(real['pass']), real['pass'] / real['scored'], 'real', 420, f'of {fmt(real["scored"])}')
+            + '</div></details>')
+    tally = (f'<div class="tally reveal" style="--d:140ms"><div class="tally-line"><b>{fmt(listed)}</b>'
+             f'<span>of {fmt(read)} lookalikes read carry the coin’s own links</span></div>'
+             f'<div class="ratio"><i class="grow" style="--w:{listed / read * 100:.2f}%;--d:400ms"></i></div></div>')
+    return head + tally + more
 
 
-def check_mini(example):
-    """Story window 3: the lookup with the receipt states; site.js replays it live on one feed mint."""
-    mint, anchor = example
-    return (f'<div class="demo-input" data-demo-mint="{esc(mint)}"><span data-type>{esc(mint)}</span><i class="caret"></i></div>'
-            f'<div class="demo-result" data-demo-result><p class="verdict-line">Lookalike of ${esc(anchor)}</p>'
-            '<p class="meta">The row from the daily feed, hashed in this browser against the day’s receipt.</p>'
-            '<div class="states"><span class="state valid"><i></i>Receipt valid</span>'
-            '<span class="state pending"><i></i>Anchor pending</span></div>'
-            '<p class="meta">Change one field of that row and the hash no longer matches:</p>'
-            '<div class="states"><span class="state altered"><i></i>Row altered</span></div></div>')
+def sheet_window(sheet, prefix=''):
+    """Window 2: the live cohort and the creator trail as a small sheet; pointing at a row shows what it counts."""
+    rows = ''
+    for index, (label, value, share, note, href) in enumerate(sheet, 1):
+        fill = f'<i class="cellbar grow" style="--w:{share * 100:.1f}%;--d:{300 + index * 90}ms"></i>' if share is not None else ''
+        rows += (f'<tr data-f="{esc(note)}" data-ref="B{index}"><th scope="row">{index}</th>'
+                 f'<td><a href="{prefix}{href}">{esc(label)}</a></td><td class="v{" sel" if index == 1 else ""}">{fill}<span>{esc(value)}</span></td></tr>')
+    # Empty rows below the data, as on a real sheet; the window clips what does not fit.
+    rows += ''.join(f'<tr class="pad"><th scope="row">{index}</th><td></td><td></td></tr>' for index in range(len(sheet) + 1, 13))
+    first = sheet[0]
+    return (f'<div class="sheet reveal" data-sheet><div class="sheet-fx"><span class="fx">fx</span><span class="ref" data-ref>B1</span>'
+            f'<span class="formula" data-formula>{esc(first[3])}</span></div>'
+            f'<table class="grid"><thead><tr><th></th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>{rows}'
+            '</tbody></table></div>')
 
 
-def stories(data, example, prefix=''):
-    """The editorial split and three story windows under the hero."""
-    links, warren = data.get('official_links'), data.get('warren')
+def chain_window(chain, example):
+    """Window 3: the day's feed receipt chained into Solana Memos; the browser re-checks the links and lets a reader
+    change one row and watch the proof break."""
+    mint, symbol = example if example else ('', '')
+    memos = chain.get('memos') or []
+    blocks = ''
+    for index, memo in enumerate(memos):
+        state = 'ok' if memo['linked'] else 'broken'
+        here = ' data-today' if memo['date'] == chain.get('date') else ''
+        blocks += (f'<li class="block" data-state="{state}" data-sha="{esc(memo["sha256"])}" data-prev="{esc(memo["previous"] or "")}"{here} '
+                   f'style="--d:{200 + index * 160}ms"><span class="node" aria-hidden="true"></span><div>'
+                   f'<p class="b-day">{esc(day(memo["date"]))}<span class="code">{esc(short(memo["sha256"]))}</span></p>'
+                   f'<p class="b-meta">prev <span class="code">{esc(short(memo["previous"] or "–"))}</span> · '
+                   f'<a href="https://solscan.io/tx/{esc(memo["signature"])}" rel="noopener noreferrer">Memo on Solana</a></p></div></li>')
+    chained = all(memo['linked'] for memo in memos)
+    # Before the browser re-checks anything, only the memo links (checked when the page was built) are claimed.
+    if memos:
+        status = (f'Memo links intact · {len(memos)} daily memos' if chained else 'A memo does not name the day before')
+        top = f'<ol class="blocks">{blocks}</ol>'
+    else:
+        status, top = 'The day’s receipt, checked in this browser', ''
+    # The memos commit each day's full feed (sha256:); a memo carries the per-row receipt root only with root:.
+    rooted = [memo for memo in memos if memo.get('root')]
+    note = ('Each memo carries the full feed’s SHA-256 and names the day before'
+            + (f'; from {day(rooted[0]["date"])} it also carries the day’s receipt root.' if rooted else '; each row hashes into that feed’s receipt.')
+            if memos else 'Change one field of a feed row and its hash no longer matches the receipt.')
+    actions = ('<div class="chain-actions"><button type="button" class="mini-btn" data-tamper>Change one row</button>'
+               '<button type="button" class="ghost" data-reverify>Re-verify</button></div>') if mint else ''
+    return (f'<div class="chain" data-chain data-mint="{esc(mint)}" data-symbol="{esc(symbol)}" data-state="{"ok" if chained else "broken"}">{top}'
+            f'<p class="chain-status" aria-live="polite"><i class="pixel" aria-hidden="true"></i><span data-status>{esc(status)}</span></p>'
+            f'{actions}<p class="chain-note" data-note>{esc(note)}</p></div>')
+
+
+def stories(data, example, prefix='', proof=None, sheet=None, chain=None, pages=()):
+    """The editorial split and three evidence windows under the hero."""
+    links = data.get('official_links')
     cards = []
-    if warren:
-        cards.append(('Warren · ' + short(warren['mint']), warren_mini(warren), 'Two seconds of one Warren copy',
-                      f'At launch one wallet put {fmt(warren["launch"]["sol_into_pool"])} SOL into the pool. {minutes(warren)} minutes later, '
-                      f'{warren["sell"]["wallets"]} wallets sold every token they held in the same second.', '#warren', 'Read the case'))
     if links:
-        cards.append(('Links vs GT Score', links_mini(links), 'The coin’s links, on another token',
-                      'A lookalike can carry the real coin’s website, X account or Telegram. GeckoTerminal’s GT Score '
-                      f'passes {links["quality_vs_identity"]["lookalikes_listing_links"]["pass"]} of them.', '#links', 'See the breakdown'))
-    if example:
-        cards.append(('Check · receipt', check_mini(example), 'Check any mint, prove the row',
-                      'Paste a mint: GeckoTerminal answers live, and the feed row is hashed against the day’s receipt in your browser.',
-                      f'{prefix}check.html?mint={esc(example[0])}', 'Open the check'))
+        cards.append(('Registry check · $' + (proof['symbol'] if proof else 'name'), links_window(links, proof, prefix), 'Official-link hijacking',
+                      'A lookalike can show the real coin’s website, X account or Telegram. Only the registry says which address is the coin.',
+                      [(f'{prefix}check.html' + (f'?mint={esc(proof["mint"])}' if proof else ''), 'Check a token')], False))
+    if sheet:
+        more = ([(f'{prefix}cohort.html', 'Open the cohort')] if 'cohort.html' in pages else []) + [(f'{prefix}creators.html', 'Creators')]
+        cards.append(('Cohort · creator trail', sheet_window(sheet, prefix), 'Live cohort & creator trail',
+                      'New lookalikes are read live minutes after launch and again 48 hours later; repeat creators are followed wallet by wallet.',
+                      more, True))
+    if example or (chain and chain.get('memos')):
+        memos = (chain or {}).get('memos') or []
+        cards.append(('Solana Memo chain' if memos else 'Feed receipt', chain_window(chain or {}, example),
+                      'Daily feeds chained on Solana' if memos else 'Feed receipt, checked in your browser',
+                      ('Each day’s full feed is hashed into a Solana Memo that names the day before. Your browser re-hashes one row’s '
+                       'receipt shard and matches the feed hash to the memo printed here; the memo link confirms it on Solana. '
+                       'Change one row and the proof breaks.' if memos else
+                       'Each row hashes into the day’s feed receipt. Change one row and the proof breaks, in your browser.'),
+                      [(f'{prefix}method.html#solana', 'How it is anchored')], True))
     if not cards:
         return ''
-    html = ''.join(f'<article class="story reveal" style="--d:{i * 140}ms">{window(title, body, label)}'
-                   f'<div class="story-caption"><h3>{esc(label)}</h3><p>{caption}</p><a href="{href}">{more} →</a></div></article>'
-                   for i, (title, body, label, caption, href, more) in enumerate(cards))
-    heading = 'Same name, another address: three cases from the census.' if len(cards) == 3 else 'Same name, another address.'
-    return (f'<section class="split" data-play><h2 class="reveal">{heading}</h2>'
-            '<p class="reveal" style="--d:120ms">Each token takes a listed coin’s name or ticker, at an address CoinGecko does not '
-            'list for that coin. Some carry the coin’s own links; in some, the money moved in ways you can reread on chain.</p></section>'
+    html = ''.join(f'<article class="story reveal" style="--d:{i * 140}ms">{window(title, body, label, live)}'
+                   f'<div class="story-caption"><h3>{esc(label)}</h3><p>{caption}</p><p class="go">'
+                   + ''.join(f'<a href="{href}">{text} <span aria-hidden="true">→</span></a>' for href, text in go) + '</p></div></article>'
+                   for i, (title, body, label, caption, go, live) in enumerate(cards))
+    heading = ('Same name, another address. <em>Three proofs you can rerun.</em>' if len(cards) == 3
+               else 'Same name, <em>another address.</em>')
+    return (f'<section class="split" id="evidence" data-play><h2 class="reveal">{heading}</h2>'
+            '<p class="reveal" style="--d:120ms">Each copy takes a listed coin’s name or ticker at an address CoinGecko does not '
+            'list for that coin. Every number here reruns from committed data, and every day’s feed is chained to Solana.</p></section>'
             f'<section class="stories" data-play>{html}</section>')
 
 
@@ -226,10 +272,15 @@ def warren_case(warren):
             f'one wallet, <a class="code" href="https://solscan.io/account/{esc(warren["launch"]["buyer"])}">{short(warren["launch"]["buyer"])}</a>, '
             f'put {fmt(warren["launch"]["sol_into_pool"])} SOL into the pool for almost all of its tokens. '
             f'{minutes(warren)} minutes later, {warren["sell"]["wallets"]} wallets sold every token they held in the same second.</p>'
-            f'<p>Each bar is one of the {warren["sell"]["transactions"]} sell transactions; hover for its size, select it for Solscan.</p>'
-            f'<code class="cmd">{esc(warren["recheck"])}</code><p class="meta">Rereads all {warren["transactions"]} transactions and the 200 accounts from Solana, '
-            f'no key: {warren["checks"]} checks, each PASS or FAIL.</p></div>'
-            f'<div class="case-figure">{svg}<div class="facts">{facts}</div></div></article>')
+            f'<p>Each bar is one of the {warren["sell"]["transactions"]} sell transactions; hover for its size, select it for Solscan.</p></div>'
+            f'<div class="case-figure">{svg}<div class="facts">{facts}</div></div>'
+            f'<div class="cmd-block"><div class="cmd-bar"><code class="cmd">{esc(warren["recheck"])}</code>'
+            f'<button type="button" class="cmd-copy" data-copy="{esc(warren["recheck"])}" aria-label="Copy verification command">'
+            '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>'
+            '<span>Copy</span></button></div>'
+            f'<p class="meta cmd-note">Rereads all {warren["transactions"]} transactions and the 200 accounts from Solana, '
+            f'no key: {warren["checks"]} checks, each PASS or FAIL.</p></div></article>')
 
 
 def links_case(links, big):
@@ -238,7 +289,7 @@ def links_case(links, big):
     coins = ''
     if big:
         top = big['top_big_coins']
-        coins = ('<div><div class="label" style="margin:0 0 12px">Coins with no Solana token in CoinGecko · lookalikes on Solana</div><div class="bars">'
+        coins = ('<div><div class="label" style="margin:0 0 12px">No Solana token in CoinGecko · Solana lookalikes</div><div class="bars">'
                  + ''.join(bar(f'${esc(row["anchor"])}', fmt(row['copies']), row['copies'] / top[0]['copies'], 'bluef', 500 + i * 120)
                            for i, row in enumerate(top)) + '</div></div>')
     return ('<article class="case" id="links" data-play><div><div class="kicker">Case 2 · registry, not words</div>'

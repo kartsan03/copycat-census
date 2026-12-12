@@ -95,7 +95,7 @@ def h5(snapshot, value):
         return None
     early = early or 0
     later = round(total) - round(early)
-    item = split_bar(early, later, f'{dollars(early)} launch second', f'{dollars(later)} later buyers')
+    item = split_bar(early, later, f'{dollars(early)} launch-second buyers', f'{dollars(later)} later buyers')
     return card(snapshot, dollars(total),
                 f"put in by first buyers who sold nothing in 48 h · {number(row['measured'])} lookalikes measured",
                 item, 'USD put in by first buyers who sold nothing')

@@ -1,1 +1,1 @@
-{"rules":[{"pathPattern":"/check.html","apiPath":"/api/actions/is-copy"},{"pathPattern":"/api/actions/**","apiPath":"/api/actions/**"}]}
+{"rules":[{"pathPattern":"/check","apiPath":"/api/actions/is-copy"},{"pathPattern":"/check.html","apiPath":"/api/actions/is-copy"},{"pathPattern":"/api/actions/**","apiPath":"/api/actions/**"}]}

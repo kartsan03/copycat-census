@@ -101,4 +101,16 @@ test('RPC serializes read parameters, preserves archival nulls and hides server 
   assert.equal(await rpc('getTransaction', ['sig', {maxSupportedTransactionVersion: 1}]), null);
   await assert.rejects(S.rpcClient('https://example.test', async () => ({ok: true, json: async () => ({error: {message: 'secret'}})}))('getSlot', []), /rejected/);
   assert.throws(() => S.rpcClient('file:///etc/passwd'), /HTTP/);
+  assert.throws(() => S.rpcClient('not a url'), {message: 'That RPC URL is not a valid URL.'});
+});
+test('a blank or whitespace RPC URL reads the default node', async () => {
+  for (const blank of ['', '   ', undefined]) {
+    const read = S.rpcClient(blank, async url => { assert.equal(url, S.DEFAULT_RPC); return {ok: true, json: async () => ({result: 7})}; });
+    assert.equal(await read('getSlot', []), 7);
+  }
+  const owner = '11111111111111111111111111111111';
+  const result = await S.walletAccounts(owner, '  ', async url => {
+    assert.equal(url, `api/holdings?owner=${owner}`); return {ok: true, json: async () => ({owner, accounts: []})};
+  });
+  assert.deepEqual(result, []);
 });

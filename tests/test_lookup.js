@@ -36,17 +36,68 @@ const copy = (extra = {}) => ({symbol: 'QRL', name: 'Quantum Resistant Ledger', 
 
 test('verdict: live classification first, then the feed row, then what GeckoTerminal said', () => {
   const {L} = load();
-  const answer = (result, row = null, status = 'listed') => ({live: {status, result}, feed: {row}});
-  assert.match(L.verdict(answer({matches: [{anchor: 'QRL', classification: 'official', official_reason: 'listed address'}]})).text, /^Listed coin: .*\$QRL \(listed address\)/);
+  const answer = (result, row = null, status = 'listed', state = row ? 'valid' : 'absent') => ({live: {status, result}, feed: {state, row}});
+  assert.equal(L.verdict(answer({matches: [{anchor: 'QRL', classification: 'official', official_reason: 'CoinGecko listing', exact_anchor_mint: true}]})).text,
+    'Listed coin: CoinGecko lists this address for $QRL.');
+  // Set aside by the rules but not shown to be the coin's listed address: never the listed coin's wording.
+  assert.doesNotMatch(L.verdict(answer({matches: [{anchor: 'QRL', classification: 'official', official_reason: 'CoinGecko listing'}]})).text, /^Listed coin/);
   assert.equal(L.verdict(answer(copy())).text, 'Lookalike of $QRL: CoinGecko does not list this address for that coin, yet it carries the coin’s own website and X account.');
   assert.equal(L.verdict(answer(copy({matches: [{anchor: 'QRL', classification: 'copy', lists_coin_links: []}]}))).text, 'Lookalike of $QRL: CoinGecko does not list this address for that coin.');
   assert.match(L.verdict(answer({matches: [{anchor: 'QRL', classification: 'near'}]})).text, /^Near match to \$QRL/);
   assert.equal(L.verdict(answer(null, {anchor: 'XLM', tier: 'ticker_share'}, 'error')).text, 'In the feed as a ticker share of $XLM.');
   assert.match(L.verdict(answer({matches: [], coin_id: 'stellar'})).text, /its own coin \(stellar\)/);
   assert.match(L.verdict(answer({matches: [], symbol: 'ZZZ'})).text, /No tracked name matches “ZZZ”. Absence from the census is not a safety check./);
-  assert.match(L.verdict(answer(null, null, 'not_listed')).text, /no token at this address yet/);
+  assert.equal(L.verdict(answer(null, null, 'not_listed')).text, 'GeckoTerminal has no token at this address yet, and it is not in the feed.');
   assert.match(L.verdict(answer(null, null, 'busy')).text, /rate-limiting/);
   assert.match(L.verdict(answer(null, null, 'error')).text, /could not be read/);
+  // Only a valid receipt's row is a verdict; only a verified absence says "not in the feed".
+  for (const state of ['altered', 'unavailable']) {
+    const line = L.verdict(answer(null, {anchor: 'XLM', tier: 'ticker_share'}, 'error', state)).text;
+    assert.doesNotMatch(line, /In the feed as|not in the feed/, state);
+  }
+});
+
+test('a failed or altered receipt read never yields feed absence or a feed-backed verdict; the live read stands on its own', async () => {
+  const R = require('../census/static/receipt.js');
+  const base = `${__dirname}/data/receipt_feed/`, LOOK = '4rE5nBF2gH65JR2AMwXbjFSab3afMZhpg5CuPLZyRwwW';
+  // The site's feed files, served from the receipt fixture through the real receipt.js; latest.json can answer 503.
+  const served = ({down = false} = {}) => async url => {
+    const name = url.replace('../data/feed/v1/', '');
+    if (down && name === 'latest.json') return {ok: false, status: 503};
+    if (!fs.existsSync(base + name)) return {ok: false, status: 404};
+    const bytes = fs.readFileSync(base + name);
+    return {ok: true, status: 200, arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)};
+  };
+  const real = fetcher => (mint, options) => R.verify(mint, {...options, fetcher});
+  // (a) latest.json 503 and GeckoTerminal unavailable: no feed absence, no verdict.
+  const a = load({info: {status: 'error'}, verify: real(served({down: true}))}).L;
+  const offline = await a.lookup(LOOK);
+  assert.equal(offline.feed.state, 'unavailable'); assert.match(offline.feed.reasons.join(), /503/);
+  const offlineText = a.summary(offline).textContent;
+  assert.equal(a.verdict(offline).text, 'GeckoTerminal could not be read just now, and the feed receipt could not be read, so whether it is in the feed is unknown.');
+  assert.doesNotMatch(a.verdict(offline).text + offlineText, /not in the (feed|daily list)/i);
+  assert.match(offlineText, /Receipt unavailable/); assert.equal(a.headline(offline).title, 'No live answer yet');
+  // (b) latest.json 503 and GeckoTerminal available: the live classification stands, the feed is unknown, not "missing".
+  const b = load({check: copy(), verify: real(served({down: true}))}).L;
+  const live = await b.lookup(LOOK), liveText = b.summary(live).textContent;
+  assert.equal(b.headline(live).title, 'Lookalike of $QRL'); assert.equal(b.verdict(live).tone, 'copy');
+  assert.doesNotMatch(liveText, /not in the (feed|daily list)/i);
+  assert.match(liveText, /Receipt unavailable/); assert.match(liveText, /daily list unknown: receipt unavailable, classified live/);
+  // (c) an altered receipt (the page's tier differs from the receipt row) and GeckoTerminal unavailable.
+  const c = load({info: {status: 'error'}, verify: real(served())}).L;
+  const disputed = await c.lookup(LOOK, {shown: {tier: 'ticker_share'}});
+  assert.equal(disputed.feed.state, 'altered'); assert.equal(disputed.feed.row.tier, 'lookalike');  // the receipt row is read...
+  const head = c.headline(disputed), line = c.verdict(disputed), card = c.summary(disputed, {full: true});
+  assert.equal(head.title, 'No live answer yet'); assert.equal(line.tone, 'none');  // ...and never promoted
+  assert.equal(line.text, 'GeckoTerminal could not be read just now, and its feed receipt does not verify (row altered), so the feed row is disputed and not used.');
+  assert.doesNotMatch(head.title + line.text + card.textContent, /Lookalike|Ticker share|In the feed as|not in the feed/i);
+  assert.match(card.textContent, /Row altered/);
+  assert.ok(!all(card).some(node => node.tagName === 'a' && /names\/|creators\.html/.test(node.href)));
+  // The same altered receipt beside a live copy verdict: the live tier is used, the feed is called disputed.
+  const d = load({check: copy({matches: [{anchor: 'QRL', classification: 'copy', tier: 'ticker_share', lists_coin_links: []}]}), verify: real(served())}).L;
+  const both = await d.lookup(LOOK, {shown: {tier: 'ticker_share'}});
+  assert.equal(d.headline(both).title, 'Ticker share of $QRL');
+  assert.match(d.summary(both).textContent, /daily list disputed: receipt altered, classified live/);
 });
 
 test('lookup reads GeckoTerminal, the name list and the feed receipt together; no name list means no live verdict', async () => {
@@ -105,4 +156,45 @@ test('wire rejects a malformed mint and never leaves the waiting shimmer after a
   input.value = MINT; assert.equal(await run(), null);
   assert.match(output.textContent, /could not finish just now/);
   assert.ok(!all(output).some(node => node.className === 'shimmer'));
+});
+
+test('the live check says why a token is set aside; "The real $X" and "Lists this address" only for its own listed address', async () => {
+  const M = require('../census/static/mintcheck.js');
+  const fixture = JSON.parse(fs.readFileSync(`${__dirname}/data/mintcheck_cases.json`, 'utf8'));
+  const read = async title => {
+    const item = fixture.cases.find(row => row.title === title);
+    const document = {documentElement: {dataset: {}}, getElementById: () => null, createElement: tag => new Element(tag), createTextNode: text => text};
+    const window = {CensusMintCheck: {...M, readInfo: async () => ({status: 'listed', attributes: item.attributes})},
+      CensusReceipt: {verify: async () => ({state: 'absent', reasons: [], anchor: {state: 'pending'}, row: null})}};
+    vm.runInNewContext(fs.readFileSync(`${__dirname}/../census/static/lookup.js`, 'utf8'),
+      {window, document, fetch: async () => ({ok: true, json: async () => fixture.index}), performance: {now: () => 0}});
+    const L = window.CensusLookup, answer = await L.lookup(item.mint);
+    return {match: answer.live.result.matches[0], head: L.headline(answer), line: L.verdict(answer), text: L.summary(answer).textContent};
+  };
+  const expected = {
+    'CoinGecko lists it (GeckoTerminal coin id)': ['other_coin', 'Another listed coin', ['Lists it as hype-other', ''], 'listed',
+      /^CoinGecko lists this address as another coin, hype-other, not as \$HYPE/],
+    "the name's own CoinGecko coin (listed first)": ['anchor_coin_id', 'Linked to $HYPE’s CoinGecko coin', ['Coin linked, address not listed', ''], 'aside',
+      /^GeckoTerminal links this address to CoinGecko’s hyperliquid, but that coin’s entry does not list it/],
+    'trending token (unlisted)': ['trending', 'Trending $HYPE, not listed', ['Not this address', 'no'], 'aside',
+      /^This address trended on GeckoTerminal as \$HYPE.*CoinGecko does not list it\.$/],
+    'bridge name': ['wrapper', 'Bridged or wrapped $AAVE', ['Not this address', 'no'], 'aside', /bridged or wrapped/],
+    'hand label': ['hand_label', 'Hand-labelled, not a copy of $TRUMP', ['Not this address', 'no'], 'aside', /^A hand label/],
+  };
+  for (const [title, [evidence, heading, registry, tone, sentence]] of Object.entries(expected)) {
+    const {match, head, line, text} = await read(title);
+    assert.equal(match.classification, 'official', title);   // the pre-registered rules still keep it out of the count
+    assert.equal(match.exact_anchor_mint, false, title); assert.equal(match.evidence, evidence, title);
+    assert.equal(head.title, heading); assert.deepEqual([...head.registry], registry); assert.equal(line.tone, tone, title);
+    assert.match(line.text, sentence, title);
+    assert.doesNotMatch(text, /The real \$/, title); assert.doesNotMatch(text, /Lists this address/, title);
+  }
+  const own = await read('official mint for the name');
+  assert.equal(own.match.exact_anchor_mint, true); assert.equal(own.match.evidence, 'anchor_mint');
+  assert.equal(own.head.title, 'The real $AAVE'); assert.deepEqual([...own.head.registry], ['Lists this address', 'yes']);
+  assert.equal(own.line.tone, 'official'); assert.equal(own.line.text, 'Listed coin: CoinGecko lists this address for $AAVE.');
+  assert.match(own.text, /^The real \$AAVECoinGecko lists this address for \$AAVE\./); assert.match(own.text, /Lists this address/);
+  // A copy is never marked as the exact listed address.
+  const copied = await read('lookalike with site and X');
+  assert.equal(copied.match.exact_anchor_mint, false); assert.equal(copied.match.evidence, null);
 });

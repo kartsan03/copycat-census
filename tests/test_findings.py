@@ -35,7 +35,7 @@ class FindingCardTests(unittest.TestCase):
         self.assertIn('>1,242<', text['h1'])
         self.assertIn('BZWL…ywwS', text['h2'])
         self.assertIn('>$620,062<', text['h5'])
-        self.assertIn('$283,886 launch second', text['h5'])
+        self.assertIn('$283,886 launch-second buyers', text['h5'])
         self.assertIn('$336,176 later buyers', text['h5'])
         self.assertIn('>992<', text['h8'])
         self.assertIn('>$443,750<', text['h10'])

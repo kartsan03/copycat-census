@@ -8,8 +8,12 @@
             pinned name list tracks; the first PER_DAY by sha256(mint). Each is read live once (latency, and whether the
             browser's verdict agrees with the feed's tier) -> sightings.jsonl, "feed". The feed itself is memo-anchored.
    outcome  hourly: every sighted mint 48 h past launch, its pools on GeckoTerminal (keyless): pool count, top reserve,
-            24 h volume, trades and traders. Read once per mint -> outcomes.jsonl.
-   report   joins the files into one JSON.
+            24 h volume, trades and traders. Read once per mint, with its due time, read time and hours late -> outcomes.jsonl.
+   report   joins the files into one JSON. A sighting counts only if no feed record shows the token before the window
+            (the live sampler dates a token by the pool it saw, which can be newer than the token). The 48-hour table
+            takes only reads made within MAX_LATE_HOURS of the due time: GeckoTerminal's 24 h figures are rolling, so a
+            later read measures another stretch of the token's life. Later reads and unread tokens past that limit are
+            counted apart (late_excluded, missed). The limit is not in the pre-registration; it was set on 10 Dec.
 
      node census/cohort.js poll    --names FILE --dir DIR
      node census/cohort.js enroll  --names FILE --feed data/feed/v1 --dir DIR
@@ -26,6 +30,7 @@ const F = require('./freshness.js');
 const WINDOW = {from: '2026-12-07T00:00:00Z', to: '2026-12-09T20:00:00Z'};
 const PER_DAY = 100;
 const DUE_H = 48;
+const MAX_LATE_HOURS = 6;
 const GT_POOLS = 'https://api.geckoterminal.com/api/v2/networks/solana/tokens/';
 
 const inWindow = time => { const t = Date.parse(time); return t >= Date.parse(WINDOW.from) && t <= Date.parse(WINDOW.to); };
@@ -126,6 +131,23 @@ async function outcome({dir, fetcher = globalThis.fetch, now = Date.now, gap = 6
   return {due: due.length, read: rows.length};
 }
 
+// The earliest time each feed mint is known to exist: its launch time and first listing in full.json and, for a mint
+// since dropped from the feed, the end of the day whose daily delta first added it (deltas/<date>.json). -> {rows, known}
+function feedRecord(feed) {
+  const rows = new Map(), known = new Map();
+  if (!feed) return {rows, known};
+  const note = (mint, time) => { const t = Date.parse(time); if (Number.isFinite(t) && (!known.has(mint) || t < known.get(mint))) known.set(mint, t); };
+  const deltas = path.join(feed, 'deltas');
+  for (const name of fs.existsSync(deltas) ? fs.readdirSync(deltas).filter(file => file.endsWith('.json')) : []) {
+    const delta = JSON.parse(fs.readFileSync(path.join(deltas, name)));
+    for (const item of delta.added || []) note(typeof item === 'string' ? item : item.mint, `${delta.snapshot_date}T23:59:59Z`);
+  }
+  for (const row of JSON.parse(fs.readFileSync(path.join(feed, 'full.json')))) {
+    rows.set(row.mint, row); note(row.mint, row.launch_time); note(row.mint, row.first_seen_at);
+  }
+  return {rows, known};
+}
+
 const median = values => F.quantile(values, 0.5);
 // Interval union of the poll windows, as minutes of launches the live sampler could have seen.
 function covered(polls) {
@@ -143,33 +165,60 @@ function outcomeGroup(rows) {
 }
 
 function report({dir, feed, prereg, now = Date.now}) {
-  const out = files(dir);
-  const sightings = readJsonl(out.sightings), outcomes = new Map(readJsonl(out.outcomes).map(row => [row.mint, row]));
+  const out = files(dir), cut = now(), from = Date.parse(WINDOW.from);
+  const recorded = readJsonl(out.sightings), outcomes = new Map(readJsonl(out.outcomes).map(row => [row.mint, row]));
   const polls = readJsonl(out.polls), enrolls = readJsonl(out.enrolls);
-  const feedRows = feed ? new Map(JSON.parse(fs.readFileSync(path.join(feed, 'full.json'))).map(row => [row.mint, row])) : new Map();
+  const {rows: feedRows, known} = feedRecord(feed);
+  // Eligibility: the earliest launch known from the sightings and the feed. A token the feed had before the window
+  // (a live sighting of a newer pool) is left out of the cohort and listed apart.
+  const earliest = new Map();
+  for (const row of recorded) {
+    for (const t of [Date.parse(row.launch_time), known.get(row.mint)]) {
+      if (Number.isFinite(t) && (!earliest.has(row.mint) || t < earliest.get(row.mint))) earliest.set(row.mint, t);
+    }
+  }
+  const before = row => earliest.get(row.mint) < from;
+  const sightings = recorded.filter(row => !before(row));
+  const excluded = recorded.filter(before).map(row => ({mint: row.mint, source: row.source, sighted_at: row.sighted_at,
+    launch_time: row.launch_time, earliest_known: F.iso(earliest.get(row.mint)), reason: 'in the feed before the window'}));
   const live = sightings.filter(row => row.source === 'live'), fed = sightings.filter(row => row.source === 'feed');
-  const liveInFeed = live.filter(row => feedRows.has(row.mint));
+  // Later in the feed only when the feed's first listing follows the live sighting.
+  const lead = row => Date.parse(feedRows.get(row.mint).first_seen_at) - Date.parse(row.sighted_at);
+  const listed = live.filter(row => feedRows.has(row.mint)), liveInFeed = listed.filter(row => lead(row) > 0);
   const reads = [...polls.flatMap(row => row.latency_ms || []), ...fed.filter(row => row.live.status !== 'busy').map(row => row.live.latency_ms)];
-  const graded = [...new Set(sightings.map(row => row.mint))].filter(mint => outcomes.has(mint)).map(mint => {
+  // Due 48 h after the earliest sighted launch, as outcome() schedules it; every read keeps its read time and lateness.
+  const due = new Map();
+  for (const row of sightings) {
+    const t = Date.parse(row.launch_time) + DUE_H * 36e5;
+    if (Number.isFinite(t) && (!due.has(row.mint) || t < due.get(row.mint))) due.set(row.mint, t);
+  }
+  const mints = [...new Set(sightings.map(row => row.mint))];
+  const read = mints.filter(mint => outcomes.has(mint)).map(mint => {
     const sighting = sightings.find(row => row.mint === mint && row.source === 'feed') || sightings.find(row => row.mint === mint);
-    return {...outcomes.get(mint), links: sighting.lists_coin_links === null ? 'not measured' : sighting.lists_coin_links.length ? 'yes' : 'no'};
+    const record = outcomes.get(mint);
+    return {...record, in_window: Number.isFinite(record.late_h) && record.late_h <= MAX_LATE_HOURS,
+      links: sighting.lists_coin_links === null ? 'not measured' : sighting.lists_coin_links.length ? 'yes' : 'no'};
   });
+  const graded = read.filter(row => row.in_window), late = read.filter(row => !row.in_window);
+  const unread = mints.filter(mint => !outcomes.has(mint));
+  const missed = unread.filter(mint => due.has(mint) && cut > due.get(mint) + MAX_LATE_HOURS * 36e5).length;
   const by = key => outcomeGroup(graded.filter(row => row.links === key));
-  return {schema: 'cohort/v1', as_of: F.iso(now()), window: WINDOW, per_day: PER_DAY, due_hours: DUE_H,
+  return {schema: 'cohort/v1', as_of: F.iso(cut), window: WINDOW, per_day: PER_DAY, due_hours: DUE_H, max_late_hours: MAX_LATE_HOURS,
     prereg_sha256: prereg ? F.sha256(fs.readFileSync(prereg)) : null,
-    rules_sha256: [...new Set(sightings.map(row => row.rules_sha256))], names_sha256: [...new Set(sightings.map(row => row.names_sha256))],
+    rules_sha256: [...new Set(recorded.map(row => row.rules_sha256))], names_sha256: [...new Set(recorded.map(row => row.names_sha256))],
     live: {polls: polls.length, pools_scanned: polls.reduce((sum, row) => sum + row.pools_scanned, 0), minutes_covered: covered(polls),
       window_minutes: Math.round((Date.parse(WINDOW.to) - Date.parse(WINDOW.from)) / 60e3), copies_recorded: live.length,
-      age_s: F.spread(live.map(row => row.live.age_s)), later_in_feed: liveInFeed.length,
+      launched_before_window: excluded.filter(row => row.source === 'live').length,
+      age_s: F.spread(live.map(row => row.live.age_s)), later_in_feed: liveInFeed.length, in_feed_before_sighting: listed.length - liveInFeed.length,
       same_tier_in_feed: liveInFeed.filter(row => feedRows.get(row.mint).tier === row.tier).length,
-      feed_lead_h: F.spread(liveInFeed.map(row => Math.round((Date.parse(feedRows.get(row.mint).first_seen_at) - Date.parse(row.sighted_at)) / 36e5 * 10) / 10))},
+      feed_lead_h: F.spread(liveInFeed.map(row => Math.round(lead(row) / 36e5 * 10) / 10))},
     feed: {enrolls, enrolled: fed.length, live_status: F.count(fed.map(row => row.live), 'status'),
       live_agrees: fed.filter(row => row.live.agrees === true).length, live_disagrees: fed.filter(row => row.live.agrees === false).length},
     lookup_latency_ms: F.spread(reads),
-    outcomes: {graded: graded.length, pending: new Set(sightings.map(row => row.mint)).size - graded.length,
+    outcomes: {max_late_hours: MAX_LATE_HOURS, graded: graded.length, late_excluded: late.length, missed, pending: unread.length - missed,
       not_listed: graded.filter(row => row.status === 'not_listed').length, all: outcomeGroup(graded),
       lists_coin_links: {yes: by('yes'), no: by('no'), not_measured: by('not measured')}},
-    sightings, graded};
+    sightings, graded, late, excluded};
 }
 
 async function main(argv) {
@@ -184,7 +233,7 @@ async function main(argv) {
     result = report({dir: options.dir, feed: options.feed, prereg: options.prereg});
     fs.mkdirSync(path.dirname(options.out), {recursive: true});
     fs.writeFileSync(options.out, JSON.stringify(result, null, 1) + '\n');
-    const {sightings, graded, ...head} = result;
+    const {sightings, graded, late, excluded, ...head} = result;
     result = head;
   } else {
     process.stderr.write('usage: cohort.js poll|enroll|outcome|report (see the header)\n');
@@ -195,4 +244,4 @@ async function main(argv) {
 }
 
 if (require.main === module) main(process.argv.slice(2)).then(code => process.exit(code));
-module.exports = {WINDOW, PER_DAY, DUE_H, inWindow, poll, enroll, outcome, poolState, covered, report};
+module.exports = {WINDOW, PER_DAY, DUE_H, MAX_LATE_HOURS, inWindow, poll, enroll, outcome, poolState, covered, feedRecord, report};

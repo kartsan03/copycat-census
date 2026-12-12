@@ -272,7 +272,7 @@ def trend_bursts(copies, anchors=(), pairs=()):
 
 
 def usd_kept_lookalike(copies, anchors=(), pairs=()):
-    """Per tier, sum the USD put in by buyers who sold nothing in complete first-48-hour windows, and the part of it put in by wallets whose first buy came in the launch second (the same second as the first pool). Blank USD is excluded; no-trades windows are counted separately, never dollar zeroes. Counts are anchor/mint pairs."""
+    """Per tier, sum the USD put in by buyers who sold nothing in complete first-48-hour windows, and the part of it that is 48-hour buy volume by wallets whose first buy came in the launch second (the same second as the first pool; all their buys in the window count, not only that second). Blank USD is excluded; no-trades windows are counted separately, never dollar zeroes. Counts are anchor/mint pairs."""
     result = {}
     for tier in TIERS:
         rows = [row for row in copies if row['tier'] == tier]
@@ -455,7 +455,7 @@ def claim_text(claim_id, value):
             amount = 'not measured yet' if row['usd_kept'] is None else f"USD {row['usd_kept']:,.2f}"
             early = row.get('launch_second_usd')
             if early is not None and row['usd_kept'] is not None:
-                amount += f", of which USD {early:,.2f} by wallets whose first buy came in the launch second"
+                amount += f", of which USD {early:,.2f} is 48-hour buy volume by wallets whose first buy came in the launch second"
                 if row.get('after_launch_usd') is not None:
                     amount += f" and USD {row['after_launch_usd']:,.2f} by wallets that first bought later"
             top = row.get('top_creators') or []

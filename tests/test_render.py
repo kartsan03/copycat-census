@@ -260,10 +260,10 @@ class RenderTests(unittest.TestCase):
             self.assertEqual(snapshot['anchors'][0]['candidates'][0]['name'], original)
 
     def test_style_contract_and_local_assets(self):
-        # Dark editorial look: local fonts and art only, no lemon accent, no dot plot, motion off on request.
+        # Warm paper look: local fonts and art only, no lemon accent, no dot plot, motion off on request.
         for banned in ('@import', 'https://', '#f2ff66', 'launch-dot', '.strip', 'url(http'):
             self.assertNotIn(banned, CSS)
-        for token in ("font-family:'Geist'", "'Geist Mono'", '--bg:#0f0f0e', '@media(prefers-reduced-motion:reduce)'):
+        for token in ("font-family:'Geist'", "'Geist Mono'", "font-family:'Lora'", '--bg:#f7f7f4', '@media(prefers-reduced-motion:reduce)'):
             self.assertIn(token, CSS)
         self.assertIn('animation:none!important', CSS.split('@media(prefers-reduced-motion:reduce){', 1)[1].split('\n', 1)[0])
         # Every animated end state is also the static state, so nothing stays half-drawn with motion off.
@@ -274,6 +274,8 @@ class RenderTests(unittest.TestCase):
             for path in ('fonts/SpaceGrotesk[wght].ttf', 'fonts/SpaceMono-Regular.ttf',
                          'fonts/SpaceGrotesk-OFL.txt', 'fonts/SpaceMono-OFL.txt',
                          'fonts/Geist[wght].ttf', 'fonts/GeistMono[wght].ttf', 'fonts/Geist-OFL.txt',
+                         'fonts/Lora[wght].woff2', 'fonts/Lora-Italic[wght].woff2', 'fonts/Lora-OFL.txt',
+                         'logos/CG-Lockup-ink.svg', 'logos/GT-Lockup-ink.svg',
                          'art/moon-wide.jpg', 'art/moon-tall.jpg', 'art/moon-band.jpg',
                          'logos/CG-Lockup.svg', 'logos/GT-Lockup-1.svg', 'site.js', 'check.js', 'solana.js',
                          'lookup.js', 'receipt.js', 'mintcheck.js'):
@@ -447,8 +449,19 @@ class RenderTests(unittest.TestCase):
             self.assertIn('<div class="pri">208</div>', text)
             self.assertIn('13 of 15', text)
             self.assertIn('50.0%', text)  # 300 of the 600 minutes from window start to as_of
-            self.assertIn('300 of 600 so far', text)
-            self.assertIn('Nothing is due yet: the first tokens reach 48 hours on 9 Dec 2026, 00:00 UTC.', text)
+            self.assertIn('300 of 600 by the report cut', text)
+            # Due is each token's launch + 48 h against the report cut, and the cut is stated, never called "now".
+            self.assertIn('<p>Report cut 7 Dec 2026, 10:00 UTC. 48-hour outcomes: 0 measured within 6 hours of the due time, '
+                          '0 read later and left out, 0 missed (not read within 6 hours), 0 due and still inside the 6-hour read window, '
+                          '2 not due yet. None was due at the cut: they fall due from 9 Dec 2026, 01:00 UTC to 9 Dec 2026, 02:18 UTC, after it, '
+                          'so this report has none of their outcomes.</p>', text)
+            # The read window is stated, with its origin after the pre-registration.
+            self.assertIn('so a read made more than 6 hours after the due time measures another stretch of the token’s life and is left '
+                          'out of the table. The 6-hour limit is not in the pre-registration; it was set on 10 Dec 2026, after the first '
+                          'reads.</p><p class="meta" id="due-now" hidden></p>', text)
+            self.assertIn('"due":[2940,3018]', text)  # minutes from the window start, for the browser's own due count
+            self.assertIn('Of those, due by the report cut</td><td>0</td>', text)
+            self.assertNotIn('Nothing is due yet', text)
             self.assertIn('2 of 15', text)  # two feed rows the live read did not answer
             self.assertIn('1 of 2', text)  # one sighting with coin links not measured
             # The raw table and the hashes start folded (owner rule #7).
@@ -467,51 +480,112 @@ class RenderTests(unittest.TestCase):
                 'yes': {'n': 1, 'traded_h24': 1, 'median_top_reserve_usd': 5000.4, 'median_trades_h24': 12},
                 'no': {'n': 1, 'traded_h24': 0, 'median_top_reserve_usd': 10.0, 'median_trades_h24': 0},
                 'not_measured': {'n': 0, 'traded_h24': 0, 'median_top_reserve_usd': None, 'median_trades_h24': None}}}
+            # A later cut: Mint1 measured, Mint2 (launched 7 Dec 01:00) due on 9 Dec 01:00 but not read, inside the read window.
+            report['as_of'], report['graded'] = '2026-12-09T02:00:00Z', [{'mint': 'Mint1' + 'x' * 39}]
             (root / 'report.json').write_text(json.dumps(report))
             render(snapshot, root / 'site', cohort=root / 'report.json', registry_dir=root / 'audit')
             text = (root / 'site/cohort.html').read_text()
             self.assertNotIn('Nothing is due yet', text)
+            self.assertIn('<p>Report cut 9 Dec 2026, 02:00 UTC. 48-hour outcomes: 2 measured within 6 hours of the due time, 0 read later '
+                          'and left out, 0 missed (not read within 6 hours), 1 due and still inside the 6-hour read window, 0 not due yet.</p>', text)
+            self.assertIn('Of those, due by the report cut</td><td>1</td>', text)
+            self.assertIn('"due":[2940]', text)
+            self.assertIn('48 hours after launch, read within 6 hours of the due time · GeckoTerminal, keyless', text)
+            # Later still: Mint3 read 30.2 hours late and Mint2 never read are counted apart, out of the 48-hour table.
+            report['sightings'].append({'mint': 'Mint3' + 'x' * 39, 'source': 'live', 'sighted_at': '2026-12-07T03:00:00Z',
+                                        'launch_time': '2026-12-07T02:18:12Z', 'anchor': 'QRL', 'tier': 'lookalike', 'lists_coin_links': []})
+            report['as_of'], report['max_late_hours'] = '2026-12-10T08:31:00Z', 6
+            report['late'] = [{'mint': 'Mint3' + 'x' * 39, 'read_at': '2026-12-10T08:30:00Z', 'late_h': 30.2, 'in_window': False}]
+            report['live']['launched_before_window'] = 1
+            report['outcomes'].update(graded=1, late_excluded=1, missed=1, pending=0, max_late_hours=6)
+            (root / 'report.json').write_text(json.dumps(report))
+            render(snapshot, root / 'site', cohort=root / 'report.json', registry_dir=root / 'audit')
+            text = (root / 'site/cohort.html').read_text()
+            self.assertIn('<p>Report cut 10 Dec 2026, 08:31 UTC. 48-hour outcomes: 1 measured within 6 hours of the due time, 1 read later '
+                          'and left out, 1 missed (not read within 6 hours), 0 due and still inside the 6-hour read window, 0 not due yet.</p>', text)
+            self.assertIn('Outcomes read more than 6 hours after the due time, left out</td><td>1 of 3</td>', text)
+            self.assertIn('Outcomes not read at the report cut</td><td>1 of 3</td>', text)
+            self.assertIn('Of those, missed: not read within 6 hours of the due time</td><td>1</td>', text)
+            self.assertIn('Live sightings left out: the feed had the token before the window</td><td>1</td>', text)
+            self.assertIn('"due":[2940]', text)  # the late read is read, so only Mint2 is left for the browser's due count
+            self.assertIn('1 of 3 48-hour outcomes measured by the report cut', text)
+            # The chart marks the report cut, not "now".
+            visuals = (Path(__file__).resolve().parents[1] / 'census/static/visuals.js').read_text()
+            self.assertIn('`REPORT CUT ${day(asOf).toUpperCase()}`', visuals); self.assertNotIn("'NOW'", visuals)
             self.assertIn('$5,000', text)
             # No artifact, no page and no link.
             render(snapshot, root / 'site', cohort=None, registry_dir=None)
             self.assertFalse((root / 'site/cohort.html').exists())
             self.assertNotIn('cohort.html', (root / 'site/method.html').read_text())
 
-    def test_editorial_home_leads_with_one_finding_and_the_lookup_bar_then_three_stories(self):
+    def test_editorial_home_leads_with_one_finding_and_one_action_then_three_evidence_windows(self):
         stories = json.loads((Path(__file__).resolve().parents[1] / 'data/derived/stories.json').read_text())
         snapshot = demo_snapshot()
-        snapshot['anchors'][0]['candidates'][0].update(tier='lookalike', coin_link_match=['website'])  # the check card's example
-        header, body = home(snapshot, stories=stories, feed={'snapshot_date': '2026-12-06', 'root': '77fb2035' + '0' * 56})
+        snapshot['anchors'][0]['candidates'][0].update(tier='lookalike', coin_link_match=['website'])  # the first window's example
+        memos = [{'date': '2026-12-05', 'sha256': 'a' * 64, 'previous': None, 'signature': 'S1', 'linked': True, 'root': False},
+                 {'date': '2026-12-06', 'sha256': 'b' * 64, 'previous': 'a' * 64, 'signature': 'S2', 'linked': True, 'root': False}]
+        header, body = home(snapshot, stories=stories, feed={'snapshot_date': '2026-12-06', 'root': '77fb2035' + '0' * 56, 'memos': memos})
         self.assertEqual(header.count('<h1'), 1)
-        for ident in ('id="hero-check"', 'id="hero-mint"', 'id="hero-result"'):
-            self.assertEqual(header.count(ident), 1)
-        # Owner rule #8: one short live cue under the bar, no feed date or receipt hash on the hero.
-        self.assertIn('Live GeckoTerminal read, no key', header)
+        # One primary action to the checker and one quiet secondary link; no input on the hero.
+        self.assertEqual(header.count('class="btn"'), 1)
+        self.assertIn('<a class="btn" href="check.html"><span class="btn-text">Check a Solana token</span>', header)
+        self.assertNotIn('<input', header)
+        self.assertIn('See the evidence', header)  # no cohort page in this build, so no link to it
+        self.assertIn('View live cohort', home(snapshot, stories=stories, pages={'cohort.html'})[0])
+        # Owner rule #8: no feed date or receipt hash on the hero.
         self.assertNotIn('77fb2035', header); self.assertNotIn('6 Dec 2026', header)
-        # One real lookalike beside the bar opens /check and reads it live at once.
+        # One real lookalike in the first window opens /check and reads it live at once.
         mint = snapshot['anchors'][0]['candidates'][0]['mint']
-        self.assertIn(f'<a class="try" href="check.html?mint={mint}">Check a real $', header)
+        self.assertIn(f'href="check.html?mint={mint}">Check it live</a>', body)
         self.assertEqual(body.count('<article class="story reveal"'), 3)
-        self.assertIn('three cases from the census', body)
-        self.assertIn('Two seconds of one Warren copy', body)
+        for label in ('Official-link hijacking', 'Live cohort &amp; creator trail', 'Daily feeds chained on Solana'):
+            self.assertIn(f'<h3>{label}</h3>', body)
+        # Before the browser re-checks, only the memo links are claimed; the memos commit full feeds, not receipt roots.
+        self.assertIn('<span data-status>Memo links intact · 2 daily memos</span>', body)
+        self.assertNotIn('Chain intact', body)
+        self.assertIn('Each memo carries the full feed’s SHA-256 and names the day before; each row hashes into that feed’s receipt.', body)
+        # The caption says what the browser checks (one row's shard and the receipt against the printed memo) and leaves
+        # the on-chain confirmation to the memo link.
+        self.assertIn('Each day’s full feed is hashed into a Solana Memo that names the day before. Your browser re-hashes one row’s '
+                      'receipt shard and matches the feed hash to the memo printed here; the memo link confirms it on Solana. '
+                      'Change one row and the proof breaks.', body)
+        memos[1]['root'] = True
+        rooted = home(snapshot, stories=stories, feed={'snapshot_date': '2026-12-06', 'memos': memos})[1]
+        self.assertIn('from 6 Dec 2026 it also carries the day’s receipt root.', rooted)
+        receipt_only = home(snapshot, stories=stories, feed={'snapshot_date': '2026-12-06'})[1]
+        self.assertIn('<h3>Feed receipt, checked in your browser</h3>', receipt_only)
+        self.assertNotIn('chained on Solana</h3>', receipt_only)
+        self.assertIn('Three proofs you can rerun', body)
         self.assertIn(f"{stories['official_links']['list_the_coins_own_links']:,}", body)
+        self.assertIn('<details class="more"><summary>Evidence breakdown</summary>', body)  # the breakdown is one tap away
+        self.assertIn('data-tamper', body)  # the reader can change one row and watch the proof break
         self.assertIn('Case files', body)
         warren = stories['warren']
         self.assertGreaterEqual(body.count('href="https://solscan.io/tx/'), len(warren['flow']['sell']))  # every sell links to its transaction
         for banned in ('launch-dot', 'class="strip', 'scam', 'rug', 'fraud', 'honeypot', 'dump'):
             self.assertNotIn(banned, (header + body).lower())
-        # Without the day's stories (a demo or another snapshot), only the check card shows and nothing claims three.
+        # Without the day's stories (a demo or another snapshot), nothing claims three proofs or case files.
         header, body = home(snapshot)
-        self.assertEqual(body.count('<article class="story reveal"'), 1)
-        self.assertNotIn('three cases', body)
+        self.assertLess(body.count('<article class="story reveal"'), 3)
+        self.assertNotIn('Three proofs', body)
         self.assertNotIn('Case files', body)
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
             out = Path(directory); render(snapshot, out)
             index = (out / 'index.html').read_text()
-            for script in ('assets/mintcheck.js', 'assets/receipt.js', 'assets/lookup.js', 'assets/site.js'):
+            # The home page re-checks the memo chain in the browser; the live lookup runs on /check only.
+            for script in ('assets/receipt.js', 'assets/site.js'):
                 self.assertIn(f'src="{script}"', index)
+            self.assertNotIn('assets/lookup.js', index)
             self.assertNotIn('assets/lookup.js', (out / 'creators.html').read_text())
-            self.assertIn('assets/lookup.js', (out / 'check.html').read_text())
+            check = (out / 'check.html').read_text()
+            self.assertIn('assets/lookup.js', check)
+            # An invalid custom RPC URL is said beside the field; a blank one uses the default.
+            self.assertIn('<p class="meta" id="rpc-status" role="status" aria-live="polite"></p>', check)
+            self.assertIn('a blank field uses the default', check)
+            self.assertIn('Wallets that launched copies of at least two names, across both tiers.', (out / 'creators.html').read_text())
+            # The checker: one bar, three examples, one verdict card with its evidence folded.
+            self.assertEqual(check.count('<article class="verdict"'), 1)
+            self.assertIn('<details class="evidence" id="evidence"><summary>Technical evidence</summary>', check)
 
     def test_narrow_layouts_never_widen_past_the_screen_and_menu_replaces_the_button(self):
         wide = CSS.split('@media(max-width:1100px){', 1)[1].split('\n', 1)[0]
@@ -655,3 +729,19 @@ class CreatorRoleTests(unittest.TestCase):
         self.assertEqual(role('W', pairs), 'creator and launch service')
         self.assertEqual(role('V', pairs), 'launch service')
         self.assertEqual(role('X', pairs), 'creator')
+
+    def test_input_placeholders_meet_text_contrast_on_white(self):
+        # The mint and wallet prompts are placeholders on white with hidden labels: WCAG 2.2 asks 4.5:1 for that text.
+        css = (Path(__file__).resolve().parents[1] / 'census/static/style.css').read_text()
+        tokens = dict(re.findall(r'--([\w-]+):(#[0-9a-f]{6})', re.search(r':root\{([^}]*)\}', css).group(1)))
+
+        def luminance(hex_):
+            channels = [int(hex_[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+        rules = re.findall(r'([^{}]*::placeholder)\{color:var\(--([\w-]+)\)', css)
+        self.assertGreaterEqual(len(rules), 2)  # every input, and the console's mint and wallet fields
+        for selector, token in rules:
+            ratio = 1.05 / (luminance(tokens[token]) + 0.05)
+            self.assertGreaterEqual(ratio, 4.5, f'{selector.strip()} uses --{token} {tokens[token]}: {ratio:.2f}:1')

@@ -51,14 +51,19 @@
     scanning: {label: 'Reading', tone: 'blue', color: C.blue, speed: 2.6, sweep: 1, pulse: 1, wave: 0, lock: 0, twin: 0, calm: 0},
     lookalike: {label: 'Lookalike', tone: 'moon', color: C.moon, speed: 0.35, sweep: 0.35, pulse: 0, wave: 1, lock: 1, twin: 0, calm: 0},
     ticker_share: {label: 'Ticker share', tone: 'dusk', color: C.dusk, speed: 0.35, sweep: 0.35, pulse: 0, wave: 0.55, lock: 1, twin: 1, calm: 0},
-    clean: {label: 'Listed or no match', tone: 'green', color: C.green, speed: 0.12, sweep: 0, pulse: 0, wave: 0, lock: 0, twin: 0, calm: 1}
+    // A close name with another ticker: the ticker share's colour without its twin mark, and never called a ticker share
+    // (the census tiers turn on the exact ticker).
+    near: {label: 'Near match', tone: 'dusk', color: C.dusk, speed: 0.35, sweep: 0.35, pulse: 0, wave: 0.55, lock: 1, twin: 0, calm: 0},
+    clean: {label: 'Listed or no match', tone: 'green', color: C.green, speed: 0.12, sweep: 0, pulse: 0, wave: 0, lock: 0, twin: 0, calm: 1},
+    // Same ticker, set aside by a census rule (trending, wrapped, hand label, linked coin id): not a copy, not confirmed.
+    set_aside: {label: 'Set aside', tone: 'ink', color: C.ink3, speed: 0.12, sweep: 0, pulse: 0, wave: 0, lock: 0, twin: 0, calm: 1}
   };
   LENS.copy = LENS.lookalike;
   const KEYS = ['speed', 'sweep', 'pulse', 'wave', 'lock', 'twin', 'calm'];
   function lens(canvas) {
     let target = LENS.idle, state = 'idle';
     const now = {...LENS.idle, color: [...LENS.idle.color]};
-    let angle = -Math.PI / 2, spin = 0, since = 0;
+    let angle = -Math.PI / 2, spin = 0;
     // Fixed blips: a scatter of tokens the sweep lights as it passes.
     const blips = Array.from({length: 22}, (_, i) => {
       const r = Math.sin(i * 12.9898) * 43758.5453;
@@ -69,7 +74,7 @@
     const view = surface(canvas, (ctx, w, h, t, dt) => {
       for (const key of KEYS) now[key] = ease(now[key], target[key], dt, key === 'speed' ? 3 : 4);
       now.color = mix(now.color, target.color, 1 - Math.exp(-dt * 4));
-      since += dt; angle += dt * now.speed; spin += dt * 0.06;
+      angle += dt * now.speed; spin += dt * 0.06;
       const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.36, col = now.color;
       // Ground glow in the state colour.
       const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.5);
@@ -155,17 +160,10 @@
         ctx.beginPath(); ctx.arc(cx, cy, R * 0.5, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.fillStyle = rgba(mix(C.ink2, col, 0.6), 0.95); ctx.beginPath(); ctx.arc(cx, cy, 2.5, 0, Math.PI * 2); ctx.fill();
-      // Instrument labels.
-      ctx.font = `400 10px ${MONO}`; ctx.fillStyle = rgba(C.ink3, 0.9);
-      ctx.textAlign = 'left'; ctx.fillText(`LENS · ${target.label.toUpperCase()}`, 14, 22);
-      ctx.textAlign = 'right';
-      const deg = Math.round(((angle * 180 / Math.PI) % 360 + 360) % 360);
-      ctx.fillText(`${String(deg).padStart(3, '0')}°`, w - 14, 22);
-      ctx.fillText(`T+${since.toFixed(1)}s`, w - 14, h - 14);
     });
     function set(next, text) {
       const config = LENS[next] || LENS.idle;
-      state = LENS[next] ? next : 'idle'; since = 0;
+      state = LENS[next] ? next : 'idle';
       target = {...config, mark: (String(text || '').match(/\$\S+/) || [''])[0].replace(/[,.]$/, '')};
       if (still) { for (const key of KEYS) now[key] = config[key]; now.color = [...config.color]; }
       if (card) { card.dataset.state = state; card.dataset.tone = config.tone; }
@@ -198,8 +196,8 @@
         {id: 'feed', col: 0, label: 'Feed enrolled', tag: 'Feed', color: C.dusk, n: count(r => r.feed)},
         {id: 'agree', col: 1, label: 'Registry agreed', tag: 'Agreed', color: C.green, n: count(r => r.agree)},
         {id: 'open', col: 1, label: 'Not confirmed yet', tag: 'Not yet', color: C.ink3, n: count(r => !r.agree)},
-        {id: 'read', col: 2, label: '48 h outcome read', tag: 'Read', color: C.moon, n: count(r => r.read)},
-        {id: 'due', col: 2, label: '48 h outcomes due', tag: 'Due', color: C.line2, n: count(r => !r.read)}];
+        {id: 'read', col: 2, label: '48 h outcome measured', tag: 'Measured', color: C.moon, n: count(r => r.read)},
+        {id: 'due', col: 2, label: '48 h outcome not measured', tag: 'Not measured', color: C.line2, n: count(r => !r.read)}];
       const links = [];
       for (const [a, b, test] of [['live', 'agree', r => !r.feed && r.agree], ['live', 'open', r => !r.feed && !r.agree],
         ['feed', 'agree', r => r.feed && r.agree], ['feed', 'open', r => r.feed && !r.agree],
@@ -217,7 +215,7 @@
     function summary() {
       const n = id => m.nodes.find(x => x.id === id).n;
       return `${NAMES[filter][0].toUpperCase()}${NAMES[filter].slice(1)}: ${m.list.length} · ${n('agree')} where the live read and the feed agree · ` +
-        `${n('read')} of ${m.list.length} 48-hour outcomes read; the first are due ${day(from + dueHour * 3600e3)}.`;
+        `${n('read')} of ${m.list.length} 48-hour outcomes measured by the report cut (${day(asOf)}); first due ${day(from + dueHour * 3600e3)}.`;
     }
     const view = surface(canvas, (ctx, w, h, t, dt) => {
       grow = ease(grow, 1, dt, 3);
@@ -303,7 +301,8 @@
         ctx.fillStyle = rgba(color, 1); ctx.textAlign = x > w - 120 ? 'right' : 'left';
         ctx.fillText(text, x + (x > w - 120 ? -6 : 6), tTop + 6);
       };
-      mark(nowHour, C.ink2, 'NOW', []);
+      // The report's own time, not the reader's: the page shows the cohort as the report saw it.
+      mark(nowHour, C.ink2, `REPORT CUT ${day(asOf).toUpperCase()}`, []);
       mark(dueHour, C.moon, 'FIRST 48 H DUE', [3, 4]);
       ctx.fillStyle = rgba(C.ink3, 1);
       for (let d = 0; d * 24 < hours; d++) { ctx.textAlign = 'left'; ctx.fillText(day(from + d * 86400e3).toUpperCase(), tx(d * 24), tBase + 18); }
@@ -317,7 +316,7 @@
       else if (hit.kind === 'bin') {
         const [live, fed] = m.bins[hit.bin], start = from + hit.bin * 3600e3;
         say(`${day(start)} ${new Date(start).toISOString().slice(11, 13)}:00–${new Date(start + 3600e3).toISOString().slice(11, 13)}:00 UTC · ` +
-          (hit.bin >= nowHour ? 'not reached yet' : `${live} live, ${fed} feed`));
+          (hit.bin >= nowHour ? 'after the report cut' : `${live} live, ${fed} feed`));
       } else if (hit.kind === 'link') {
         const a = m.nodes.find(n => n.id === hit.link.a), b = m.nodes.find(n => n.id === hit.link.b);
         say(`${a.label} → ${b.label.toLowerCase()} · ${hit.link.n} of ${m.list.length}`);
@@ -409,9 +408,24 @@
 
   const lensCanvas = document.getElementById('lens');
   if (lensCanvas && lensCanvas.getContext) lens(lensCanvas);
+  // The report is fixed at its cut; the reader's clock is later. Count the outcomes the report has not read that are
+  // past 48 hours now (data.due: minutes from the window start to each unread token's due time).
+  function dueNow(data) {
+    const out = document.getElementById('due-now'), from = Date.parse(data.from), asOf = Date.parse(data.as_of);
+    if (!out || !Array.isArray(data.due) || !data.due.length) return;
+    const past = when => data.due.filter(minute => from + minute * 60e3 <= when).length, now = past(Date.now());
+    if (now <= past(asOf)) return;
+    out.textContent = `At this browser’s clock, ${now} of the ${data.due.length} outcomes not read in this report are past 48 hours.`;
+    out.hidden = false;
+  }
   const flowCanvas = document.getElementById('flow-canvas'), cohortData = document.getElementById('cohort-data');
-  if (flowCanvas && flowCanvas.getContext && cohortData) {
-    try { cohort(flowCanvas, JSON.parse(cohortData.textContent)); } catch (_) { /* the tables below still carry every number */ }
+  if (cohortData) {
+    let data = null;
+    try { data = JSON.parse(cohortData.textContent); } catch (_) { /* the tables below still carry every number */ }
+    if (data) dueNow(data);
+    if (data && flowCanvas && flowCanvas.getContext) {
+      try { cohort(flowCanvas, data); } catch (_) { /* the tables below still carry every number */ }
+    }
   }
   for (const button of document.querySelectorAll('[data-seal]')) seal(button);
 })();

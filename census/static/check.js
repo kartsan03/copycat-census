@@ -34,16 +34,34 @@
     if (row.creation_signature) link(tx, 'Solscan transaction', `https://solscan.io/tx/${encodeURIComponent(row.creation_signature)}`);
     else { const span = document.createElement('span'); span.textContent = '–'; span.className = 'muted'; tx.append(span); }
   }
-  const rpc = () => S.rpcClient(el('rpc').value.trim());
-  // The signal lens (visuals.js) follows the check: idle, scanning, then lookalike, ticker_share or clean.
+  // The Advanced RPC field: blank reads the default public node; an invalid custom URL is said beside the field and
+  // the check goes on without Solana reads (null), so the registry read and the receipt hash check still finish.
+  function rpc() {
+    const status = el('rpc-status');
+    try {
+      const read = S.rpcClient(el('rpc').value.trim() || S.DEFAULT_RPC);
+      if (status) status.textContent = '';
+      return read;
+    } catch (error) {
+      if (status) status.textContent = `${error.message} Solana reads are off until it is fixed; leave the field blank for the default node.`;
+      return null;
+    }
+  }
+  // The signal lens (visuals.js) follows the check: idle, scanning, then lookalike, ticker_share, near, clean or set_aside.
   function lens(state, note) { window.CensusLensState = {state, note}; if (window.CensusLens) window.CensusLens.set(state, note); }
   function lensFor(answer) {
-    const tone = window.CensusLookup.verdict(answer).tone, match = answer.live.result && answer.live.result.matches[0];
-    const anchor = (match || answer.feed.row || {}).anchor, name = anchor ? `$${anchor}` : '';
-    if (tone === 'copy') return (match && match.tier || answer.feed.row && answer.feed.row.tier) === 'ticker_share'
+    const line = window.CensusLookup.verdict(answer), tone = line.tone, match = answer.live.result && answer.live.result.matches[0];
+    // A feed row counts only from a valid receipt; an altered or unread one is not evidence of a tier.
+    const row = answer.feed && answer.feed.state === 'valid' ? answer.feed.row : null;
+    const anchor = (match || row || {}).anchor, name = anchor ? `$${anchor}` : '';
+    if (tone === 'copy') return (match && match.tier || row && row.tier) === 'ticker_share'
       ? ['ticker_share', `Same ticker as ${name}, another name`] : ['lookalike', `Matches ${name} at an address CoinGecko does not list`];
-    if (tone === 'near') return ['ticker_share', `Close to ${name}, not the same ticker`];
-    if (tone === 'official') return ['clean', 'Listed by CoinGecko as the coin’s own token'];
+    if (tone === 'near') return ['near', `Close to ${name}, not the same ticker`];
+    // Only the tracked coin's own listed address is "the coin's own token"; another listed coin is clean but named as
+    // such; a trending, wrapped, hand-labelled or coin-linked address is set aside, not confirmed.
+    if (tone === 'official') return ['clean', line.lens || 'Listed by CoinGecko as the coin’s own token'];
+    if (tone === 'listed') return ['clean', line.lens || 'Listed by CoinGecko as its own coin'];
+    if (tone === 'aside') return ['set_aside', line.lens || `Set aside; not confirmed as ${name}`];
     return answer.live.result ? ['clean', 'No tracked name matches'] : ['idle', 'No live answer; try again in a minute'];
   }
   // Share card for one wallet: drawn in this browser from the public copy index; nothing is uploaded.
@@ -105,15 +123,18 @@
     finally { button.disabled = false; }
   }
   window.CensusShare = {shareSvg, walletSummary};
-  async function verify(row, button) {
+  // current() is false once a newer mint lookup has started: a stale read stops before it writes creator evidence.
+  async function verify(row, button, current = () => true) {
     const output = document.createElement('div'); el('verify-result').replaceChildren(output); button.disabled = true;
     try {
       const read = rpc();
       value(output, 'Snapshot creator · ', row.creator, 'code');
+      if (!read) { paragraph(output, 'Solana RPC unavailable: the RPC URL under Advanced is not valid.'); return; }
       if (row.mint.endsWith('pump')) {
         try {
           const {address} = await S.bondingCurve(row.mint);
           const response = await read('getAccountInfo', [address, {encoding: 'base64', commitment: 'confirmed'}]);
+          if (!current()) return;
           const creator = S.curveCreator(response && response.value);
           link(paragraph(output, 'Bonding curve · '), address, `https://solscan.io/account/${address}`, true);
           if (creator) {
@@ -126,6 +147,7 @@
       if (row.creation_signature) {
         try {
           const tx = await read('getTransaction', [row.creation_signature, {encoding: 'jsonParsed', maxSupportedTransactionVersion: 1, commitment: 'confirmed'}]);
+          if (!current()) return;
           if (tx === null) paragraph(output, 'The public node does not keep transactions that old. Use the creation transaction link on Solscan.');
           else if (tx.meta && tx.meta.err) paragraph(output, 'Creation transaction returned a failed status.');
           else {
@@ -140,42 +162,68 @@
     finally { button.disabled = false; }
   }
   // Live GeckoTerminal read and feed receipt (lookup.js), shown above the snapshot row; skipped where lookup.js is absent.
-  async function live(mint, shown) {
+  // Nothing is written once a newer lookup has started (current() false); a failed read never leaves the shimmer.
+  async function live(mint, shown, current) {
     const L = window.CensusLookup, output = el('live-result');
     if (!L || !output) return null;
     output.replaceChildren(L.node('div', '', 'shimmer'));
-    const answer = await L.lookup(mint, {shown, rpc: rpc()});
-    // One plain answer first; the receipt, hashes and tamper test fold under it.
+    let answer;
+    try { answer = await L.lookup(mint, {shown, rpc: rpc()}); }
+    catch (_) {
+      if (current()) output.replaceChildren(L.node('p', 'The live check could not finish just now; try again in a minute.', 'verdict-line'));
+      return null;
+    }
+    if (!current()) return null;
+    // One plain answer first; the receipt, hashes and tamper test sit under Technical evidence.
+    const slot = el('receipt-result');
+    if (slot) { output.replaceChildren(L.summary(answer, {full: true})); slot.replaceChildren(L.receipt(answer)); return answer; }
     const proof = L.node('details', '', 'advanced');
     proof.append(L.node('summary', 'Proof · feed receipt, hashes and tamper test'), L.receipt(answer));
     output.replaceChildren(L.summary(answer, {full: true}), proof);
     return answer;
   }
+  // Each submitted mint takes the next number; a slower, older lookup finds a newer number and writes nothing.
+  let lookupSeq = 0;
   async function lookup(autoVerify) {
+    const seq = ++lookupSeq, current = () => seq === lookupSeq;
     const mint = el('mint').value.trim();
     const output = document.createElement('div'); el('mint-result').replaceChildren(output); el('verify-result').replaceChildren();
     if (el('live-result')) el('live-result').replaceChildren();
+    if (el('receipt-result')) el('receipt-result').replaceChildren();
+    // A failed check is said on the verdict card itself, not only in the folded evidence.
+    const say = text => { if (el('live-result')) paragraph(el('live-result'), text, 'verdict-line'); };
     lens('scanning', 'Reading GeckoTerminal and the feed receipt');
-    let rows;
+    // The snapshot index only adds the row details and the creator check: if it cannot be read, the live read and the
+    // feed receipt still run, and the page says the index details are missing rather than that the mint is absent.
+    let rows = null;
     try { rows = await window.CensusData.loadCopies(); }
-    catch (error) { paragraph(output, error.message); lens('idle', 'Index unavailable'); return; }
-    const matches = rows.filter(row => row.mint === mint);
+    catch (error) {
+      if (!current()) return;
+      paragraph(output, `${error.message} Snapshot index details are unavailable; the live read and the feed receipt still run.`);
+    }
+    if (!current()) return;
+    const matches = rows ? rows.filter(row => row.mint === mint) : [];
     if (!matches.length) {
       try { S.publicKey(mint); }
-      catch (error) { paragraph(output, error.message); lens('idle', 'Not a Solana address'); return; }
-      paragraph(output, 'Not in this snapshot’s index; the live read above classifies it with the same rules. Absence from the index does not establish affiliation or safety.');
-      const answer = await live(mint, null);
-      lens(...(answer ? lensFor(answer) : ['idle', 'Not in this snapshot’s index'])); return;
+      catch (error) { paragraph(output, error.message); say(`That is not a Solana address: ${error.message}`); lens('idle', 'Not a Solana address'); return; }
+      if (rows) paragraph(output, 'Not in this snapshot’s index; the live read above classifies it with the same rules. Absence from the index does not establish affiliation or safety.');
+      const answer = await live(mint, null, current);
+      if (current()) lens(...(answer ? lensFor(answer) : ['idle', rows ? 'Not in this snapshot’s index' : 'Index unavailable']));
+      return;
     }
-    const reading = live(mint, matches[0]);
+    const reading = live(mint, matches[0], current);
     const raw = document.createElement('details'), title = document.createElement('summary');
     raw.className = 'advanced';
     title.textContent = 'Snapshot row'; raw.append(title); output.append(raw);
     for (const row of matches) copyDetails(raw, row);
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Verify creator';
     button.addEventListener('click', () => verify(matches[0], button)); output.append(button);
-    if (autoVerify) { await verify(matches[0], button); el('verify-result').scrollIntoView?.({block: 'center'}); }
+    if (autoVerify) {
+      await verify(matches[0], button, current);
+      if (current()) el('verify-result').scrollIntoView?.({block: 'center'});
+    }
     const answer = await reading;
+    if (!current()) return;
     lens(...(answer ? lensFor(answer) : matches[0].tier === 'ticker_share' ? ['ticker_share', `Ticker share of $${matches[0].anchor} in the feed`]
       : ['lookalike', `Lookalike of $${matches[0].anchor} in the feed`]));
   }

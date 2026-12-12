@@ -76,8 +76,11 @@
     if (!bytes || bytes.length < 81 || !bytes.slice(49, 81).some(byte => byte !== 0)) return null;
     return base58Encode(bytes.slice(49, 81));
   }
+  // A blank URL is the default public node; anything else must parse as an HTTP(S) URL, said in words when it does not.
   function rpcClient(url, transport = scope.fetch.bind(scope)) {
-    const parsed = new URL(url);
+    url = String(url ?? '').trim() || DEFAULT_RPC;
+    let parsed;
+    try { parsed = new URL(url); } catch (_) { throw new Error('That RPC URL is not a valid URL.'); }
     if (!['https:', 'http:'].includes(parsed.protocol)) throw new Error('Use an HTTP or HTTPS RPC URL.');
     let id = 0;
     return async (method, params) => {
@@ -108,7 +111,8 @@
   }
   async function walletAccounts(owner, url, transport = scope.fetch.bind(scope)) {
     publicKey(owner);
-    if (url.trim() === DEFAULT_RPC) {
+    url = String(url ?? '').trim() || DEFAULT_RPC;
+    if (url === DEFAULT_RPC) {
       let response;
       try {
         response = await transport(`api/holdings?owner=${encodeURIComponent(owner)}`, {
@@ -122,7 +126,7 @@
       if (result.owner !== owner || !Array.isArray(result.accounts)) throw new Error('Invalid wallet holdings response.');
       return result.accounts.flatMap(row => holding(row.mint, row.amount, row.decimals, row.program));
     }
-    const read = rpcClient(url.trim(), transport);
+    const read = rpcClient(url, transport);
     const lists = await Promise.all(TOKEN_PROGRAMS.map(async program => parseTokenAccounts(
       await read('getTokenAccountsByOwner', [owner, {programId: program}, {encoding: 'jsonParsed', commitment: 'confirmed'}]), program)));
     return lists.flat();

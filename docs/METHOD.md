@@ -43,9 +43,10 @@ table for the current snapshot.
   showed $526 million and $123 million of liquidity, with $0.24 and $1,341 traded in 24 hours, while the other 236
   STONK pools the searches returned held $4.5 million between them. Windows that are open, partly paged or failed are
   unknown, never zero.
-  The part put in by wallets whose first buy came in the launch second (the same second as the first pool) is reported
-  apart: such a buy is placed together with the launch or ahead of everyone else, so it is not a typical later buyer.
-  On 4 December: $310,494 in the launch second and $572,184 by wallets that first bought later.
+  The part that is 48-hour buy volume by wallets whose first buy came in the launch second (the same second as the
+  first pool) is reported apart: such a buy is placed together with the launch or ahead of everyone else, so it is not
+  a typical later buyer. All of such a wallet's buys in the 48 hours count, not only that second.
+  On 4 December: $310,494 by wallets whose first buy came in the launch second and $572,184 by wallets that first bought later.
 - **Do they still hold? (sample, 4 December 2026)** From the measured lookalikes, buyer-copy pairs where the buyer
   sold nothing in 48 hours were drawn at random (seed 1204) and each wallet's balance of that copy was read over
   Solana RPC (`getTokenAccountsByOwner`). Post-launch buyers: 8 of 150 still held some. Post-launch buyers of $100

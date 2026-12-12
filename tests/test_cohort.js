@@ -88,9 +88,71 @@ test('outcome reads each mint once, only 48 h after launch; the report splits ou
   const due = rows.find(row => row.mint === 'Due');
   assert.deepEqual([due.pools, due.top_reserve_usd, due.volume_h24_usd, due.trades_h24, due.traders_h24_max, due.late_h], [2, 1200.5, 305, 11, 7, 2]);
   assert.equal(rows.find(row => row.mint === 'Gone').status, 'not_listed');
-  const report = C.report({dir});
+  const report = C.report({dir, now: () => at('2026-12-09T04:00:00Z')});
   assert.equal(report.outcomes.graded, 2); assert.equal(report.outcomes.pending, 1);
   assert.deepEqual(report.outcomes.lists_coin_links.yes, {n: 1, traded_h24: 1, median_top_reserve_usd: 1200.5, median_trades_h24: 11});
   assert.equal(report.outcomes.lists_coin_links.no.traded_h24, 0);
   assert.equal(report.feed.live_agrees, 2); assert.deepEqual(report.rules_sha256, ['r']);
+});
+
+test('a read 30.2 hours after the due time keeps its read time but stays out of the 48-hour table; missed reads are counted apart', async () => {
+  const {dir} = setup();
+  const sighting = (mint, launch) => ({mint, source: 'live', sighted_at: launch, launch_time: launch, lists_coin_links: ['website'],
+    rules_sha256: 'r', names_sha256: 'n', live: {latency_ms: 100, status: 'listed', age_s: 60}});
+  // Late: the shipped cohort's first live sighting, due 9 Dec 02:18:12. Unread: due 9 Dec 03:00, never read. OnTime: read
+  // 35 minutes after its due time by an earlier run. Fresh: launched at the window's end, not due at the cut.
+  fs.writeFileSync(path.join(dir, 'sightings.jsonl'), [sighting('Late', '2026-12-07T02:18:12Z'), sighting('Unread', '2026-12-07T03:00:00Z'),
+    sighting('OnTime', '2026-12-07T05:00:00Z'), sighting('Fresh', '2026-12-09T19:00:00Z')].map(JSON.stringify).join('\n') + '\n');
+  fs.writeFileSync(path.join(dir, 'outcomes.jsonl'), JSON.stringify({mint: 'OnTime', due_at: '2026-12-09T05:00:00Z', read_at: '2026-12-09T05:35:00Z',
+    late_h: 0.6, status: 'read', pools: 1, top_reserve_usd: 900, volume_h24_usd: 50, trades_h24: 3, traders_h24_max: 2}) + '\n');
+  // The 10 Dec 08:30 run reads Late (four trades in its rolling 24 h), then GeckoTerminal is busy before Unread.
+  const pools = {data: [{attributes: {reserve_in_usd: '800', volume_usd: {h24: '40'}, transactions: {h24: {buys: 2, sells: 2, unique_traders: 3}}}}]};
+  const fetcher = async url => (url.includes('Late') ? {ok: true, status: 200, json: async () => pools} : {ok: false, status: 429});
+  assert.deepEqual(await C.outcome({dir, fetcher, gap: 0, now: () => at('2026-12-10T08:30:00Z')}), {due: 2, read: 1});
+  const late = fs.readFileSync(path.join(dir, 'outcomes.jsonl'), 'utf8').trim().split('\n').map(JSON.parse).find(row => row.mint === 'Late');
+  assert.deepEqual([late.due_at, late.read_at, late.late_h, late.trades_h24], ['2026-12-09T02:18:12Z', '2026-12-10T08:30:00Z', 30.2, 4]);
+  const report = C.report({dir, now: () => at('2026-12-10T08:31:00Z')});
+  assert.equal(C.MAX_LATE_HOURS, 6); assert.equal(report.max_late_hours, 6); assert.equal(report.outcomes.max_late_hours, 6);
+  // Out of window: recorded with its read time and lateness, excluded from every 48-hour figure.
+  assert.deepEqual(report.late.map(row => [row.mint, row.read_at, row.late_h, row.in_window]), [['Late', '2026-12-10T08:30:00Z', 30.2, false]]);
+  assert.deepEqual(report.graded.map(row => [row.mint, row.read_at, row.late_h, row.in_window]), [['OnTime', '2026-12-09T05:35:00Z', 0.6, true]]);
+  assert.deepEqual(report.outcomes.all, {n: 1, traded_h24: 1, median_top_reserve_usd: 900, median_trades_h24: 3});
+  assert.deepEqual(report.outcomes.lists_coin_links.yes, report.outcomes.all);
+  assert.deepEqual([report.outcomes.graded, report.outcomes.late_excluded, report.outcomes.missed, report.outcomes.pending], [1, 1, 1, 1]);
+});
+
+test('a live sighting of a mint the feed had before the window is left out, never a later_in_feed case with a negative lead', () => {
+  const {dir} = setup();
+  const OPCAT = 'BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH';
+  const feed = path.join(dir, 'feed'); fs.mkdirSync(path.join(feed, 'deltas'), {recursive: true});
+  const live = (mint, sighted, launch, anchor = 'QRL') => ({mint, source: 'live', sighted_at: sighted, launch_time: launch, anchor, tier: 'lookalike',
+    lists_coin_links: null, rules_sha256: 'r', names_sha256: 'n', live: {latency_ms: 100, status: 'listed', age_s: 60}});
+  // OPCAT as shipped: a 7 Dec 02:57:04 pool seen live at 03:00:18, while the 6 Dec census had its 3 Dec 21:46:48 earliest pool
+  // and a 5 Dec first listing. New: listed in the feed 14.6 h after the live read. Already: launched in the window, listed
+  // before the live read saw a newer pool.
+  fs.writeFileSync(path.join(dir, 'sightings.jsonl'), [live(OPCAT, '2026-12-07T03:00:18Z', '2026-12-07T02:57:04Z', 'OPCAT'),
+    live('New', '2026-12-07T10:04:00Z', '2026-12-07T10:00:00Z'), live('Already', '2026-12-08T05:00:00Z', '2026-12-08T04:55:00Z')]
+    .map(JSON.stringify).join('\n') + '\n');
+  fs.writeFileSync(path.join(dir, 'outcomes.jsonl'), JSON.stringify({mint: OPCAT, due_at: '2026-12-09T02:57:04Z', read_at: '2026-12-09T05:00:00Z',
+    late_h: 2, status: 'read', pools: 20, top_reserve_usd: 114812, volume_h24_usd: 587576, trades_h24: 8787, traders_h24_max: 1905}) + '\n');
+  const row = (mint, launch, first, anchor = 'QRL') => ({mint, anchor, tier: 'lookalike', launch_time: launch, first_seen_at: first});
+  const rows = [row(OPCAT, '2026-12-03T21:46:48Z', '2026-12-05T00:40:01Z', 'OPCAT'), row('New', '2026-12-07T10:00:00Z', '2026-12-08T00:40:01Z'),
+    row('Already', '2026-12-07T01:00:00Z', '2026-12-08T00:40:01Z')];
+  fs.writeFileSync(path.join(feed, 'full.json'), JSON.stringify(rows));
+  const check = (report, earliest) => {
+    assert.deepEqual(report.sightings.map(item => item.mint), ['New', 'Already']);
+    assert.deepEqual(report.excluded.map(item => [item.mint, item.earliest_known]), [[OPCAT, earliest]]);
+    assert.equal(report.live.copies_recorded, 2); assert.equal(report.live.launched_before_window, 1);
+    assert.equal(report.live.later_in_feed, 1); assert.equal(report.live.in_feed_before_sighting, 1);
+    assert.deepEqual(report.live.feed_lead_h, {n: 1, p50: 14.6, p90: 14.6, max: 14.6});
+    // Its outcome read is not a cohort outcome either.
+    assert.equal(report.graded.length + report.late.length, 0);
+  };
+  check(C.report({dir, feed, now: () => at('2026-12-08T06:00:00Z')}), '2026-12-03T21:46:48Z');
+  // Dropped from a later feed (as on 10 Dec), the daily delta that first added it still dates it before the window.
+  fs.writeFileSync(path.join(feed, 'full.json'), JSON.stringify(rows.slice(1)));
+  fs.writeFileSync(path.join(feed, 'deltas', '2026-12-05.json'), JSON.stringify({snapshot_date: '2026-12-05', added: [OPCAT], removed: [], changed: []}));
+  const dropped = C.report({dir, feed, now: () => at('2026-12-08T06:00:00Z')});
+  check(dropped, '2026-12-05T23:59:59Z');
+  assert.ok(dropped.live.feed_lead_h.p50 > 0);
 });
