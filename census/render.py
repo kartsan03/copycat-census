@@ -1048,9 +1048,10 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
         for path in (out / folder).glob('*' + suffix):
             if path.name not in expected:
                 path.unlink()
-    shutil.copytree(STATIC, out / 'assets', dirs_exist_ok=True, ignore=shutil.ignore_patterns('api', 'actions.json', 'vercel.json'))
+    shutil.copytree(STATIC, out / 'assets', dirs_exist_ok=True, ignore=shutil.ignore_patterns('api', 'actions.json', 'vercel.json', 'robots.txt'))
     shutil.copytree(STATIC / 'api', out / 'api', dirs_exist_ok=True)
-    for filename in ('actions.json', 'vercel.json'):
+    # robots.txt keeps crawlers on the pages and off the bulk data dumps (copies.json/csv, full feed, shards).
+    for filename in ('actions.json', 'vercel.json', 'robots.txt'):
         shutil.copyfile(STATIC / filename, out / filename)
         (out / 'assets' / filename).unlink(missing_ok=True)
     shutil.copyfile(STATIC / 'favicon.svg', out / 'favicon.svg')

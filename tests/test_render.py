@@ -213,6 +213,25 @@ class RenderTests(unittest.TestCase):
             self.assertIn('SharedCreator', (out / 'creators.html').read_text())
             self.assertIn('not measured', (out / 'method.html').read_text())
 
+    def test_robots_txt_keeps_pages_open_and_bulk_data_closed(self):
+        # Every build writes robots.txt at the site root: pages stay crawlable, the bulk data dumps do not.
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            out = Path(directory) / 'site'
+            render(demo_snapshot(), out)
+            self.assertEqual((out / 'robots.txt').read_text(encoding='utf-8'),
+                             'User-agent: *\n'
+                             'Allow: /\n'
+                             'Disallow: /data/copies.json\n'
+                             'Disallow: /data/copies.csv\n'
+                             'Disallow: /data/feed/v1/full.json\n'
+                             'Disallow: /data/feed/v1/shards/\n')
+            self.assertFalse((out / 'assets' / 'robots.txt').exists())
+            rules = [line.split(':', 1)[1].strip() for line in (out / 'robots.txt').read_text().splitlines()
+                     if line.startswith('Disallow:')]
+            for page_path in ('/', '/index.html', '/check.html', '/creators.html', '/cohort.html', '/method.html',
+                              '/methodology.html', '/cases/', '/names/', '/actions.json', '/api/'):
+                self.assertFalse(any(page_path.startswith(rule) for rule in rules), page_path)
+
     def test_html_svg_escaping_and_safe_filenames(self):
         snapshot = demo_snapshot()
         snapshot['anchors'][0]['symbol'] = '<script>alert("x")</script>'

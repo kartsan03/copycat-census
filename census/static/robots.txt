@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /data/copies.json
+Disallow: /data/copies.csv
+Disallow: /data/feed/v1/full.json
+Disallow: /data/feed/v1/shards/
