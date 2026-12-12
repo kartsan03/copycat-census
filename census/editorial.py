@@ -55,11 +55,14 @@ def band(prefix, heading, lede='', current='', pages=()):
             f'<div class="band-copy"><div class="wrap"><h1>{esc(heading)}</h1>{lede_html}</div></div></header>')
 
 
-def hero(prefix, headline, lede, pages=()):
-    """The first screen: one finding over the painting, one primary action and one quiet jump to the live cohort."""
+def hero(prefix, headline, lede, pages=(), example=None):
+    """The first screen: one finding over the painting, one primary action and one quiet example or evidence link."""
     second = (f'<a class="hero-link" href="{prefix}cohort.html"><i class="pixel" aria-hidden="true"></i>View live cohort</a>'
               if 'cohort.html' in pages else
               f'<a class="hero-link" href="#evidence"><i class="pixel" aria-hidden="true"></i>See the evidence</a>')
+    if example:
+        second = (f'<a class="hero-link" href="{prefix}check.html?mint={esc(example)}">'
+                  '<i class="pixel" aria-hidden="true"></i>Try the QRL example</a>')
     return (f'{nav(prefix, "", pages)}<header class="hero"><div class="hero-frame" data-hero>{art(prefix)}'
             f'<div class="hero-copy"><h1>{headline}</h1><p class="hero-lede">{lede}</p>'
             f'<div class="hero-actions"><a class="btn" href="{prefix}check.html"><span class="btn-text">Check a Solana token</span>{ARROW}</a>'

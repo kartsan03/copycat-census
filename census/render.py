@@ -451,7 +451,11 @@ def home(snapshot, outcome=None, link_list=False, stories=None, feed=None, repor
     lead, accent, lede = headline(anchors)
     pair = example_pair(anchors)
     example = (pair[1]['mint'], pair[0]['symbol']) if pair else None
-    header = editorial.hero('', f'{esc(lead)} <em>{esc(accent)}</em>', esc(lede), pages)
+    # Pin the walkthrough mint only while the matching evidence is in this snapshot.
+    qrl = next((row['mint'] for a in anchors if a['symbol'] == 'QRL' for row in copies(a)
+                if row['mint'] == 'C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump'
+                and row.get('tier') == 'lookalike' and 'website' in (row.get('coin_link_match') or [])), None)
+    header = editorial.hero('', f'{esc(lead)} <em>{esc(accent)}</em>', esc(lede), pages, qrl)
     sheet = trail(snapshot, report if 'cohort.html' in pages else None, stories)
     body = (editorial.stories(stories or {}, example, '', proof_of(pair), sheet or None, feed or {}, pages)
             + editorial.dossier(stories or {}))

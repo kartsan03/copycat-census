@@ -1,20 +1,22 @@
 # Copycat Census
 
-**On 6 December 2026, 1,162 lookalike tokens on Solana listed the real coin's own website, X account or Telegram,
-among them 71 copies of Stellar (XLM) and 63 of Hedera (HBAR). Only 4 of the 1,162 had a GT Score of 75, the bar of
-CoinGecko's `good_gt_score` filter, but neither did 20 of the 36 real Solana tokens of these names: the score rates a
-token, it does not say which token is the coin.**
+[Check the QRL lookalike](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump) · [Verify the December 11 memo](https://solscan.io/tx/65Uefbw2JRK8nNz8vZ3d8P8robQ2ggZFTSJCpHLHM9ejDVTdbJDimDhw912kYLcmxuC6q1p69PAeeC8kWjn9biFo)
 
-A daily count of lookalike Solana tokens of well-known coins: tokens with a coin's name or ticker at an address
-CoinGecko does not list for that coin. That is a registry mismatch, not a verdict on who made it or why. Every copy is
-in a versioned daily feed ([docs/FEED.md](docs/FEED.md)) whose hash goes into a Solana Memo each day.
+**Same name. Same website. Different mint.** This Solana token lists `theqrl.org`. CoinGecko listed no Solana address for Quantum Resistant Ledger in the December 11 snapshot. Check the mint and inspect the creator recorded on its bonding curve.
+
+On December 11, **2,408 of 6,772** lookalikes with readable token information listed an official website, X account or Telegram link. The [feed receipt](data/feed/v1/receipt.json) covers 27,575 mints across all categories. The walkthrough uses December 10 data. See the [dated analysis](#what-i-found-snapshot-of-6-december-2026) for the earlier study.
+
+![December 11 census showing 2,408 lookalikes with official links](docs/screenshots/home_1440.png)
+
+The census compares Solana mint addresses with CoinGecko’s registry. A mismatch alone cannot establish intent.
+Each [daily feed](docs/FEED.md) has a hash recorded in a Solana memo.
 
 ## Verify in 60 seconds
 
 | Check | Where |
 |---|---|
-| The live site | `https://YOUR-HOST/` (rebuilt from each day's snapshot) |
-| Try the checker | `https://YOUR-HOST/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump`: a $QRL lookalike that shows theqrl.org; CoinGecko lists no Solana token for QRL |
+| The live site | [Copycat Census](https://copycat.cryptobebra.xyz/) (rebuilt from each day's snapshot) |
+| Try the checker | [QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump): a $QRL lookalike that shows theqrl.org; CoinGecko lists no Solana token for QRL |
 | Chained Solana Memo proof | [Memo of 8 Dec](https://solscan.io/tx/3rKhSNpA28zXkaCxTNsR4uPMZUdhF4Hokt1t5xt9zXzdUf7A4JQMFfDBQSiDFW4jJs1D3bpgtWpHfbVVsipnzB2F): `feed/v1 2026-12-08 sha256:c5bb… prev:7fb9…`, each day naming the hash of the day before ([ledger](docs/EVIDENCE_LEDGER.md)) |
 | Recompute every number | `python3 -m census.recheck` (committed tables, no network) and `python3 -m census.commit verify` (memos, public RPC) |
 | How the data is used | [How CoinGecko API is used](#how-coingecko-api-is-used) · [How Solana is used](#how-solana-is-used) |
@@ -35,8 +37,6 @@ python3 -m census.commit verify        # the feed hashes written to Solana in Me
    CoinGecko's list of the coin's own Solana address, which every copy here lacks.
    [H9 · `/onchain/networks/solana/tokens/{mint}/info`, `/coins/{id}`, `/coins/list`]
 
-   ![1,162 of 3,915 lookalikes list the coin's own website, X or Telegram](docs/findings/h9.png)
-
 2. **Most of the buy value comes from wallets that first bought in the launch second, and the largest buys are sent
    on or held, not sold.** In the 2,074 lookalikes measured over 48 hours, buyers with no sale in the trade rows bought
    $2,180,974; $1,286,369 of it is 48-hour buy volume by wallets whose first buy came in the launch second;
@@ -50,20 +50,14 @@ python3 -m census.commit verify        # the feed hashes written to Solana in Me
    [9xkt…kZyg](https://solscan.io/account/9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg), whose buyers included 40
    wallets it funded within 51 seconds.
 
-   [![$1,403,933 of $2,180,974 bought with no sale in the trade rows](docs/findings/h10.png)](docs/cases/warren_kEDx.md)
-
 3. **Coins that are not on Solana are copied there.** CoinGecko lists no Solana address for 40 of the names; Solana
    had 1,904 lookalikes of them, XLM 173, HBAR 128 and XMR 126. [H1 · `/coins/list`, `/onchain/search/pools`]
-
-   ![1,904 Solana lookalikes of 40 coins CoinGecko lists with no Solana token](docs/findings/h1.png)
 
 4. **The same wallets come back.** 236 wallets launched copies of two or more names; one,
    [AGpW…ZorH](https://solscan.io/account/AGpW9UdK4S7BaU5j5G9pTUCjbWtW9uuYDDdvN7Z9ZorH), launched 47 copies of 17
    names between 30 November and 5 December. [H2 · pump.fun curve account, Solana RPC]
 
-   ![236 wallets launched copies of 2 or more names](docs/findings/h2.png)
-
-Every number above is recomputed by `python3 -m census.recheck` from the committed tables, per [CLAIMS.md](CLAIMS.md).
+Run `python3 -m census.recheck` for the current [claims](CLAIMS.md). The December 6 figures above refer to the earlier snapshot.
 
 > **CoinGecko API edge cases we solved**
 > - **Search forgets.** `/onchain/search/pools` does not return the same pools every day: of 8,717 copies first seen
@@ -73,16 +67,12 @@ Every number above is recomputed by `python3 -m census.recheck` from the committ
 > - **Trade rows miss sales.** On chain, 6 of the 50 largest pairs had sold although every trade page was read, so the
 >   metric is named "buy value with no sale in the trade rows" and the largest pairs are reread on Solana [H5].
 
-## See it live
+## How often did early sightings match the feed?
 
-One finding and one action over the painting, then three evidence windows: a lookalike's registry check, the live
-cohort, and the memo chain re-checked in your browser (change one row and the proof breaks). `/check` answers with one
-verdict card: registry match, borrowed links, GT Score, feed receipt and creator.
+The December 7–9 cohort tracked 1,251 lookalikes near launch. Of the 315 rows eligible for comparison, 313 matched the daily feed.
+The comparison covers only those 315 rows. [Inspect the cohort](https://copycat.cryptobebra.xyz/cohort.html).
 
-| | |
-|---|---|
-| ![Home: one finding, one action, three evidence windows](docs/screenshots/home_1440.png) | ![Check: one verdict card and the signal lens](docs/screenshots/check_1440.png) |
-| ![Cohort: prospective sightings flow and 48 h outcomes](docs/screenshots/cohort_1440.png) | ![Check on a phone](docs/screenshots/check_375.png) |
+![Cohort report with early sightings, comparable rows and launch coverage](docs/screenshots/cohort_1440.png)
 
 ## Check it yourself
 
