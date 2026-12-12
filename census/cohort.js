@@ -7,17 +7,21 @@
    enroll   after each daily run: lookalikes first listed in that day's feed, launched inside the window, of a name the
             pinned name list tracks; the first PER_DAY by sha256(mint). Each is read live once (latency, and whether the
             browser's verdict agrees with the feed's tier) -> sightings.jsonl, "feed". The feed itself is memo-anchored.
-   outcome  hourly: every sighted mint 48 h past launch, its pools on GeckoTerminal (keyless): pool count, top reserve,
-            24 h volume, trades and traders. Read once per mint, with its due time, read time and hours late -> outcomes.jsonl.
+   outcome  hourly: every sighted mint 48 h past its earliest known launch, its pools on GeckoTerminal (keyless): pool
+            count, top reserve, 24 h volume, trades and traders. Read once per mint, with its due time, read time and hours
+            late -> outcomes.jsonl. Mints whose read window is still open take the read budget first, soonest to close
+            first; reads past the window only fill spare capacity.
    report   joins the files into one JSON. A sighting counts only if no feed record shows the token before the window
             (the live sampler dates a token by the pool it saw, which can be newer than the token). The 48-hour table
-            takes only reads made within MAX_LATE_HOURS of the due time: GeckoTerminal's 24 h figures are rolling, so a
-            later read measures another stretch of the token's life. Later reads and unread tokens past that limit are
-            counted apart (late_excluded, missed). The limit is not in the pre-registration; it was set on 10 Dec.
+            takes only reads made within MAX_LATE_HOURS of the due time, to the millisecond: GeckoTerminal's 24 h figures
+            are rolling, so a later read measures another stretch of the token's life. Later reads and unread tokens past
+            that limit are counted apart (late_excluded, missed). The limit is not in the pre-registration; it was set on 10 Dec.
+   One launch time per mint, the earliest known from its sightings and (given --feed) the feed's own record, decides
+   eligibility, the outcome schedule and the report's deadlines alike.
 
      node census/cohort.js poll    --names FILE --dir DIR
      node census/cohort.js enroll  --names FILE --feed data/feed/v1 --dir DIR
-     node census/cohort.js outcome --dir DIR
+     node census/cohort.js outcome --dir DIR [--feed data/feed/v1]
      node census/cohort.js report  --dir DIR --feed data/feed/v1 --prereg docs/audit/cohort_prereg.md --out FILE
 
    No key is used or read. */
@@ -31,9 +35,14 @@ const WINDOW = {from: '2026-12-07T00:00:00Z', to: '2026-12-09T20:00:00Z'};
 const PER_DAY = 100;
 const DUE_H = 48;
 const MAX_LATE_HOURS = 6;
+const MAX_LATE_MS = MAX_LATE_HOURS * 36e5;
 const GT_POOLS = 'https://api.geckoterminal.com/api/v2/networks/solana/tokens/';
 
 const inWindow = time => { const t = Date.parse(time); return t >= Date.parse(WINDOW.from) && t <= Date.parse(WINDOW.to); };
+// The inclusive cutoff on the exact times: a read counts from its due time to MAX_LATE_HOURS after it, to the
+// millisecond. late_h is rounded for display only and never decides.
+const inReadWindow = (readMs, dueMs) => Number.isFinite(readMs) && Number.isFinite(dueMs) && readMs >= dueMs && readMs - dueMs <= MAX_LATE_MS;
+const lateHours = (readMs, dueMs) => Math.round((readMs - dueMs) / 36e5 * 10) / 10;
 const readJsonl = file => fs.existsSync(file)
   ? fs.readFileSync(file, 'utf8').split('\n').filter(line => line.trim()).map(line => JSON.parse(line)) : [];
 const append = (file, rows) => { if (rows.length) fs.appendFileSync(file, rows.map(row => JSON.stringify(row)).join('\n') + '\n'); };
@@ -104,16 +113,21 @@ function poolState(body) {
     traders_h24_max: Math.max(0, ...pools.map(pool => num(pool.transactions?.h24?.unique_traders)))};
 }
 
-async function outcome({dir, fetcher = globalThis.fetch, now = Date.now, gap = 6000, limit = 60}) {
-  const out = files(dir);
+// The read order for one run: due mints whose read window is still open first, soonest to close first, so a backlog of
+// expired reads never spends the budget an open window needs; expired mints only fill what is left, oldest first.
+function readQueue(due, at, limit) {
+  const sorted = [...due].sort((a, b) => a.due - b.due), open = item => at - item.due <= MAX_LATE_MS;
+  return [...sorted.filter(open), ...sorted.filter(item => !open(item))].slice(0, limit);
+}
+
+async function outcome({dir, feed = null, fetcher = globalThis.fetch, now = Date.now, gap = 6000, limit = 60}) {
+  const out = files(dir), at = now(), from = Date.parse(WINDOW.from);
   const done = new Set(readJsonl(out.outcomes).map(row => row.mint));
-  const launch = new Map();
-  for (const row of readJsonl(out.sightings)) {
-    const t = Date.parse(row.launch_time);
-    if (Number.isFinite(t) && !done.has(row.mint) && (!launch.has(row.mint) || t < launch.get(row.mint))) launch.set(row.mint, t);
-  }
-  const due = [...launch].map(([mint, t]) => ({mint, due: t + DUE_H * 36e5})).filter(item => item.due <= now())
-    .sort((a, b) => a.due - b.due).slice(0, limit);
+  // Due 48 h after the earliest known launch; a token the feed had before the window is not in the cohort, so not read.
+  const {rows: feedRows, known} = feedRecord(feed);
+  const launch = earliestLaunch(readJsonl(out.sightings), feedRows), existed = firstKnown(launch, known);
+  const due = readQueue([...launch].filter(([mint]) => !done.has(mint) && existed(mint) >= from)
+    .map(([mint, t]) => ({mint, due: t + DUE_H * 36e5})).filter(item => item.due <= at), at, limit);
   const rows = [];
   for (const item of due) {
     let response;
@@ -121,7 +135,7 @@ async function outcome({dir, fetcher = globalThis.fetch, now = Date.now, gap = 6
     catch (_) { break; }
     if (response.status === 429) break;
     const readAt = now();
-    const base = {mint: item.mint, due_at: F.iso(item.due), read_at: F.iso(readAt), late_h: Math.round((readAt - item.due) / 36e5 * 10) / 10};
+    const base = {mint: item.mint, due_at: F.iso(item.due), read_at: F.iso(readAt), late_h: lateHours(readAt, item.due)};
     if (response.status === 404) rows.push({...base, status: 'not_listed', pools: 0, top_reserve_usd: 0, volume_h24_usd: 0, trades_h24: 0, traders_h24_max: 0});
     else if (response.ok) rows.push({...base, status: 'read', ...poolState(await response.json())});
     else break;
@@ -148,6 +162,22 @@ function feedRecord(feed) {
   return {rows, known};
 }
 
+// Each sighted mint's earliest known launch: the launch times its sightings recorded and the feed row's launch_time
+// (its earliest pool), resolved once. Launch times only: a first listing carries the daily run's start time, which can
+// precede a token launched during that run. The outcome schedule and the report's deadlines both count from it.
+function earliestLaunch(sightings, feedRows = new Map()) {
+  const earliest = new Map();
+  for (const row of sightings) {
+    for (const t of [Date.parse(row.launch_time), Date.parse(feedRows.get(row.mint)?.launch_time)]) {
+      if (Number.isFinite(t) && (!earliest.has(row.mint) || t < earliest.get(row.mint))) earliest.set(row.mint, t);
+    }
+  }
+  return earliest;
+}
+// Eligibility: the earliest sign the token existed, its launch or any feed record of it (first listing, the delta that
+// first added it). A token that existed before the window is not in the cohort.
+const firstKnown = (launch, known) => mint => Math.min(launch.get(mint) ?? Infinity, known.get(mint) ?? Infinity);
+
 const median = values => F.quantile(values, 0.5);
 // Interval union of the poll windows, as minutes of launches the live sampler could have seen.
 function covered(polls) {
@@ -171,32 +201,28 @@ function report({dir, feed, prereg, now = Date.now}) {
   const {rows: feedRows, known} = feedRecord(feed);
   // Eligibility: the earliest launch known from the sightings and the feed. A token the feed had before the window
   // (a live sighting of a newer pool) is left out of the cohort and listed apart.
-  const earliest = new Map();
-  for (const row of recorded) {
-    for (const t of [Date.parse(row.launch_time), known.get(row.mint)]) {
-      if (Number.isFinite(t) && (!earliest.has(row.mint) || t < earliest.get(row.mint))) earliest.set(row.mint, t);
-    }
-  }
-  const before = row => earliest.get(row.mint) < from;
-  const sightings = recorded.filter(row => !before(row));
+  const earliest = earliestLaunch(recorded, feedRows), existed = firstKnown(earliest, known);
+  const before = row => existed(row.mint) < from;
+  // Each sighting carries its mint's earliest known launch, the time its 48-hour deadline counts from.
+  const sightings = recorded.filter(row => !before(row)).map(row => ({...row, earliest_launch: F.iso(earliest.get(row.mint))}));
   const excluded = recorded.filter(before).map(row => ({mint: row.mint, source: row.source, sighted_at: row.sighted_at,
-    launch_time: row.launch_time, earliest_known: F.iso(earliest.get(row.mint)), reason: 'in the feed before the window'}));
+    launch_time: row.launch_time, earliest_known: F.iso(existed(row.mint)), reason: 'in the feed before the window'}));
   const live = sightings.filter(row => row.source === 'live'), fed = sightings.filter(row => row.source === 'feed');
   // Later in the feed only when the feed's first listing follows the live sighting.
   const lead = row => Date.parse(feedRows.get(row.mint).first_seen_at) - Date.parse(row.sighted_at);
   const listed = live.filter(row => feedRows.has(row.mint)), liveInFeed = listed.filter(row => lead(row) > 0);
   const reads = [...polls.flatMap(row => row.latency_ms || []), ...fed.filter(row => row.live.status !== 'busy').map(row => row.live.latency_ms)];
-  // Due 48 h after the earliest sighted launch, as outcome() schedules it; every read keeps its read time and lateness.
-  const due = new Map();
-  for (const row of sightings) {
-    const t = Date.parse(row.launch_time) + DUE_H * 36e5;
-    if (Number.isFinite(t) && (!due.has(row.mint) || t < due.get(row.mint))) due.set(row.mint, t);
-  }
+  // Due 48 h after the earliest known launch, as outcome() schedules it. Every read keeps its read time; its due time
+  // and lateness are restated from that launch (scheduled_due_at keeps a differing time the read was made against),
+  // and it is graded on the exact times, never on the rounded late_h.
+  const due = new Map([...earliest].map(([mint, t]) => [mint, t + DUE_H * 36e5]));
   const mints = [...new Set(sightings.map(row => row.mint))];
   const read = mints.filter(mint => outcomes.has(mint)).map(mint => {
     const sighting = sightings.find(row => row.mint === mint && row.source === 'feed') || sightings.find(row => row.mint === mint);
-    const record = outcomes.get(mint);
-    return {...record, in_window: Number.isFinite(record.late_h) && record.late_h <= MAX_LATE_HOURS,
+    const record = outcomes.get(mint), dueMs = due.get(mint), readMs = Date.parse(record.read_at);
+    const timed = Number.isFinite(dueMs) && Number.isFinite(readMs) ? {due_at: F.iso(dueMs), late_h: lateHours(readMs, dueMs)} : {};
+    return {...record, ...timed, ...(timed.due_at && record.due_at && timed.due_at !== record.due_at ? {scheduled_due_at: record.due_at} : {}),
+      in_window: inReadWindow(readMs, dueMs),
       links: sighting.lists_coin_links === null ? 'not measured' : sighting.lists_coin_links.length ? 'yes' : 'no'};
   });
   const graded = read.filter(row => row.in_window), late = read.filter(row => !row.in_window);
@@ -215,7 +241,8 @@ function report({dir, feed, prereg, now = Date.now}) {
     feed: {enrolls, enrolled: fed.length, live_status: F.count(fed.map(row => row.live), 'status'),
       live_agrees: fed.filter(row => row.live.agrees === true).length, live_disagrees: fed.filter(row => row.live.agrees === false).length},
     lookup_latency_ms: F.spread(reads),
-    outcomes: {max_late_hours: MAX_LATE_HOURS, graded: graded.length, late_excluded: late.length, missed, pending: unread.length - missed,
+    // Outcomes are per mint (one read each), not per sighting: mints is their denominator.
+    outcomes: {max_late_hours: MAX_LATE_HOURS, mints: mints.length, graded: graded.length, late_excluded: late.length, missed, pending: unread.length - missed,
       not_listed: graded.filter(row => row.status === 'not_listed').length, all: outcomeGroup(graded),
       lists_coin_links: {yes: by('yes'), no: by('no'), not_measured: by('not measured')}},
     sightings, graded, late, excluded};
@@ -228,7 +255,7 @@ async function main(argv) {
   let result;
   if (command === 'poll') result = await poll({names: options.names, dir: options.dir});
   else if (command === 'enroll') result = await enroll({names: options.names, feed: options.feed, dir: options.dir});
-  else if (command === 'outcome') result = await outcome({dir: options.dir});
+  else if (command === 'outcome') result = await outcome({dir: options.dir, feed: options.feed});
   else if (command === 'report') {
     result = report({dir: options.dir, feed: options.feed, prereg: options.prereg});
     fs.mkdirSync(path.dirname(options.out), {recursive: true});
@@ -244,4 +271,5 @@ async function main(argv) {
 }
 
 if (require.main === module) main(process.argv.slice(2)).then(code => process.exit(code));
-module.exports = {WINDOW, PER_DAY, DUE_H, MAX_LATE_HOURS, inWindow, poll, enroll, outcome, poolState, covered, feedRecord, report};
+module.exports = {WINDOW, PER_DAY, DUE_H, MAX_LATE_HOURS, inWindow, inReadWindow, poll, enroll, outcome, readQueue, poolState, covered,
+  feedRecord, earliestLaunch, report};

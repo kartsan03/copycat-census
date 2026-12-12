@@ -117,7 +117,8 @@
     return {tone: 'none', text: `GeckoTerminal could not be read just now, and ${feedOnly(answer.feed)}.`};
   }
   const FEED_STATE = {valid: 'Receipt valid', altered: 'Row altered', absent: 'Not in the feed', unavailable: 'Receipt unavailable'};
-  const ANCHOR_STATE = {pending: 'Anchor pending', recorded: 'Memo recorded', anchored: 'Anchored on Solana', mismatch: 'Memo mismatch'};
+  const ANCHOR_STATE = {pending: 'Anchor pending', recorded: 'Memo recorded', anchored: 'Anchored on Solana', mismatch: 'Memo mismatch',
+    unread: 'Memo log unread'};
   // The headline of the answer and the registry's word on this address, beside the sentence verdict() gives.
   function headline(answer) {
     const result = answer.live.result, row = verifiedRow(answer.feed), match = result && result.matches[0];
@@ -204,6 +205,7 @@
       const cluster = anchor.cluster && anchor.cluster !== 'mainnet-beta' ? `?cluster=${encodeURIComponent(anchor.cluster)}` : '';
       dd.append(document.createTextNode(' · '), link('memo transaction', `https://solscan.io/tx/${encodeURIComponent(anchor.signature)}${cluster}`));
     } else if (anchor && anchor.state === 'pending') dd.append(document.createTextNode(' · the day root is not written to Solana yet'));
+    else if (anchor && anchor.state === 'unread') dd.append(document.createTextNode(' · the memo log (commitments.jsonl) could not be read just now, so whether a memo carries this root is unknown'));
     box.append(dl);
     const more = node('details', '', 'hashes');
     more.append(node('summary', 'Hashes and read details'), hashes);

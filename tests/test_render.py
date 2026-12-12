@@ -4,6 +4,7 @@ import html
 import io
 import json
 import re
+import struct
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -12,11 +13,36 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import unquote, urlparse
 
+from census import cards
 from census.classify import check_index
 from census.demo import demo_snapshot
 from census.fetch import main as fetch_main
 from census.labels import main as labels_main
-from census.render import CSS, badge, derived_index, format_time, home, kpi, launch_days, main as render_main, page, ranking, render
+from census.render import (CSS, SITE_URL, badge, cohort_data, derived_index, format_time, home, kpi, launch_days, main as render_main, page,
+                           ranking, render)
+
+
+def fake_png(width, height):
+    """The head of a PNG of that size: what census.cards.png_size reads."""
+    return b'\x89PNG\r\n\x1a\n' + struct.pack('>I', 13) + b'IHDR' + struct.pack('>II', width, height) + b'\x08\x06\x00\x00\x00'
+
+
+def fake_raster(jobs):
+    """A stand-in for census.cards.rasteriser(): writes each job's PNG at its size."""
+    for _, png, (width, height) in jobs:
+        Path(png).write_bytes(fake_png(width, height))
+    return [png for _, png, _ in jobs]
+
+
+def cohort_report(sightings, graded=(), as_of='2026-12-10T12:12:16Z'):
+    """A minimal cohort/v1 report around the given sightings and graded mints."""
+    return {'schema': 'cohort/v1', 'as_of': as_of, 'due_hours': 48, 'max_late_hours': 6,
+            'window': {'from': '2026-12-07T00:00:00Z', 'to': '2026-12-09T20:00:00Z'},
+            'prereg_sha256': 'p' * 64, 'rules_sha256': ['r' * 64], 'names_sha256': ['n' * 64],
+            'live': {'polls': 10, 'minutes_covered': 60, 'copies_recorded': sum(row['source'] == 'live' for row in sightings)},
+            'feed': {'enrolls': [], 'enrolled': sum(row['source'] == 'feed' for row in sightings), 'live_status': {}, 'live_agrees': 0},
+            'lookup_latency_ms': {}, 'outcomes': {'graded': len(graded), 'pending': 0, 'lists_coin_links': {}},
+            'sightings': sightings, 'graded': [{'mint': mint} for mint in graded], 'late': []}
 
 
 class Links(HTMLParser):
@@ -147,7 +173,7 @@ class RenderTests(unittest.TestCase):
 
     def test_link_previews_use_absolute_urls_and_the_name_card(self):
         with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
-            render(demo_snapshot(), directory)
+            render(demo_snapshot(), directory, raster=fake_raster)
             name = (Path(directory) / 'names/muse.html').read_text()
             self.assertIn('<meta property="og:image" content="https://copycat-census.vercel.app/cards/muse.png">', name)
             self.assertIn('<meta property="og:url" content="https://copycat-census.vercel.app/names/muse.html">', name)
@@ -508,7 +534,7 @@ class RenderTests(unittest.TestCase):
             self.assertIn('Of those, missed: not read within 6 hours of the due time</td><td>1</td>', text)
             self.assertIn('Live sightings left out: the feed had the token before the window</td><td>1</td>', text)
             self.assertIn('"due":[2940]', text)  # the late read is read, so only Mint2 is left for the browser's due count
-            self.assertIn('1 of 3 48-hour outcomes measured by the report cut', text)
+            self.assertIn('48-hour outcomes measured for 1 of 3 mints by the report cut', text)
             # The chart marks the report cut, not "now".
             visuals = (Path(__file__).resolve().parents[1] / 'census/static/visuals.js').read_text()
             self.assertIn('`REPORT CUT ${day(asOf).toUpperCase()}`', visuals); self.assertNotIn("'NOW'", visuals)
@@ -517,6 +543,105 @@ class RenderTests(unittest.TestCase):
             render(snapshot, root / 'site', cohort=None, registry_dir=None)
             self.assertFalse((root / 'site/cohort.html').exists())
             self.assertNotIn('cohort.html', (root / 'site/method.html').read_text())
+
+    def test_cohort_lede_states_measured_coverage_and_outcome_fractions_count_mints_not_sightings(self):
+        both, live_only, feed_only = ('Both' + 'x' * 40), ('Live' + 'x' * 40), ('Feed' + 'x' * 40)
+
+        def seen(mint, source, at, **extra):
+            return {'mint': mint, 'source': source, 'sighted_at': at, 'launch_time': '2026-12-07T00:30:00Z', 'anchor': 'QRL',
+                    'tier': 'lookalike', 'lists_coin_links': ['website'], 'live': {'agrees': True}, **extra}
+        # Four sightings of three mints: Both was seen live and enrolled from the 8 Dec feed.
+        sightings = [seen(both, 'live', '2026-12-07T00:35:00Z'), seen(live_only, 'live', '2026-12-07T01:00:00Z'),
+                     seen(feed_only, 'feed', '2026-12-07T00:40:01Z', feed_date='2026-12-07'),
+                     seen(both, 'feed', '2026-12-08T00:40:01Z', feed_date='2026-12-08')]
+        snapshot = demo_snapshot(); snapshot.pop('demo', None)
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            root = Path(directory)
+
+            def built(graded):
+                (root / 'report.json').write_text(json.dumps(cohort_report(sightings, graded)))
+                render(snapshot, root / 'site', cohort=root / 'report.json', registry_dir=None)
+                text = (root / 'site/cohort.html').read_text()
+                return html.unescape(re.search(r'<header class="band".*?<p>(.*?)</p>', text, re.S).group(1)), text
+            # All measured outcomes from feed enrollments: said so, with the feed days, and never "read again" of the live cohort.
+            lede, text = built([feed_only])
+            self.assertEqual(lede, 'Lookalikes launched 7–9 Dec 2026, tracked from live sightings and daily-feed enrollments. '
+                                   '48-hour outcomes measured so far: 1 of 3 mints, all enrolled from the daily feed (1 from the 7 Dec feed), '
+                                   'none yet from a live sighting. Report cut 10 Dec 2026, 12:12 UTC.')
+            self.assertNotIn('read again 48 hours later', text)
+            # The flow keeps its sightings (4); the outcome fraction is of mints (3), each mint's one outcome counted once.
+            self.assertIn('2 live sightings and 2 feed rows', text)
+            self.assertIn('48-hour outcomes measured for 1 of 3 mints by the report cut', text)
+            self.assertNotIn('of 4 48-hour outcomes', text)
+            lede, text = built([both, feed_only])
+            self.assertIn('48-hour outcomes measured so far: 2 of 3 mints: 1 seen live, 2 enrolled from the daily feed '
+                          '(1 from the 7 Dec feed, 1 from the 8 Dec feed).', lede)
+            self.assertIn('48-hour outcomes measured for 2 of 3 mints by the report cut', text)
+            lede, _ = built([live_only])
+            self.assertIn('48-hour outcomes measured so far: 1 of 3 mints, all seen live, none yet from a daily-feed enrollment.', lede)
+            lede, _ = built([])
+            self.assertIn('No 48-hour outcome is measured yet for any of the 3 mints.', lede)
+        # The browser's rows carry a mint number, the same for both sightings of Both, so its filtered views count mints too.
+        rows = cohort_data(cohort_report(sightings, [both]))['s']
+        self.assertEqual([row[5] for row in rows], [0, 1, 2, 0])
+        self.assertEqual([row[4] for row in rows], [1, 0, 0, 1])
+
+    def test_cohort_deadlines_count_from_the_earliest_known_launch(self):
+        # As shipped for BtZP…hi5: the live sighting dated it by a 20:03:05 pool, the feed by its 19:43:21 launch.
+        row = {'mint': 'BtZP' + 'x' * 40, 'source': 'live', 'sighted_at': '2026-12-07T20:05:00Z', 'launch_time': '2026-12-07T20:03:05Z',
+               'earliest_launch': '2026-12-07T19:43:21Z', 'anchor': 'QRL', 'tier': 'lookalike', 'lists_coin_links': None, 'live': {}}
+        report = cohort_report([row], as_of='2026-12-09T12:00:00Z')
+        self.assertEqual(cohort_data(report)['due'], [2 * 1440 + 19 * 60 + 43])  # 9 Dec 19:43, in minutes from the window start
+        snapshot = demo_snapshot(); snapshot.pop('demo', None)
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            root = Path(directory); (root / 'report.json').write_text(json.dumps(report))
+            render(snapshot, root / 'site', cohort=root / 'report.json', registry_dir=None)
+            self.assertIn('fall due from 9 Dec 2026, 19:43 UTC', (root / 'site/cohort.html').read_text())
+        # A report from before earliest_launch existed still falls back to the sightings' own launch times.
+        del row['earliest_launch']
+        self.assertEqual(cohort_data(cohort_report([row], as_of='2026-12-09T12:00:00Z'))['due'], [2 * 1440 + 20 * 60 + 3])
+
+    def test_name_pages_advertise_only_card_pngs_this_build_wrote(self):
+        snapshot = demo_snapshot()
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            site = Path(directory)
+            # Without a rasteriser no preview image is advertised, and an earlier build's PNG (older numbers) is not kept.
+            (site / 'cards').mkdir(parents=True); (site / 'cards/muse.png').write_bytes(fake_png(1200, 630))
+            render(snapshot, site)
+            name = (site / 'names/muse.html').read_text()
+            self.assertNotIn('og:image', name); self.assertNotIn('twitter:image', name)
+            self.assertIn('<meta name="twitter:card" content="summary">', name)
+            self.assertEqual(list(site.glob('cards/*.png')), [])
+            self.assertEqual(cards.missing(site, SITE_URL), [])
+            # With one, every name page names its own 1200x630 card PNG, and each is in the build.
+            render(snapshot, site, raster=fake_raster)
+            slugs = sorted(path.stem for path in site.glob('cards/*.svg'))
+            self.assertEqual(sorted(path.stem for path in site.glob('cards/*.png')), slugs)
+            for name in slugs:
+                text = (site / f'names/{name}.html').read_text()
+                self.assertIn(f'<meta property="og:image" content="{SITE_URL}/cards/{name}.png">', text)
+                self.assertIn(f'<meta name="twitter:image" content="{SITE_URL}/cards/{name}.png">', text)
+            self.assertEqual(cards.missing(site, SITE_URL), [])
+            # A card the rasteriser could not draw is not advertised; a PNG removed after the build is caught.
+            render(snapshot, site, raster=lambda jobs: fake_raster([job for job in jobs if job[0].stem != 'muse']))
+            self.assertNotIn('og:image', (site / 'names/muse.html').read_text())
+            self.assertEqual(cards.missing(site, SITE_URL), [])
+            other = next(name for name in slugs if name != 'muse')
+            (site / f'cards/{other}.png').unlink()
+            self.assertEqual(cards.missing(site, SITE_URL), [(f'names/{other}.html', f'cards/{other}.png')])
+            (site / f'cards/{other}.png').write_bytes(fake_png(1200, 600))  # the wrong size is not the advertised card
+            self.assertEqual(cards.missing(site, SITE_URL), [(f'names/{other}.html', f'cards/{other}.png')])
+
+    @unittest.skipUnless(cards.browser(), 'no headless Chromium to rasterise with')
+    def test_built_in_rasteriser_draws_every_name_card_at_1200x630(self):
+        with tempfile.TemporaryDirectory(dir='/tmp/ptB') as directory:
+            site = Path(directory)
+            render(demo_snapshot(), site, raster=cards.rasteriser())
+            svgs = sorted(site.glob('cards/*.svg'))
+            self.assertTrue(svgs)
+            self.assertEqual([cards.png_size(svg.with_suffix('.png')) for svg in svgs], [cards.CARD_SIZE] * len(svgs))
+            self.assertIn(f'content="{SITE_URL}/cards/muse.png"', (site / 'names/muse.html').read_text())
+            self.assertEqual(cards.missing(site, SITE_URL), [])
 
     def test_editorial_home_leads_with_one_finding_and_one_action_then_three_evidence_windows(self):
         stories = json.loads((Path(__file__).resolve().parents[1] / 'data/derived/stories.json').read_text())

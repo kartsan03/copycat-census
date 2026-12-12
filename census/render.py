@@ -6,12 +6,15 @@ import csv
 import html
 import json
 import shutil
+import sys
+from collections import Counter
 from datetime import timedelta
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
 from . import editorial
+from .cards import CARD_SIZE, missing, png_size, rasteriser
 from .classify import SKIP_SYMBOLS, check_index, load_official, normalize
 from .common import parse_time
 from .derived import UNOBSERVED
@@ -752,17 +755,19 @@ def cohort_page(report, prefix=''):
             + cell('Feed agreement', esc(f"{feed['live_agrees']} of {feed['enrolled']}"), 'daily-feed rows the keyless live read agrees with', '#feed')
             + cell('Watched', quiet(esc(percent(share))), 'of launch minutes up to the report cut the live sampler saw', '#missing') + '</section>')
     data = cohort_data(report)
-    fed, agreed, read = (sum(row[k] for row in data['s']) for k in (1, 3, 4))
+    fed, agreed = (sum(row[k] for row in data['s']) for k in (1, 3))
+    # One 48-hour outcome per mint, however many times it was sighted: outcome fractions count mints, not sightings.
+    mints, measured = len({row[5] for row in data['s']}), len({row[5] for row in data['s'] if row[4]})
     filters = ''.join(f'<button type="button" data-filter="{key}" aria-pressed="{str(key == "all").lower()}">{label}</button>'
                       for key, label in (('all', 'All'), ('live', 'Live'), ('feed', 'Feed'), ('links', 'Coin links')))
     flow = ('<div class="framed flow-frame" style="--frame:var(--frame-3)"><section class="window console-window flow-window" id="flow" aria-label="Cohort flow"><div class="window-bar">Cohort flow · launches 7–9 Dec</div>'
             f'<div class="flow-tools"><div class="flow-filters" role="group" aria-label="Show sightings">{filters}</div>'
             '<span class="meta">Point at a band or an hour for its count</span></div>'
             '<canvas class="flow-canvas" id="flow-canvas" role="img" aria-label="Sightings flowing from live and feed reads to agreement '
-            'and the 48-hour outcome read, over an hourly timeline of the window"></canvas>'
+            'and the 48-hour outcome read, over an hourly timeline from the window opening to the report cut"></canvas>'
             f'<p class="flow-readout" id="flow-readout" aria-live="polite">{number(len(data["s"]) - fed)} live sightings and '
             f'{number(fed)} feed rows · {number(agreed)} where the live read and the feed agree · '
-            f'{number(read)} of {number(len(data["s"]))} 48-hour outcomes measured by the report cut</p></section></div>'
+            f'48-hour outcomes measured for {number(measured)} of {number(mints)} mints by the report cut</p></section></div>'
             # Counts only, no mints: the page's tables below carry the rows.
             '<script type="application/json" id="cohort-data">' + json.dumps(data, separators=(',', ':')).replace('<', '\\u003c') + '</script>')
     groups = outcomes.get('lists_coin_links') or {}
@@ -824,18 +829,21 @@ def cohort_page(report, prefix=''):
 
 def cohort_data(report):
     """The flow chart's input, one row per sighting and no mints: [minutes from window start to the sighting,
-    0 live / 1 feed, lists the coin's links 1 / 0 / -1 not measured, live read and feed agree 1 / 0, outcome read 1 / 0]."""
+    0 live / 1 feed, lists the coin's links 1 / 0 / -1 not measured, live read and feed agree 1 / 0, outcome read 1 / 0,
+    mint number]. The mint number (0, 1, ... in order of first sighting) lets the browser count each mint's one outcome
+    once when a mint was sighted live and through the feed."""
     start = parse_time(report['window']['from'])
     sightings = report.get('sightings') or []
     feed_tier = {row['mint']: row['tier'] for row in sightings if row['source'] == 'feed'}
     graded = {row.get('mint') for row in report.get('graded') or [] if isinstance(row, dict)}
-    rows = []
+    rows, ids = [], {}
     for row in sorted(sightings, key=lambda row: row['sighted_at']):
         links = row.get('lists_coin_links')
         agree = ((row.get('live') or {}).get('agrees') is True if row['source'] == 'feed'
                  else feed_tier.get(row['mint']) == row['tier'])
         rows.append([max(0, round((parse_time(row['sighted_at']) - start).total_seconds() / 60)), int(row['source'] == 'feed'),
-                     -1 if links is None else int(bool(links)), int(agree), int(row['mint'] in graded)])
+                     -1 if links is None else int(bool(links)), int(agree), int(row['mint'] in graded),
+                     ids.setdefault(row['mint'], len(ids))])
     return {'from': report['window']['from'], 'to': report['window']['to'], 'as_of': report['as_of'],
             'due_hours': report.get('due_hours', 48), 's': rows, 'due': cohort_due(report)['minutes']}
 
@@ -843,14 +851,16 @@ def cohort_data(report):
 def cohort_due(report):
     """Each sighted token's 48-hour outcome at the report cut: read (report['graded'] within the read window,
     report['late'] after it), due but not read (missed once max_late_hours have passed, else still inside the read
-    window), not due yet, or launch time unknown. A token falls due 48 hours after its earliest launch time, as
-    census/cohort.js reads it. 'minutes' (from the window start) lets the browser redo the due count at its own clock."""
+    window), not due yet, or launch time unknown. A token falls due 48 hours after its earliest known launch, the one
+    census/cohort.js resolves from the sightings and the feed (each sighting's earliest_launch; a report without it falls
+    back to the sightings' own launch times). 'minutes' (from the window start) lets the browser redo the due count at
+    its own clock."""
     as_of, start = parse_time(report['as_of']), parse_time(report['window']['from'])
     graded = {row.get('mint') for row in (report.get('graded') or []) + (report.get('late') or []) if isinstance(row, dict)}
     launch = {}
     for row in report.get('sightings') or []:
         launch.setdefault(row['mint'], None)
-        stamp = parse_time(row.get('launch_time'))
+        stamp = parse_time(row.get('earliest_launch') or row.get('launch_time'))
         if stamp and (launch[row['mint']] is None or stamp < launch[row['mint']]):
             launch[row['mint']] = stamp
     hours, late = timedelta(hours=report.get('due_hours', 48)), timedelta(hours=report.get('max_late_hours', MAX_LATE_HOURS))
@@ -861,6 +871,28 @@ def cohort_due(report):
             'missed': missed, 'due_open': sum(stamp <= as_of for stamp in known) - missed,
             'unknown': sum(stamp is None for stamp in open_), 'first': known[0] if known else None, 'last': known[-1] if known else None,
             'minutes': [round((stamp - start).total_seconds() / 60) for stamp in known]}
+
+
+def cohort_measured(report):
+    """The cohort lede's account of the 48-hour follow-up so far: measured mints of all cohort mints (one outcome per
+    mint, however often it was sighted) and the sources that enrolled them, with the feed days."""
+    sources, days = {}, {}
+    for row in report.get('sightings') or []:
+        sources.setdefault(row['mint'], set()).add(row['source'])
+        if row['source'] == 'feed' and row.get('feed_date'):
+            days.setdefault(row['mint'], row['feed_date'])
+    graded = {row.get('mint') for row in report.get('graded') or [] if isinstance(row, dict)} & sources.keys()
+    if not graded:
+        return f'No 48-hour outcome is measured yet for any of the {number(len(sources))} mints.'
+    live, fed = (sorted(mint for mint in graded if source in sources[mint]) for source in ('live', 'feed'))
+    by_day = Counter(days[mint] for mint in fed if mint in days)
+    feed_days = ', '.join(f'{number(n)} from the {int(day[8:10])} {MONTHS[int(day[5:7]) - 1]} feed' for day, n in sorted(by_day.items()))
+    head = f'48-hour outcomes measured so far: {number(len(graded))} of {number(len(sources))} mints'
+    if not live:
+        return head + f', all enrolled from the daily feed ({feed_days}), none yet from a live sighting.'
+    if not fed:
+        return head + ', all seen live, none yet from a daily-feed enrollment.'
+    return head + f': {number(len(live))} seen live, {number(len(fed))} enrolled from the daily feed ({feed_days}).'
 
 
 def registry_note(registry):
@@ -949,10 +981,12 @@ def publish_feed(snapshot, out):
     target, saved = out / 'data/feed/v1', Path('data/feed/v1')
     if snapshot.get('demo'):
         shutil.rmtree(target, ignore_errors=True)
-    # Older committed rows seed the chain; same-day rows must match before reuse.
-    elif not (target / 'latest.json').exists() and (saved / 'full.json').is_file() and (saved / 'latest.json').is_file():
+    # Older committed rows seed the chain; same-day rows must match before reuse. The committed feed of this very day
+    # (its receipt is the root the day's Memo carries) also replaces an earlier render's copy, so a rerender serves
+    # the anchored receipt, never one rebuilt under rules edited since.
+    elif (saved / 'full.json').is_file() and (saved / 'latest.json').is_file():
         latest = json.loads((saved / 'latest.json').read_text())
-        if latest.get('snapshot_date', '') < snapshot['date'] or (
+        if (latest.get('snapshot_date', '') < snapshot['date'] and not (target / 'latest.json').exists()) or (
                 latest.get('snapshot_date') == snapshot['date'] and (saved / 'full.json').read_bytes() == feed.encoded(current)):
             shutil.copytree(saved, target, dirs_exist_ok=True)
     current, latest = feed.publish(copies, anchors, links, snapshot['date'], snapshot.get('as_of'), target, corrections)
@@ -998,7 +1032,10 @@ def feed_receipt(out, shown=3):
 
 
 def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/cases.csv'),
-           official=Path('labels/known_official.csv'), cohort=Path('docs/audit/cohort/report.json'), registry_dir=Path('docs/audit')):
+           official=Path('labels/known_official.csv'), cohort=Path('docs/audit/cohort/report.json'), registry_dir=Path('docs/audit'),
+           raster=None):
+    """raster: census.cards.rasteriser() or None. A name page advertises cards/<slug>.png only when this build wrote
+    it (1200x630); without a rasteriser the pages carry no preview image rather than a link to a missing file."""
     out = Path(out)
     real = not snapshot.get('demo')
     report = json.loads(Path(cohort).read_text(encoding='utf-8')) if real and cohort and Path(cohort).is_file() else None
@@ -1006,7 +1043,7 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
     registry = json.loads(found[-1].read_text(encoding='utf-8')) if found else None
     for folder in ('names', 'cards', 'badges', 'data'):
         (out / folder).mkdir(parents=True, exist_ok=True)
-    for folder, suffix in (('names', '.html'), ('cards', '.svg'), ('badges', '.svg')):
+    for folder, suffix in (('names', '.html'), ('cards', '.svg'), ('cards', '.png'), ('badges', '.svg')):
         expected = {slug(anchor) + suffix for anchor in snapshot.get('anchors', [])}
         for path in (out / folder).glob('*' + suffix):
             if path.name not in expected:
@@ -1057,19 +1094,30 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
                                          path=filename, lede=esc(lede), current={'creators.html': 'Creators', 'method.html': 'Method'}.get(filename, 'Check'),
                                          visuals=filename == 'check.html', pages=pages), encoding='utf-8')
     if report:
-        lede = (f"Lookalikes launched 7–9 Dec 2026, seen live minutes after launch and read again 48 hours later. "
+        lede = (f"Lookalikes launched 7–9 Dec 2026, tracked from live sightings and daily-feed enrollments. {cohort_measured(report)} "
                 f"Report cut {format_time(report['as_of'], 'header')}.")
         (out / 'cohort.html').write_text(page('Cohort, 7–9 December', cohort_page(report), snapshot, path='cohort.html',
                                               lede=esc(lede), current='Live Cohort', visuals=True, pages=pages), encoding='utf-8')
     else:
         (out / 'cohort.html').unlink(missing_ok=True)
+    # Share cards first: an earlier build's PNG shows older numbers, so it goes, and each page names its card PNG
+    # only once this build has drawn it.
+    jobs = []
+    for anchor in snapshot.get('anchors', []):
+        card = out / 'cards' / (slug(anchor) + '.svg')
+        card.write_text(share_card(anchor, snapshot), encoding='utf-8')
+        card.with_suffix('.png').unlink(missing_ok=True)
+        jobs.append((card, card.with_suffix('.png'), CARD_SIZE))
+        (out / 'badges' / (slug(anchor) + '.svg')).write_text(badge(anchor, snapshot), encoding='utf-8')
+    if raster and jobs:
+        raster(jobs)
     for anchor in snapshot.get('anchors', []):
         lede = esc(f'{anchor.get("name") or anchor["symbol"]} · lookalikes and ticker shares on Solana, with the evidence for each copy.')
+        image = f'cards/{slug(anchor)}.png'
         (out / 'names' / (slug(anchor) + '.html')).write_text(page('$' + anchor['symbol'], name_page(anchor, snapshot), snapshot, '../',
-                                                                   path=f'names/{slug(anchor)}.html', image=f'cards/{slug(anchor)}.png',
+                                                                   path=f'names/{slug(anchor)}.html',
+                                                                   image=image if png_size(out / image) == CARD_SIZE else None,
                                                                    lede=lede, current='Names', pages=pages), encoding='utf-8')
-        (out / 'cards' / (slug(anchor) + '.svg')).write_text(share_card(anchor, snapshot), encoding='utf-8')
-        (out / 'badges' / (slug(anchor) + '.svg')).write_text(badge(anchor, snapshot), encoding='utf-8')
 
 
 def main(argv=None):
@@ -1086,8 +1134,14 @@ def main(argv=None):
         snapshot['validation'] = evaluate(snapshot['anchors'], pairs)
         snapshot['validation_tiers'] = {tier: evaluate(snapshot['anchors'], pairs, tier=tier)
                                         for tier in ('lookalike', 'ticker_share')}
-    render(snapshot, args.out, args.derived)
-    print('Static HTML, derived index and SVG written.')
+    raster = rasteriser()
+    render(snapshot, args.out, args.derived, raster=raster)
+    gaps = missing(args.out, SITE_URL)
+    print('Static HTML, derived index, SVG and ' + ('1200x630 share-card PNGs' if raster else
+          'no share-card PNGs (no headless Chromium found; name pages carry no preview image)') + ' written.')
+    if gaps:
+        print(f'{len(gaps)} advertised preview images missing, first {gaps[0][1]}', file=sys.stderr)
+        return 1
     return 0
 
 

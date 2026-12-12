@@ -70,8 +70,10 @@
       const proof = await R.verify(mint, {base, alter});
       const memo = today && proof.full_sha256 === today.dataset.sha;
       // The memos on this page carry the full feed's SHA-256; a memo with "root:" also carries the receipt root.
-      const rootLine = proof.anchor && proof.anchor.state !== 'pending'
-        ? 'A memo record also carries this receipt’s root.' : 'No memo carries this receipt’s root yet; the memos commit the full feed’s SHA-256.';
+      const rootLine = !proof.anchor || proof.anchor.state === 'pending'
+        ? 'No memo carries this receipt’s root yet; the memos commit the full feed’s SHA-256.'
+        : proof.anchor.state === 'unread' ? 'The memo log could not be read just now, so whether a memo also carries this receipt’s root is unknown.'
+          : 'A memo record also carries this receipt’s root.';
       if (proof.state === 'valid' && memo) {
         // Literally what ran here: the shard and receipt hashes, and hash values compared as published. Not here:
         // full.json's bytes and Solana.

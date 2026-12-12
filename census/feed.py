@@ -119,7 +119,11 @@ def publish(copies, anchors, links, snapshot_date, as_of, out, corrections=LABEL
     from .receipt import write as write_receipt
     prior_receipt = (previous or {}).get('receipt') or {}
     previous_root = prior_receipt.get('previous_root') if same else prior_receipt.get('root')
-    root = write_receipt(out, current, snapshot_date, digest, previous_root)
+    # The same feed again keeps the receipt already published for it, rules hash included: its root may be in a Memo
+    # already, and a rules file edited since must not turn the same rows into a root no memo carries.
+    published = json.loads((out / 'receipt.json').read_bytes()) if same and (out / 'receipt.json').is_file() else {}
+    rules = published.get('rules_sha256') if published.get('full_sha256') == digest else None
+    root = write_receipt(out, current, snapshot_date, digest, previous_root, rules)
     latest = {'feed_version': '1', 'snapshot_date': snapshot_date, 'as_of': as_of, 'rows': len(current),
               'sha256': digest, 'previous': prior, 'corrections': count, 'attribution': ATTRIBUTION,
               'receipt': {'root': root, 'previous_root': previous_root, 'file': 'receipt.json'},

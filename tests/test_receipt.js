@@ -38,7 +38,9 @@ test('altered: a changed field on the page, an edited shard line, or a receipt t
   assert.equal(forged.state, 'altered'); assert.match(forged.reasons.join(), /does not hash to the root/);
 });
 test('pending anchor without a memo for this root; anchored only when the chain log carries the memo', async () => {
-  const pending = await R.verify(LOOK, {base, fetcher: files({'commitments.jsonl': null})});
+  // The memo log was read and no record carries this root (an older memo without root: does not count).
+  const older = JSON.stringify({memo: 'copycat-census feed/v1 2026-12-05 sha256:aa prev:bb', signature: 'OLD', cluster: 'mainnet'}) + '\n';
+  const pending = await R.verify(LOOK, {base, fetcher: files({'commitments.jsonl': older})});
   assert.equal(pending.state, 'valid'); assert.equal(pending.anchor.state, 'pending');
   const memo = JSON.parse(fs.readFileSync(base + 'commitments.jsonl', 'utf8')).memo;
   const chain = logs => async (method, params) => {
@@ -53,4 +55,28 @@ test('absent and unavailable', async () => {
   assert.equal((await R.verify(LOOK, {base, fetcher: files({'latest.json': null})})).state, 'unavailable');
   const old = JSON.stringify({snapshot_date: '2026-12-05', sha256: 'x'});
   assert.equal((await R.verify(LOOK, {base, fetcher: files({'latest.json': old})})).state, 'unavailable');
+});
+
+test('a recorded memo for the served root resolves to recorded with its signature, as on the hosted check page', async () => {
+  const latest = JSON.parse(fs.readFileSync(base + 'latest.json')), root = latest.receipt.root;
+  // The shipped log: older memos without root:, then the day's memo naming this root between other fields.
+  const log = [{memo: 'copycat-census feed/v1 2026-12-05 sha256:aa prev:bb', signature: 'OLD', slot: 1, cluster: 'mainnet'},
+    {memo: `copycat-census feed/v1 ${latest.snapshot_date} sha256:${latest.sha256} root:${root} prev:aa`, signature: 'DAY', slot: 2, cluster: 'mainnet'}];
+  const result = await R.verify(LOOK, {base, fetcher: files({'commitments.jsonl': log.map(row => JSON.stringify(row)).join('\n') + '\n'})});
+  assert.equal(result.state, 'valid');
+  assert.deepEqual(result.anchor, {state: 'recorded', signature: 'DAY', slot: 2, cluster: 'mainnet'});
+  // A Solana reader that cannot answer leaves it recorded, never pending.
+  const down = await R.verify(LOOK, {base, fetcher: files({'commitments.jsonl': JSON.stringify(log[1]) + '\n'}), rpc: async () => { throw new Error('rpc down'); }});
+  assert.equal(down.anchor.state, 'recorded'); assert.equal(down.anchor.signature, 'DAY');
+});
+test('a memo log that cannot be read is unread, never "Anchor pending", and the receipt itself stays valid', async () => {
+  const failures = {missing: files({'commitments.jsonl': null}), garbled: files({'commitments.jsonl': '<!doctype html><title>Login</title>\n'}),
+    offline: async url => (url.endsWith('commitments.jsonl') ? Promise.reject(new TypeError('Failed to fetch')) : files()(url))};
+  for (const [label, fetcher] of Object.entries(failures)) {
+    const result = await R.verify(LOOK, {base, fetcher, shown});
+    assert.equal(result.state, 'valid', label); assert.equal(result.row.tier, 'lookalike', label);
+    assert.equal(result.anchor.state, 'unread', label); assert.ok(result.anchor.reason, label);
+    assert.equal(result.anchor.signature, undefined, label);
+  }
+  assert.match((await R.verify(LOOK, {base, fetcher: failures.missing})).anchor.reason, /commitments\.jsonl unavailable \(404\)/);
 });

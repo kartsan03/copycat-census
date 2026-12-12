@@ -1,6 +1,8 @@
 import csv
 import hashlib
 import json
+import os
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -112,6 +114,57 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(receipt.check(self.out, 'A')[0], 'valid')
         (self.out / 'receipt.json').write_bytes((self.out / 'receipt.json').read_bytes().replace(b'"rows":', b'"rows": ', 1))
         self.assertEqual(receipt.check(self.out, 'A')[0], 'altered')
+
+    def test_same_feed_rerun_keeps_its_published_receipt_after_a_rules_edit(self):
+        from census import receipt
+        self.build()
+        first = json.loads((self.out / 'latest.json').read_text())['receipt']
+        body = (self.out / 'receipt.json').read_bytes()
+        # A rules file edited after the day's feed was published and its root written to a memo (census/derived.py on 10 Dec).
+        with patch.object(receipt, 'rules_sha256', return_value='e' * 64):
+            self.build()
+            self.assertEqual((self.out / 'receipt.json').read_bytes(), body)
+            self.assertEqual(json.loads((self.out / 'latest.json').read_text())['receipt'], first)
+            self.assertEqual(receipt.check(self.out, 'A')[0], 'valid')
+            # The next day's feed is decided under the edited rules, names them, and chains to the published root.
+            for row in self.rows:
+                row['snapshot_date'] = '2026-12-06'
+            self.build()
+            self.assertEqual(json.loads((self.out / 'receipt.json').read_bytes())['rules_sha256'], 'e' * 64)
+            self.assertEqual(json.loads((self.out / 'latest.json').read_text())['receipt']['previous_root'], first['root'])
+
+    def test_rerender_serves_the_days_committed_receipt_whose_root_the_memo_carries(self):
+        from census import receipt
+        from census.demo import demo_snapshot
+        from census.render import feed_receipt, publish_feed
+        snapshot = demo_snapshot(); snapshot.pop('demo', None)
+        cwd = os.getcwd(); os.chdir(self.root); self.addCleanup(os.chdir, cwd)
+        site, committed = Path('site/data/feed/v1'), Path('data/feed/v1')
+        Path('site/api').mkdir(parents=True)  # render() copies the api folder before it publishes the feed
+        mint = publish_feed(snapshot, Path('site'))[0]['mint']
+        # The daily run commits the day's feed and receipt; the day's memo carries that receipt's root.
+        committed.mkdir(parents=True)
+        for name in ('full.json', 'latest.json', 'receipt.json'):
+            shutil.copyfile(site / name, committed / name)
+        anchored = json.loads((committed / 'latest.json').read_text())['receipt']['root']
+        (committed / 'commitments.jsonl').write_text(json.dumps({
+            'memo': f'copycat-census feed/v1 {snapshot["date"]} sha256:{"0" * 64} root:{anchored} prev:{"1" * 64}', 'signature': 'SIG',
+            'sha256': '0' * 64, 'snapshot_date': snapshot['date']}) + '\n')
+        with patch.object(receipt, 'rules_sha256', return_value='e' * 64):
+            # A render after a rules edit, under the code before this fix, rebuilt the receipt: a root no memo carries.
+            receipt.write(site, json.loads((site / 'full.json').read_bytes()), snapshot['date'],
+                          json.loads((site / 'latest.json').read_text())['sha256'], None)
+            stale = json.loads((site / 'latest.json').read_text())
+            stale['receipt']['root'] = receipt.sha256((site / 'receipt.json').read_bytes())
+            (site / 'latest.json').write_bytes(feed.encoded(stale))
+            self.assertNotEqual(stale['receipt']['root'], anchored)
+            # The next render serves the committed receipt again, so the browser finds the day's memo for it.
+            publish_feed(snapshot, Path('site'))
+        self.assertEqual((site / 'receipt.json').read_bytes(), (committed / 'receipt.json').read_bytes())
+        self.assertEqual(json.loads((site / 'latest.json').read_text())['receipt']['root'], anchored)
+        self.assertEqual((site / 'commitments.jsonl').read_bytes(), (committed / 'commitments.jsonl').read_bytes())
+        self.assertEqual(receipt.check(site, mint)[0], 'valid')
+        self.assertEqual(feed_receipt('site')['root'], anchored)
 
     def test_rules_hash_follows_each_rules_file(self):
         from census import receipt

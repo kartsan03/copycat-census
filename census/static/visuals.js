@@ -181,8 +181,14 @@
   /* ---- Cohort flow and sightings timeline (cohort page) ---- */
   function cohort(canvas, data) {
     const from = Date.parse(data.from), to = Date.parse(data.to), asOf = Date.parse(data.as_of);
-    const hours = Math.ceil((to - from) / 3600e3), nowHour = (asOf - from) / 3600e3, dueHour = data.due_hours;
-    const rows = data.s.map(([minute, feed, links, agree, read]) => ({hour: Math.floor(minute / 60), feed, links, agree, read}));
+    // The timeline runs from the window opening through the report cut, so feed rows enrolled after the launch window
+    // closes (each daily feed lists the day before) stay on the axis; the window's close is marked on it.
+    const hours = Math.ceil((Math.max(to, asOf) - from) / 3600e3), nowHour = (asOf - from) / 3600e3, dueHour = data.due_hours;
+    const endHour = (to - from) / 3600e3;
+    // id: the mint's number (a mint seen live and through the feed is two sightings with one 48-hour outcome); a row
+    // without one counts as its own mint.
+    const rows = data.s.map(([minute, feed, links, agree, read, id], i) => ({hour: Math.floor(minute / 60), feed, links, agree, read,
+      id: id ?? `row${i}`}));
     const FILTERS = {all: () => true, live: r => !r.feed, feed: r => r.feed === 1, links: r => r.links === 1};
     const NAMES = {all: 'all sightings', live: 'live sightings', feed: 'feed rows', links: 'sightings that list the coin’s own links'};
     const readout = document.getElementById('flow-readout');
@@ -212,10 +218,12 @@
     let m = model();
     const hits = [];
     function say(text) { if (readout && readout.textContent !== text) readout.textContent = text; }
+    // 48-hour outcomes are one per mint: their fractions count the distinct mints in the shown sightings.
+    const mints = list => new Set(list.map(r => r.id)).size;
     function summary() {
       const n = id => m.nodes.find(x => x.id === id).n;
       return `${NAMES[filter][0].toUpperCase()}${NAMES[filter].slice(1)}: ${m.list.length} · ${n('agree')} where the live read and the feed agree · ` +
-        `${n('read')} of ${m.list.length} 48-hour outcomes measured by the report cut (${day(asOf)}); first due ${day(from + dueHour * 3600e3)}.`;
+        `48-hour outcomes measured for ${mints(m.list.filter(r => r.read))} of ${mints(m.list)} mints by the report cut (${day(asOf)}); first due ${day(from + dueHour * 3600e3)}.`;
     }
     const view = surface(canvas, (ctx, w, h, t, dt) => {
       grow = ease(grow, 1, dt, 3);
@@ -294,16 +302,19 @@
         ctx.fillStyle = rgba(C.dusk, on ? 1 : 0.85); ctx.fillRect(x, tBase - hl - hf, bw, hf);
         hits.push({kind: 'bin', bin: i, test: (px, py) => px >= x && px < x + bw + 2 && py >= tTop - 8 && py <= tBase + 4});
       });
-      const mark = (hour, color, text, dash) => {
+      // line: the label's row, so a mark close to another keeps its label clear of it.
+      const mark = (hour, color, text, dash, line = 0) => {
         if (hour < 0 || hour > hours) return;
         const x = Math.round(tx(hour)) + 0.5;
         ctx.strokeStyle = rgba(color, 0.9); ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x, tTop - 4); ctx.lineTo(x, tBase); ctx.stroke(); ctx.setLineDash([]);
         ctx.fillStyle = rgba(color, 1); ctx.textAlign = x > w - 120 ? 'right' : 'left';
-        ctx.fillText(text, x + (x > w - 120 ? -6 : 6), tTop + 6);
+        ctx.fillText(text, x + (x > w - 120 ? -6 : 6), tTop + 6 + line * 13);
       };
       // The report's own time, not the reader's: the page shows the cohort as the report saw it.
-      mark(nowHour, C.ink2, `REPORT CUT ${day(asOf).toUpperCase()}`, []);
-      mark(dueHour, C.moon, 'FIRST 48 H DUE', [3, 4]);
+      // One label row each: on a narrow screen the three marks sit within a label's width of each other.
+      mark(dueHour, C.moon, 'FIRST 48 H DUE', [3, 4], 0);
+      if (endHour < nowHour) mark(endHour, C.ink3, 'LAUNCH WINDOW CLOSES', [1, 3], 1);
+      mark(nowHour, C.ink2, `REPORT CUT ${day(asOf).toUpperCase()}`, [], 2);
       ctx.fillStyle = rgba(C.ink3, 1);
       for (let d = 0; d * 24 < hours; d++) { ctx.textAlign = 'left'; ctx.fillText(day(from + d * 86400e3).toUpperCase(), tx(d * 24), tBase + 18); }
     });
@@ -316,11 +327,15 @@
       else if (hit.kind === 'bin') {
         const [live, fed] = m.bins[hit.bin], start = from + hit.bin * 3600e3;
         say(`${day(start)} ${new Date(start).toISOString().slice(11, 13)}:00–${new Date(start + 3600e3).toISOString().slice(11, 13)}:00 UTC · ` +
-          (hit.bin >= nowHour ? 'after the report cut' : `${live} live, ${fed} feed`));
+          (hit.bin >= nowHour ? 'after the report cut' : `${live} live, ${fed} feed`) + (hit.bin >= endHour && hit.bin < nowHour ? ' · after the launch window closed' : ''));
       } else if (hit.kind === 'link') {
         const a = m.nodes.find(n => n.id === hit.link.a), b = m.nodes.find(n => n.id === hit.link.b);
-        say(`${a.label} → ${b.label.toLowerCase()} · ${hit.link.n} of ${m.list.length}`);
-      } else say(`${hit.node.label} · ${hit.node.n} of ${m.list.length}`);
+        say(`${a.label} → ${b.label.toLowerCase()} · ${hit.link.n} of ${m.list.length} sightings`);
+      } else if (hit.node.col === 2) {
+        // An outcome node is sized by sightings; its fraction is of mints.
+        const mine = m.list.filter(r => (hit.node.id === 'read') === Boolean(r.read));
+        say(`${hit.node.label} · ${mints(mine)} of ${mints(m.list)} mints (${hit.node.n} sightings)`);
+      } else say(`${hit.node.label} · ${hit.node.n} of ${m.list.length} sightings`);
       view.wake();
     });
     canvas.addEventListener('pointerleave', () => { hover = null; say(summary()); view.wake(); });

@@ -198,3 +198,22 @@ test('the live check says why a token is set aside; "The real $X" and "Lists thi
   const copied = await read('lookalike with site and X');
   assert.equal(copied.match.exact_anchor_mint, false); assert.equal(copied.match.evidence, null);
 });
+
+test('an unread memo log is its own state on the card and in the receipt, never "Anchor pending"; a recorded memo links to Solscan', () => {
+  const {L} = load();
+  const unread = {...FEED, anchor: {state: 'unread', reason: 'data/feed/v1/commitments.jsonl unavailable (503)'}};
+  const card = L.summary({mint: MINT, ms: 30, live: {status: 'listed', result: copy()}, feed: unread}, {full: true});
+  assert.match(card.textContent, /Receipt valid/); assert.match(card.textContent, /Memo log unread/);
+  assert.doesNotMatch(card.textContent, /Anchor pending/);
+  const chip = all(card).find(node => node.className === 'state unread');
+  assert.ok(chip, 'the chip carries its own state class');
+  const box = L.receipt({mint: MINT, ms: 30, feed: unread});
+  assert.match(box.textContent, /Memo log unread · the memo log \(commitments\.jsonl\) could not be read just now, so whether a memo carries this root is unknown/);
+  assert.doesNotMatch(box.textContent, /not written to Solana yet/);
+  // The live QRL example with its day's memo recorded: the chip says so and the receipt links the memo transaction.
+  const recorded = {...FEED, anchor: {state: 'recorded', signature: 'z7Yt', slot: 479658621, cluster: 'mainnet'}};
+  assert.match(L.summary({mint: MINT, ms: 30, live: {status: 'listed', result: copy()}, feed: recorded}, {full: true}).textContent, /Memo recorded/);
+  const proof = L.receipt({mint: MINT, ms: 30, feed: recorded});
+  assert.match(proof.textContent, /Solana anchorMemo recorded · memo transaction/);
+  assert.equal(all(proof).find(node => node.tagName === 'a').href, 'https://solscan.io/tx/z7Yt?cluster=mainnet');
+});

@@ -30,7 +30,9 @@
     } catch (_) { return {state: 'recorded', signature: record.signature, slot: record.slot, cluster: record.cluster}; }
   }
   /* -> {state: 'valid' | 'altered' | 'absent' | 'unavailable', reasons, root, previous_root, snapshot_date, shard, row,
-         anchor: {state: 'pending' | 'recorded' | 'anchored' | 'mismatch'}}
+         anchor: {state: 'pending' | 'recorded' | 'anchored' | 'mismatch' | 'unread'}}
+     'pending' only when the memo log was read and no record carries this root; 'unread' when the log itself could
+     not be fetched or parsed, so whether a memo carries the root is unknown.
      alter(row) lets the page show what an edited row looks like: the shard is re-hashed with that row changed. */
   async function verify(mint, {base = 'data/feed/v1/', fetcher = globalThis.fetch, shown = null, rpc = null, alter = null} = {}) {
     const result = {state: 'valid', reasons: [], mint};
@@ -63,11 +65,11 @@
         if (field in shown && !same(shownValue(shown, field), result.row[field])) result.reasons.push(`${field} on this page differs from the receipt row`);
       }
       if (result.reasons.length) result.state = 'altered';
-      let records = [];
+      let records = null, failure = '';
       try {
         records = new TextDecoder().decode(await readBytes(fetcher, base + 'commitments.jsonl')).split('\n').filter(Boolean).map(JSON.parse);
-      } catch (_) { records = []; }
-      result.anchor = await anchorOf(records, result.root, rpc);
+      } catch (error) { failure = error.message; }
+      result.anchor = records ? await anchorOf(records, result.root, rpc) : {state: 'unread', reason: failure || 'commitments.jsonl unavailable'};
       return result;
     } catch (error) { return {...result, state: 'unavailable', reasons: [error.message]}; }
   }
