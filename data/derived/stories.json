@@ -1,17 +1,17 @@
 {
  "schema_version": 1,
- "snapshot_date": "2026-12-10",
+ "snapshot_date": "2026-12-11",
  "attribution": "Data: CoinGecko API, GeckoTerminal; derived counts only; chain reads: Solana public RPC",
  "official_links": {
   "source": "data/derived/summary.json claims.H9",
-  "lookalikes": 14878,
-  "links_read": 6001,
-  "list_the_coins_own_links": 2074,
-  "names": 56,
+  "lookalikes": 16701,
+  "links_read": 6772,
+  "list_the_coins_own_links": 2408,
+  "names": 60,
   "by_link": {
-   "website": 1322,
-   "x": 1394,
-   "telegram": 592
+   "website": 1518,
+   "x": 1680,
+   "telegram": 679
   },
   "top_big_coins": [
    {
@@ -30,32 +30,32 @@
   "top_names": [
    {
     "anchor": "FIGHT",
-    "matched": 420
+    "matched": 493
    },
    {
     "anchor": "QRL",
-    "matched": 391
+    "matched": 399
    },
    {
     "anchor": "QTC",
-    "matched": 307
+    "matched": 329
    }
   ],
   "quality_vs_identity": {
    "rule": "GeckoTerminal GT Score of 75 or more",
    "lookalikes_listing_links": {
     "pass": 7,
-    "scored": 2074
+    "scored": 2408
    },
    "real_solana_tokens": {
-    "pass": 20,
-    "scored": 58
+    "pass": 22,
+    "scored": 62
    }
   }
  },
  "big_coins": {
   "source": "data/derived/summary.json claims.H1",
-  "lookalikes_of_other_chain_coins": 3249,
+  "lookalikes_of_other_chain_coins": 3479,
   "coins": 57,
   "top_big_coins": [
    {
@@ -74,18 +74,18 @@
   "top_names": [
    {
     "anchor": "QRL",
-    "copies": 450
+    "copies": 454
    },
    {
     "anchor": "CASHCAT",
-    "copies": 283
+    "copies": 294
    },
    {
     "anchor": "PI",
-    "copies": 181
+    "copies": 294
    }
   ],
-  "all_lookalikes": 14878
+  "all_lookalikes": 16701
  },
  "warren": {
   "source": "docs/cases/warren_kEDx.json + docs/cases/warren_kEDx.result.json (checked 2026-12-06T19:35:09Z) + data/derived/summary.json claims.H5",
@@ -831,8 +831,8 @@
   "source": "data/derived/summary.json claims.H5 + docs/audit/funding_9xkt_1205.json + docs/audit/reconcile_1206/result.json",
   "creator": "9xktsfVwZqWfCFYusFpWvYZYU9MZJXfPaYqYco3ckZyg",
   "pools": "FluxBeam",
-  "copies": 63,
-  "buy_value_no_sale_usd": 379487.87,
+  "copies": 112,
+  "buy_value_no_sale_usd": 644619.44,
   "funding": {
    "read": "2026-12-05",
    "wallets": 123,
