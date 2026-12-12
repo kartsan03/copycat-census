@@ -45,9 +45,9 @@ test('pending anchor without a memo for this root; anchored only when the chain 
   const memo = JSON.parse(fs.readFileSync(base + 'commitments.jsonl', 'utf8')).memo;
   const chain = logs => async (method, params) => {
     assert.equal(method, 'getTransaction'); assert.equal(params[0], 'SIG');
-    return {meta: {err: null, logMessages: logs}};
+    return {meta: {err: null, logMessages: logs}, transaction: {message: {accountKeys: ['95C75vzaDUPzhX6fuKeVcKA2feSqgaiWq8Jyv2DVTJP4']}}};
   };
-  assert.equal((await R.verify(LOOK, {base, fetcher: files(), rpc: chain([`Program log: Memo (len 9): "${memo}"`])})).anchor.state, 'anchored');
+  assert.equal((await R.verify(LOOK, {base, fetcher: files(), rpc: chain([`Program log: Memo (len ${memo.length}): "${memo}"`])})).anchor.state, 'anchored');
   assert.equal((await R.verify(LOOK, {base, fetcher: files(), rpc: chain(['Program log: other'])})).anchor.state, 'mismatch');
 });
 test('absent and unavailable', async () => {
@@ -61,7 +61,7 @@ test('a recorded memo for the served root resolves to recorded with its signatur
   const latest = JSON.parse(fs.readFileSync(base + 'latest.json')), root = latest.receipt.root;
   // The shipped log: older memos without root:, then the day's memo naming this root between other fields.
   const log = [{memo: 'copycat-census feed/v1 2026-12-05 sha256:aa prev:bb', signature: 'OLD', slot: 1, cluster: 'mainnet'},
-    {memo: `copycat-census feed/v1 ${latest.snapshot_date} sha256:${latest.sha256} root:${root} prev:aa`, signature: 'DAY', slot: 2, cluster: 'mainnet'}];
+    {memo: `copycat-census feed/v1 ${latest.snapshot_date} sha256:${latest.sha256} root:${root} prev:none`, signature: 'DAY', slot: 2, cluster: 'mainnet'}];
   const result = await R.verify(LOOK, {base, fetcher: files({'commitments.jsonl': log.map(row => JSON.stringify(row)).join('\n') + '\n'})});
   assert.equal(result.state, 'valid');
   assert.deepEqual(result.anchor, {state: 'recorded', signature: 'DAY', slot: 2, cluster: 'mainnet'});
@@ -79,4 +79,26 @@ test('a memo log that cannot be read is unread, never "Anchor pending", and the 
     assert.equal(result.anchor.signature, undefined, label);
   }
   assert.match((await R.verify(LOOK, {base, fetcher: failures.missing})).anchor.reason, /commitments\.jsonl unavailable \(404\)/);
+});
+test('a late RPC is distinct from a contradictory signer, failed transaction or incorrect memo', async () => {
+  const record = JSON.parse(fs.readFileSync(base + 'commitments.jsonl'));
+  const check = async (tx, memo = record.memo) => (await R.verify(LOOK, {base,
+    fetcher: files({'commitments.jsonl': JSON.stringify({...record, memo})}), rpc: async () => tx})).anchor.state;
+  const line = `Program log: Memo (len ${record.memo.length}): "${record.memo}"`;
+  const tx = {meta: {err: null, logMessages: [line]}, transaction: {message: {accountKeys: ['wrong']}}};
+  assert.equal(await check(tx), 'mismatch');
+  assert.equal(await check(null), 'recorded');
+  assert.equal(await check(null, record.memo.replace('prev:none', 'prev:wrong')), 'mismatch');
+  tx.transaction.message.accountKeys[0] = '95C75vzaDUPzhX6fuKeVcKA2feSqgaiWq8Jyv2DVTJP4';
+  tx.meta.err = 'failed';
+  assert.equal(await check(tx), 'mismatch');
+});
+test('date and previous root must agree with the receipt', async () => {
+  for (const change of [j => j.snapshot_date = '2026-01-01', j => j.receipt.previous_root = 'bad']) {
+    const latest = JSON.parse(fs.readFileSync(base + 'latest.json'));
+    change(latest);
+    const r = await R.verify(LOOK, {base, fetcher: files({'latest.json': JSON.stringify(latest)})});
+    assert.equal(r.state, 'altered');
+    assert.equal(r.anchor.state, 'unread');
+  }
 });

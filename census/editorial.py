@@ -356,12 +356,31 @@ def creator_case(creator):
             f'<div class="bars">{bars}</div></div></article>')
 
 
-def dossier(data):
+def tracking_case(counts, date):
+    total = counts['matches']
+    bars = ''.join(bar(label, fmt(counts[key]), counts[key] / total, color)
+                   for key, label, color in [('found', 'In sampled search', 'bluef'),
+                                             ('retained', 'From earlier tracking', ''),
+                                             ('unknown', 'Search status unknown', '')] if counts[key])
+    return (f'<article class="case" id="tracking" data-play><div><div class="kicker">Address tracking · {esc(date)}</div>'
+            f'<h2>{fmt(counts["retained"])} of {fmt(total)} link matches fell outside the day’s search</h2>'
+            '<p>We kept checking previously seen mints. A fresh search alone would have missed these lookalikes. '
+            f'For {fmt(counts["capped"])} of them, the name search reached its ten-page limit. '
+            'This cannot tell us whether a token was delisted.</p>'
+            f'<p>{fmt(counts["unread"])} lookalikes had no readable link data and are excluded.</p></div>'
+            f'<div class="case-figure"><div class="label">Lookalikes sharing official links · {esc(date)}</div>'
+            f'<div class="bars">{bars}</div><p><a href="data/copies.csv">Mint rows</a> · '
+            '<a href="data/anchors.csv">Search limits</a></p></div></article>')
+
+
+def dossier(data, tracking=None, date=None):
     parts = []
     if data.get('warren'):
         parts.append(warren_case(data['warren']))
     if data.get('official_links'):
         parts.append(links_case(data['official_links'], data.get('big_coins')))
+    if tracking and tracking['retained']:
+        parts.append(tracking_case(tracking, date))
     if data.get('money'):
         parts.append(money_case(data['money']))
     if data.get('creator_9xkt'):

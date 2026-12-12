@@ -15,6 +15,12 @@ The video uses earlier December 10–11 snapshots. Compare dates before comparin
 
 ![The December 12 census and address checker](docs/screenshots/census.png)
 
+**What a fresh search missed on December 12.** Among the 2,843 link matches, 1,171 appeared in the sampled search
+and 1,672 came from earlier address tracking. For 1,669 of those 1,672 the name search reached the ten-page cap.
+This measures sampling limits. It cannot establish delisting. The 10,171 lookalikes with unread link data are excluded.
+[See the split](https://copycat.cryptobebra.xyz/#tracking) or run `python3 -m census.tracking` on the committed
+[copies](data/derived/copies.csv) and [names](data/derived/anchors.csv). Search membership comes from those tables.
+
 **Why keep yesterday's results?** The daily search missed 18,035 of 27,574 previously observed entries.
 The pipeline keeps tracking earlier discoveries by mint. [Recompute H8 and H9](CLAIMS.md) from the published tables.
 
@@ -22,7 +28,7 @@ The pipeline keeps tracking earlier discoveries by mint. [Recompute H8 and H9](C
 
 | Check | Where |
 |---|---|
-| The live site | [Copycat Census](https://copycat.cryptobebra.xyz/) (rebuilt from each day's snapshot) |
+| The live site | [Copycat Census](https://copycat.cryptobebra.xyz/) (check the snapshot date on the page) |
 | Try the checker | [QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump): a $QRL lookalike that shows theqrl.org; CoinGecko lists no Solana token for QRL |
 | Chained Solana Memo proof | [Memo of 8 Dec](https://solscan.io/tx/3rKhSNpA28zXkaCxTNsR4uPMZUdhF4Hokt1t5xt9zXzdUf7A4JQMFfDBQSiDFW4jJs1D3bpgtWpHfbVVsipnzB2F): `feed/v1 2026-12-08 sha256:c5bb… prev:7fb9…`, each day naming the hash of the day before ([ledger](docs/EVIDENCE_LEDGER.md)) |
 | Recompute every number | `python3 -m census.recheck` (committed tables, no network) and `python3 -m census.commit verify` (memos, public RPC) |
@@ -110,8 +116,9 @@ Tests: `python3 -m unittest discover -s tests` and `node --test tests/*.js`. No 
 | `/onchain/networks/solana/tokens/multi/{mints}` | 24-hour volume, 30 copies a call | Buy value in copies nobody traded that day [H10] |
 | `/onchain/networks/solana/tokens/{mint}/trades/range` | Trades in the first 48 hours after launch | Buyers and buy value with no sale in the rows [H5] |
 
-Only CoinGecko says which Solana addresses are a coin's own, which is what makes a token a copy at all. A ledger
-stops the daily run at 5,900 requests; closed windows are never fetched again.
+Only CoinGecko says which Solana addresses are a coin's own, which is what makes a token a copy at all. The default
+request budget is 5,900. The December 12 run used <code>--daily-cap 25000</code> and stopped with 25,004 calls
+recorded. Unfinished observations remain unknown. Closed windows are never fetched again.
 
 ## How Solana is used
 

@@ -62,6 +62,12 @@ class Links(HTMLParser):
 
 
 class RenderTests(unittest.TestCase):
+    def test_partial_snapshot_is_visible_beside_the_finding(self):
+        snapshot = dict(demo_snapshot(), status='partial', date='2026-12-12')
+        self.assertIn('Partial snapshot (2026-12-12)', home(snapshot)[0])
+        self.assertNotIn('Partial snapshot', home(dict(snapshot, status='complete'))[0])
+
+
     def setUp(self):
         Path('/tmp/ptB').mkdir(exist_ok=True)
 

@@ -7,13 +7,13 @@ import html
 import json
 import shutil
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import timedelta
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
-from . import editorial
+from . import editorial, tracking
 from .cards import CARD_SIZE, missing, png_size, rasteriser
 from .classify import SKIP_SYMBOLS, check_index, load_official, normalize
 from .common import parse_time
@@ -449,6 +449,9 @@ def home(snapshot, outcome=None, link_list=False, stories=None, feed=None, repor
     files, and the census table folded."""
     anchors = snapshot.get('anchors', [])
     lead, accent, lede = headline(anchors)
+    if snapshot.get('status') == 'partial':
+        day = format_time(snapshot['date'], 'date')
+        lede += f' Partial snapshot ({day}). Unchecked tokens remain unknown.'
     pair = example_pair(anchors)
     example = (pair[1]['mint'], pair[0]['symbol']) if pair else None
     # Pin the walkthrough mint only while the matching evidence is in this snapshot.
@@ -457,8 +460,11 @@ def home(snapshot, outcome=None, link_list=False, stories=None, feed=None, repor
                 and row.get('tier') == 'lookalike' and 'website' in (row.get('coin_link_match') or [])), None)
     header = editorial.hero('', f'{esc(lead)} <em>{esc(accent)}</em>', esc(lede), pages, qrl)
     sheet = trail(snapshot, report if 'cohort.html' in pages else None, stories)
+    split = None
+    if link_list and not snapshot.get('demo'):
+        split = tracking.summarize(anchors, (dict(row, anchor=a['symbol']) for a, row in all_copies(snapshot)))
     body = (editorial.stories(stories or {}, example, '', proof_of(pair), sheet or None, feed or {}, pages)
-            + editorial.dossier(stories or {}))
+            + editorial.dossier(stories or {}, split, snapshot.get('date')))
     totals = kpi(anchors, snapshot, outcome=outcome, lead=False)
     return header, body + '<section class="names-section">' + ranking(snapshot, outcome, link_list, totals) + '</section>'
 
@@ -498,10 +504,15 @@ def name_page(anchor, snapshot):
 
 def creators_page(snapshot):
     pairs = all_copies(snapshot)
+    # Group once. A wallet can have both roles on the same mint.
+    by_wallet = defaultdict(list)
+    for anchor, row in pairs:
+        for wallet in {creator_of(row), row.get('launched_via')} - {None, 'unknown'}:
+            by_wallet[wallet].append((anchor, row))
     repeats = sorted(snapshot.get('repeat_creators', []), key=lambda row: (-row['names'], -row['copies'], row['creator']))
     rows = []
     for row in repeats:
-        launched = sorted(copy['launch_time'] for _, copy in pairs if creator_of(copy) == row['creator'] and copy.get('launch_time'))
+        launched = sorted(copy['launch_time'] for _, copy in by_wallet[row['creator']] if creator_of(copy) == row['creator'] and copy.get('launch_time'))
         links = ', '.join(f'<a href="names/{normalize(name) or "unnamed"}.html">${esc(name)}</a>' for name in row['anchors'])
         rows.append((f' id="{esc(row["creator"])}"', [f'<span class="code">{esc(row["creator"])}</span>', links,
                      number(row['copies']), format_time(launched[0] if launched else None), format_time(launched[-1] if launched else None), explorer('account', row['creator'], 'Solscan')]))
@@ -532,12 +543,11 @@ def creators_page(snapshot):
         'Observed transaction rate · role: creator or launch service', page_size=25)
     # Other resolved wallets retain addressable rows for links from name pages.
     listed = {row['creator'] for row in repeats} | {row['wallet'] for row in launchers}
-    others = sorted(({creator_of(row) for _, row in pairs} | {row.get('launched_via') for _, row in pairs}) - {None})
-    others = [wallet for wallet in others if wallet not in listed and wallet != 'unknown']
+    others = sorted(by_wallet.keys() - listed)
     if others:
         body += '<h2>Other resolved wallets</h2>' + table(['Wallet', 'Copies', 'Role', 'Explorer'], [
-            (f' id="{esc(wallet)}"', [f'<span class="code">{esc(wallet)}</span>', number(len({row['mint'] for _, row in pairs if wallet in (creator_of(row), row.get('launched_via'))})),
-             role(wallet, pairs), explorer('account', wallet, 'Solscan')]) for wallet in others], 'Full addresses · observed roles', page_size=25)
+            (f' id="{esc(wallet)}"', [f'<span class="code">{esc(wallet)}</span>', number(len({row['mint'] for _, row in by_wallet[wallet]})),
+             role(wallet, by_wallet[wallet]), explorer('account', wallet, 'Solscan')]) for wallet in others], 'Full addresses · observed roles', page_size=25)
     return body
 
 

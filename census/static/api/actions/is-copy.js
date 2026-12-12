@@ -33,7 +33,7 @@ module.exports = async (req, res) => {
   const icon = `https://${host}/assets/blink.svg`;
   const title = 'Copycat Census';
   if (req.method === 'GET') return send(200, {
-    type: 'action', icon, title, description: "Checks a Solana mint against today's census of lookalike tokens; facts only. Data: CoinGecko API, GeckoTerminal.", label: 'Check',
+    type: 'action', icon, title, description: `Checks a Solana mint against the ${feed.snapshot_date} census of lookalike tokens. Data: CoinGecko API, GeckoTerminal.`, label: 'Check',
     links: {actions: [{type: 'post', label: 'Check mint', href: '/api/actions/is-copy?mint={mint}',
       parameters: [{name: 'mint', label: 'Token mint address', required: true}]}]}
   });

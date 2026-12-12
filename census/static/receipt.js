@@ -18,16 +18,23 @@
     return new Uint8Array(await response.arrayBuffer());
   }
   // A memo record for this root, confirmed by the chain's own log line when an RPC reader is given.
-  async function anchorOf(records, root, rpc) {
+  const issuer = '95C75vzaDUPzhX6fuKeVcKA2feSqgaiWq8Jyv2DVTJP4';
+  async function anchorOf(records, latest, rpc) {
+    const root = latest.receipt.root;
     const record = records.find(item => typeof item.memo === 'string' && item.memo.includes(` root:${root} `));
     if (!record) return {state: 'pending'};
-    if (!rpc) return {state: 'recorded', signature: record.signature, slot: record.slot, cluster: record.cluster};
+    const expected = `copycat-census feed/v1 ${latest.snapshot_date} sha256:${latest.sha256} root:${root} prev:${latest.previous?.sha256 || 'none'}`;
+    const result = state => ({state, signature: record.signature, slot: record.slot, cluster: record.cluster});
+    if (record.memo !== expected || record.cluster !== 'mainnet' || (record.signer && record.signer !== issuer)) return result('mismatch');
+    if (!rpc) return result('recorded');
     try {
-      const tx = await rpc('getTransaction', [record.signature, {encoding: 'json', maxSupportedTransactionVersion: 1, commitment: 'confirmed'}]);
-      const logs = tx?.meta?.logMessages || [];
-      const ok = !tx?.meta?.err && logs.some(line => line.includes(record.memo));
-      return {state: ok ? 'anchored' : 'mismatch', signature: record.signature, slot: record.slot, cluster: record.cluster};
-    } catch (_) { return {state: 'recorded', signature: record.signature, slot: record.slot, cluster: record.cluster}; }
+      const tx = await rpc('getTransaction', [record.signature, {encoding: 'json', maxSupportedTransactionVersion: 0, commitment: 'finalized'}]);
+      if (!tx) return result('recorded');
+      const line = `Program log: Memo (len ${utf8(expected).length}): "${expected}"`;
+      const ok = tx.meta?.err === null && tx.transaction?.message?.accountKeys?.[0] === issuer
+        && tx.meta.logMessages?.includes(line);
+      return result(ok ? 'anchored' : 'mismatch');
+    } catch (_) { return result('recorded'); }
   }
   /* -> {state: 'valid' | 'altered' | 'absent' | 'unavailable', reasons, root, previous_root, snapshot_date, shard, row,
          anchor: {state: 'pending' | 'recorded' | 'anchored' | 'mismatch' | 'unread'}}
@@ -45,6 +52,8 @@
       const receiptBytes = await readBytes(fetcher, base + (latest.receipt.file || 'receipt.json'));
       const receipt = JSON.parse(new TextDecoder().decode(receiptBytes));
       if (await sha256(receiptBytes) !== result.root) result.reasons.push('receipt.json does not hash to the root in latest.json');
+      if (receipt.snapshot_date !== latest.snapshot_date) result.reasons.push('receipt date differs from latest.json');
+      if (receipt.previous_root !== latest.receipt.previous_root) result.reasons.push('previous root differs from latest.json');
       if (receipt.full_sha256 !== latest.sha256) result.reasons.push('the receipt names another full.json');
       Object.assign(result, {rules_sha256: receipt.rules_sha256, fields: receipt.fields});
       result.shard = await shardOf(mint);
@@ -69,7 +78,7 @@
       try {
         records = new TextDecoder().decode(await readBytes(fetcher, base + 'commitments.jsonl')).split('\n').filter(Boolean).map(JSON.parse);
       } catch (error) { failure = error.message; }
-      result.anchor = records ? await anchorOf(records, result.root, rpc) : {state: 'unread', reason: failure || 'commitments.jsonl unavailable'};
+      result.anchor = result.state === 'altered' ? {state: 'unread', reason: 'Receipt integrity check failed'} : records ? await anchorOf(records, latest, rpc) : {state: 'unread', reason: failure || 'commitments.jsonl unavailable'};
       return result;
     } catch (error) { return {...result, state: 'unavailable', reasons: [error.message]}; }
   }
