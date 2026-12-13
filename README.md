@@ -53,7 +53,9 @@ python3 -m census.commit verify        # the feed hashes written to Solana in Me
 
 ## Inside the December 12 snapshot
 
-[Names without a Solana mint](docs/findings/h1.png) · [Repeat creators](docs/findings/h2.png) · [Official links](docs/findings/h9.png) · [Trading inactivity](docs/findings/h10.png)
+![Four measured findings from the December 12 Solana lookalike snapshot](docs/findings/summary.png)
+
+Individual charts: [Names without a Solana mint](docs/findings/h1.png) · [Repeat creators](docs/findings/h2.png) · [Official links](docs/findings/h9.png) · [Trading inactivity](docs/findings/h10.png)
 
 ## What I found (snapshot of 6 December 2026)
 
