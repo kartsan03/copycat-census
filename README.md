@@ -204,3 +204,7 @@ pairs · `data/derived/` the tables behind every claim · `tests/` · [CLAIMS.md
 
 Everything here was made for the Long Tail hackathon (CoinGecko x Superteam, Analytics track), which opened on
 1 December 2026. The first commit is from 2 December 2026, and the commit history shows the work.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
