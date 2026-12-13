@@ -1,5 +1,7 @@
 # Copycat Census
 
+An official website can appear on the wrong token. Paste a Solana mint to compare it with CoinGecko’s registry.
+
 ![Copycat Census. Same website, different mint. December 12 partial snapshot.](docs/masthead.png)
 
 [Check the QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump#examples) · [Inspect the feed receipt](data/feed/v1/receipt.json) · [Read the Solana memo](https://solscan.io/tx/5G21WSVvN1RVH6Hcvz2WTopSadUniptxFarawFGsFUPsZdqA4yfVMRVX5yhnNk1Pf1XC8uVYLSiFPQqnkYVBXzgV)
@@ -13,13 +15,16 @@ Of those, **2,843** listed an official website, X profile or Telegram link. The 
 observations unknown. The [full feed](data/feed/v1/latest.json) has 30,306 rows including ticker matches.
 The video uses earlier December 10–11 snapshots. Compare dates before comparing counts.
 
-![The December 12 census and address checker](docs/screenshots/census.png)
+[![Of 2,843 official-link matches, 1,672 came from earlier tracking](docs/findings/tracking.png)](https://copycat.cryptobebra.xyz/#tracking)
 
-**What a fresh search missed on December 12.** Among the 2,843 link matches, 1,171 appeared in the sampled search
+**Our December 12 search missed 58.8% of these matches.** Among the 2,843 link matches, 1,171 appeared in the sampled search
 and 1,672 came from earlier address tracking. For 1,669 of those 1,672 the name search reached the ten-page cap.
 This measures sampling limits. It cannot establish delisting. The 10,171 lookalikes with unread link data are excluded.
 [See the split](https://copycat.cryptobebra.xyz/#tracking) or run `python3 -m census.tracking` on the committed
 [copies](data/derived/copies.csv) and [names](data/derived/anchors.csv). Search membership comes from those tables.
+[Download the chart](docs/findings/tracking.png) or [see the address checker](docs/screenshots/census.png).
+If the live lookup is unavailable, the checker labels the dated feed result separately. Open **Technical evidence**
+and select **Change one field and check again** to see how an altered row fails verification.
 
 **Why keep yesterday's results?** The daily search missed 18,035 of 27,574 previously observed entries.
 The pipeline keeps tracking earlier discoveries by mint. [Recompute H8 and H9](CLAIMS.md) from the published tables.

@@ -1,4 +1,4 @@
-"""One share image per finding, 1200x675, drawn only from the derived summary (the numbers in CLAIMS.md)."""
+"""One share image per finding, 1200x675, drawn from the derived summary and tracking tables."""
 
 from .render import data_uri, esc, format_time, number, svg_attribution, svg_style
 
@@ -143,6 +143,24 @@ def h9(snapshot, value):
     return card(snapshot, number(row['matched']),
                 f"lookalikes list the real coin’s website, X or Telegram, of {number(row['known'])} checked",
                 caption + bars(rows, top=312, step=48) + more + score, 'Lookalikes that list the coin’s own links')
+
+
+def tracking_card(snapshot, counts):
+    """Split only when every link match has a known search status."""
+    if not counts['retained'] or counts['unknown']:
+        return None
+    primary = f"{number(counts['matches'])} of {number(counts['readable'])}"
+    scope = "Solana lookalikes with readable data listed an official link."
+    retained = counts['retained'] / counts['matches']
+    note = 'Partial snapshot' if snapshot.get('status') == 'partial' else 'Snapshot'
+    item = (split_bar(counts['found'], counts['retained'],
+                      f"{number(counts['found'])} in the day’s search",
+                      f"{number(counts['retained'])} from earlier tracking", y=282)
+            + label(LEFT, 437, f"Our search missed {retained:.1%} of these link matches.", SECONDARY, INK)
+            + label(LEFT, 487, f"{note} · {number(counts['unread'])} unread lookalikes excluded · {number(counts['capped'])} missed matches hit the search cap.", META)
+            + label(LEFT, 523, "Check the mint address before trusting a project link.", META, INK)
+            + label(RIGHT, 523, "copycat.cryptobebra.xyz/#tracking", META, INK, 'end'))
+    return card(snapshot, primary, scope, item, f"{primary} {scope}")
 
 
 CARDS = (('h1', 'H1', h1), ('h2', 'H2', h2), ('h5', 'H5', h5), ('h10', 'H10', h10), ('h8', 'H8', h8), ('h9', 'H9', h9))

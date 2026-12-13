@@ -540,3 +540,33 @@ test('check page: an altered receipt with no live answer never sets a tier on th
   assert.doesNotMatch(card, /Lookalike|Ticker share|In the feed as|not in the feed/i);
   assert.match(card, /Row altered/); assert.match(card, /feed row is disputed and not used/);
 });
+
+test('example rows bypass the full index, other addresses still read it', async () => {
+  const {elements: e, window, copy} = setup();
+  let downloads = 0;
+  window.CensusData.loadCopies = async () => { downloads++; return []; };
+  e['mint-form'].dataset.samples = JSON.stringify({[copy.mint]: [copy], [real.PUMP]: []});
+  e.mint.value = copy.mint;
+  await e['mint-form'].fire('submit');
+  assert.match(e['mint-result'].textContent, /MUSE/);
+  e.mint.value = real.PUMP;
+  await e['mint-form'].fire('submit');
+  assert.match(e['mint-result'].textContent, /Not in this snapshot/);
+  assert.equal(downloads, 0);
+  e.mint.value = vectors.match_206.mint;
+  await e['mint-form'].fire('submit');
+  assert.equal(downloads, 1);
+});
+
+test('a verified historical link is labelled as a snapshot while the live read is down', () => {
+  const {window, document, copy} = setup();
+  withLookup(window, document, {});
+  const feed = {state: 'valid', snapshot_date: '2026-12-12', row: {...copy, lists_coin_links: ['website']}};
+  const answer = {mint: copy.mint, live: {result: null, status: 'busy'}, feed};
+  const read = () => window.CensusLookup.summary(answer).textContent;
+  assert.match(read(), /2026-12-12/);
+  assert.match(read(), /website/);
+  assert.match(read(), /live read unavailable/i);
+  feed.state = 'altered';
+  assert.doesNotMatch(read(), /website|2026-12-12/);
+});

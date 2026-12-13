@@ -26,11 +26,16 @@ def summarize(anchors, copies):
                 counts['capped'] += int(row['anchor'] in capped)
             else:
                 counts['unknown'] += 1
+    counts['readable'] = len(seen) - counts['unread']
     counts['matches'] = counts['found'] + counts['retained'] + counts['unknown']
     return counts
 
 
-if __name__ == '__main__':
-    root = Path('data/derived')
+def from_tables(root):
+    """Reproduce the graphic from the two public CSVs without an API key."""
     with (root / 'anchors.csv').open(newline='', encoding='utf-8') as a, (root / 'copies.csv').open(newline='', encoding='utf-8') as c:
-        print(dict(summarize(csv.DictReader(a), csv.DictReader(c))))
+        return summarize(csv.DictReader(a), csv.DictReader(c))
+
+
+if __name__ == '__main__':
+    print(dict(from_tables(Path('data/derived'))))

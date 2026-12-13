@@ -444,7 +444,14 @@ def trail(snapshot, report=None, stories=None):
     return rows
 
 
-def home(snapshot, outcome=None, link_list=False, stories=None, feed=None, report=None, pages=()):
+def walkthrough_mint(anchors):
+    # Pin the walkthrough mint only while the matching evidence is in this snapshot.
+    return next((row['mint'] for a in anchors if a['symbol'] == 'QRL' for row in copies(a)
+                if row['mint'] == 'C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump'
+                and row.get('tier') == 'lookalike' and 'website' in (row.get('coin_link_match') or [])), None)
+
+
+def home(snapshot, outcome=None, link_list=False, stories=None, feed=None, report=None, pages=(), split=None, graphic=None):
     """-> (header, body) of the home page: one finding and one action over the painting, three evidence windows, case
     files, and the census table folded."""
     anchors = snapshot.get('anchors', [])
@@ -454,17 +461,11 @@ def home(snapshot, outcome=None, link_list=False, stories=None, feed=None, repor
         lede += f' Partial snapshot ({day}). Unchecked tokens remain unknown.'
     pair = example_pair(anchors)
     example = (pair[1]['mint'], pair[0]['symbol']) if pair else None
-    # Pin the walkthrough mint only while the matching evidence is in this snapshot.
-    qrl = next((row['mint'] for a in anchors if a['symbol'] == 'QRL' for row in copies(a)
-                if row['mint'] == 'C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump'
-                and row.get('tier') == 'lookalike' and 'website' in (row.get('coin_link_match') or [])), None)
+    qrl = walkthrough_mint(anchors)
     header = editorial.hero('', f'{esc(lead)} <em>{esc(accent)}</em>', esc(lede), pages, qrl)
     sheet = trail(snapshot, report if 'cohort.html' in pages else None, stories)
-    split = None
-    if link_list and not snapshot.get('demo'):
-        split = tracking.summarize(anchors, (dict(row, anchor=a['symbol']) for a, row in all_copies(snapshot)))
     body = (editorial.stories(stories or {}, example, '', proof_of(pair), sheet or None, feed or {}, pages)
-            + editorial.dossier(stories or {}, split, snapshot.get('date')))
+            + editorial.dossier(stories or {}, split, snapshot.get('date'), graphic))
     totals = kpi(anchors, snapshot, outcome=outcome, lead=False)
     return header, body + '<section class="names-section">' + ranking(snapshot, outcome, link_list, totals) + '</section>'
 
@@ -712,20 +713,30 @@ def check_examples(snapshot):
     return examples
 
 
-def check_page(snapshot, count=None):
+def check_page(snapshot, count=None, index=()):
     """The checker first: one bar, three real examples and one verdict card whose evidence stays folded; the signal lens
     beside it; the wallet window below."""
     if count is None:
         count = len({row['mint'] for _, row in all_copies(snapshot)})
+    choices = check_examples(snapshot)
+    # Keep every matching row for the few guided examples, including explicit empty results.
+    samples = {mint: [] for mint, _, _ in choices}
+    walkthrough = walkthrough_mint(snapshot.get('anchors', []))
+    if walkthrough:
+        samples[walkthrough] = []
+    for row in index:
+        if row['mint'] in samples:
+            samples[row['mint']].append(row)
+    samples_json = esc(json.dumps(samples, separators=(',', ':')))
     pills = ''.join(f'<button type="button" class="pill" data-example="{esc(mint)}" data-tone="{tone}" aria-pressed="false"><i></i>'
-                    f'{esc(label)}</button>' for mint, label, tone in check_examples(snapshot))
+                    f'{esc(label)}</button>' for mint, label, tone in choices)
     examples = f'<div class="examples" id="examples"><span class="label">Try one</span>{pills}</div>' if pills else ''
     key = ''.join(f'<li style="--k:var(--{color})">{text}</li>' for color, text in (
         ('moon', 'Lookalike'), ('dusk', 'Ticker share or near match'), ('green', 'Listed or no match'), ('ink-3', 'Set aside'), ('blue', 'Reading')))
     return f'''<section class="console" aria-labelledby="check-title"><div class="console-zone">
 <p class="eyebrow"><i class="pixel" aria-hidden="true"></i>Live · CoinGecko registry and GeckoTerminal, no key</p><h2 id="check-title">Is this token <em>the real coin?</em></h2>
 <p class="console-lede">Paste a Solana mint. GeckoTerminal is read live and the answer is checked against the coins CoinGecko lists, in this browser.</p>
-<form id="mint-form" class="console-form"><label class="sr" for="mint">Token mint</label><input id="mint" class="code" required autocomplete="off" spellcheck="false" placeholder="Paste a Solana token mint"><button class="btn" type="submit"><span class="btn-text">Check</span>{editorial.ARROW}</button></form>{examples}
+<form id="mint-form" class="console-form" data-samples="{samples_json}"><label class="sr" for="mint">Token mint</label><input id="mint" class="code" required autocomplete="off" spellcheck="false" placeholder="Paste a Solana token mint"><button class="btn" type="submit"><span class="btn-text">Check</span>{editorial.ARROW}</button></form>{examples}
 <article class="verdict" id="verdict" data-state="idle" data-tone="ink" aria-labelledby="verdict-state"><div class="verdict-top"><p class="verdict-kicker"><i></i><span id="verdict-state">Waiting for a mint</span></p>{editorial.credits('')}</div>
 <p class="verdict-empty">One plain answer appears here: the registry match, any link the token borrows, and its creator. The evidence stays folded under it.</p>
 <div id="live-result" class="result" aria-live="polite"></div>
@@ -1080,10 +1091,24 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
         (out / 'audit.html').unlink(missing_ok=True)
         (out / 'data/audit_cases.json').unlink(missing_ok=True)
     downloads = copy_downloads(snapshot, derived, out)
-    from .findings import write_finding_cards
+    from .findings import tracking_card, write_finding_cards
     summary = (json.loads((out / 'data' / 'summary.json').read_text(encoding='utf-8'))
                if 'summary.json' in downloads else None)
     write_finding_cards(summary, snapshot, out)
+    split = graphic = None
+    if real and 'coin_links.csv' in downloads:
+        split = tracking.from_tables(out / 'data')
+        observed = tracking.summarize(snapshot['anchors'], (dict(row, anchor=a['symbol']) for a, row in all_copies(snapshot)))
+        if split != observed:
+            raise ValueError('Tracking tables disagree with the snapshot')
+        chart = tracking_card(snapshot, split)
+        if chart:
+            path = out / 'findings' / 'tracking.svg'
+            path.write_text(chart, encoding='utf-8')
+            png = path.with_suffix('.png')
+            if raster:
+                raster([(path, png, (1200, 675))])
+            graphic = 'png' if png_size(png) == (1200, 675) else 'svg'
     # The browser index carries the corrected feed's membership and its two extra facts, so the check page reads the
     # feed without downloading it whole.
     index = [dict(row, first_seen_at=feed_rows[row['mint']]['first_seen_at'], lists_coin_links=feed_rows[row['mint']]['lists_coin_links'],
@@ -1099,12 +1124,12 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
         (out / filename).unlink(missing_ok=True)
     outcome = ((summary or {}).get('claims', {}).get('H10') or {}).get('value', {}).get('lookalike')
     pages = {'cohort.html'} if report else set()
-    header, body = home(snapshot, outcome, 'coin_links.csv' in downloads, read_stories(derived, snapshot), feed_receipt(out), report, pages)
+    header, body = home(snapshot, outcome, 'coin_links.csv' in downloads, read_stories(derived, snapshot), feed_receipt(out), report, pages, split, graphic)
     (out / 'index.html').write_text(page('Copycat Census', body, snapshot, header=header, receipt=True, pages=pages), encoding='utf-8')
     for title, filename, content, lede in [
             ('Repeat creators', 'creators.html', creators_page(snapshot), 'Wallets that launched copies of at least two names, across both tiers.'),
             ('Method', 'method.html', method_page(snapshot, downloads, registry, bool(report)), 'Tiers, windows, coverage and the checks behind every number.'),
-            ('Check a token or wallet', 'check.html', check_page(snapshot, len(feed_rows)),
+            ('Check a token or wallet', 'check.html', check_page(snapshot, len(feed_rows), index),
              'Paste a mint for a live read and the feed receipt, or a wallet for the copies it holds.')]:
         (out / filename).write_text(page(title, content, snapshot, script='check.js' if filename == 'check.html' else None,
                                          path=filename, lede=esc(lede), current={'creators.html': 'Creators', 'method.html': 'Method'}.get(filename, 'Check'),

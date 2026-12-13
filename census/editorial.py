@@ -61,7 +61,7 @@ def hero(prefix, headline, lede, pages=(), example=None):
               if 'cohort.html' in pages else
               f'<a class="hero-link" href="#evidence"><i class="pixel" aria-hidden="true"></i>See the evidence</a>')
     if example:
-        second = (f'<a class="hero-link" href="{prefix}check.html?mint={esc(example)}">'
+        second = (f'<a class="hero-link" href="{prefix}check.html?mint={esc(example)}#examples">'
                   '<i class="pixel" aria-hidden="true"></i>Try the QRL example</a>')
     return (f'{nav(prefix, "", pages)}<header class="hero"><div class="hero-frame" data-hero>{art(prefix)}'
             f'<div class="hero-copy"><h1>{headline}</h1><p class="hero-lede">{lede}</p>'
@@ -356,7 +356,9 @@ def creator_case(creator):
             f'<div class="bars">{bars}</div></div></article>')
 
 
-def tracking_case(counts, date):
+def tracking_case(counts, date, graphic=None):
+    download = (f' · <a href="findings/tracking.{graphic}" download="copycat-{esc(date)}.{graphic}">'
+                f'Download chart ({graphic.upper()})</a>' if graphic else '')
     total = counts['matches']
     bars = ''.join(bar(label, fmt(counts[key]), counts[key] / total, color)
                    for key, label, color in [('found', 'In sampled search', 'bluef'),
@@ -370,17 +372,17 @@ def tracking_case(counts, date):
             f'<p>{fmt(counts["unread"])} lookalikes had no readable link data and are excluded.</p></div>'
             f'<div class="case-figure"><div class="label">Lookalikes sharing official links · {esc(date)}</div>'
             f'<div class="bars">{bars}</div><p><a href="data/copies.csv">Mint rows</a> · '
-            '<a href="data/anchors.csv">Search limits</a></p></div></article>')
+            f'<a href="data/anchors.csv">Search limits</a>{download}</p></div></article>')
 
 
-def dossier(data, tracking=None, date=None):
+def dossier(data, tracking=None, date=None, graphic=None):
     parts = []
     if data.get('warren'):
         parts.append(warren_case(data['warren']))
     if data.get('official_links'):
         parts.append(links_case(data['official_links'], data.get('big_coins')))
     if tracking and tracking['retained']:
-        parts.append(tracking_case(tracking, date))
+        parts.append(tracking_case(tracking, date, graphic))
     if data.get('money'):
         parts.append(money_case(data['money']))
     if data.get('creator_9xkt'):

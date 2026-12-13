@@ -196,7 +196,10 @@
     // The snapshot index only adds the row details and the creator check: if it cannot be read, the live read and the
     // feed receipt still run, and the page says the index details are missing rather than that the mint is absent.
     let rows = null;
-    try { rows = await window.CensusData.loadCopies(); }
+    try {
+      const samples = JSON.parse(el('mint-form').dataset.samples || '{}');
+      rows = Array.isArray(samples[mint]) ? samples[mint] : await window.CensusData.loadCopies();
+    }
     catch (error) {
       if (!current()) return;
       paragraph(output, `${error.message} Snapshot index details are unavailable; the live read and the feed receipt still run.`);
@@ -218,14 +221,11 @@
     for (const row of matches) copyDetails(raw, row);
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Verify creator';
     button.addEventListener('click', () => verify(matches[0], button)); output.append(button);
-    if (autoVerify) {
-      await verify(matches[0], button, current);
-      if (current()) el('verify-result').scrollIntoView?.({block: 'center'});
-    }
+    // Slow creator history must not keep the main verdict in its scanning state.
+    const creator = autoVerify && verify(matches[0], button, current);
     const answer = await reading;
-    if (!current()) return;
-    lens(...(answer ? lensFor(answer) : matches[0].tier === 'ticker_share' ? ['ticker_share', `Ticker share of $${matches[0].anchor} in the feed`]
-      : ['lookalike', `Lookalike of $${matches[0].anchor} in the feed`]));
+    if (current()) lens(...(answer ? lensFor(answer) : ['idle', 'Check unavailable. Try again.']));
+    await creator;
   }
   el('mint-form').addEventListener('submit', event => { event.preventDefault(); return lookup(false); });
   // One-click examples under the form: real mints from this snapshot.

@@ -108,6 +108,14 @@
         (links.length ? `, yet it carries the coin’s own ${listText(links)}.` : '.')};
     }
     if (match) return {tone: 'near', text: `Near match to $${match.anchor}: the name is close, the ticker is not the same.`};
+    if (row && !result && answer.feed.snapshot_date) {
+      const links = (row.lists_coin_links || []).map(kind => LINKS[kind]).filter(Boolean);
+      const day = answer.feed.snapshot_date;
+      const detail = links.length ? `The ${day} snapshot showed the coin’s ${listText(links)} at this address.`
+        : `This classification comes from the ${day} snapshot.`;
+      const status = answer.live.status === 'not_listed' ? 'No live listing found.' : 'Live read unavailable.';
+      return {tone: 'copy', text: `${status} ${detail}`};
+    }
     if (row) return {tone: 'copy', text: `In the feed as a ${row.tier === 'ticker_share' ? 'ticker share' : 'lookalike'} of $${row.anchor}.`};
     if (result && result.coin_id) return {tone: 'listed', text: `CoinGecko lists this token as its own coin (${result.coin_id}); it does not copy a tracked name.`,
       lens: `Listed by CoinGecko as ${result.coin_id}; no tracked name matches`};
