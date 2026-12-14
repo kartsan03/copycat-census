@@ -191,7 +191,14 @@ def chain_window(chain, example):
     chained = all(memo['linked'] for memo in memos)
     # Before the browser re-checks anything, only the memo links (checked when the page was built) are claimed.
     if memos:
-        status = (f'Memo links intact · {len(memos)} daily memos' if chained else 'A memo does not name the day before')
+        total_memos = chain.get('total_memos') or len(memos)
+        first_date = chain.get('first_date')
+        if total_memos > len(memos):
+            span = f' ({day(first_date)}–{day(memos[-1]["date"])})' if first_date else ''
+            memo_label = f'Memo links intact · last {len(memos)} of {total_memos} public daily memos{span}'
+        else:
+            memo_label = f'Memo links intact · {len(memos)} daily memos'
+        status = (memo_label if chained else 'A memo does not name the day before')
         top = f'<ol class="blocks">{blocks}</ol>'
     else:
         status, top = 'The day’s receipt, checked in this browser', ''
@@ -323,12 +330,12 @@ def stack(outcomes, title, key='usd'):
 
 def money_case(money):
     big, drawn = money['largest_50'], money['drawn_40']
-    return ('<article class="case" id="money" data-play><div><div class="kicker">Case 3 · where the buys went</div>'
+    return ('<article class="case" id="money" data-play><div><div class="kicker">Case 3 · where the buys went · 6 Dec sample</div>'
             f'<h2 class="reveal">${fmt(money["population"]["usd"])} bought, no sale in the trade rows</h2>'
             f'<p>That is buy value in {fmt(money["population"]["pairs"])} buyer-copy pairs over the first 48 hours, not money lost or still held. '
             f'I reread the {big["pairs"]} largest pairs (${fmt(big["usd"])}) and {drawn["pairs"]} others drawn by buy value on Solana, '
             'each from its own token account over the same 48 hours.</p>'
-            f'<p class="meta">{esc(money["note"])}</p></div>'
+            f'<p class="meta">Measured on the 6 December snapshot; the strip above uses 12 December. {esc(money["note"])}</p></div>'
             '<div class="case-figure" style="display:flex;flex-direction:column;gap:32px">'
             + stack(big['outcomes'], f'The {big["pairs"]} largest pairs · ${fmt(big["usd"])}')
             + stack(drawn['outcomes'], f'{drawn["pairs"]} pairs drawn by buy value · ${fmt(drawn["usd"])}')

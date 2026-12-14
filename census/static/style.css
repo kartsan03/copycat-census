@@ -179,7 +179,7 @@ ol.blocks{list-style:none;display:flex;flex-direction:column;gap:8px}
 .states{display:flex;flex-wrap:wrap;gap:6px}
 .state{display:inline-flex;align-items:center;gap:7px;font-size:12px;border-radius:999px;height:24px;padding:0 10px;border:1px solid var(--line);background:#fff;width:fit-content;color:var(--ink-2);white-space:nowrap}
 .state i{width:6px;height:6px;border-radius:1px;background:var(--ink-3);flex:none}
-.state.valid i,.state.anchored i,.state.recorded i{background:var(--green)}.state.pending i{background:var(--moon);animation:product-pixel 1.3s ease-in-out infinite}
+.state.valid i,.state.anchored i,.state.anchored_server i{background:var(--green)}.state.recorded i{background:var(--ink-3)}.state.pending i{background:var(--moon);animation:product-pixel 1.3s ease-in-out infinite}
 .state.altered,.state.mismatch{border-color:#e8b9b4;color:var(--red-ink)}.state.altered i,.state.mismatch i{background:var(--red)}
 .state.on{color:var(--ink);border-color:var(--ink-3)}
 .shimmer{height:12px;border-radius:3px;background:linear-gradient(90deg,var(--bg-2) 0%,var(--line) 50%,var(--bg-2) 100%);background-size:200% 100%;animation:product-shimmer 1.4s linear infinite}

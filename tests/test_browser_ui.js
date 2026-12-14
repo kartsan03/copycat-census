@@ -308,8 +308,8 @@ test('wallet share card counts copy mints once, lists names and the no-trade cou
   assert.match(svg, /copies of 3 names in wallet BZWL…ywwS/);
   assert.match(svg, /&lt;b&gt; · XLM · XMR/);
   assert.match(svg, /1 of 2 had no trade in the 24 h before the snapshot/);
-  assert.match(svg, /Data powered by CoinGecko/);
-  assert.match(svg, /On-chain data powered by GeckoTerminal/);
+  assert.match(svg, /Data provided by CoinGecko/);
+  assert.match(svg, /On-chain data provided by GeckoTerminal/);
   assert.deepEqual([...new Set([...svg.matchAll(/font-size="(\d+)"/g)].map(m => m[1]))].sort(), ['120', '24', '30', '44']);
   const many = Array.from({length: 12}, (_, i) => ({mint: `M${i}`, anchor: `NAME${i}`, traded_24h: null}));
   const long = window.CensusShare.shareSvg({wallet: 'W', held: many, asOf: ''});

@@ -21,6 +21,12 @@ comparable draws. Combining the weighted follow-up with the original observation
 
 [The demo video](https://youtu.be/KYPdUagkI2M) uses earlier December 10–11 snapshots. Compare dates before comparing counts.
 
+### Which numbers come from which day
+
+- **Film (December 10–11):** 2,074 of 6,001 lookalikes with readable token info listed an official link; the daily feed had 24,559 copy mints across 145 coins; the end card shows December 11 (2,408 of 6,772).
+- **Site, Earn and every command below (December 12, partial):** 2,843 of 8,235; feed of 30,306 rows across 164 names.
+- **"First findings" and the site's Case 3 money sample (December 6):** 1,162 of 3,915; $2,180,974 bought with no sale in trade rows.
+
 [![Of 2,843 official-link matches, 1,672 came from earlier tracking](docs/findings/tracking.png)](https://copycat.cryptobebra.xyz/#tracking)
 
 **Our December 12 search missed 58.8% of these matches.** Among the 2,843 link matches, 1,171 appeared in the sampled search
@@ -39,9 +45,7 @@ The pipeline keeps tracking earlier discoveries by mint. [Recompute H8 and H9](C
 
 Run `python3 -m census.unread_sample` to reproduce the [draw and estimates](census/unread_sample.py) from
 [copies.csv](data/derived/copies.csv) and the [400 observations](data/derived/unread_sample_2026-12-12.csv).
-The December 12 feed remains unchanged. Its [seven bundled commitments](data/feed/v1/commitments.jsonl)
-are part of a nine-day chain from December 6 through the [December 14 memo](https://solscan.io/tx/5XwEwYr5458YfKLkWivBecEtp34ZJ1wWypgEp2NqsEDziApm4SUnCk5WeB21B4LELWWGsFHwPvtcKHAdM37j33ef).
-Those memos cover the feeds. The follow-up is separate.
+The public feeds run from December 6 to December 12: [seven daily memos](data/feed/v1/commitments.jsonl), each naming the day before, and `python3 -m census.commit verify` checks all seven against this repository. The collector also wrote memos on December 13 and 14; those two feeds are not published here, so this repository cannot verify them. Those memos cover the feeds. The follow-up is separate.
 
 | Returned Dec 12 | Name has listed Solana mint | Unknown | Drawn | With coin ID in group | With ID drawn | Matches |
 |---|---|---:|---:|---:|---:|---:|
@@ -93,7 +97,7 @@ python3 -m census.commit verify        # the feed hashes written to Solana in Me
 
 Individual charts: [Names without a Solana mint](docs/findings/h1.png) · [Repeat creators](docs/findings/h2.png) · [Official links](docs/findings/h9.png) · [Trading inactivity](docs/findings/h10.png)
 
-## What I found (snapshot of 6 December 2026)
+## First findings (6 December snapshot; the site shows 12 December)
 
 1. **Copies list the real coin's own links, and the GT Score rates them low.** Of 3,915 lookalikes read, 1,162 list
    the coin's own website, X account or Telegram ([Dec 6 table](https://github.com/kartsan03/copycat-census/blob/831e8c4d6ebb33b6ab675a96b1005ec37a6cfebf/data/derived/coin_links.csv)). Only 4 reach a GT Score of 75,
@@ -151,7 +155,7 @@ or rebuild it offline with `node --test tests/test_cohort_record.js` (Node 22).
 Beyond `recheck`, from the Solana chain alone (public RPC, no key):
 
 ```sh
-python3 -m census.case docs/cases/warren_kEDx.json                          # 101 transactions, 200 accounts, 11 checks
+python3 -m census.case docs/cases/warren_kEDx.json                          # 101 transactions, 200 accounts, 11 checks (~5 min, 375 public RPC calls)
 python3 -m census.audit_money check --sample docs/audit/reconcile_1206/pairs.csv  # finding 2: 50 largest pairs, 40 sampled
 python3 -m census.speed check                                               # when the money went in, per copy
 python3 -m census.recheck --live 5 --seed 0                                 # with a CoinGecko key: re-pull a sample
@@ -210,7 +214,7 @@ handles. Track: Analytics.
 
 ## Run it
 
-Python 3.11 standard library only; Node 18 or newer for the JavaScript tests. Put `COINGECKO_API_KEY` in a private
+Python 3.11 standard library only; Node 22 for the JavaScript tests. Put `COINGECKO_API_KEY` in a private
 file **outside the checkout** (see [.env.example](.env.example)); the code reads the environment only.
 
 ```sh
@@ -229,7 +233,7 @@ invented data: `python3 -m census.fetch --demo --out data/snapshots/demo`, then 
 ## Data terms and attribution
 
 Raw API responses stay in gitignored folders; the repository and site carry derived rows, counts and links only.
-Every page, card and badge says "Data powered by CoinGecko" and "On-chain data powered by GeckoTerminal" with its
+Every page, card and badge says "Data provided by CoinGecko" and "On-chain data provided by GeckoTerminal" with its
 logo. Fonts: Geist, Geist Mono, Lora, Space Grotesk and Space Mono (SIL Open Font License). Painting: Caspar David Friedrich, *Two Men
 Contemplating the Moon*, The Metropolitan Museum of Art, public domain.
 

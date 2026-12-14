@@ -194,11 +194,13 @@ class RenderTests(unittest.TestCase):
             out = Path(directory) / 'site'
             render(demo_snapshot(), out)
             pages = list(out.rglob('*.html'))
-            self.assertEqual(len(pages), 6)
+            self.assertEqual(len(pages), 7)
             for path in pages:
                 content = path.read_text()
-                self.assertIn('Data powered by CoinGecko', content)
-                self.assertIn('On-chain data powered by GeckoTerminal', content)
+                self.assertIn('Data provided by CoinGecko', content)
+                self.assertIn('On-chain data provided by GeckoTerminal', content)
+                self.assertIn('https://github.com/kartsan03/copycat-census', content)
+                self.assertIn('https://youtu.be/KYPdUagkI2M', content)
                 self.assertIn('https://www.coingecko.com/en/api', content)
                 self.assertIn('https://www.geckoterminal.com', content)
                 self.assertIn('assets/logos/CG-Lockup.svg', content)
@@ -212,8 +214,8 @@ class RenderTests(unittest.TestCase):
                         self.assertTrue((path.parent / unquote(urlparse(link).path)).is_file(), link)
             for path in list((out / 'cards').glob('*.svg')) + list((out / 'badges').glob('*.svg')):
                 ET.fromstring(path.read_text())
-                self.assertIn('Data powered by CoinGecko', path.read_text())
-                self.assertIn('On-chain data powered by GeckoTerminal', path.read_text())
+                self.assertIn('Data provided by CoinGecko', path.read_text())
+                self.assertIn('On-chain data provided by GeckoTerminal', path.read_text())
                 self.assertIn('https://www.geckoterminal.com', path.read_text())
                 self.assertIn('Synthetic demo', path.read_text())
             self.assertIn('SharedCreator', (out / 'creators.html').read_text())
@@ -642,7 +644,13 @@ class RenderTests(unittest.TestCase):
             render(snapshot, site, raster=fake_raster)
             slugs = sorted(path.stem for path in site.glob('cards/*.svg'))
             self.assertEqual(sorted(path.stem for path in site.glob('cards/*.png')), slugs)
-            for name in slugs:
+            self.assertIn('home', slugs)
+            for page_name in ('index.html', 'check.html'):
+                text = (site / page_name).read_text()
+                self.assertIn(f'<meta property="og:image" content="{SITE_URL}/cards/home.png">', text)
+                self.assertIn(f'<meta name="twitter:image" content="{SITE_URL}/cards/home.png">', text)
+            name_slugs = [s for s in slugs if s != 'home']
+            for name in name_slugs:
                 text = (site / f'names/{name}.html').read_text()
                 self.assertIn(f'<meta property="og:image" content="{SITE_URL}/cards/{name}.png">', text)
                 self.assertIn(f'<meta name="twitter:image" content="{SITE_URL}/cards/{name}.png">', text)
@@ -651,7 +659,7 @@ class RenderTests(unittest.TestCase):
             render(snapshot, site, raster=lambda jobs: fake_raster([job for job in jobs if job[0].stem != 'muse']))
             self.assertNotIn('og:image', (site / 'names/muse.html').read_text())
             self.assertEqual(cards.missing(site, SITE_URL), [])
-            other = next(name for name in slugs if name != 'muse')
+            other = next(name for name in name_slugs if name != 'muse')
             (site / f'cards/{other}.png').unlink()
             self.assertEqual(cards.missing(site, SITE_URL), [(f'names/{other}.html', f'cards/{other}.png')])
             (site / f'cards/{other}.png').write_bytes(fake_png(1200, 600))  # the wrong size is not the advertised card

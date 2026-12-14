@@ -19,29 +19,43 @@
   }
   // A memo record for this root, confirmed by the chain's own log line when an RPC reader is given.
   const issuer = '95C75vzaDUPzhX6fuKeVcKA2feSqgaiWq8Jyv2DVTJP4';
-  async function anchorOf(records, latest, rpc) {
+  async function anchorOf(records, latest, rpc, memoFallback = null) {
     const root = latest.receipt.root;
     const record = records.find(item => typeof item.memo === 'string' && item.memo.includes(` root:${root} `));
     if (!record) return {state: 'pending'};
     const expected = `copycat-census feed/v1 ${latest.snapshot_date} sha256:${latest.sha256} root:${root} prev:${latest.previous?.sha256 || 'none'}`;
     const result = state => ({state, signature: record.signature, slot: record.slot, cluster: record.cluster});
     if (record.memo !== expected || record.cluster !== 'mainnet' || (record.signer && record.signer !== issuer)) return result('mismatch');
-    if (!rpc) return result('recorded');
-    try {
-      const tx = await rpc('getTransaction', [record.signature, {encoding: 'json', maxSupportedTransactionVersion: 0, commitment: 'finalized'}]);
-      if (!tx) return result('recorded');
-      const line = `Program log: Memo (len ${utf8(expected).length}): "${expected}"`;
-      const ok = tx.meta?.err === null && tx.transaction?.message?.accountKeys?.[0] === issuer
-        && tx.meta.logMessages?.includes(line);
-      return result(ok ? 'anchored' : 'mismatch');
-    } catch (_) { return result('recorded'); }
+    if (!rpc && !memoFallback) return result('recorded');
+    const line = `Program log: Memo (len ${utf8(expected).length}): "${expected}"`;
+    if (rpc) {
+      try {
+        const tx = await rpc('getTransaction', [record.signature, {encoding: 'json', maxSupportedTransactionVersion: 0, commitment: 'finalized'}]);
+        if (tx) {
+          const first = tx.transaction?.message?.accountKeys?.[0];
+          const signer = typeof first === 'string' ? first : first?.pubkey || null;
+          const ok = tx.meta?.err === null && signer === issuer && tx.meta.logMessages?.includes(line);
+          return result(ok ? 'anchored' : 'mismatch');
+        }
+      } catch (_) {}
+    }
+    if (memoFallback) {
+      try {
+        const data = await memoFallback(record.signature);
+        if (data && typeof data === 'object') {
+          const ok = data.err === null && data.signer === issuer && Array.isArray(data.memoLogs) && data.memoLogs.includes(line);
+          return result(ok ? 'anchored_server' : 'mismatch');
+        }
+      } catch (_) {}
+    }
+    return result('recorded');
   }
   /* -> {state: 'valid' | 'altered' | 'absent' | 'unavailable', reasons, root, previous_root, snapshot_date, shard, row,
-         anchor: {state: 'pending' | 'recorded' | 'anchored' | 'mismatch' | 'unread'}}
+         anchor: {state: 'pending' | 'recorded' | 'anchored' | 'anchored_server' | 'mismatch' | 'unread'}}
      'pending' only when the memo log was read and no record carries this root; 'unread' when the log itself could
      not be fetched or parsed, so whether a memo carries the root is unknown.
      alter(row) lets the page show what an edited row looks like: the shard is re-hashed with that row changed. */
-  async function verify(mint, {base = 'data/feed/v1/', fetcher = globalThis.fetch, shown = null, rpc = null, alter = null} = {}) {
+  async function verify(mint, {base = 'data/feed/v1/', fetcher = globalThis.fetch, shown = null, rpc = null, alter = null, memoFallback = null} = {}) {
     const result = {state: 'valid', reasons: [], mint};
     try {
       const latest = JSON.parse(new TextDecoder().decode(await readBytes(fetcher, base + 'latest.json')));
@@ -78,7 +92,7 @@
       try {
         records = new TextDecoder().decode(await readBytes(fetcher, base + 'commitments.jsonl')).split('\n').filter(Boolean).map(JSON.parse);
       } catch (error) { failure = error.message; }
-      result.anchor = result.state === 'altered' ? {state: 'unread', reason: 'Receipt integrity check failed'} : records ? await anchorOf(records, latest, rpc) : {state: 'unread', reason: failure || 'commitments.jsonl unavailable'};
+      result.anchor = result.state === 'altered' ? {state: 'unread', reason: 'Receipt integrity check failed'} : records ? await anchorOf(records, latest, rpc, memoFallback) : {state: 'unread', reason: failure || 'commitments.jsonl unavailable'};
       return result;
     } catch (error) { return {...result, state: 'unavailable', reasons: [error.message]}; }
   }

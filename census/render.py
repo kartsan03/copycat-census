@@ -157,9 +157,9 @@ def table(headers, rows, caption, ident='', page_size=None):
 
 def attribution(prefix=''):
     return (f'<div class="attribution"><a class="logo" href="{CG_URL}"><img src="{prefix}assets/logos/CG-Lockup.svg" alt="CoinGecko"></a>'
-            '<span>Data powered by CoinGecko</span></div>'
+            '<span>Data provided by CoinGecko</span></div>'
             f'<div class="attribution"><a class="logo" href="{GT_URL}"><img src="{prefix}assets/logos/GT-Lockup-1.svg" alt="GeckoTerminal"></a>'
-            '<span>On-chain data powered by GeckoTerminal</span></div>')
+            '<span>On-chain data provided by GeckoTerminal</span></div>')
 
 
 SITE_URL = 'https://copycat.cryptobebra.xyz'  # the project's production address once published
@@ -209,7 +209,7 @@ def page(title, body, snapshot, prefix='', script=None, path='', image=None, hea
 <html lang="en" data-prefix="{prefix}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{DESCRIPTION}">{preview_tags(title, path, image)}
 <title>{esc(page_title(title))}</title><link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg"><link rel="stylesheet" href="{prefix}assets/style.css">{scripts}</head>
-<body>{top}<main class="page">{notices}<div class="wrap">{body}</div></main><footer><div class="wrap">{SEAL}<div class="footer-data">{attribution(prefix)}</div><span class="footer-note">{as_of}<a class="meta" href="{prefix}method.html"{limits}>Observed candidates · method &amp; limits</a></span><p class="art-credit">{editorial.ART_CREDIT}</p></div></footer></body></html>'''
+<body>{top}<main class="page">{notices}<div class="wrap">{body}</div></main><footer><div class="wrap">{SEAL}<div class="footer-data">{attribution(prefix)}</div><span class="footer-note">{as_of}<a class="meta" href="{prefix}method.html"{limits}>Observed candidates · method &amp; limits</a><a class="meta" href="https://github.com/kartsan03/copycat-census" rel="noopener noreferrer">Source on GitHub</a><a class="meta" href="https://youtu.be/KYPdUagkI2M" rel="noopener noreferrer">Watch the 81-second film</a></span><p class="art-credit">{editorial.ART_CREDIT}</p></div></footer></body></html>'''
 
 
 def metric(value, label, href, source=''):
@@ -734,7 +734,7 @@ def check_page(snapshot, count=None, index=()):
     key = ''.join(f'<li style="--k:var(--{color})">{text}</li>' for color, text in (
         ('moon', 'Lookalike'), ('dusk', 'Ticker share or near match'), ('green', 'Listed or no match'), ('ink-3', 'Set aside'), ('blue', 'Reading')))
     return f'''<section class="console" aria-labelledby="check-title"><div class="console-zone">
-<p class="eyebrow"><i class="pixel" aria-hidden="true"></i>Live · CoinGecko registry and GeckoTerminal, no key</p><h2 id="check-title">Is this token <em>the real coin?</em></h2>
+<p class="eyebrow"><i class="pixel" aria-hidden="true"></i>Live GeckoTerminal · CoinGecko snapshot registry, no key</p><h2 id="check-title">Is this token <em>the real coin?</em></h2>
 <p class="console-lede">Paste a Solana mint. GeckoTerminal is read live and the answer is checked against the coins CoinGecko lists, in this browser.</p>
 <form id="mint-form" class="console-form" data-samples="{samples_json}"><label class="sr" for="mint">Token mint</label><input id="mint" class="code" required autocomplete="off" spellcheck="false" placeholder="Paste a Solana token mint"><button class="btn" type="submit"><span class="btn-text">Check</span>{editorial.ARROW}</button></form>{examples}
 <article class="verdict" id="verdict" data-state="idle" data-tone="ink" aria-labelledby="verdict-state"><div class="verdict-top"><p class="verdict-kicker"><i></i><span id="verdict-state">Waiting for a mint</span></p>{editorial.credits('')}</div>
@@ -950,8 +950,38 @@ def svg_attribution(y, small=False):
     return (f'<path d="M{x} {y - 14}H{600 if small else 1160}" stroke="#171717" stroke-opacity=".2"/>' + ''.join(
         f'<a href="{url}"><image x="{x}" y="{y + index * gap}" width="{logo_w}" height="{logo_h}" href="{data_uri(path)}"/>'
         f'<text x="{text_x}" y="{y + logo_h - 3 + index * gap}" fill="#5c5c5c" font-size="{size}">{text}</text></a>'
-        for index, (url, path, text) in enumerate([(CG_URL, 'logos/CG-Lockup-ink.svg', 'Data powered by CoinGecko'),
-                                                 (GT_URL, 'logos/GT-Lockup-ink.svg', 'On-chain data powered by GeckoTerminal')])))
+        for index, (url, path, text) in enumerate([(CG_URL, 'logos/CG-Lockup-ink.svg', 'Data provided by CoinGecko'),
+                                                 (GT_URL, 'logos/GT-Lockup-ink.svg', 'On-chain data provided by GeckoTerminal')])))
+
+
+def home_card(snapshot, feed_count=None):
+    anchors = snapshot.get('anchors', [])
+    matched, known = coin_links_listed(anchors)
+    copies_total = feed_count if feed_count is not None else len({row['mint'] for _, row in all_copies(snapshot)})
+    demo = 'Synthetic demo · ' if snapshot.get('demo') else ''
+    time_label = format_time(snapshot.get('as_of'), 'header')
+    headline = f'{number(matched)} of {number(known)}' if known else number(copies_total)
+    sub = ('lookalikes with readable token info list the real coin’s own links' if known
+           else f'observed copy mints across {number(len(anchors))} tracked names')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">{esc(demo)}Copycat Census · Same name, different mint</title><desc id="desc">{esc(headline)} {esc(sub)}. {number(copies_total)} copy mints across {number(len(anchors))} names on Solana.</desc>
+{svg_style()}<rect width="1200" height="630" fill="#f7f7f4"/>
+<text x="40" y="46" fill="#5c5c5c" font-size="24">{esc(demo)}Copycat Census · {esc(format_time(snapshot.get('date'), 'date'))}</text><text x="1160" y="46" text-anchor="end" fill="#5c5c5c" font-size="24">As of {esc(time_label)}</text><path d="M40 68H1160" stroke="#171717" stroke-opacity=".2"/>
+<text class="primary" x="40" y="207" fill="#94591c" font-size="120">{esc(headline)}</text>
+<text x="40" y="264" fill="#171717" font-size="30">{esc(sub)}</text>
+<text x="40" y="351" fill="#171717" font-size="44">{esc(number(copies_total))}</text><text x="460" y="351" fill="#171717" font-size="44">{esc(number(len(anchors)))}</text>
+<text x="40" y="393" fill="#5c5c5c" font-size="30">rows in the daily feed</text><text x="460" y="393" fill="#5c5c5c" font-size="30">tracked CoinGecko names</text>
+<text x="40" y="451" fill="#5c5c5c" font-size="24">Paste any Solana mint at copycat.cryptobebra.xyz/check · daily feed anchored on Solana</text>
+{svg_attribution(502)}</svg>'''
+
+
+def not_found_page():
+    return ('<section class="case" style="padding:48px 0"><div><div class="kicker">404 · Page not found</div>'
+            '<h2>This page is not in the census</h2>'
+            '<p>Check a Solana token mint against CoinGecko’s registry, or return to the main report.</p>'
+            '<p style="margin-top:24px;display:flex;gap:16px;flex-wrap:wrap">'
+            f'<a class="btn" href="check.html"><span class="btn-text">Check a token</span>{editorial.ARROW}</a>'
+            '<a class="ghost" href="index.html">Back to home</a></p></div></section>')
 
 
 def share_card(anchor, snapshot):
@@ -1054,7 +1084,8 @@ def feed_receipt(out, shown=3):
               'root': ' root:' in str(row.get('memo') or '')}
              for index, row in enumerate(records)][-shown:]
     return {'snapshot_date': latest.get('snapshot_date'), 'date': latest.get('snapshot_date'), 'sha256': latest.get('sha256'),
-            'root': (latest.get('receipt') or {}).get('root'), 'memos': memos}
+            'root': (latest.get('receipt') or {}).get('root'), 'memos': memos,
+            'total_memos': len(records), 'first_date': records[0]['snapshot_date'] if records else None}
 
 
 def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/cases.csv'),
@@ -1071,6 +1102,8 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
         (out / folder).mkdir(parents=True, exist_ok=True)
     for folder, suffix in (('names', '.html'), ('cards', '.svg'), ('cards', '.png'), ('badges', '.svg')):
         expected = {slug(anchor) + suffix for anchor in snapshot.get('anchors', [])}
+        if folder == 'cards':
+            expected.add('home' + suffix)
         for path in (out / folder).glob('*' + suffix):
             if path.name not in expected:
                 path.unlink()
@@ -1122,18 +1155,37 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
     # Remove obsolete generated entry points and the eager index script on rerender.
     for filename in ('rank-stuck.html', 'rank-creators.html', 'assets/copies.js'):
         (out / filename).unlink(missing_ok=True)
+    # Share cards first: an earlier build's PNG shows older numbers, so it goes, and each page names its card PNG
+    # only once this build has drawn it.
+    jobs = []
+    home_svg = out / 'cards' / 'home.svg'
+    home_svg.write_text(home_card(snapshot, len(feed_rows)), encoding='utf-8')
+    home_svg.with_suffix('.png').unlink(missing_ok=True)
+    jobs.append((home_svg, home_svg.with_suffix('.png'), CARD_SIZE))
+    for anchor in snapshot.get('anchors', []):
+        card = out / 'cards' / (slug(anchor) + '.svg')
+        card.write_text(share_card(anchor, snapshot), encoding='utf-8')
+        card.with_suffix('.png').unlink(missing_ok=True)
+        jobs.append((card, card.with_suffix('.png'), CARD_SIZE))
+        (out / 'badges' / (slug(anchor) + '.svg')).write_text(badge(anchor, snapshot), encoding='utf-8')
+    if raster and jobs:
+        raster(jobs)
+    home_image = 'cards/home.png' if png_size(out / 'cards/home.png') == CARD_SIZE else None
     outcome = ((summary or {}).get('claims', {}).get('H10') or {}).get('value', {}).get('lookalike')
     pages = {'cohort.html'} if report else set()
     header, body = home(snapshot, outcome, 'coin_links.csv' in downloads, read_stories(derived, snapshot), feed_receipt(out), report, pages, split, graphic)
-    (out / 'index.html').write_text(page('Copycat Census', body, snapshot, header=header, receipt=True, pages=pages), encoding='utf-8')
+    (out / 'index.html').write_text(page('Copycat Census', body, snapshot, header=header, image=home_image, receipt=True, pages=pages), encoding='utf-8')
     for title, filename, content, lede in [
             ('Repeat creators', 'creators.html', creators_page(snapshot), 'Wallets that launched copies of at least two names, across both tiers.'),
             ('Method', 'method.html', method_page(snapshot, downloads, registry, bool(report)), 'Tiers, windows, coverage and the checks behind every number.'),
             ('Check a token or wallet', 'check.html', check_page(snapshot, len(feed_rows), index),
              'Paste a mint for a live read and the feed receipt, or a wallet for the copies it holds.')]:
         (out / filename).write_text(page(title, content, snapshot, script='check.js' if filename == 'check.html' else None,
-                                         path=filename, lede=esc(lede), current={'creators.html': 'Creators', 'method.html': 'Method'}.get(filename, 'Check'),
+                                         path=filename, image=home_image if filename == 'check.html' else None,
+                                         lede=esc(lede), current={'creators.html': 'Creators', 'method.html': 'Method'}.get(filename, 'Check'),
                                          visuals=filename == 'check.html', pages=pages), encoding='utf-8')
+    (out / '404.html').write_text(page('Not found', not_found_page(), snapshot, path='404.html',
+                                       lede='That address or page is not in this site.', pages=pages), encoding='utf-8')
     if report:
         live = report['live']
         lead = live.get('feed_lead_h') or {}
@@ -1146,17 +1198,6 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
                                               lede=esc(lede), current='Live Cohort', visuals=True, pages=pages), encoding='utf-8')
     else:
         (out / 'cohort.html').unlink(missing_ok=True)
-    # Share cards first: an earlier build's PNG shows older numbers, so it goes, and each page names its card PNG
-    # only once this build has drawn it.
-    jobs = []
-    for anchor in snapshot.get('anchors', []):
-        card = out / 'cards' / (slug(anchor) + '.svg')
-        card.write_text(share_card(anchor, snapshot), encoding='utf-8')
-        card.with_suffix('.png').unlink(missing_ok=True)
-        jobs.append((card, card.with_suffix('.png'), CARD_SIZE))
-        (out / 'badges' / (slug(anchor) + '.svg')).write_text(badge(anchor, snapshot), encoding='utf-8')
-    if raster and jobs:
-        raster(jobs)
     for anchor in snapshot.get('anchors', []):
         lede = esc(f'{anchor.get("name") or anchor["symbol"]} · lookalikes and ticker shares on Solana, with the evidence for each copy.')
         image = f'cards/{slug(anchor)}.png'

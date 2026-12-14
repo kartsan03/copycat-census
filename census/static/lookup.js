@@ -48,11 +48,15 @@
     return {exact_anchor_mint: exact, evidence};
   }
   /* -> {mint, ms, live: {status, result}, feed: receipt verify result} */
-  async function lookup(mint, {shown = null, rpc = null} = {}) {
+  async function lookup(mint, {shown = null, rpc = null, memoFallback = undefined} = {}) {
     const started = performance.now();
+    const fallback = memoFallback !== undefined ? memoFallback : rpc ? async sig => {
+      const response = await fetch(`${prefix}api/memo?sig=${encodeURIComponent(sig)}`, {credentials: 'omit'});
+      return response.ok ? response.json() : null;
+    } : null;
     const [live, index, feed] = await Promise.all([
       M.readInfo(mint), names().catch(() => null),
-      R.verify(mint, {base: `${prefix}data/feed/v1/`, shown, rpc})]);
+      R.verify(mint, {base: `${prefix}data/feed/v1/`, shown, rpc, memoFallback: fallback})]);
     const ms = Math.round(performance.now() - started);
     const result = live.status === 'listed' && index ? M.check(mint, live.attributes, index) : null;
     if (result) result.matches = result.matches.map(match => ({...match, ...evidenceOf(match, result, index)}));
@@ -125,7 +129,8 @@
     return {tone: 'none', text: `GeckoTerminal could not be read just now, and ${feedOnly(answer.feed)}.`};
   }
   const FEED_STATE = {valid: 'Receipt valid', altered: 'Row altered', absent: 'Not in the feed', unavailable: 'Receipt unavailable'};
-  const ANCHOR_STATE = {pending: 'Anchor pending', recorded: 'Memo recorded', anchored: 'Anchored on Solana', mismatch: 'Memo mismatch',
+  const ANCHOR_STATE = {pending: 'Anchor pending', recorded: 'Memo sent · this RPC no longer serves it · open it on Solscan',
+    anchored: 'Anchored on Solana', anchored_server: 'Anchored on Solana · read by this site’s server', mismatch: 'Memo mismatch',
     unread: 'Memo log unread'};
   // The headline of the answer and the registry's word on this address, beside the sentence verdict() gives.
   function headline(answer) {
@@ -163,7 +168,7 @@
       else row('Coin’s own links ', 'none listed');
     }
     if (result && result.gt_score !== null && result.gt_score !== undefined)
-      row('GT Score ', `${Math.round(result.gt_score)}${result.good_gt_score ? '' : ` (${M.GOOD_GT_SCORE} or more passes)`}`);
+      row('GT Score (live) ', `${Math.round(result.gt_score)}${result.good_gt_score ? '' : ` (${M.GOOD_GT_SCORE} or more passes)`}`);
     const states = node('div', '', 'states');
     states.append(chip(feed.state, FEED_STATE[feed.state] || feed.state));
     if (feed.anchor) states.append(chip(feed.anchor.state, ANCHOR_STATE[feed.anchor.state]));

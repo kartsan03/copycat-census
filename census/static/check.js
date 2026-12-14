@@ -81,8 +81,8 @@
     if (shown < sum.names.length) list += ` +${sum.names.length - shown}`;
     const text = (x, y, size, fill, value, anchor = 'start', extra = '') =>
       `<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" text-anchor="${anchor}"${extra}>${xml(value)}</text>`;
-    const lines = [['https://www.coingecko.com/en/api', logos.cg, 'Data powered by CoinGecko'],
-      ['https://www.geckoterminal.com', logos.gt, 'On-chain data powered by GeckoTerminal']];
+    const lines = [['https://www.coingecko.com/en/api', logos.cg, 'Data provided by CoinGecko'],
+      ['https://www.geckoterminal.com', logos.gt, 'On-chain data provided by GeckoTerminal']];
     const attribution = '<path d="M40 546H1160" stroke="white" stroke-opacity=".2"/>' + lines.map(([url, logo, label], i) =>
       `<a href="${url}">${logo ? `<image x="40" y="${560 + i * 44}" width="142" height="28" href="${logo}"/>` : ''}` +
       text(206, 585 + i * 44, 24, '#b2b2b2', label) + '</a>').join('');

@@ -114,7 +114,7 @@ test('summary marks a fresh mint as classified live and shows the receipt and an
   const {L} = load();
   const fresh = L.summary({mint: MINT, ms: 412, live: {status: 'listed', result: copy()},
     feed: {state: 'absent', snapshot_date: '2026-12-06', anchor: {state: 'pending'}, row: null}});
-  assert.match(fresh.textContent, /GT Score 43 \(75 or more passes\)/);
+  assert.match(fresh.textContent, /GT Score \(live\) 43 \(75 or more passes\)/);
   assert.match(fresh.textContent, /not in the daily list yet, classified live/);
   // Owner rule #8: no read timing or dates on the first answer; they sit in the receipt's details.
   assert.ok(!/read live in|2026-12-06/.test(fresh.textContent));
@@ -210,10 +210,12 @@ test('an unread memo log is its own state on the card and in the receipt, never 
   const box = L.receipt({mint: MINT, ms: 30, feed: unread});
   assert.match(box.textContent, /Memo log unread · the memo log \(commitments\.jsonl\) could not be read just now, so whether a memo carries this root is unknown/);
   assert.doesNotMatch(box.textContent, /not written to Solana yet/);
-  // The live QRL example with its day's memo recorded: the chip says so and the receipt links the memo transaction.
+  // The live QRL example with its day's memo recorded (RPC pruned) vs server-anchored.
   const recorded = {...FEED, anchor: {state: 'recorded', signature: 'z7Yt', slot: 479658621, cluster: 'mainnet'}};
-  assert.match(L.summary({mint: MINT, ms: 30, live: {status: 'listed', result: copy()}, feed: recorded}, {full: true}).textContent, /Memo recorded/);
+  assert.match(L.summary({mint: MINT, ms: 30, live: {status: 'listed', result: copy()}, feed: recorded}, {full: true}).textContent, /Memo sent · this RPC no longer serves it · open it on Solscan/);
   const proof = L.receipt({mint: MINT, ms: 30, feed: recorded});
-  assert.match(proof.textContent, /Solana anchorMemo recorded · memo transaction/);
+  assert.match(proof.textContent, /Solana anchorMemo sent · this RPC no longer serves it · open it on Solscan · memo transaction/);
   assert.equal(all(proof).find(node => node.tagName === 'a').href, 'https://solscan.io/tx/z7Yt?cluster=mainnet');
+  const srv = {...FEED, anchor: {state: 'anchored_server', signature: 'z7Yt', slot: 479658621, cluster: 'mainnet'}};
+  assert.match(L.summary({mint: MINT, ms: 30, live: {status: 'listed', result: copy()}, feed: srv}, {full: true}).textContent, /Anchored on Solana · read by this site’s server/);
 });

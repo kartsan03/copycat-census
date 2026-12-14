@@ -92,6 +92,21 @@ test('a late RPC is distinct from a contradictory signer, failed transaction or 
   tx.transaction.message.accountKeys[0] = '95C75vzaDUPzhX6fuKeVcKA2feSqgaiWq8Jyv2DVTJP4';
   tx.meta.err = 'failed';
   assert.equal(await check(tx), 'mismatch');
+  // When browser RPC returns null (pruned), server fallback confirms as anchored_server (or mismatch if tampered).
+  const serverOk = await R.verify(LOOK, {
+    base,
+    fetcher: files({'commitments.jsonl': JSON.stringify(record)}),
+    rpc: async () => null,
+    memoFallback: async () => ({err: null, signer: '95C75vzaDUPzhX6fuKeVcKA2feSqgaiWq8Jyv2DVTJP4', memoLogs: [line]}),
+  });
+  assert.equal(serverOk.anchor.state, 'anchored_server');
+  const serverBad = await R.verify(LOOK, {
+    base,
+    fetcher: files({'commitments.jsonl': JSON.stringify(record)}),
+    rpc: async () => null,
+    memoFallback: async () => ({err: null, signer: 'wrong', memoLogs: [line]}),
+  });
+  assert.equal(serverBad.anchor.state, 'mismatch');
 });
 test('date and previous root must agree with the receipt', async () => {
   for (const change of [j => j.snapshot_date = '2026-01-01', j => j.receipt.previous_root = 'bad']) {
