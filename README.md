@@ -10,16 +10,22 @@ A Solana token links to `theqrl.org`. CoinGecko listed no Solana mint for Quantu
 this snapshot. A copied link can look convincing. Compare the **mint address** with the registry before
 drawing conclusions. An unlisted address alone cannot establish fraud.
 
-**December 12, 2026 · partial snapshot.** Of 18,406 lookalikes, 8,235 had readable token information.
-Of those, **2,843** listed an official website, X profile or Telegram link. The API call cap left some
-observations unknown. The [full feed](data/feed/v1/latest.json) has 30,306 rows including ticker matches.
+**December 12, 2026 · partial snapshot.** Of 18,406 lookalikes, 8,235 could be compared with official links.
+**2,843 of those 8,235** listed a matching website, X profile or Telegram link. The [full feed](data/feed/v1/latest.json)
+has 30,306 rows including ticker matches.
+
+**What about the other 10,171?** For 7,078, the tracked name had no CoinGecko coin ID to compare against.
+For 3,093, token metadata was missing. A [400-token audit](#follow-up-audit) found 17 matches among 124
+comparable draws. Combining the weighted follow-up with the original observations gives an estimated
+**28.8% of 11,328 comparable lookalikes** (approximate 95% interval 27.2–30.5%). The other 7,078 remain unknown.
+
 [The demo video](https://youtu.be/KYPdUagkI2M) uses earlier December 10–11 snapshots. Compare dates before comparing counts.
 
 [![Of 2,843 official-link matches, 1,672 came from earlier tracking](docs/findings/tracking.png)](https://copycat.cryptobebra.xyz/#tracking)
 
 **Our December 12 search missed 58.8% of these matches.** Among the 2,843 link matches, 1,171 appeared in the sampled search
 and 1,672 came from earlier address tracking. For 1,669 of those 1,672 the name search reached the ten-page cap.
-This measures sampling limits. It cannot establish delisting. The 10,171 lookalikes with unread link data are excluded.
+This measures sampling limits. It cannot establish delisting. This split uses only the original 2,843 matches.
 [See the split](https://copycat.cryptobebra.xyz/#tracking) or run `python3 -m census.tracking` on the committed
 [copies](data/derived/copies.csv) and [names](data/derived/anchors.csv). Search membership comes from those tables.
 [Download the chart](docs/findings/tracking.png) or [see the address checker](docs/screenshots/census.png).
@@ -29,6 +35,36 @@ and select **Change one field and check again** to see how an altered row fails 
 **Why keep yesterday's results?** The daily search missed 18,035 of 27,574 previously observed entries.
 The pipeline keeps tracking earlier discoveries by mint. [Recompute H8 and H9](CLAIMS.md) from the published tables.
 
+## Follow-up audit
+
+Run `python3 -m census.unread_sample` to reproduce the [draw and estimates](census/unread_sample.py) from
+[copies.csv](data/derived/copies.csv) and the [400 observations](data/derived/unread_sample_2026-12-12.csv).
+The December 12 feed remains unchanged. Its [seven bundled commitments](data/feed/v1/commitments.jsonl)
+are part of a nine-day chain from December 6 through the [December 14 memo](https://solscan.io/tx/5XwEwYr5458YfKLkWivBecEtp34ZJ1wWypgEp2NqsEDziApm4SUnCk5WeB21B4LELWWGsFHwPvtcKHAdM37j33ef).
+Those memos cover the feeds. The follow-up is separate.
+
+| Returned Dec 12 | Name has listed Solana mint | Unknown | Drawn | With coin ID in group | With ID drawn | Matches |
+|---|---|---:|---:|---:|---:|---:|
+| No | No | 4,645 | 183 | 314 | 11 | 2 |
+| No | Yes | 670 | 26 | 670 | 26 | 6 |
+| Yes | No | 3,516 | 138 | 769 | 34 | 6 |
+| Yes | Yes | 1,340 | 53 | 1,340 | 53 | 3 |
+
+We allocated 400 places proportionally by largest remainder. Within each group we took the lowest SHA-256
+values of `copycat-unread-audit-2026-12-12`, a newline and the mint address. No replacements.
+A coin can have an ID without a listed Solana mint. The 276 draws without an ID are marked `no_coin_id`.
+
+For each mint we used the first available CoinGecko token info in the December 12–14 snapshots (316 records)
+or fetched it on December 14 (84 rows labelled `audit-2026-12-14`). [The same matcher](census/classify.py)
+compared hosts and handles with the December 12 registry. The CSV publishes classifications. Repeating the
+classification requires the archived inputs. A fresh API lookup may differ.
+
+Weighting each match rate by its comparable population gives **13.68% of 3,093** (approximate 95% interval
+7.76–19.61%), or about 423 additional matches. We add this estimate to 2,843 before dividing by 11,328.
+The normal intervals use within-group sample variances and finite population corrections, conditional on
+the comparable draw counts. They cover sampling error only. Small groups and changing metadata limit precision.
+There is no defensible single rate for all 18,406 without assumptions about the 7,078 missing IDs.
+
 ## Verify in 60 seconds
 
 | Check | Where |
@@ -36,7 +72,7 @@ The pipeline keeps tracking earlier discoveries by mint. [Recompute H8 and H9](C
 | The live site | [Copycat Census](https://copycat.cryptobebra.xyz/) (check the snapshot date on the page) |
 | Try the checker | [QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump#examples): a $QRL lookalike that shows theqrl.org; CoinGecko lists no Solana token for QRL |
 | Chained Solana Memo proof | [Memo of 8 Dec](https://solscan.io/tx/3rKhSNpA28zXkaCxTNsR4uPMZUdhF4Hokt1t5xt9zXzdUf7A4JQMFfDBQSiDFW4jJs1D3bpgtWpHfbVVsipnzB2F): `feed/v1 2026-12-08 sha256:c5bb… prev:7fb9…`, each day naming the hash of the day before ([ledger](docs/EVIDENCE_LEDGER.md)) |
-| Recompute every number | `python3 -m census.recheck` (committed tables, no network) and `python3 -m census.commit verify` (memos, public RPC) |
+| Recompute feed claims | `python3 -m census.recheck` (committed tables, no network) and `python3 -m census.commit verify` (memos, public RPC) |
 | How the data is used | [How CoinGecko API is used](#how-coingecko-api-is-used) · [How Solana is used](#how-solana-is-used) |
 
 Use a full Git clone for memo verification. The checker reads past feed versions and the
