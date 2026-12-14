@@ -4,7 +4,7 @@ An official website can appear on the wrong token. Paste a Solana mint to compar
 
 ![Copycat Census. Same website, different mint. December 12 partial snapshot.](docs/masthead.png)
 
-[Check the QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump#examples) · [Inspect the feed receipt](data/feed/v1/receipt.json) · [Read the Solana memo](https://solscan.io/tx/5G21WSVvN1RVH6Hcvz2WTopSadUniptxFarawFGsFUPsZdqA4yfVMRVX5yhnNk1Pf1XC8uVYLSiFPQqnkYVBXzgV)
+[Watch 81s demo](https://youtu.be/KYPdUagkI2M) · [Check the QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump#examples) · [Inspect the feed receipt](data/feed/v1/receipt.json) · [Read the Solana memo](https://solscan.io/tx/5G21WSVvN1RVH6Hcvz2WTopSadUniptxFarawFGsFUPsZdqA4yfVMRVX5yhnNk1Pf1XC8uVYLSiFPQqnkYVBXzgV)
 
 A Solana token links to `theqrl.org`. CoinGecko listed no Solana mint for Quantum Resistant Ledger in
 this snapshot. A copied link can look convincing. Compare the **mint address** with the registry before
@@ -13,7 +13,7 @@ drawing conclusions. An unlisted address alone cannot establish fraud.
 **December 12, 2026 · partial snapshot.** Of 18,406 lookalikes, 8,235 had readable token information.
 Of those, **2,843** listed an official website, X profile or Telegram link. The API call cap left some
 observations unknown. The [full feed](data/feed/v1/latest.json) has 30,306 rows including ticker matches.
-The video uses earlier December 10–11 snapshots. Compare dates before comparing counts.
+[The demo video](https://youtu.be/KYPdUagkI2M) uses earlier December 10–11 snapshots. Compare dates before comparing counts.
 
 [![Of 2,843 official-link matches, 1,672 came from earlier tracking](docs/findings/tracking.png)](https://copycat.cryptobebra.xyz/#tracking)
 
