@@ -4,11 +4,12 @@ An official website can appear on the wrong token. Paste a Solana mint to compar
 
 ![Copycat Census. Same website, different mint. December 12 partial snapshot.](docs/masthead.png)
 
-[Watch 81s demo](https://youtu.be/KYPdUagkI2M) · [Check the QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump#examples) · [Inspect the feed receipt](data/feed/v1/receipt.json) · [Read the Solana memo](https://solscan.io/tx/5G21WSVvN1RVH6Hcvz2WTopSadUniptxFarawFGsFUPsZdqA4yfVMRVX5yhnNk1Pf1XC8uVYLSiFPQqnkYVBXzgV)
+[Watch 81s demo](https://youtu.be/KYPdUagkI2M) · [Check the QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump#examples) · [Inspect the feed receipt](data/feed/v1/receipt.json) · [Read the Solana memo](https://solscan.io/tx/5G21WSVvN1RVH6Hcvz2WTopSadUniptxFarawFGsFUPsZdqA4yfVMRVX5yhnNk1Pf1XC8uVYLSiFPQqnkYVBXzgV) · [Reclaim rent from empty copy accounts](#reclaim-rent)
 
 A Solana token links to `theqrl.org`. CoinGecko listed no Solana mint for Quantum Resistant Ledger in
 this snapshot. A copied link can look convincing. Compare the **mint address** with the registry before
-drawing conclusions. An unlisted address alone cannot establish fraud.
+drawing conclusions. A link match is an objective identity mismatch (the coin's own website, X or Telegram
+on a mint CoinGecko does not list for that coin), not a fraud finding.
 
 **December 12, 2026 · partial snapshot.** Of 18,406 lookalikes, 8,235 could be compared with official links.
 **2,843 of those 8,235** listed a matching website, X profile or Telegram link. The [full feed](data/feed/v1/latest.json)
@@ -34,9 +35,11 @@ and 1,672 came from earlier address tracking. For 1,669 of those 1,672 the name 
 This measures sampling limits. It cannot establish delisting. This split uses only the original 2,843 matches.
 [See the split](https://copycat.cryptobebra.xyz/#tracking) or run `python3 -m census.tracking` on the committed
 [copies](data/derived/copies.csv) and [names](data/derived/anchors.csv). Search membership comes from those tables.
-[Download the chart](docs/findings/tracking.png) or [see the address checker](docs/screenshots/census.png).
+[Download the chart](docs/findings/tracking.png) or [see the address checker](docs/screenshots/check.png).
 If the live lookup is unavailable, the checker labels the dated feed result separately. Open **Technical evidence**
 and select **Change one field and check again** to see how an altered row fails verification.
+
+![The check page: the QRL example's verdict, its feed row anchored on Solana, and the wallet window with rent reclaim](docs/screenshots/check.png)
 
 **Why keep yesterday's results?** The daily search missed 18,035 of 27,574 previously observed entries.
 The pipeline keeps tracking earlier discoveries by mint. [Recompute H8 and H9](CLAIMS.md) from the published tables.
@@ -148,8 +151,6 @@ often these tokens keep trading. [Inspect the cohort](https://copycat.cryptobebr
 or rebuild it offline with `node --test tests/test_cohort_record.js` (Node 22).
 [Read the sampling rules and limitations](docs/EVIDENCE_LEDGER.md#cohort-reproduction).
 
-![Cohort report with early sightings, comparable rows and launch coverage](docs/screenshots/cohort.png)
-
 ## Check it yourself
 
 Beyond `recheck`, from the Solana chain alone (public RPC, no key):
@@ -185,8 +186,16 @@ recorded. Unfinished observations remain unknown. Closed windows are never fetch
 - **Mint facts.** `getMultipleAccounts` reads each copy's token program, transfer fee and permanent delegate.
 - **Receipts on chain.** Each day's feed hash goes into a Memo naming the day before; the home page re-checks them.
 - **In the browser.** `/check` reads a mint's creator from a public node; "Copies in my wallet" reads balances for a
-  pasted or connected public key, with nothing to sign.
-- **Solana Action.** `/api/actions/is-copy` answers "Is this mint a copy?" from the feed, read-only.
+  pasted or connected public key. The page itself never asks a wallet to sign.
+- **Solana Action, read-only.** `/api/actions/is-copy` answers "Is this mint a copy?" from the feed.
+- **Solana Action, reclaim rent.** <a id="reclaim-rent"></a>Sold a copy? Its empty token account still holds about 0.002 SOL of
+  rent. `/api/actions/clean-copy` builds one unsigned transaction that closes the wallet's **empty** token accounts for
+  copy mints in the feed (SPL Token or Token-2022 `CloseAccount`, rent back to the same wallet, plus one Memo), up to
+  20 per run. It leaves alone any account that holds tokens (nothing is burned or moved), is frozen, has another close
+  authority or a Token-2022 extension that blocks closing, and any mint CoinGecko lists. It answers only after a mainnet
+  simulation shows the wallet gaining exactly that rent less the fee. Your wallet signs it in any Blink client, such as
+  [dial.to](https://dial.to/?action=solana-action%3Ahttps%3A%2F%2Fcopycat.cryptobebra.xyz%2Fapi%2Factions%2Fclean-copy),
+  or from **Find rent to reclaim** on `/check` after a wallet check. Tests: `node --test tests/test_clean_copy_handler.js`.
 
 ## Method in short
 

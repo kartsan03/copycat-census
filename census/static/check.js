@@ -240,6 +240,29 @@
   // check.html?mint=<address>, linked from each copy on a name page: look it up and read Solana at once.
   const query = window.location?.search, asked = query ? new URLSearchParams(query).get('mint') : null;
   if (asked) { el('mint').value = asked; window.CensusCheckReady = lookup(true); }
+  // Rent held by this wallet's EMPTY copy accounts: the Action builds and simulates the close; a Blink client signs it.
+  const ACTION = 'api/actions/clean-copy';
+  function blinkHref(location = window.location) {
+    if (location?.protocol !== 'https:') return null;  // dial.to must reach a public HTTPS origin
+    return `https://dial.to/?action=${encodeURIComponent(`solana-action:${location.origin}/${ACTION}`)}`;
+  }
+  async function reclaim(owner, output, button) {
+    button.disabled = true;
+    const note = paragraph(output, 'Looking for empty copy accounts · building and simulating the close on mainnet');
+    try {
+      const response = await fetch(ACTION, {method: 'POST', headers: {'Content-Type': 'application/json'}, cache: 'no-store',
+        credentials: 'omit', referrerPolicy: 'no-referrer', body: JSON.stringify({account: owner}), signal: AbortSignal.timeout(30000)});
+      const body = await response.json().catch(() => ({}));
+      note.textContent = typeof body.message === 'string' ? body.message : 'Rent check unavailable on this server. Try the deployed site.';
+      const href = response.ok && body.transaction ? blinkHref() : null;
+      if (href) {
+        const a = link(output, 'Sign in your wallet · Blink on dial.to ↗', href); a.className = 'btn plain'; a.target = '_blank';
+        paragraph(output, 'The Blink rebuilds the same transaction for the wallet you connect there. Your wallet shows it before signing.', 'meta');
+      }
+    } catch (_) { note.textContent = 'Rent check unavailable. Try again.'; }
+    finally { button.disabled = false; }
+  }
+  window.CensusReclaim = {blinkHref, reclaim};
   let scanning = false;
   async function scan() {
     if (scanning) return;
@@ -261,6 +284,8 @@
         const share = document.createElement('button'); share.type = 'button'; share.textContent = 'Share card · PNG';
         share.addEventListener('click', () => sharePng(owner, held, share)); output.append(share);
       }
+      const rent = document.createElement('button'); rent.type = 'button'; rent.textContent = 'Find rent to reclaim';
+      rent.addEventListener('click', () => reclaim(owner, output, rent)); output.append(rent);
       for (const row of held) copyDetails(output, row);
     } catch (error) { status.textContent = error.message; }
     finally { scanning = false; controls.forEach(button => { button.disabled = false; }); }

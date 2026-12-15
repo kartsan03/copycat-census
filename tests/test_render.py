@@ -67,6 +67,17 @@ class RenderTests(unittest.TestCase):
         self.assertIn('Partial snapshot (2026-12-12)', home(snapshot)[0])
         self.assertNotIn('Partial snapshot', home(dict(snapshot, status='complete'))[0])
 
+    def test_full_denominator_joins_the_hero_only_with_its_own_audit(self):
+        from census.render import follow_up
+        snapshot = dict(demo_snapshot(), status='partial', date='2026-12-12')
+        self.assertIsNone(follow_up(demo_snapshot(), Path('data/derived')))
+        self.assertIsNone(follow_up(dict(snapshot, date='2026-12-11'), Path('data/derived')))
+        lede = home(snapshot, audit=(18406, 10171, 11328, 7078, 0.28834, 0.27216, 0.30451))[0]
+        self.assertIn('Of all 18,406, a 400-token audit of the 10,171 unread puts it at 28.8% (27.2–30.5%) of the 11,328 comparable; '
+                      '7,078 have no CoinGecko ID to compare. Partial snapshot (2026-12-12).', lede)
+        self.assertNotIn('Unchecked tokens remain unknown', lede)
+        self.assertIn('Unchecked tokens remain unknown', home(snapshot)[0])
+
 
     def setUp(self):
         Path('/tmp/ptB').mkdir(exist_ok=True)

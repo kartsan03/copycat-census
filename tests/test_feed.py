@@ -246,6 +246,10 @@ class FeedTests(unittest.TestCase):
         self.assertNotIn(source['mint'], index['mints'])
         self.assertEqual(set(index['mints']), {r['mint'] for r in full})
         self.assertEqual(index['snapshot_date'], snapshot['date'])
+        # The reclaim Action's refusal list: CoinGecko-listed mints of tracked names, never a feed row.
+        self.assertIsInstance(index['official'], list)
+        self.assertFalse(set(index['official']) & set(index['mints']))
+        self.assertEqual(index['official'], sorted({m for a in snapshot['anchors'] for m in a.get('official_mints') or []} - set(index['mints'])))
         self.assertFalse((site / 'data/copies.csv').exists())
         self.assertTrue((site / 'actions.json').is_file())
         self.assertFalse((site / 'assets/actions.json').exists())

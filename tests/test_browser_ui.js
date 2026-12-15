@@ -132,6 +132,24 @@ test('wallet connection calls only connect/publicKey and reads current balances 
   assert.match(e['wallet-result'].textContent, /current non-zero balances/);
   assert.equal(e.scan.disabled, false);
 });
+test('reclaim: a Blink link only on a public HTTPS origin, and the wallet is never asked to sign on this page', async () => {
+  const {window} = setup();
+  assert.equal(window.CensusReclaim.blinkHref({protocol: 'http:', origin: 'http://localhost:8000'}), null);
+  assert.equal(window.CensusReclaim.blinkHref({protocol: 'https:', origin: 'https://copycat.example'}),
+    `https://dial.to/?action=${encodeURIComponent('solana-action:https://copycat.example/api/actions/clean-copy')}`);
+  const posts = [], output = new Element(), button = new Element('button');
+  const fetch = async (url, options) => { posts.push([url, JSON.parse(options.body)]);
+    return {ok: false, json: async () => ({message: 'No empty token accounts for copy mints from the 2026-12-12 census in this wallet. Nothing to sign.'})}; };
+  const ctx = {window: {CensusSolana: real, location: {search: '', protocol: 'https:', origin: 'https://copycat.example'}}, document: {
+    documentElement: {dataset: {}}, getElementById: () => new Element(), createElement: tag => new Element(tag), createTextNode: t => t,
+    querySelectorAll: () => []}, URLSearchParams, fetch, AbortSignal, JSON};
+  vm.runInNewContext(source, ctx);
+  await ctx.window.CensusReclaim.reclaim(real.PUMP, output, button);
+  assert.deepEqual(posts, [['api/actions/clean-copy', {account: real.PUMP}]]);
+  assert.match(output.textContent, /Nothing to sign\./);
+  assert.ok(!output.textContent.includes('dial.to'), 'no Blink link without a built transaction');
+  assert.equal(button.disabled, false);
+});
 test('the dark editorial page has no theme switch; home search uses only the local derived index', async () => {
   const root = new Element(), search = new Element('input'), output = new Element();
   const docEvents = {}, store = new Map();

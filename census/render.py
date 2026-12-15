@@ -13,7 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
-from . import editorial, tracking
+from . import editorial, tracking, unread_sample
 from .cards import CARD_SIZE, missing, png_size, rasteriser
 from .classify import SKIP_SYMBOLS, check_index, load_official, normalize
 from .common import parse_time
@@ -451,14 +451,34 @@ def walkthrough_mint(anchors):
                 and row.get('tier') == 'lookalike' and 'website' in (row.get('coin_link_match') or [])), None)
 
 
-def home(snapshot, outcome=None, link_list=False, stories=None, feed=None, report=None, pages=(), split=None, graphic=None):
+def follow_up(snapshot, derived):
+    """The hero's full denominator: the unread-link audit (census.unread_sample), only for the snapshot it was drawn from.
+    -> (lookalikes, unread, comparable, no_id, point, lower, upper) or None."""
+    path = Path(derived or 'data/derived')
+    if snapshot.get('demo') or snapshot.get('date') != unread_sample.DATE or not (path / unread_sample.SAMPLE.name).is_file():
+        return None
+    try:
+        _, counts, observed, comparable, no_id = unread_sample.audit(path / unread_sample.SAMPLE.name)
+    except (OSError, ValueError, KeyError):
+        return None
+    listed, read = coin_links_listed(snapshot.get('anchors', []))
+    lookalikes = sum(1 for a in snapshot.get('anchors', []) for row in copies(a) if row.get('tier') == 'lookalike')
+    return (lookalikes, lookalikes - read, comparable, no_id, *[(observed + c) / comparable for c in counts])
+
+
+def home(snapshot, outcome=None, link_list=False, stories=None, feed=None, report=None, pages=(), split=None, graphic=None,
+         audit=None):
     """-> (header, body) of the home page: one finding and one action over the painting, three evidence windows, case
     files, and the census table folded."""
     anchors = snapshot.get('anchors', [])
     lead, accent, lede = headline(anchors)
+    if audit:
+        lookalikes, unread, comparable, no_id, point, lower, upper = audit
+        lede += (f' Of all {number(lookalikes)}, a 400-token audit of the {number(unread)} unread puts it at {point:.1%} '
+                 f'({lower * 100:.1f}–{upper:.1%}) of the {number(comparable)} comparable; {number(no_id)} have no CoinGecko ID to compare.')
     if snapshot.get('status') == 'partial':
         day = format_time(snapshot['date'], 'date')
-        lede += f' Partial snapshot ({day}). Unchecked tokens remain unknown.'
+        lede += f' Partial snapshot ({day}).' + ('' if audit else ' Unchecked tokens remain unknown.')
     pair = example_pair(anchors)
     example = (pair[1]['mint'], pair[0]['symbol']) if pair else None
     qrl = walkthrough_mint(anchors)
@@ -684,7 +704,9 @@ def method_page(snapshot, downloads=(), registry=None, cohort=False):
         '<p>Browser checks use the published derived copy index and Solana RPC. Creator verification reads the current curve account; older transactions may be absent from public nodes. '
         'Each copy mint is read once in the daily run for its token program, the Token-2022 transfer fee in effect and whether a permanent delegate is set; a fee or a delegate shows as a flag. '
         'The wallet check uses a keyless same-origin function to read current token accounts under both token programs; a custom RPC URL is called directly from the browser. '
-        'Index launch times are UTC to the minute. Wallet connections request a public key only; no signing or transfer calls are used.</p>'
+        'Index launch times are UTC to the minute. Wallet connections request a public key only; this site makes no signing or transfer calls. '
+        'The optional reclaim Action (<code>/api/actions/clean-copy</code>) builds an unsigned transaction that closes a wallet’s empty token accounts for copy mints, '
+        'returning their rent to that wallet; accounts holding tokens are never included, and only the reader’s own wallet, in a Blink client, can sign it.</p>'
         '<h2 id="audit">Labelled-set audit</h2>' + audit + '<p>Precision is TP / (TP + FP); recall is TP / (TP + FN). Copy is positive; official and namesake are negative. '
         'Unsure labels and pairs not retrieved are counted separately. This audit measures classification on retrieved labelled pairs, not discovery recall over Solana, and is not claimed to be held out from official-token overrides.</p>'
         + registry_note(registry)
@@ -746,7 +768,7 @@ def check_page(snapshot, count=None, index=()):
 <div class="lens-readout"><span class="lens-chip" id="lens-state" data-tone="ink">Idle</span><span class="meta" id="lens-note">Sweeping, waiting for a mint</span></div>
 <ul class="lens-key">{key}</ul><div class="lens-foot"><div class="pri">{number(count)}</div><div class="scope">copy mints in the daily feed · all tiers</div></div></aside></div></section>
 <section class="window console-window wallet-window" data-as-of="{esc(format_time(snapshot.get('as_of'), 'header'))}" id="wallet-section"><div class="window-bar"><span>Wallet · copies held</span></div>
-<div class="window-body wallet-body"><div><h2>Copies in my wallet</h2><p class="muted">Current non-zero balances only; sold or closed positions are not seen; public key only.</p></div>
+<div class="window-body wallet-body"><div><h2>Copies in my wallet</h2><p class="muted">Current non-zero balances only; sold or closed positions are not seen; public key only.</p><p class="muted">Sold a copy? Its empty account still holds about 0.002 SOL of rent. <em>Find rent to reclaim</em> builds a close for your wallet to sign; accounts holding tokens are never touched.</p></div>
 <div><form id="wallet-form" class="console-form"><label class="sr" for="wallet">Wallet address</label><input id="wallet" class="code" required autocomplete="off" spellcheck="false" placeholder="Paste a wallet address"><button class="btn plain" id="scan" type="submit">Check balances</button></form>
 <div class="connects"><button type="button" data-connect="phantom">Connect Phantom</button><button type="button" data-connect="solflare">Connect Solflare</button></div></div>
 <div id="wallet-result" class="result" aria-live="polite"></div></div></section>
@@ -1053,7 +1075,9 @@ def publish_feed(snapshot, out):
     compact = {'snapshot_date': latest['snapshot_date'], 'mints': {
         r['mint']: [r['anchor'], r['tier'], r['lists_coin_links'], r['launch_time'], r['first_seen_at'],
                     r['creator'], next(iter(r['coingecko_ids']), None), names.get(r['anchor'])]
-        for r in current}}
+        for r in current},
+        # Mints CoinGecko lists for the tracked names: the reclaim Action refuses them even though the feed never holds them.
+        'official': sorted({m for a in snapshot['anchors'] for m in a.get('official_mints') or []} - {r['mint'] for r in current})}
     (out / 'api/_feed_index.json').write_bytes(feed.encoded(compact))
     return current
 
@@ -1173,7 +1197,8 @@ def render(snapshot, out, derived=None, audit_cases=Path('labels/audit_1205/case
     home_image = 'cards/home.png' if png_size(out / 'cards/home.png') == CARD_SIZE else None
     outcome = ((summary or {}).get('claims', {}).get('H10') or {}).get('value', {}).get('lookalike')
     pages = {'cohort.html'} if report else set()
-    header, body = home(snapshot, outcome, 'coin_links.csv' in downloads, read_stories(derived, snapshot), feed_receipt(out), report, pages, split, graphic)
+    header, body = home(snapshot, outcome, 'coin_links.csv' in downloads, read_stories(derived, snapshot), feed_receipt(out), report, pages, split, graphic,
+                        follow_up(snapshot, derived))
     (out / 'index.html').write_text(page('Copycat Census', body, snapshot, header=header, image=home_image, receipt=True, pages=pages), encoding='utf-8')
     for title, filename, content, lede in [
             ('Repeat creators', 'creators.html', creators_page(snapshot), 'Wallets that launched copies of at least two names, across both tiers.'),
