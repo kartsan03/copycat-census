@@ -225,7 +225,7 @@ def stories(data, example, prefix='', proof=None, sheet=None, chain=None, pages=
     if sheet:
         more = ([(f'{prefix}cohort.html', 'Open the cohort')] if 'cohort.html' in pages else []) + [(f'{prefix}creators.html', 'Creators')]
         cards.append(('Cohort · creator trail', sheet_window(sheet, prefix), 'Live cohort & creator trail',
-                      'New lookalikes are read live minutes after launch and again 48 hours later; repeat creators are followed wallet by wallet.',
+                      'A live sampler recorded 1,251 new lookalikes minutes after launch. So far 15 tokens, all from the daily feed, have a usable read 48 hours later: too few to say how many keep trading. Repeat creators are followed wallet by wallet.',
                       more, True))
     if example or (chain and chain.get('memos')):
         memos = (chain or {}).get('memos') or []

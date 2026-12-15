@@ -233,8 +233,8 @@ file **outside the checkout** (see [.env.example](.env.example)); the code reads
 set -a; . /path/outside/the/repo/private.env; set +a
 DAY=$(date -u +%F)
 python3 -m census.fetch --out "data/snapshots/$DAY"
-python3 -m census.render --snapshot "data/snapshots/$DAY" --out site
 python3 -m census.derived --snapshot "data/snapshots/$DAY" --out data/derived
+python3 -m census.render --snapshot "data/snapshots/$DAY" --out site
 python3 -m census.derived --claims CLAIMS.md
 python3 -m census.trending                                             # hourly, from cron
 ```

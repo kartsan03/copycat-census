@@ -429,7 +429,7 @@ def trail(snapshot, report=None, stories=None):
         share = live['minutes_covered'] / elapsed if elapsed else None
         rows += [('Seen live', number(live['copies_recorded']), None, 'Lookalikes and ticker shares read live, minutes after launch', 'cohort.html#flow'),
                  ('Feed rows agreed', f"{feed['live_agrees']} of {feed['enrolled']}", feed['live_agrees'] / feed['enrolled'] if feed['enrolled'] else None,
-                  'Daily-feed rows the keyless live read agrees with', 'cohort.html#feed'),
+                  'Entries in a separate feed sample where the keyless live check gave the same verdict', 'cohort.html#feed'),
                  ('Minutes watched', percent(share), share, 'Share of launch minutes up to the report cut the live sampler saw', 'cohort.html#missing')]
     repeats = sorted(snapshot.get('repeat_creators', []), key=lambda row: (-row['names'], -row['copies'], row['creator']))
     if repeats:
@@ -799,7 +799,7 @@ def cohort_page(report, prefix=''):
                                                f'<p>{esc(label)}</p><a class="meta" href="{href}">How this is counted</a></div>')
     head = ('<section class="kpis" aria-label="Cohort in three numbers">'
             + cell('Seen live', quiet(esc(number(live['copies_recorded']))), 'lookalikes and ticker shares seen live, minutes after launch', '#flow')
-            + cell('Feed agreement', esc(f"{feed['live_agrees']} of {feed['enrolled']}"), 'daily-feed rows the keyless live read agrees with', '#feed')
+            + cell('Feed agreement', esc(f"{feed['live_agrees']} of {feed['enrolled']}"), 'entries in a separate feed sample where the keyless live check gave the same verdict', '#feed')
             + cell('Watched', quiet(esc(percent(share))), 'of launch minutes up to the report cut the live sampler saw', '#missing') + '</section>')
     data = cohort_data(report)
     fed, agreed = (sum(row[k] for row in data['s']) for k in (1, 3))
