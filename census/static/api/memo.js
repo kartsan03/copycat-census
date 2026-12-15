@@ -1,6 +1,6 @@
 'use strict';
 
-const DEFAULT_UPSTREAM = 'https://api.mainnet-beta.solana.com';
+const { postRpc } = require('./_lib/solana-rpc.js');
 const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 
 function validSignature(signature) {
@@ -16,7 +16,7 @@ function validSignature(signature) {
   return bytes === 64;
 }
 
-function createHandler({ fetchImpl = (...args) => fetch(...args), upstream = process.env.SOLANA_RPC_URL?.trim() || DEFAULT_UPSTREAM } = {}) {
+function createHandler({ fetchImpl, upstream } = {}) {
   return async (req, res) => {
     function send(status, message) {
       res.setHeader('Cache-Control', 'no-store');
@@ -32,21 +32,10 @@ function createHandler({ fetchImpl = (...args) => fetch(...args), upstream = pro
     const sig = query.sig;
     if (!validSignature(sig)) return send(400, 'Signature must be a base58 transaction signature decoding to 64 bytes.');
     try {
-      const response = await fetchImpl(upstream, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        redirect: 'error',
-        signal: AbortSignal.timeout(10000),
-        body: JSON.stringify({
-          jsonrpc: '2.0',
-          id: 1,
-          method: 'getTransaction',
-          params: [sig, { encoding: 'json', maxSupportedTransactionVersion: 0, commitment: 'finalized' }],
-        }),
-      });
-      if (!response.ok) throw new Error('Upstream unavailable.');
-      const payload = await response.json();
-      if (payload.error) throw new Error('Invalid upstream response.');
+      const payload = await postRpc({
+        jsonrpc: '2.0', id: 1, method: 'getTransaction',
+        params: [sig, { encoding: 'json', maxSupportedTransactionVersion: 0, commitment: 'finalized' }],
+      }, { timeoutMs: 10000, fetchImpl, upstream });
       const tx = payload.result;
       if (!tx) return send(404, 'Finalized transaction not found on RPC.');
       const keys = tx.transaction?.message?.accountKeys || [];

@@ -39,6 +39,26 @@ test('handler makes exactly the two fixed calls without Origin or query passthro
   }
   assert.deepEqual(JSON.parse(res.body), {owner, accounts: S.TOKEN_PROGRAMS.map(program => ({mint, amount: '18446744073709551615', decimals: 6, program}))});
 });
+test('holdings uses the configured RPC for both token programs and falls back only for the failed request', async t => {
+  const previous = process.env.SOLANA_RPC_URL;
+  const primary = 'https://rpc.example/?api-key=SECRET';
+  const fallback = 'https://api.mainnet-beta.solana.com';
+  process.env.SOLANA_RPC_URL = primary;
+  t.after(() => {
+    if (previous === undefined) delete process.env.SOLANA_RPC_URL;
+    else process.env.SOLANA_RPC_URL = previous;
+  });
+  const fetcher = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    const body = JSON.parse(options.body);
+    if (url === primary && body.id === 1) return new Response(null, {status: 429});
+    return Response.json({result: {value: [account(body.params[1].programId, '1')]}});
+  });
+  const res = await call();
+  assert.equal(res.statusCode, 200);
+  assert.equal(JSON.parse(res.body).accounts.length, 2);
+  assert.deepEqual(fetcher.mock.calls.map(call => call.arguments[0]), [primary, primary, fallback]);
+  assert.equal(fetcher.mock.calls[0].arguments[1].body, fetcher.mock.calls[2].arguments[1].body);
+});
 test('invalid owners return a plain 400 before any fetch', async t => {
   t.mock.method(globalThis, 'fetch', async () => assert.fail('Unexpected upstream call'));
   for (const invalid of [undefined, '', 0, {}, [owner], '0'.repeat(32), '1'.repeat(31), '1'.repeat(33), 'z'.repeat(44), owner + '1', ' ' + owner]) {

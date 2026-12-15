@@ -4,7 +4,7 @@
    includes an account that holds tokens (nothing is burned or moved), never a mint CoinGecko lists, and it
    simulates on mainnet before answering. No package: the transaction is serialized by hand (legacy format). */
 
-const DEFAULT_UPSTREAM = 'https://api.mainnet-beta.solana.com';
+const {postRpc} = require('../_lib/solana-rpc.js');
 const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const TOKEN = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
 const TOKEN_2022 = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb';
@@ -98,8 +98,7 @@ const sol = lamports => {
 };
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
-function createHandler({fetchImpl = (...args) => fetch(...args),
-  upstream = process.env.SOLANA_RPC_URL?.trim() || DEFAULT_UPSTREAM, feed} = {}) {
+function createHandler({fetchImpl, upstream, feed} = {}) {
   let official;
   function census() {
     feed = feed || require('../_feed_index.json');
@@ -107,13 +106,8 @@ function createHandler({fetchImpl = (...args) => fetch(...args),
     return feed;
   }
   async function rpc(method, params) {
-    const response = await fetchImpl(upstream, {
-      method: 'POST', headers: {'Content-Type': 'application/json'}, redirect: 'error', signal: AbortSignal.timeout(10000),
-      body: JSON.stringify({jsonrpc: '2.0', id: 1, method, params})
-    });
-    if (!response.ok) throw new Error('Upstream unavailable.');
-    const payload = await response.json();
-    if (payload.error || payload.result === undefined) throw new Error('Invalid upstream response.');
+    const payload = await postRpc({jsonrpc: '2.0', id: 1, method, params}, {timeoutMs: 10000, fetchImpl, upstream});
+    if (payload?.result === undefined) throw new Error('Invalid upstream response.');
     return payload.result;
   }
   return async (req, res) => {
