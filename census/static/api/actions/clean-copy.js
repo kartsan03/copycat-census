@@ -127,7 +127,7 @@ function createHandler({fetchImpl = (...args) => fetch(...args),
       return send(200, {
         type: 'action', icon: `https://${host}/assets/blink.svg`, title: 'Copycat Census · reclaim rent',
         description: `Closes your wallet's empty token accounts for copy mints in the ${day} census and returns their ` +
-          'rent (about 0.002 SOL each) to the same wallet. Accounts that hold tokens are never touched: nothing is burned ' +
+          'rent (up to about 0.002 SOL each) to the same wallet. Accounts that hold tokens are never touched: nothing is burned ' +
           'or sent anywhere else. Built unsigned, simulated on mainnet; your wallet signs. Data: CoinGecko API, GeckoTerminal.',
         label: 'Reclaim rent',
         links: {actions: [{type: 'transaction', label: 'Close empty copy accounts', href: '/api/actions/clean-copy'}]}

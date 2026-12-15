@@ -188,14 +188,17 @@ recorded. Unfinished observations remain unknown. Closed windows are never fetch
 - **In the browser.** `/check` reads a mint's creator from a public node; "Copies in my wallet" reads balances for a
   pasted or connected public key. The page itself never asks a wallet to sign.
 - **Solana Action, read-only.** `/api/actions/is-copy` answers "Is this mint a copy?" from the feed.
-- **Solana Action, reclaim rent.** <a id="reclaim-rent"></a>Sold a copy? Its empty token account still holds about 0.002 SOL of
-  rent. `/api/actions/clean-copy` builds one unsigned transaction that closes the wallet's **empty** token accounts for
+- **Solana Action, reclaim rent.** <a id="reclaim-rent"></a>Sold a copy? Its empty token account still holds its rent, up to
+  about 0.002 SOL. `/api/actions/clean-copy` builds one unsigned transaction that closes the wallet's **empty** token accounts for
   copy mints in the feed (SPL Token or Token-2022 `CloseAccount`, rent back to the same wallet, plus one Memo), up to
   20 per run. It leaves alone any account that holds tokens (nothing is burned or moved), is frozen, has another close
   authority or a Token-2022 extension that blocks closing, and any mint CoinGecko lists. It answers only after a mainnet
   simulation shows the wallet gaining exactly that rent less the fee. Your wallet signs it in any Blink client, such as
   [dial.to](https://dial.to/?action=solana-action%3Ahttps%3A%2F%2Fcopycat.cryptobebra.xyz%2Fapi%2Factions%2Fclean-copy),
   or from **Find rent to reclaim** on `/check` after a wallet check. Tests: `node --test tests/test_clean_copy_handler.js`.
+  On mainnet, [this transaction](https://solscan.io/tx/GEZndB2wYKetkNSLU3Nu228inHzGGNDbLbGkv1prB9WwHyAk89ME9rk61ayCuSgiCLKCswrWpSGUzswS8KQBFxP)
+  is the Action's own output, signed by the census memo wallet: it closed one empty account for a `$WLFI` copy and
+  returned its 0.000754475 SOL of rent (older copy accounts hold 0.002039280 SOL).
 
 ## Method in short
 
