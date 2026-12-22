@@ -81,8 +81,8 @@ checked the rows.
 Download the two files from the same feed version.
 
 ```sh
-curl -fsS https://copycat.cryptobebra.xyz/data/feed/v1/latest.json -o latest.json
-curl -fsS https://copycat.cryptobebra.xyz/data/feed/v1/full.json -o full.json
+curl -fsS https://raw.githubusercontent.com/kartsan03/copycat-census/main/data/feed/v1/latest.json -o latest.json
+curl -fsS https://raw.githubusercontent.com/kartsan03/copycat-census/main/data/feed/v1/full.json -o full.json
 ```
 
 ```python

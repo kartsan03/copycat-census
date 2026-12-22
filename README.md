@@ -4,7 +4,7 @@ An official website can appear on the wrong token. Paste a Solana mint to compar
 
 ![Copycat Census. Same website, different mint. December 12 partial snapshot.](docs/masthead.png)
 
-[Watch 81s demo](https://youtu.be/KYPdUagkI2M) · [Check the QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump#examples) · [Inspect the feed receipt](data/feed/v1/receipt.json) · [Read the Solana memo](https://solscan.io/tx/5G21WSVvN1RVH6Hcvz2WTopSadUniptxFarawFGsFUPsZdqA4yfVMRVX5yhnNk1Pf1XC8uVYLSiFPQqnkYVBXzgV) · [Reclaim rent from empty copy accounts](#reclaim-rent)
+[Watch 81s demo](https://youtu.be/KYPdUagkI2M) · [Inspect the feed receipt](data/feed/v1/receipt.json) · [Read the Solana memo](https://solscan.io/tx/5G21WSVvN1RVH6Hcvz2WTopSadUniptxFarawFGsFUPsZdqA4yfVMRVX5yhnNk1Pf1XC8uVYLSiFPQqnkYVBXzgV) · [Reclaim rent from empty copy accounts](#reclaim-rent)
 
 A Solana token links to `theqrl.org`. CoinGecko listed no Solana mint for Quantum Resistant Ledger in
 this snapshot. A copied link can look convincing. Compare the **mint address** with the registry before
@@ -28,12 +28,12 @@ comparable draws. Combining the weighted follow-up with the original observation
 - **Site, Earn and every command below (December 12, partial):** 2,843 of 8,235; feed of 30,306 rows across 164 names.
 - **"First findings" and the site's Case 3 money sample (December 6):** 1,162 of 3,915; $2,180,974 bought with no sale in trade rows.
 
-[![Of 2,843 official-link matches, 1,672 came from earlier tracking](docs/findings/tracking.png)](https://copycat.cryptobebra.xyz/#tracking)
+![Of 2,843 official-link matches, 1,672 came from earlier tracking](docs/findings/tracking.png)
 
 **Our December 12 search missed 58.8% of these matches.** Among the 2,843 link matches, 1,171 appeared in the sampled search
 and 1,672 came from earlier address tracking. For 1,669 of those 1,672 the name search reached the ten-page cap.
 This measures sampling limits. It cannot establish delisting. This split uses only the original 2,843 matches.
-[See the split](https://copycat.cryptobebra.xyz/#tracking) or run `python3 -m census.tracking` on the committed
+To see the split, run `python3 -m census.tracking` on the committed
 [copies](data/derived/copies.csv) and [names](data/derived/anchors.csv). Search membership comes from those tables.
 [Download the chart](docs/findings/tracking.png) or [see the address checker](docs/screenshots/check.png).
 If the live lookup is unavailable, the checker labels the dated feed result separately. Open **Technical evidence**
@@ -76,8 +76,6 @@ There is no defensible single rate for all 18,406 without assumptions about the 
 
 | Check | Where |
 |---|---|
-| The live site | [Copycat Census](https://copycat.cryptobebra.xyz/) (check the snapshot date on the page) |
-| Try the checker | [QRL example](https://copycat.cryptobebra.xyz/check?mint=C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump#examples): a $QRL lookalike that shows theqrl.org; CoinGecko lists no Solana token for QRL |
 | Chained Solana Memo proof | [Memo of 8 Dec](https://solscan.io/tx/3rKhSNpA28zXkaCxTNsR4uPMZUdhF4Hokt1t5xt9zXzdUf7A4JQMFfDBQSiDFW4jJs1D3bpgtWpHfbVVsipnzB2F): `feed/v1 2026-12-08 sha256:c5bb… prev:7fb9…`, each day naming the hash of the day before ([ledger](docs/EVIDENCE_LEDGER.md)) |
 | Recompute feed claims | `python3 -m census.recheck` (committed tables, no network) and `python3 -m census.commit verify` (memos, public RPC) |
 | How the data is used | [How CoinGecko API is used](#how-coingecko-api-is-used) · [How Solana is used](#how-solana-is-used) |
@@ -147,8 +145,7 @@ the tokens caught by both methods.
 
 Separately, 313 of 315 feed checks returned the same classification. Two reads failed.
 Only 15 of 1,444 distinct mints had usable 48-hour observations. That sample is too small to infer how
-often these tokens keep trading. [Inspect the cohort](https://copycat.cryptobebra.xyz/cohort)
-or rebuild it offline with `node --test tests/test_cohort_record.js` (Node 22).
+often these tokens keep trading. Rebuild the cohort offline with `node --test tests/test_cohort_record.js` (Node 22).
 [Read the sampling rules and limitations](docs/EVIDENCE_LEDGER.md#cohort-reproduction).
 
 ## Check it yourself
@@ -194,7 +191,7 @@ recorded. Unfinished observations remain unknown. Closed windows are never fetch
   20 per run. It leaves alone any account that holds tokens (nothing is burned or moved), is frozen, has another close
   authority or a Token-2022 extension that blocks closing, and any mint CoinGecko lists. It answers only after a mainnet
   simulation shows the wallet gaining exactly that rent less the fee. Your wallet signs it in any Blink client, such as
-  [dial.to](https://dial.to/?action=solana-action%3Ahttps%3A%2F%2Fcopycat.cryptobebra.xyz%2Fapi%2Factions%2Fclean-copy),
+  dial.to,
   or from **Find rent to reclaim** on `/check` after a wallet check. Tests: `node --test tests/test_clean_copy_handler.js`.
   On mainnet, [this transaction](https://solscan.io/tx/GEZndB2wYKetkNSLU3Nu228inHzGGNDbLbGkv1prB9WwHyAk89ME9rk61ayCuSgiCLKCswrWpSGUzswS8KQBFxP)
   is the Action's own output, signed by the census memo wallet: it closed one empty account for a `$WLFI` copy and
